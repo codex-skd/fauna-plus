@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:campfire_cooking",
-  "category": "misc",
-  "ingredient": { "item": "fauna_plus:teapot_water" },
-  "result": { "id": "fauna_plus:teapot_hot", "count": 1 },
-  "experience": 0.35,
-  "cookingtime": 900
-}

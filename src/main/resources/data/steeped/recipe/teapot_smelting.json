@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:smelting",
-  "category": "misc",
-  "ingredient": { "item": "fauna_plus:unfired_teapot" },
-  "result": { "id": "fauna_plus:teapot", "count": 1 },
-  "experience": 0.35,
-  "cookingtime": 300
-}

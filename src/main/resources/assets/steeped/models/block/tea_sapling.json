@@ -1,8 +1,0 @@
-{
-	"__comment": "Designed by Elucent with Cubik Studio - https://cubik.studio",
-	"parent":"block/cross",
-	"textures": {
-		"particle": "fauna_plus:block/tea_sapling",
-		"cross": "fauna_plus:block/tea_sapling"
-	}
-}
