@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "fauna_plus:teabag",
+  "ingredients": [
+    { "item": "fauna_plus:teabag" },
+    { "item": "fauna_plus:tea_leaf" },
+    { "item": "fauna_plus:tea_leaf" }
+  ],
+  "result": { "id": "fauna_plus:teabag_green", "count": 1 }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "fauna_plus:shapeless_honey",
+  "group": "fauna_plus:with_honey",
+  "tea": "fauna_plus:cup_tea_chai",
+  "honey": { "item": "minecraft:honey_bottle" },
+  "tag": "with_honey"
+}

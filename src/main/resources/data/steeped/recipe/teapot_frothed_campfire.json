@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "ingredient": { "item": "fauna_plus:teapot_milk" },
+  "result": { "id": "fauna_plus:teapot_frothed", "count": 1 },
+  "experience": 0.35,
+  "cookingtime": 900
+}

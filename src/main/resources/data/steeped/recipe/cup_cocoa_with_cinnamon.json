@@ -1,0 +1,7 @@
+{
+  "type": "fauna_plus:shapeless_honey",
+  "group": "fauna_plus:with_cinnamon",
+  "tea": "fauna_plus:cup_cocoa",
+  "honey": { "item": "fauna_plus:tea_stick" },
+  "tag": "with_cinnamon"
+}

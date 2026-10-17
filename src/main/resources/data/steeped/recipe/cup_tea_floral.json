@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    { "item": "fauna_plus:cup" },
+    { "item": "fauna_plus:teabag_floral" },
+    { "item": "fauna_plus:teapot_hot" }
+  ],
+  "result": { "id": "fauna_plus:cup_tea_floral", "count": 1 }
+}

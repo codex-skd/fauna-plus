@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["CBC", "CC "],
+  "key": {
+    "C": { "item": "minecraft:clay_ball" },
+    "B": { "item": "minecraft:bone_meal" }
+  },
+  "result": {
+    "id": "fauna_plus:unfired_teapot",
+    "count": 1
+  }
+}

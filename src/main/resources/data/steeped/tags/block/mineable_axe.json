@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "fauna_plus:tea_trunk",
+    "fauna_plus:tea_fence",
+    "fauna_plus:tea_fence_gate"
+  ]
+}
