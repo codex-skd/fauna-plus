@@ -1,0 +1,36 @@
+package com.skd.faunaplus.imdlib.util;
+
+import com.skd.faunaplus.imdlib.IMDLib;
+import com.skd.faunaplus.imdlib.client.util.ModelReplacementHandler;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLEnvironment;
+
+public class SafePlatform {
+
+    public static boolean isModLoaded(String modid) {
+        return "minecraft".equals(modid) || ModList.get().isLoaded(modid);
+    }
+
+    public static boolean isClientEnv() {
+        return FMLEnvironment.dist == Dist.CLIENT;
+    }
+
+    public static boolean isServerEnv() {
+        return !isClientEnv();
+    }
+
+    public static boolean isForge() {
+        return true;
+    }
+
+    public static boolean isFabric() {
+        return false;
+    }
+
+    public static String modId() {
+        return ModelReplacementHandler.INSTANCE != null
+                ? ModelReplacementHandler.INSTANCE.parent_modid
+                : IMDLib.getRegistries().get().getModId();
+    }
+}

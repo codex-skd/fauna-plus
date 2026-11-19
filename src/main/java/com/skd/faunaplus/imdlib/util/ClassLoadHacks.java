@@ -1,0 +1,58 @@
+package com.skd.faunaplus.imdlib.util;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
+import org.apache.logging.log4j.LogManager;
+
+import java.util.function.Supplier;
+
+public final class ClassLoadHacks {
+
+    public static void runOnDist(Supplier<Runnable> clientTarget, Supplier<Runnable> serverTarget) {
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            clientTarget.get().run();
+        } else if (FMLEnvironment.dist == Dist.DEDICATED_SERVER) {
+            serverTarget.get().run();
+        } else {
+            throw new IllegalArgumentException("UNSIDED?");
+        }
+    }
+
+    public static void runWhenLoaded(String modid, Supplier<Runnable> target) {
+        runIf(SafePlatform.isModLoaded(modid) || modid.equals("minecraft"), target);
+    }
+
+    public static void runIf(boolean condition, Supplier<Runnable> target) {
+        if (condition) {
+            target.get().run();
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    public static <T> T getInteropProxy(Class<T> baseType, String modid, String classNameActive, String classNameInactive) {
+        T proxy = null;
+        try {
+            if (SafePlatform.isModLoaded(modid)) {
+                proxy = Class.forName(classNameActive).asSubclass(baseType).newInstance();
+            } else {
+                proxy = Class.forName(classNameInactive).asSubclass(baseType).newInstance();
+            }
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException e) {
+            LogManager.getLogger().error("Error retrieving compatibility class. This is a bug.");
+        }
+        return proxy;
+    }
+
+    @SuppressWarnings("deprecation")
+    public static <T> T getClassIfActive(Class<T> baseType, String modid, String classNameActive) {
+        T proxy = null;
+        try {
+            if (SafePlatform.isModLoaded(modid)) {
+                proxy = Class.forName(classNameActive).asSubclass(baseType).newInstance();
+            }
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException e) {
+            LogManager.getLogger().error("Error retrieving compatibility class. This is a bug.");
+        }
+        return proxy;
+    }
+}
