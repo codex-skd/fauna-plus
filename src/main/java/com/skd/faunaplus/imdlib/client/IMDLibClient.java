@@ -10,7 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
-@EventBusSubscriber(modid = FaunaPlus.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = FaunaPlus.MODID, value = Dist.CLIENT)
 public class IMDLibClient {
 
     public static ModelReplacementHandler getReplacementHandler(String modid) {

@@ -5,12 +5,14 @@ import com.skd.faunaplus.imdlib.blockentity.HeadBlockEntity;
 import com.skd.faunaplus.imdlib.entity.interfaces.IContainable;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
+import com.skd.faunaplus.imdlib.entity.util.IMDBiomeModifier;
 import com.skd.faunaplus.imdlib.entity.util.builder.IEntityBuilder;
 import com.skd.faunaplus.imdlib.item.IContainerItem;
 import com.skd.faunaplus.imdlib.item.ItemModFishBucket;
 import com.skd.faunaplus.imdlib.item.ModSpawnEggItem;
 import com.skd.faunaplus.imdlib.util.HeadType;
 import com.skd.faunaplus.imdlib.util.config.CommonConfigAPI;
+import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
 import com.skd.faunaplus.imdlib.util.registry.Registrar;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -42,6 +44,7 @@ import java.util.function.Supplier;
 public class EntityRegistrarHandler {
 
     private static final Set<EntityTypeContainer<?>> PENDING_PLACEMENTS = Collections.newSetFromMap(new IdentityHashMap<>());
+    private static final Set<EntityTypeContainer<?>> ALL_CONTAINERS = Collections.newSetFromMap(new IdentityHashMap<>());
 
     public final String modid;
     public final LinkedHashMap<String, EntityTypeContainer<? extends Mob>> ENTITIES = new LinkedHashMap<>();
@@ -54,12 +57,18 @@ public class EntityRegistrarHandler {
         PENDING_PLACEMENTS.add(container);
     }
 
+    public static Set<EntityTypeContainer<?>> getAllContainers() {
+        return Collections.unmodifiableSet(ALL_CONTAINERS);
+    }
+
     public void init() {
         var eventBus = ModLoadingContext.get().getActiveContainer().getEventBus();
         eventBus.addListener(ServerStartingEvent.class, event -> IMDLib.setStaticServerInstance(event.getServer()));
         eventBus.addListener(ServerStoppedEvent.class, event -> IMDLib.setStaticServerInstance(null));
         eventBus.addListener(EntityAttributeCreationEvent.class, this::onEntityAttributes);
         eventBus.addListener(RegisterSpawnPlacementsEvent.class, this::onRegisterSpawnPlacements);
+        CreativeTabRegistry.register(eventBus);
+        IMDBiomeModifier.register(eventBus);
 
         BiomeTypes.init();
         for (HeadType type : HeadType.values()) {
@@ -89,6 +98,7 @@ public class EntityRegistrarHandler {
         for (EntityTypeContainer<?> container : ENTITIES.values()) {
             ResourceLocation rl = ResourceLocation.fromNamespaceAndPath(modid, container.getEntityName());
             entityTypes.register(rl, container::getEntityType);
+            container.registerPlacement();
         }
 
         CommonConfigAPI.createServerConfig(builder -> {
@@ -97,8 +107,6 @@ public class EntityRegistrarHandler {
             builder.pop();
         }, server -> {
             ENTITIES.values().forEach(c -> c.getConfiguration().load());
-            // TODO(port): 1.21 biome spawn tables are no longer mutable through the old SpawnSettingsAccessor.
-            // Spawn entries and costs must be injected with a NeoForge BiomeModifier (data-driven) instead.
             ENTITIES.forEach((name, container) -> container.registerPlacement());
         });
 
@@ -154,6 +162,7 @@ public class EntityRegistrarHandler {
         c.entityType = new LazyLoadedValue<>(() -> this.createEntityType(c));
         c.onTypeAdded();
         ENTITIES.put(c.getEntityName(), c);
+        ALL_CONTAINERS.add(c);
         return c;
     }
 

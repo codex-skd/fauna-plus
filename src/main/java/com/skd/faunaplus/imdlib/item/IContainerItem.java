@@ -3,11 +3,14 @@ package com.skd.faunaplus.imdlib.item;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.interfaces.IContainable;
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
+import com.skd.faunaplus.imdlib.entity.interfaces.IVariantTypes;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.imdlib.util.registry.IMDDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -16,6 +19,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -62,11 +66,18 @@ public interface IContainerItem<T extends Mob & IContainable> {
     }
 
     default void placeEntity(ServerLevel worldIn, ItemStack stack, BlockPos pos) {
-        this.getEntityType().spawn(worldIn, entity -> {
+        this.getEntityType().spawn(worldIn, EntityType.appendDefaultStackConfig(entity -> {
             entity.setFromContainer(true);
             entity.readFromContainer(stack);
-            // TODO(port): entity.readFromContainerTag no longer has an ItemStack NBT tag to read from in 1.21.
-        }, pos, MobSpawnType.BUCKET, true, false);
+            String variant = getVariantIfPresent(stack);
+            if (!variant.isEmpty() && entity instanceof IVariantTypes<?>) {
+                ((IVariantTypes<?>) entity).setType(variant);
+            }
+            CompoundTag customTag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+            if (!customTag.isEmpty()) {
+                entity.readFromContainerTag(customTag);
+            }
+        }, worldIn, stack, null), pos, MobSpawnType.BUCKET, true, false);
     }
 
     @FunctionalInterface

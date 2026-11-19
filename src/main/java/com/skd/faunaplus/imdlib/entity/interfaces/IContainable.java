@@ -1,6 +1,7 @@
 package com.skd.faunaplus.imdlib.entity.interfaces;
 
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
+import com.skd.faunaplus.imdlib.item.IContainerItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -9,6 +10,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 
 public interface IContainable {
 
@@ -17,8 +19,23 @@ public interface IContainable {
     EntityTypeContainerContainable<?, ?> getContainableContainer();
 
     default void setContainerData(ItemStack container) {
-        if (this.getImplementation().hasCustomName()) {
-            container.set(DataComponents.CUSTOM_NAME, this.getImplementation().getCustomName());
+        Mob entity = this.getImplementation();
+        if (entity.hasCustomName()) {
+            container.set(DataComponents.CUSTOM_NAME, entity.getCustomName());
+        }
+        CompoundTag customTag = new CompoundTag();
+        this.writeFromContainerToEntity(customTag);
+        if (this instanceof IVariantTypes<?> variantEntity) {
+            String variant = variantEntity.getVariantNameOrEmpty();
+            if (!variant.isEmpty()) {
+                customTag.putString("VariantId", variant);
+                IContainerItem.setVariant(container, variant);
+            }
+        }
+        CustomData.set(DataComponents.CUSTOM_DATA, container, customTag);
+        CompoundTag entityTag = new CompoundTag();
+        if (entity.saveAsPassenger(entityTag)) {
+            CustomData.set(DataComponents.ENTITY_DATA, container, entityTag);
         }
     }
 

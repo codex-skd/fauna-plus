@@ -30,10 +30,12 @@ public class ItemBlockSkull extends StandingAndWallBlockItem {
 
     public ItemBlockSkull(Block block, PlacementType placement, String id, IVariant variant, CreativeTabRegistry.TabSupplier group) {
         this(block, placement, id, variant, new Item.Properties());
+        CreativeTabRegistry.registerItem(group, this);
     }
 
     public ItemBlockSkull(Block block, PlacementType placement, String id, IVariant variant, CreativeModeTab group) {
         this(block, placement, id, variant, new Item.Properties());
+        CreativeTabRegistry.registerItem(group, this);
     }
 
     public ItemBlockSkull(Block block, PlacementType placement, String id, IVariant variant, Properties prop) {

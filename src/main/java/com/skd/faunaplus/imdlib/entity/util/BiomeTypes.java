@@ -11,6 +11,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.neoforge.common.Tags;
+import org.apache.logging.log4j.LogManager;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -90,7 +91,6 @@ public class BiomeTypes {
         MAGICAL = get(Tags.Biomes.IS_MAGICAL);
         RARE = get(Tags.Biomes.IS_RARE);
         PLATEAU = get(Tags.Biomes.IS_PLATEAU);
-        // TODO(port): NeoForge 1.21 has no direct replacement for the old "is_modified" biome tag.
         MODIFIED = get(TagKey.create(Registries.BIOME, ResourceLocation.parse("fauna_plus:is_modified")));
         OCEAN = get(Tags.Biomes.IS_OCEAN);
         RIVER = get(Tags.Biomes.IS_RIVER);
@@ -127,6 +127,7 @@ public class BiomeTypes {
         try {
             reg = IMDLib.getStaticServerInstance().registryAccess().registryOrThrow(Registries.BIOME);
         } catch (RuntimeException e) {
+            LogManager.getLogger().warn("Failed to access biome registry", e);
             return new HashSet<>();
         }
         return reg.stream().map(reg::getResourceKey).filter(Optional::isPresent).map(Optional::get).filter(type::hasType).collect(Collectors.toSet());

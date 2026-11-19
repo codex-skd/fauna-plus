@@ -157,7 +157,7 @@ public class EntityTypeContainer<T extends Mob> {
         return egg;
     }
 
-    void registerPlacement() {
+    public void registerPlacement() {
         if (definition.getPlacementType() != null && definition.getPlacementPredicate() != null && definition.getPlacementHeightMapType() != null) {
             if (!placementRegistered) {
                 EntityRegistrarHandler.registerSpawnPlacement(this);
@@ -338,7 +338,7 @@ public class EntityTypeContainer<T extends Mob> {
                                 biomeKeys.add(ResourceKey.create(Registries.BIOME, rl));
                             }
                         } catch (Exception e) {
-                            LogManager.getLogger().error("Invalid biome name: \"" + biomeName + "\" for entity " + getEntityName() + ". Is it formatted correctly? Skipping.");
+                            LogManager.getLogger().warn("Invalid biome name: \"" + biomeName + "\" for entity " + getEntityName() + ". Is it formatted correctly? Skipping.", e);
                         }
                     }
                     return biomeKeys;

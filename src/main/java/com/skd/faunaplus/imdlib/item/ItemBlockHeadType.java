@@ -13,10 +13,12 @@ public class ItemBlockHeadType extends ItemBlockSkull {
 
     public ItemBlockHeadType(Block block, HeadType type, String id, IVariant variant, CreativeTabRegistry.TabSupplier group) {
         this(block, type, id, variant, new Item.Properties());
+        CreativeTabRegistry.registerItem(group, this);
     }
 
     public ItemBlockHeadType(Block block, HeadType type, String id, IVariant variant, CreativeModeTab group) {
         this(block, type, id, variant, new Item.Properties());
+        CreativeTabRegistry.registerItem(group, this);
     }
 
     public ItemBlockHeadType(Block block, HeadType type, String id, IVariant variant, Item.Properties prop) {

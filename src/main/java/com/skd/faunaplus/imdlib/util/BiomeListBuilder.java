@@ -6,6 +6,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
+import org.apache.logging.log4j.LogManager;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -71,6 +72,7 @@ public class BiomeListBuilder {
             try {
                 registry = IMDLib.getStaticServerInstance().registryAccess().registryOrThrow(Registries.BIOME);
             } catch (RuntimeException e) {
+                LogManager.getLogger().warn("Failed to access biome registry", e);
                 return new ResourceKey[0];
             }
             for (Biome biome : registry) {

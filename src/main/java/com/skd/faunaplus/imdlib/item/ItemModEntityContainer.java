@@ -38,6 +38,7 @@ public class ItemModEntityContainer<T extends Mob & IContainable> extends Item i
         super(new Item.Properties().stacksTo(1));
         this.typeContainer = typeContainer;
         this.tooltip = tooltip;
+        CreativeTabRegistry.registerItem(group, this);
     }
 
     public ItemModEntityContainer(EntityTypeContainerContainable<T, ItemModEntityContainer<T>> typeContainer, CreativeModeTab group) {
@@ -48,6 +49,7 @@ public class ItemModEntityContainer<T extends Mob & IContainable> extends Item i
         super(new Item.Properties().stacksTo(1));
         this.typeContainer = typeContainer;
         this.tooltip = tooltip;
+        CreativeTabRegistry.registerItem(group, this);
     }
 
     public static <T extends Mob & IContainable> BiFunction<EntityTypeContainerContainable<T, ItemModEntityContainer<T>>, ITooltipFunction, ItemModEntityContainer<T>> get(CreativeModeTab group) {

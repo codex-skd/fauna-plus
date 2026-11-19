@@ -38,6 +38,7 @@ public class ItemModFishBucket<T extends Mob & IContainable> extends BucketItem 
         super(fluid.get(), new Item.Properties().stacksTo(1));
         this.typeContainer = typeContainer;
         this.tooltip = tooltip;
+        CreativeTabRegistry.registerItem(group, this);
     }
 
     public ItemModFishBucket(EntityTypeContainerContainable<T, ItemModFishBucket<T>> typeContainer, Supplier<? extends Fluid> fluid, CreativeModeTab group) {
@@ -48,6 +49,7 @@ public class ItemModFishBucket<T extends Mob & IContainable> extends BucketItem 
         super(fluid.get(), new Item.Properties().stacksTo(1));
         this.typeContainer = typeContainer;
         this.tooltip = tooltip;
+        CreativeTabRegistry.registerItem(group, this);
     }
 
     public static <T extends Mob & IContainable> BiFunction<EntityTypeContainerContainable<T, ItemModFishBucket<T>>, ITooltipFunction, ItemModFishBucket<T>> waterBucket(CreativeTabRegistry.TabSupplier group) {
