@@ -34,7 +34,7 @@ public class IMDLib {
 
     public static void setRegistry(String modid) {
         REGISTRIES = Optional.of(new RegistrarManager(modid));
-        IMDDataComponents.bucketVariant();
+        IMDDataComponents.init();
     }
 
     public static void setStaticServerInstance(MinecraftServer server) {

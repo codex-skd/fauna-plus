@@ -68,8 +68,8 @@ public class EntityRegistrarHandler {
 
     public void init() {
         var eventBus = ModLoadingContext.get().getActiveContainer().getEventBus();
-        eventBus.addListener(ServerStartingEvent.class, event -> IMDLib.setStaticServerInstance(event.getServer()));
-        eventBus.addListener(ServerStoppedEvent.class, event -> IMDLib.setStaticServerInstance(null));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ServerStartingEvent.class, event -> IMDLib.setStaticServerInstance(event.getServer()));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> IMDLib.setStaticServerInstance(null));
         eventBus.addListener(EntityAttributeCreationEvent.class, this::onEntityAttributes);
         eventBus.addListener(RegisterSpawnPlacementsEvent.class, this::onRegisterSpawnPlacements);
         CreativeTabRegistry.register(eventBus);

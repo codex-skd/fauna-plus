@@ -24,7 +24,8 @@ public final class IMDDataComponents {
     private IMDDataComponents() {
     }
 
-    public static synchronized DataComponentType<String> bucketVariant() {
+    /** Creates and registers the data component holder. Call once from the mod constructor; never reads the value. */
+    public static synchronized void init() {
         if (BUCKET_VARIANT == null) {
             String modid = IMDLib.getRegistries().map(RegistrarManager::getModId).orElse("fauna_plus");
             DeferredRegister<DataComponentType<?>> register = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, modid);
@@ -34,6 +35,11 @@ public final class IMDDataComponents {
                     .build());
             register.register(ModLoadingContext.get().getActiveContainer().getEventBus());
         }
+    }
+
+    /** Returns the component type; only valid once registries are bound (after the mod constructor). */
+    public static DataComponentType<String> bucketVariant() {
+        init();
         return BUCKET_VARIANT.get();
     }
 }
