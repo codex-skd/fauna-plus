@@ -144,6 +144,10 @@ public interface IVariantTypes<T extends Mob> extends IContainerEntity<T> {
             this.babySpawnProbability = data.getBabySpawnChance();
         }
 
+        public void setBabySpawnChance(float chance) {
+            this.babySpawnProbability = chance;
+        }
+
         @Override
         public int getGroupSize() {
             return this.indexInGroup;

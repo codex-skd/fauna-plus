@@ -1,7 +1,18 @@
 package com.skd.faunaplus;
 
 import com.mojang.logging.LogUtils;
+import com.skd.faunaplus.imdlib.IMDLib;
+import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
+import com.skd.faunaplus.init.ModEntities;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
 @Mod(FaunaPlus.MODID)
@@ -9,7 +20,19 @@ public class FaunaPlus {
     public static final String MODID = "fauna_plus";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public FaunaPlus() {
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    private static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + MODID + ".main"))
+            .icon(() -> new ItemStack(ModEntities.PHEASANT.getEggItem().get()))
+            .displayItems((params, output) -> ModEntities.getEntities().values().stream()
+                    .filter(EntityTypeContainer::hasEgg)
+                    .forEach(c -> output.accept(c.getEggItem().get())))
+            .build());
+
+    public FaunaPlus(IEventBus modBus, ModContainer container) {
+        IMDLib.setRegistry(MODID);
+        ModEntities.init();
+        TABS.register(modBus);
         LOGGER.info("Fauna Plus loading");
     }
 }
