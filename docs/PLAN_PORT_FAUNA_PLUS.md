@@ -4,14 +4,14 @@ Fuente: Better Animals Plus 1.19.3 (CC BY-NC-SA 4.0), en `C:/Users/llagu/Downloa
 Licencia del mod: CC BY-NC-SA 4.0 (no comercial, share-alike). Mod independiente.
 Dependencia: IMDLib (itsmeow, MIT), commit `2ac0ebc`. No viene dentro de la fuente de Better Animals Plus: es una libreria externa de la que dependen 86 ficheros del mod original.
 
-Ultima actualizacion: 2026-11-19.
+Ultima actualizacion: 2026-11-25.
 
 ## Tandas
 
 | # | Tanda | Estado |
 |---|---|---|
 | 0 | Scaffold NeoForge 21.1.259 (build OK) | Hecho |
-| 1 | IMDLib (libreria base) portada a `com.skd.faunaplus.imdlib` | Hecho, compila, sin probar en runtime |
+| 1 | IMDLib (libreria base) portada a `com.skd.faunaplus.imdlib` | Hecho y limpiado, compila; validacion runtime en Tanda 2 |
 | 2 | Infraestructura del mod (main, registro, config, eventos, network) | Pendiente |
 | 3 | Entidades (40+), por grupos de 5-8 | Pendiente |
 | 4 | Bloques e items propios | Pendiente |
@@ -27,19 +27,16 @@ Ultima actualizacion: 2026-11-19.
 - Corregidos los 4 fallos criticos de la revision: registro de spawn placements a tiempo, `BiomeModifier` propio (`IMDBiomeModifier` + `data/fauna_plus/neoforge/biome_modifier/spawns.json`), pestanas creativas por `BuildCreativeModeTabContentsEvent` y datos de contenedores con data components. Tag `data/fauna_plus/tags/worldgen/biome/is_modified.json` creado.
 - Copia local de IMDLib (solo referencia, fuera del repo): `G:/Proyectos/Mods_Minecraft/fauna_plus/imdlib-source`.
 
-## Pendiente de la Tanda 1 (antes de darla por cerrada)
+## Cierre de la Tanda 1 (2026-11-25)
 
-- Probar con `runServer` que el `BiomeModifier` carga y que los registros ocurren a tiempo.
-- Cabecera de atribucion "Ported from IMDLib (c) 2021 itsmeow, MIT" en los ficheros (45 de 46 no la tienen); obligatorio antes de publicar.
-- Reflexion `ModelPart.cubes` por nombre SRG en `RenderUtil` (~l.116): sustituir por Access Transformer.
-- Los registros dependen de llamarse durante el constructor del mod: documentarlo o pasar el `IEventBus` explicito (`Registrar`, `RegistrarManager`, `IMDDataComponents`).
-- Revisar posible colision de nombre de fichero entre configs SERVER y CLIENT (`ConfigBuilderForge`).
-- Detalles menores: `ClassLoadHacks` (`Class#newInstance`, traza perdida), `@Nullable` en los `return null` heredados, logger estatico en lugar de `LogManager.getLogger()` sin nombre.
+- Hecho: cabeceras de atribucion MIT en los 47 ficheros de `imdlib/` (`8cd1706`); Access Transformer para `ModelPart.cubes` en lugar de reflexion (`8988209`); `ClassLoadHacks` sin `Class#newInstance`; Javadoc de "registrar en el constructor" en `Registrar`, `RegistrarManager` e `IMDDataComponents`.
+- Hecho: `mod_license=CC BY-NC-SA 4.0`, `mod_group_id=com.skd.faunaplus` y `rootProject.name=fauna_plus` (`a0160f8`, `01721eb`). Compila (`compileJava` OK).
+- Pendiente: probar con `runServer` que el `BiomeModifier` carga y los registros ocurren a tiempo. No tiene sentido hasta que `FaunaPlus.java` inicialice IMDLib (Tanda 2).
+- Descartado: colision de nombres de config SERVER/CLIENT (NeoForge usa `<modid>-client.toml` / `-server.toml` por defecto); logger estatico (cosmetico).
 
 ## Pendiente fuera de la Tanda 1
 
-- `gradle.properties`: `mod_license=MIT` debe ser CC BY-NC-SA 4.0 y `mod_group_id=com.skd.steeped` parece un resto de otro mod (decision del usuario pendiente).
-- CHANGELOG: anadir la entrada de IMDLib cuando se cierre la Tanda 1.
+- CHANGELOG: anadir la entrada de IMDLib.
 - Verificar permisos de sonidos y texturas del original (riesgo de licencia/assets propios).
 
 ## Siguiente paso
@@ -50,6 +47,6 @@ Decidir entre cerrar los pendientes de la Tanda 1 con una prueba `runServer`, o 
 
 - Implementacion delegada en OpenCode con modelos free (`opencode-go/hy4-flash-free` funciono; `iceman-contributor-free` y `longcat-2.5-free` fallaron o no respondieron). Prompts en ingles con las restricciones del proyecto.
 - `opencode run` es no interactivo: rechaza leer fuera del proyecto. Pasar `OPENCODE_PERMISSION` con `external_directory` acotado (fuentes de referencia, cache de Gradle y carpetas de scratch) antes de lanzarlo.
-- Parar a OpenCode si no escribe nada en ~10 min.
+- Parar a OpenCode si no escribe nada en ~10 min. Prompts acotados (ficheros exactos, prohibir buscar en `~/.gradle`): deepseek-v4.1-flash se colgo 30 min explorando con un prompt amplio; glm-5.3-flash con prompt acotado fue bien. `session-services.ps1 start` fallo con comandos entrecomillados: usar un `.ps1` envoltorio. `opencode run` no puede escribir en `%TEMP%` (external_directory).
 - Antes de `runClient`: `options.txt` con `lang:es_es`, `soundCategory_music:0.0` y `guiScale:2`.
 - Riesgos: volumen grande (portar por tandas de 5-8 entidades); licencia NC (sin Rewards en CurseForge).
