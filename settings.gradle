@@ -6,4 +6,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "steeped"
+rootProject.name = "fauna_plus"
