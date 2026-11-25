@@ -28,30 +28,28 @@ public final class ClassLoadHacks {
         }
     }
 
-    @SuppressWarnings("deprecation")
     public static <T> T getInteropProxy(Class<T> baseType, String modid, String classNameActive, String classNameInactive) {
         T proxy = null;
         try {
             if (SafePlatform.isModLoaded(modid)) {
-                proxy = Class.forName(classNameActive).asSubclass(baseType).newInstance();
+                proxy = Class.forName(classNameActive).asSubclass(baseType).getDeclaredConstructor().newInstance();
             } else {
-                proxy = Class.forName(classNameInactive).asSubclass(baseType).newInstance();
+                proxy = Class.forName(classNameInactive).asSubclass(baseType).getDeclaredConstructor().newInstance();
             }
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException e) {
-            LogManager.getLogger().error("Error retrieving compatibility class. This is a bug.");
+        } catch (ReflectiveOperationException e) {
+            LogManager.getLogger().error("Error retrieving compatibility class. This is a bug.", e);
         }
         return proxy;
     }
 
-    @SuppressWarnings("deprecation")
     public static <T> T getClassIfActive(Class<T> baseType, String modid, String classNameActive) {
         T proxy = null;
         try {
             if (SafePlatform.isModLoaded(modid)) {
-                proxy = Class.forName(classNameActive).asSubclass(baseType).newInstance();
+                proxy = Class.forName(classNameActive).asSubclass(baseType).getDeclaredConstructor().newInstance();
             }
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException e) {
-            LogManager.getLogger().error("Error retrieving compatibility class. This is a bug.");
+        } catch (ReflectiveOperationException e) {
+            LogManager.getLogger().error("Error retrieving compatibility class. This is a bug.", e);
         }
         return proxy;
     }

@@ -12,6 +12,9 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
 
+/**
+ * Registration helper. Must be used during the mod constructor, before registry events fire.
+ */
 public class Registrar<T> {
 
     private final String modid;

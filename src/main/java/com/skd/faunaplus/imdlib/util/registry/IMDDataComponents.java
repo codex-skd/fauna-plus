@@ -9,6 +9,9 @@ import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+/**
+ * Data component holders. Registration must be triggered during the mod constructor, before registry events fire.
+ */
 public final class IMDDataComponents {
 
     private static DeferredHolder<DataComponentType<?>, DataComponentType<String>> BUCKET_VARIANT;

@@ -8,6 +8,9 @@ import net.neoforged.fml.ModLoadingContext;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Registration manager. Must be instantiated during the mod constructor, before registry events fire.
+ */
 public class RegistrarManager {
 
     private final String modid;

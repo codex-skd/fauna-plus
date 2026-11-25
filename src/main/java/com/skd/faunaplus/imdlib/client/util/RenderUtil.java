@@ -6,14 +6,12 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.ModelPart.Cube;
 import net.minecraft.world.phys.Vec3;
 
-import java.lang.reflect.Field;
 import java.util.Map;
 import java.util.WeakHashMap;
 
 public class RenderUtil {
 
     private static final Map<ModelPart, Cube> cubeList = new WeakHashMap<>();
-    private static Field cubesField;
 
     public static Vec3 partLocation(ModelPart... parts) {
         float x = 0F;
@@ -106,23 +104,10 @@ public class RenderUtil {
         return getPartBox(part).minZ / 16;
     }
 
-    @SuppressWarnings("unchecked")
     private static Cube getPartBox(ModelPart part) {
         Cube result = cubeList.get(part);
         if (result == null) {
-            try {
-                if (cubesField == null) {
-                    try {
-                        cubesField = ModelPart.class.getDeclaredField("cubes");
-                    } catch (NoSuchFieldException e) {
-                        cubesField = ModelPart.class.getDeclaredField("f_1044_");
-                    }
-                    cubesField.setAccessible(true);
-                }
-                result = ((java.util.List<Cube>) cubesField.get(part)).get(0);
-            } catch (ReflectiveOperationException e) {
-                throw new RuntimeException("Unable to access ModelPart cubes", e);
-            }
+            result = part.cubes.get(0);
             cubeList.put(part, result);
         }
         return result;
