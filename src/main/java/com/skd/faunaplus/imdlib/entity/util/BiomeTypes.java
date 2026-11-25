@@ -1,3 +1,8 @@
+/*
+ * Ported from IMDLib (c) 2021 itsmeow, MIT License.
+ * https://github.com/itsmeow/IMDLib
+ * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ */
 package com.skd.faunaplus.imdlib.entity.util;
 
 import com.google.common.collect.Lists;
