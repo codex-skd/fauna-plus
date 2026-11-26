@@ -3,6 +3,7 @@ package com.skd.faunaplus.init;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.EntityBadger;
+import com.skd.faunaplus.entity.EntityBearNeutral;
 import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
@@ -53,6 +54,19 @@ public class ModEntities {
             .size(0.8F, 0.8F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
             .variants("american", "european", "honey"));
+
+    public static final EntityTypeContainer<EntityBearNeutral> BLACK_BEAR = H.add(EntityBearNeutral.class, EntityBearNeutral::new, "blackbear", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 30.0D)
+            .add(Attributes.FOLLOW_RANGE, 20.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.3D)
+            .add(Attributes.ATTACK_DAMAGE, 6.0D)
+            .add(Attributes.ATTACK_SPEED, 1.0D), b -> b
+            .spawn(MobCategory.CREATURE, 6, 1, 1)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0x000000, 0x333333)
+            .size(2F, 1.5F)
+            .biomesOverworld(BiomeTypes.FOREST)
+            .variants(EntityBearNeutral.BlackBearVariant::new, "black", "kermode"));
 
     public static final EntityTypeContainer<EntityDeer> DEER = H.add(EntityDeer.class, EntityDeer::new, "deer", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)

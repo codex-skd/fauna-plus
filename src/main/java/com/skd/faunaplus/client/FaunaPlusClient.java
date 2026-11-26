@@ -2,6 +2,7 @@ package com.skd.faunaplus.client;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.client.model.entity.ModelBadger;
+import com.skd.faunaplus.client.model.entity.ModelBlackBear;
 import com.skd.faunaplus.client.model.entity.ModelDeer;
 import com.skd.faunaplus.client.model.entity.ModelMoose;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
@@ -33,6 +34,8 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.BADGER::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelBadger::new, "badger").ageScale(0.7F, 0.35F));
         R.addRender(ModEntities.DEER::getEntityType, 1F, r -> r.tBabyVariant("deer_baby").mSingle(ModelDeer::new, "deer").childScale(0.6F));
         R.addRender(ModEntities.MOOSE::getEntityType, 0.8F, r -> r.tVariant().mSingle(ModelMoose::new, "moose").simpleScale(e -> 1.5F));
+        // TODO(glow): christmas eyes layer
+        R.addRender(ModEntities.BLACK_BEAR::getEntityType, 1F, r -> r.tVariant().mSingle(ModelBlackBear::new, "black_bear").childScale(0.5F));
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -41,5 +44,6 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "badger"), "main"), ModelBadger::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "deer"), "main"), ModelDeer::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "moose"), "main"), ModelMoose::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "black_bear"), "main"), ModelBlackBear::createBodyLayer);
     }
 }

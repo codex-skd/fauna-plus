@@ -10,5 +10,7 @@
   "item.fauna_plus.deer_spawn_egg": "Huevo generador de ciervo",
   "entity.fauna_plus.moose": "Alce",
   "item.fauna_plus.moose_spawn_egg": "Huevo generador de alce",
+  "entity.fauna_plus.blackbear": "Oso negro",
+  "item.fauna_plus.blackbear_spawn_egg": "Huevo generador de oso negro",
   "misc.fauna_plus.eggorder": "Huevo generador de %s"
 }
