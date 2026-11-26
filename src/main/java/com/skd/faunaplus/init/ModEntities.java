@@ -4,6 +4,7 @@ package com.skd.faunaplus.init;
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.EntityBadger;
 import com.skd.faunaplus.entity.EntityDeer;
+import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
@@ -13,6 +14,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.LinkedHashMap;
@@ -61,6 +63,21 @@ public class ModEntities {
             .size(1.2F, 1.6F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL)
             .variants(EntityDeer.EntityDeerVariant::new, "1", "2", "3", "4"));
+
+    public static final EntityTypeContainer<EntityMoose> MOOSE = H.add(EntityMoose.class, EntityMoose::new, "moose", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 52.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.6D)
+            .add(Attributes.ATTACK_DAMAGE, 4.5D)
+            .add(Attributes.KNOCKBACK_RESISTANCE, 0.7D)
+            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .spawn(MobCategory.CREATURE, 8, 1, 1)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0x46351c, 0x97866e)
+            .size(2.25F, 3F)
+            .biomes(c -> c
+                    .extra(BiomeTypes.SWAMP)
+                    .extra(Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA))
+            .variants(4));
 
     public static LinkedHashMap<String, EntityTypeContainer<? extends Mob>> getEntities() {
         return H.ENTITIES;
