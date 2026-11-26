@@ -2,6 +2,7 @@ package com.skd.faunaplus.client;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.client.model.entity.ModelBadger;
+import com.skd.faunaplus.client.model.entity.ModelDeer;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
 import com.skd.faunaplus.client.model.entity.ModelSquirrel;
 import com.skd.faunaplus.imdlib.client.render.RenderFactory;
@@ -29,11 +30,13 @@ public class FaunaPlusClient {
         }));
         R.addRender(ModEntities.SQUIRREL::getEntityType, 0.3F, r -> r.tVariant().mSingle(ModelSquirrel::new, "squirrel").ageScale(0.5F, 0.35F));
         R.addRender(ModEntities.BADGER::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelBadger::new, "badger").ageScale(0.7F, 0.35F));
+        R.addRender(ModEntities.DEER::getEntityType, 1F, r -> r.tBabyVariant("deer_baby").mSingle(ModelDeer::new, "deer").childScale(0.6F));
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant"), "main"), ModelPheasant::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel"), "main"), ModelSquirrel::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "badger"), "main"), ModelBadger::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "deer"), "main"), ModelDeer::createBodyLayer);
     }
 }

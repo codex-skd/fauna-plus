@@ -6,5 +6,7 @@
   "item.fauna_plus.squirrel_spawn_egg": "Squirrel Spawn Egg",
   "entity.fauna_plus.badger": "Badger",
   "item.fauna_plus.badger_spawn_egg": "Badger Spawn Egg",
+  "entity.fauna_plus.deer": "Deer",
+  "item.fauna_plus.deer_spawn_egg": "Deer Spawn Egg",
   "misc.fauna_plus.eggorder": "%s Spawn Egg"
 }

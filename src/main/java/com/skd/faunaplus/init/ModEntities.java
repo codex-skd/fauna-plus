@@ -3,6 +3,7 @@ package com.skd.faunaplus.init;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.EntityBadger;
+import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityPheasant;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
@@ -50,6 +51,16 @@ public class ModEntities {
             .size(0.8F, 0.8F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
             .variants("american", "european", "honey"));
+
+    public static final EntityTypeContainer<EntityDeer> DEER = H.add(EntityDeer.class, EntityDeer::new, "deer", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 15.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.45D), b -> b
+            .spawn(MobCategory.CREATURE, 16, 1, 4)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0x8e510b, 0xc6863b)
+            .size(1.2F, 1.6F)
+            .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL)
+            .variants(EntityDeer.EntityDeerVariant::new, "1", "2", "3", "4"));
 
     public static LinkedHashMap<String, EntityTypeContainer<? extends Mob>> getEntities() {
         return H.ENTITIES;
