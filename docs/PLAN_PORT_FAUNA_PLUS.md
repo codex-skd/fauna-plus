@@ -13,7 +13,7 @@ Ultima actualizacion: 2026-11-26.
 | 0 | Scaffold NeoForge 21.1.259 (build OK) | Hecho |
 | 1 | IMDLib (libreria base) portada a `com.skd.faunaplus.imdlib` | Hecho y limpiado, compila; validacion runtime en Tanda 2 |
 | 2 | Infraestructura minima (main con IEventBus, pestana creativa, entidad piloto Pheasant, lang, toml) | Hecho; `runServer` arranca (2026-11-26). Red, mixins y resto de init pasan a la Tanda 3 |
-| 3 | Entidades (40+), por grupos de 5-8 | Pendiente |
+| 3 | Entidades (40+), por grupos de 5-8 | En curso: faisán y G1a (ardilla, tejón; sin proyectil de tierra `TODO(badger-dirt)`) compilan y `runServer` arranca (2026-11-26); G1a pendiente de comprobar en `runClient`; siguiente G1b (ciervo, alce, oso negro) |
 | 4 | Bloques e items propios | Pendiente |
 | 5 | Client (render, modelos, texturas, sonidos) | Pendiente |
 | 6 | Data gen (loot, lang, item models) | Pendiente |
