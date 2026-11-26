@@ -39,9 +39,37 @@ Ultima actualizacion: 2026-11-26.
 - CHANGELOG: anadir la entrada de IMDLib.
 - Verificar permisos de sonidos y texturas del original (riesgo de licencia/assets propios).
 
+## Plan de ruta para retomar (pausa del desarrollo, 2026-11-26)
+
+Estado al pausar: rama `minecraft/1.21.1/neoforge-21.1.259/production`, limpia y al día con el remoto (último commit `45c1d1b`). Hechas las Tandas 0-2 y, de la Tanda 3, faisán, G1a y G1b (probados en `runClient`). Sin procesos abiertos.
+
+### Pendientes inmediatos (antes de seguir con grupos nuevos)
+1. Aviso WARN al cargar entidades guardadas: `ArrayIndexOutOfBounds` en `IVariantTypes.registerTypeKey` (`SynchedEntityData.define`, hilo entity-deserializer). No afecta al juego; investigar en IMDLib.
+2. `TODO(badger-dirt)`: proyectil de tierra del tejón.
+3. `TODO(glow)` ciervo navideño y `MobType.WATER` del alce.
+4. CHANGELOG: entrada de IMDLib. Verificar permisos de sonidos y texturas del original.
+
+### Tanda 3: entidades que faltan (propuesta de grupos, a confirmar al retomar)
+Hechas: Pheasant, Squirrel, Badger, Deer, Moose, BearNeutral. Faltan, según el original 1.19.3:
+- **G1c (terrestres grandes):** Bear (hostil), Boar, Coyote, FeralWolf, Reindeer, Gazelle.
+- **G2 (aves):** Turkey, Goose, Songbird, Lammergeier, Quetzal, Hoatzin, huevos (Goose, GoldenGoose, Turkey, Pheasant).
+- **G3 (pequeños e invertebrados):** Butterfly, Dragonfly, Tarantula, Crab, Crayfish, HorseshoeCrab.
+- **G4 (reptiles):** Alligator, Crocodile, Crocidilian.
+- **G5 (agua dulce y peces):** Arapaima, Barracuda, Piranha, Lamprey, FreshwaterEel, SaltwaterEel, FlyingFish.
+- **G6 (marinos grandes):** Shark, Whale, Walrus, Jellyfish, Octopus, Squid (BAP/Giant/Colossal), Nautilus, BobbitWorm.
+Método por grupo: portar con OpenCode (prompt acotado) → `compileJava` → `runServer` → usuario prueba en `runClient` (`/summon fauna_plus:<id>` + huevo en pestaña) → commit + nota en este plan.
+
+### Después de la Tanda 3
+- Tanda 4: bloques e items propios y cabezas (`TODO(head)`). Tanda 5: client (sonidos). Tanda 6: datagen y loot (`TODO(loot)`). Tanda 7: build + `runServer` + `runClient` completos. Tanda 8: CurseForge beta bajo CC BY-NC-SA 4.0 (sin Rewards).
+
+### Cómo retomar
+1. Leer este plan, `git status` y `git log -10`; memoria `fauna-plus-port-state.md`.
+2. Preguntar el modelo de OpenCode (glm-5.3-flash fue bien con prompt acotado; deepseek-v4.1-flash se colgó con uno amplio) y confirmar el siguiente grupo.
+3. Preparar `run/options.txt` antes de `runClient`; cerrar procesos al terminar.
+
 ## Siguiente paso
 
-Decidir entre cerrar los pendientes de la Tanda 1 con una prueba `runServer`, o pasar a la Tanda 2 (infraestructura: clase principal, registros del mod y config sobre la capa `imdlib`).
+Retomar por el grupo G1c (terrestres grandes) o por los pendientes inmediatos, a elegir por el usuario.
 
 ## Notas operativas
 
