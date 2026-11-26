@@ -94,7 +94,7 @@ public class EntityRegistrarHandler {
                 }
             }
             if (container.hasEgg()) {
-                items.register(ResourceLocation.fromNamespaceAndPath(container.getModId(), container.getEntityName().toLowerCase() + "_spawn_egg"), () -> new ModSpawnEggItem(container));
+                container.egg = items.register(ResourceLocation.fromNamespaceAndPath(container.getModId(), container.getEntityName().toLowerCase() + "_spawn_egg"), () -> new ModSpawnEggItem(container));
             }
         }
         Registrar<BlockEntityType<?>> blockEntities = IMDLib.getRegistry(Registries.BLOCK_ENTITY_TYPE);
