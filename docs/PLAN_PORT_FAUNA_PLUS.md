@@ -31,7 +31,7 @@ Ultima actualizacion: 2026-11-26.
 
 - Hecho: cabeceras de atribucion MIT en los 47 ficheros de `imdlib/` (`8cd1706`); Access Transformer para `ModelPart.cubes` en lugar de reflexion (`8988209`); `ClassLoadHacks` sin `Class#newInstance`; Javadoc de "registrar en el constructor" en `Registrar`, `RegistrarManager` e `IMDDataComponents`.
 - Hecho: `mod_license=CC BY-NC-SA 4.0`, `mod_group_id=com.skd.faunaplus` y `rootProject.name=fauna_plus` (`a0160f8`, `01721eb`). Compila (`compileJava` OK).
-- `runServer` (2026-11-26): arranca sin errores del mod tras corregir 2 fallos de IMDLib: `bucketVariant().get()` en el constructor (valor sin enlazar; ahora `IMDDataComponents.init()` separado) y eventos `ServerStarting/Stopped` registrados en el bus del mod en vez de `NeoForge.EVENT_BUS`. Aun sin comprobar en juego que el spawn del faisan funciona (falta renderer).
+- `runServer` (2026-11-26): arranca sin errores del mod tras corregir 2 fallos de IMDLib: `bucketVariant().get()` en el constructor (valor sin enlazar; ahora `IMDDataComponents.init()` separado) y eventos `ServerStarting/Stopped` registrados en el bus del mod en vez de `NeoForge.EVENT_BUS`. Faisan con modelo, renderer y 3 texturas (`0588fe9`): `runClient` probado por el usuario el 2026-11-26, se ve bien. Aviso pendiente: falta `models/item/pheasant_spawn_egg.json`.
 - Descartado: colision de nombres de config SERVER/CLIENT (NeoForge usa `<modid>-client.toml` / `-server.toml` por defecto); logger estatico (cosmetico).
 
 ## Pendiente fuera de la Tanda 1
