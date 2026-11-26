@@ -2,13 +2,17 @@
 package com.skd.faunaplus.init;
 
 import com.skd.faunaplus.FaunaPlus;
+import com.skd.faunaplus.entity.EntityBadger;
 import com.skd.faunaplus.entity.EntityPheasant;
+import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.LinkedHashMap;
 
@@ -25,6 +29,27 @@ public class ModEntities {
             .size(1F, 1F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
             .variants(2));
+
+    public static final EntityTypeContainer<EntitySquirrel> SQUIRREL = H.add(EntitySquirrel.class, EntitySquirrel::new, "squirrel", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 4.5D)
+            .add(Attributes.MOVEMENT_SPEED, 0.5D), b -> b
+            .spawn(MobCategory.CREATURE, 8, 1, 3)
+            .placement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING, EntitySquirrel::canSquirrelSpawn)
+            .egg(0x89806f, 0xb2a489)
+            .size(0.5F, 0.5F)
+            .biomesOverworld(BiomeTypes.FOREST)
+            .variants("gray", "red", "albino"));
+
+    public static final EntityTypeContainer<EntityBadger> BADGER = H.add(EntityBadger.class, EntityBadger::new, "badger", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 12.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.4D)
+            .add(Attributes.ATTACK_DAMAGE, 2.5D), b -> b
+            .spawn(MobCategory.CREATURE, 7, 1, 2)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0x0c0c0c, 0xd3d3d3)
+            .size(0.8F, 0.8F)
+            .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
+            .variants("american", "european", "honey"));
 
     public static LinkedHashMap<String, EntityTypeContainer<? extends Mob>> getEntities() {
         return H.ENTITIES;

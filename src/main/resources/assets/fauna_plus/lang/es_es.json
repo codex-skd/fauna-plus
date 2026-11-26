@@ -2,5 +2,9 @@
   "itemGroup.fauna_plus.main": "Fauna Plus",
   "entity.fauna_plus.pheasant": "Faisán",
   "item.fauna_plus.pheasant_spawn_egg": "Huevo generador de faisán",
+  "entity.fauna_plus.squirrel": "Ardilla",
+  "item.fauna_plus.squirrel_spawn_egg": "Huevo generador de ardilla",
+  "entity.fauna_plus.badger": "Tejón",
+  "item.fauna_plus.badger_spawn_egg": "Huevo generador de tejón",
   "misc.fauna_plus.eggorder": "Huevo generador de %s"
 }

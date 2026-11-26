@@ -1,7 +1,9 @@
 package com.skd.faunaplus.client;
 
 import com.skd.faunaplus.FaunaPlus;
+import com.skd.faunaplus.client.model.entity.ModelBadger;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
+import com.skd.faunaplus.client.model.entity.ModelSquirrel;
 import com.skd.faunaplus.imdlib.client.render.RenderFactory;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -25,9 +27,13 @@ public class FaunaPlusClient {
             float f1 = e.oFlapSpeed + (e.destPos - e.oFlapSpeed) * p;
             return (Mth.sin(f) + 1.0F) * f1;
         }));
+        R.addRender(ModEntities.SQUIRREL::getEntityType, 0.3F, r -> r.tVariant().mSingle(ModelSquirrel::new, "squirrel").ageScale(0.5F, 0.35F));
+        R.addRender(ModEntities.BADGER::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelBadger::new, "badger").ageScale(0.7F, 0.35F));
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant"), "main"), ModelPheasant::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel"), "main"), ModelSquirrel::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "badger"), "main"), ModelBadger::createBodyLayer);
     }
 }

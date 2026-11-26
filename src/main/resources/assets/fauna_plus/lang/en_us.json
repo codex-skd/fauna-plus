@@ -2,5 +2,9 @@
   "itemGroup.fauna_plus.main": "Fauna Plus",
   "entity.fauna_plus.pheasant": "Pheasant",
   "item.fauna_plus.pheasant_spawn_egg": "Pheasant Spawn Egg",
+  "entity.fauna_plus.squirrel": "Squirrel",
+  "item.fauna_plus.squirrel_spawn_egg": "Squirrel Spawn Egg",
+  "entity.fauna_plus.badger": "Badger",
+  "item.fauna_plus.badger_spawn_egg": "Badger Spawn Egg",
   "misc.fauna_plus.eggorder": "%s Spawn Egg"
 }
