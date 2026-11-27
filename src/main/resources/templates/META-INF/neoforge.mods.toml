@@ -8,8 +8,8 @@ version="${mod_version}"
 displayName="${mod_name}"
 displayURL="https://gitlab.com/stalking-dragons/minecraft/fauna-plus"
 logoFile="icon.png"
-credits="Port of Better Animals Plus by itsmeow (CC BY-NC-SA 4.0) and IMDLib by itsmeow (MIT). Port by Stalking Dragons."
-authors="Stalking Dragons; original Better Animals Plus by itsmeow"
+credits="Port of Better Animals Plus (CC BY-NC-SA 4.0) by Cybercat5555 (design, models, textures), its_meow (code) and Wolverbyte (design, models, textures); includes a port of IMDLib by itsmeow (MIT). Ported to NeoForge 1.21.1 by Stalking Dragons."
+authors="Stalking Dragons; original Better Animals Plus by Cybercat5555, its_meow and Wolverbyte"
 description='''Better Animals Plus port for NeoForge 1.21.1: new animals for the overworld.'''
 
 [[dependencies.${mod_id}]]
