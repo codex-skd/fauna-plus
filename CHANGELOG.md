@@ -3,3 +3,6 @@
 ## 0.0.0-beta.1
 
 - Initial scaffold.
+- Embedded port of IMDLib (MIT, by itsmeow) under `com.skd.faunaplus.imdlib`, adapted to NeoForge 1.21.1.
+- Added Fauna Plus creative tab.
+- Added pheasant, squirrel, badger, deer, moose and neutral black bear, with spawn eggs.
