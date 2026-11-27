@@ -1,16 +1,16 @@
 # Graph Report - 1.21.1  (2026-11-27)
 
 ## Corpus Check
-- 95 files · ~34,385 words
+- 97 files · ~34,627 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1412 nodes · 3099 edges · 73 communities (66 shown, 7 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 109 edges (avg confidence: 0.8)
+- 1431 nodes · 3131 edges · 74 communities (67 shown, 7 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 109 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `23a0a3a7`
+- Built from commit: `ed514c11`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -84,8 +84,8 @@
 - Changelog
 - .onPickupSuccess
 - SuperCallApplyRotations
-- Strategy
 - .getAttributeBuilder
+- ModEntities.java
 
 ## God Nodes (most connected - your core abstractions)
 1. `EntityTypeContainer` - 99 edges
@@ -100,8 +100,6 @@
 10. `ModelBAP` - 26 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `FaunaPlusClient` --references--> `RenderFactory`  [EXTRACTED]
-  src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java → src/main/java/com/skd/faunaplus/imdlib/client/render/RenderFactory.java
 - `ModelBear` --inherits--> `ModelBAP`  [EXTRACTED]
   src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBear.java → src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java
 - `ModelBadger` --inherits--> `ModelBAP`  [EXTRACTED]
@@ -110,31 +108,33 @@
   src/main/java/com/skd/faunaplus/client/model/entity/ModelDeer.java → src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java
 - `ModelMoose` --inherits--> `ModelBAP`  [EXTRACTED]
   src/main/java/com/skd/faunaplus/client/model/entity/ModelMoose.java → src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java
+- `ModelPheasant` --inherits--> `ModelBAP`  [EXTRACTED]
+  src/main/java/com/skd/faunaplus/client/model/entity/ModelPheasant.java → src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java
 
 ## Import Cycles
 - None detected.
 
-## Communities (73 total, 7 thin omitted)
+## Communities (74 total, 7 thin omitted)
 
 ### Community 0 - "Builder"
-Cohesion: 0.13
-Nodes (12): RenderType, BlockLightLevel, HandleRotation, ImplRenderer, BlockPos, FunctionalInterface, MultiBufferSource, Override (+4 more)
+Cohesion: 0.05
+Nodes (36): MobRenderer, ModelLayerLocation, BaseRenderer, Context, ApplyRotations, BlockLightLevel, Builder, HandleRotation (+28 more)
 
 ### Community 1 - "IMDLib.java"
-Cohesion: 0.06
-Nodes (34): BiomeModifier, DataComponentType, DefaultDispenseItemBehavior, Holder, MapCodec, Phase, SpawnEggItem, IMDBiomeModifier (+26 more)
+Cohesion: 0.05
+Nodes (39): BiomeModifier, DefaultDispenseItemBehavior, Holder, MapCodec, Mod, ModContainer, Phase, SpawnEggItem (+31 more)
 
 ### Community 2 - "IVariant"
-Cohesion: 0.08
-Nodes (23): AgeableMobGroupData, IContainerEntity, EntityType, SuppressWarnings, ISelectiveVariantTypes, Biome, LevelAccessor, MobSpawnType (+15 more)
+Cohesion: 0.06
+Nodes (28): AgeableMobGroupData, Deprecated, IContainerEntity, EntityType, SuppressWarnings, ISelectiveVariantTypes, Biome, LevelAccessor (+20 more)
 
 ### Community 3 - "EntityBadger.java"
-Cohesion: 0.07
-Nodes (28): Enemy, HitResult, MeleeAttackGoal, EntityAIBadgerDigDirtThrow, EntityBadger, Biome, DifficultyInstance, EntityType (+20 more)
+Cohesion: 0.15
+Nodes (13): Enemy, EntityAIBadgerDigDirtThrow, EntityBadger, Biome, DifficultyInstance, EntityType, ItemStack, Level (+5 more)
 
 ### Community 4 - "HeadBlockEntity"
-Cohesion: 0.08
-Nodes (24): BlockEntity, BlockEntityRenderer, BlockEntityType, EventBusSubscriber, HeadBlockEntity, Block, BlockPos, BlockState (+16 more)
+Cohesion: 0.07
+Nodes (25): BlockEntity, BlockEntityRenderer, BlockEntityType, EventBusSubscriber, RegisterSpawnPlacementsEvent, HeadBlockEntity, Block, BlockPos (+17 more)
 
 ### Community 5 - "AnimalSkullBlock"
 Cohesion: 0.09
@@ -149,32 +149,32 @@ Cohesion: 0.09
 Nodes (9): EntityTypeDefinition, Biome, EntityFactory, MobCategory, Override, ResourceKey, SpawnPlacementType, SpawnPredicate (+1 more)
 
 ### Community 8 - "EntitySquirrel.java"
-Cohesion: 0.11
-Nodes (19): PathNavigation, EntitySquirrel, AgeableMob, Biome, BlockPos, Builder, DamageSource, DifficultyInstance (+11 more)
+Cohesion: 0.09
+Nodes (23): PathNavigation, EntitySquirrel, AgeableMob, Biome, BlockPos, Builder, DamageSource, DifficultyInstance (+15 more)
 
 ### Community 9 - "EntityPheasant"
-Cohesion: 0.11
-Nodes (19): EntityPheasant, BlockPos, BlockState, Builder, DamageSource, DifficultyInstance, EntityDataAccessor, EntityType (+11 more)
+Cohesion: 0.07
+Nodes (28): Animal, EntityPheasant, BlockPos, BlockState, Builder, DamageSource, DifficultyInstance, EntityDataAccessor (+20 more)
 
 ### Community 10 - "IEntityTypeDefinition"
 Cohesion: 0.07
-Nodes (7): IEntityTypeDefinition, Biome, EntityFactory, MobCategory, Nullable, ResourceKey, SpawnPlacementType
+Nodes (7): IEntityTypeDefinition, Biome, Builder, EntityFactory, MobCategory, Nullable, ResourceKey
 
 ### Community 11 - "AbstractEntityBuilder"
 Cohesion: 0.16
 Nodes (10): AbstractEntityBuilder, Biome, Builder, EntityFactory, MobCategory, Override, ResourceKey, SpawnPlacementType (+2 more)
 
 ### Community 12 - "IContainable"
-Cohesion: 0.19
-Nodes (8): IContainable, Builder, CompoundTag, InteractionHand, Item, ItemStack, Mob, Player
+Cohesion: 0.14
+Nodes (13): IBucketable, InteractionHand, ItemStack, Override, Player, IContainable, Builder, CompoundTag (+5 more)
 
 ### Community 13 - "HeadType"
-Cohesion: 0.16
-Nodes (7): GenericSkullBlock, ItemBlockHeadType, Override, HeadType, Pair, ResourceLocation, RegistrySupplier
+Cohesion: 0.15
+Nodes (8): EntityBlock, GenericSkullBlock, ItemBlockHeadType, Override, HeadType, Pair, ResourceLocation, RegistrySupplier
 
 ### Community 14 - "EntityAIEatGrassCustom"
-Cohesion: 0.06
-Nodes (25): Cube, Goal, EntityAIEatGrassCustom, BlockPos, BlockState, Level, Mob, Override (+17 more)
+Cohesion: 0.16
+Nodes (9): MeleeAttackGoal, EntityMoose, DamageSource, Entity, EntityType, ItemStack, Level, Override (+1 more)
 
 ### Community 15 - "EntityBearNeutral"
 Cohesion: 0.13
@@ -185,63 +185,59 @@ Cohesion: 0.10
 Nodes (8): IEntityBuilder, Biome, Builder, MobCategory, ResourceKey, SpawnPlacementType, SpawnPredicate, Types
 
 ### Community 17 - "EntityRegistrarHandler.java"
-Cohesion: 0.15
-Nodes (11): EntityAttributeCreationEvent, RegisterSpawnPlacementsEvent, EntityRegistrarHandler, EntityFactory, EntityType, Mob, MobCategory, SuppressWarnings (+3 more)
+Cohesion: 0.16
+Nodes (10): EntityAttributeCreationEvent, EntityRegistrarHandler, EntityFactory, EntityType, Mob, MobCategory, SuppressWarnings, Builder (+2 more)
 
 ### Community 18 - "EntityAnimalWithTypes"
-Cohesion: 0.16
-Nodes (13): Animal, EntityAnimalWithTypes, AgeableMob, Builder, CompoundTag, DifficultyInstance, EntityType, Level (+5 more)
+Cohesion: 0.35
+Nodes (5): Cube, ModelPart, PoseStack, RenderUtil, Vec3
 
 ### Community 19 - "EntityBearNeutral.java"
 Cohesion: 0.13
 Nodes (15): HurtByTargetGoal, BearHurtByTargetGoal, BlackBearVariant, BlockPos, BlockState, DifficultyInstance, Entity, EntityType (+7 more)
 
 ### Community 20 - "EntityTypeContainer"
-Cohesion: 0.17
-Nodes (5): SpawnerData, EntityConfiguration, EntityTypeContainer, Biome, ResourceKey
+Cohesion: 0.16
+Nodes (6): SpawnerData, EntityConfiguration, EntityTypeContainer, Biome, EntityDataAccessor, ResourceKey
 
 ### Community 21 - "ItemModFishBucket.java"
 Cohesion: 0.19
 Nodes (13): BucketItem, Fluid, ItemModFishBucket, BlockPos, Component, CreativeModeTab, ItemStack, Level (+5 more)
 
 ### Community 22 - "RenderUtil"
-Cohesion: 0.22
-Nodes (3): Builder, ResourceLocation, PreRenderCallback
+Cohesion: 0.16
+Nodes (13): MultiBufferSource, Override, PoseStack, RenderLayerParent, RenderType, ResourceLocation, LayerEyes, MultiBufferSource (+5 more)
 
 ### Community 23 - "ItemModEntityContainer.java"
 Cohesion: 0.19
 Nodes (13): InteractionResultHolder, ITooltipFunction, FunctionalInterface, ItemModEntityContainer, Component, CreativeModeTab, InteractionHand, ItemStack (+5 more)
 
 ### Community 25 - "EntityTypeContainerContainable"
-Cohesion: 0.14
-Nodes (9): AbstractEntityBuilderContainable, Builder, ContainableEntityTypeDefinition, EntityTypeContainerContainable, EntityDataAccessor, EntityFactory, Item, LazyLoadedValue (+1 more)
+Cohesion: 0.17
+Nodes (8): AbstractEntityBuilderContainable, Builder, EntityTypeContainerContainable, EntityDataAccessor, EntityFactory, Item, LazyLoadedValue, Override
 
 ### Community 26 - "ModelBAP"
 Cohesion: 0.25
 Nodes (3): EntityModel, ModelPart, ModelBAP
 
 ### Community 27 - "ItemBlockSkull.java"
-Cohesion: 0.23
+Cohesion: 0.21
 Nodes (12): InteractionResult, ItemBlockSkull, Block, BlockPlaceContext, BlockState, CreativeModeTab, Nullable, Override (+4 more)
 
 ### Community 29 - "IContainerItem.java"
-Cohesion: 0.23
+Cohesion: 0.21
 Nodes (9): IContainerItem, BlockPos, Component, EntityType, ItemStack, Level, Mob, ServerLevel (+1 more)
 
 ### Community 30 - "ModelBear"
 Cohesion: 0.20
 Nodes (8): ModelPart, Override, PoseStack, VertexConsumer, ModelBear, LayerDefinition, ModelPart, ModelBlackBear
 
-### Community 31 - "EntityVariantList"
-Cohesion: 0.13
-Nodes (4): Deprecated, EntityVariantList, Deprecated, ImmutableList
-
 ### Community 32 - "Builder"
-Cohesion: 0.16
-Nodes (8): Builder, BlockPos, BlockState, CreativeModeTab, Entity, EntityModel, ModelPart, ResourceLocation
+Cohesion: 0.22
+Nodes (5): Builder, CreativeModeTab, Entity, EntityModel, ModelPart
 
 ### Community 33 - "TabSupplier"
-Cohesion: 0.22
+Cohesion: 0.24
 Nodes (9): BuildCreativeModeTabContentsEvent, Item, Block, CreativeModeTab, CreativeTabRegistry, CreativeModeTab, IEventBus, Item (+1 more)
 
 ### Community 34 - "ConfigBuilderForge"
@@ -250,7 +246,7 @@ Nodes (6): Loading, ModConfigSpec, ConfigBuilderForge, Builder, MinecraftServer,
 
 ### Community 35 - "FaunaPlusClient.java"
 Cohesion: 0.20
-Nodes (5): RegisterRenderers, RenderDef, EntityRendererProvider, EntityType, RenderFactory
+Nodes (7): RegisterLayerDefinitions, FaunaPlusClient, IEventBus, RegisterRenderers, EntityRendererProvider, EntityType, RenderFactory
 
 ### Community 37 - "ModelReplacementHandler"
 Cohesion: 0.22
@@ -273,8 +269,8 @@ Cohesion: 0.15
 Nodes (12): Cierre de la Tanda 1 (2026-11-25), Cómo retomar, Después de la Tanda 3, Lo hecho hasta ahora, Notas operativas, Pendiente fuera de la Tanda 1, Pendientes inmediatos (antes de seguir con grupos nuevos), Plan de ruta para retomar (pausa del desarrollo, 2026-11-26) (+4 more)
 
 ### Community 43 - "AbstractEntityBuilderContainable"
-Cohesion: 0.21
-Nodes (6): ModelLayerLocation, Context, EntityModel, EntityRendererProvider, ModelPart, ModelContainer
+Cohesion: 0.24
+Nodes (7): Goal, EntityAIEatGrassCustom, BlockPos, BlockState, Level, Mob, Override
 
 ### Community 44 - "ModelBadger"
 Cohesion: 0.27
@@ -297,8 +293,8 @@ Cohesion: 0.27
 Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelSquirrel
 
 ### Community 49 - "HeadType.java"
-Cohesion: 0.15
-Nodes (6): IVariant, Entity, ResourceLocation, Block, LivingEntity, Mob
+Cohesion: 0.22
+Nodes (5): Block, BlockPos, BlockState, Mob, ResourceLocation
 
 ### Community 50 - "AttackPlayerGoal"
 Cohesion: 0.20
@@ -313,24 +309,28 @@ Cohesion: 0.24
 Nodes (6): CommonConfigAPI, ConfigType, CLIENT, COMMON, SERVER, MinecraftServer
 
 ### Community 53 - "EntityTypeContainer.java"
-Cohesion: 0.19
-Nodes (9): BlockPos, EntityDataAccessor, EntityType, ImmutableList, LazyLoadedValue, MobSpawnType, RandomSource, ServerLevelAccessor (+1 more)
+Cohesion: 0.25
+Nodes (8): BlockPos, EntityType, ImmutableList, LazyLoadedValue, MobSpawnType, RandomSource, ServerLevelAccessor, SuppressWarnings
 
 ### Community 54 - "HANDOFF Fauna Plus (NeoForge 1.21.1) — 2026-11-26"
 Cohesion: 0.25
 Nodes (7): Estado, HANDOFF Fauna Plus (NeoForge 1.21.1) — 2026-11-26, Hecho, Pendiente, Restricciones activas, Rutas clave, Siguiente paso
 
 ### Community 55 - "CustomConfigurationInit"
-Cohesion: 0.47
+Cohesion: 0.38
 Nodes (3): CustomConfigurationInit, CustomConfigurationLoad, FunctionalInterface
 
+### Community 56 - ".registerPlacement"
+Cohesion: 0.25
+Nodes (3): SpawnPlacementType, SpawnPredicate, Types
+
 ### Community 57 - ".HeadType"
-Cohesion: 0.40
-Nodes (5): HeadIDMapping, CUSTOM, NAMES, NUMBERS, SINGLETON
+Cohesion: 0.25
+Nodes (6): HeadIDMapping, CUSTOM, NAMES, NUMBERS, SINGLETON, LivingEntity
 
 ### Community 58 - "IMDDataComponents"
-Cohesion: 0.18
-Nodes (11): Mod, ModContainer, RegisterLayerDefinitions, FaunaPlusClient, IEventBus, FaunaPlus, CreativeModeTab, DeferredHolder (+3 more)
+Cohesion: 0.23
+Nodes (5): EntityAnimalEatsGrassWithTypes, Animal, EntityType, Level, Override
 
 ### Community 59 - "Analisis - Better Animals Plus -> Fauna Plus (NeoForge 1.21.1)"
 Cohesion: 0.33
@@ -341,8 +341,8 @@ Cohesion: 0.33
 Nodes (4): IMDLib - MIT License, Third-Party Notices, Credits and license, Fauna Plus
 
 ### Community 61 - "GenericSkullBlock.java"
-Cohesion: 0.38
-Nodes (5): EntityBlock, BlockEntity, BlockPos, BlockState, Override
+Cohesion: 0.47
+Nodes (4): BlockEntity, BlockPos, BlockState, Override
 
 ### Community 62 - "CLAUDE.md — fauna_plus (1.21.1)"
 Cohesion: 0.40
@@ -357,20 +357,20 @@ Cohesion: 0.83
 Nodes (3): gradlew script, die(), warn()
 
 ### Community 65 - ".ModSpawnEggItem"
-Cohesion: 0.29
-Nodes (4): MobRenderer, BaseRenderer, Context, RenderLayer
+Cohesion: 0.26
+Nodes (8): HitResult, EntityBadgerDirt, Builder, EntityType, Level, LivingEntity, Override, ThrowableProjectile
 
 ### Community 69 - ".onPickupSuccess"
-Cohesion: 0.43
-Nodes (5): IBucketable, InteractionHand, ItemStack, Override, Player
+Cohesion: 0.48
+Nodes (3): DataComponentType, IMDDataComponents, DeferredHolder
 
-### Community 70 - "SuperCallApplyRotations"
-Cohesion: 0.33
-Nodes (5): ApplyRotations, SuperCallApplyRotations, NONE, POST, PRE
+### Community 72 - ".getAttributeBuilder"
+Cohesion: 0.60
+Nodes (3): EntityAnimalWithSelectiveTypes, EntityType, Level
 
-### Community 71 - "Strategy"
-Cohesion: 0.40
-Nodes (5): Strategy, CONDITION, MAPPER, MAPPER_CONDITION, SINGLE
+### Community 73 - "ModEntities.java"
+Cohesion: 0.60
+Nodes (3): EntityType, Mob, ModEntities
 
 ## Knowledge Gaps
 - **44 isolated node(s):** `SINGLE`, `MAPPER`, `MAPPER_CONDITION`, `CONDITION`, `PRE` (+39 more)
@@ -380,17 +380,17 @@ Nodes (5): Strategy, CONDITION, MAPPER, MAPPER_CONDITION, SINGLE
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `EntityTypeContainer` connect `EntityTypeContainer` to `IMDLib.java`, `IVariant`, `EntityBadger.java`, `EntityDeer.java`, `EntitySquirrel.java`, `EntityPheasant`, `IEntityTypeDefinition`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `IEntityBuilder`, `EntityRegistrarHandler.java`, `EntityBearNeutral.java`, `ItemModFishBucket.java`, `ItemModEntityContainer.java`, `CustomConfigurationHolder`, `EntityTypeContainerContainable`, `ConfigBuilder`, `IContainerItem.java`, `EntityVariantList`, `Builder`, `HeadType.java`, `EntityTypeContainer.java`, `.registerPlacement`, `IMDDataComponents`, `.getAttributeBuilder`?**
-  _High betweenness centrality (0.280) - this node is a cross-community bridge._
-- **Why does `IVariant` connect `HeadType.java` to `Builder`, `TabSupplier`, `IVariant`, `HeadBlockEntity`, `EntityDeer.java`, `EntityTypeDefinition`, `IEntityTypeDefinition`, `AbstractEntityBuilder`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `IEntityBuilder`, `EntityBearNeutral.java`, `EntityTypeContainer.java`, `ItemBlockSkull.java`, `IContainerItem.java`, `EntityVariantList`?**
-  _High betweenness centrality (0.161) - this node is a cross-community bridge._
-- **Why does `IVariantTypes` connect `IVariant` to `Builder`, `Builder`, `EntityPheasant`, `EntityAnimalWithTypes`, `EntityBearNeutral.java`, `IContainerItem.java`?**
-  _High betweenness centrality (0.127) - this node is a cross-community bridge._
+- **Why does `EntityTypeContainer` connect `EntityTypeContainer` to `IMDLib.java`, `IVariant`, `EntityBadger.java`, `EntityDeer.java`, `EntitySquirrel.java`, `EntityPheasant`, `IEntityTypeDefinition`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `IEntityBuilder`, `EntityRegistrarHandler.java`, `EntityBearNeutral.java`, `ItemModFishBucket.java`, `ItemModEntityContainer.java`, `CustomConfigurationHolder`, `EntityTypeContainerContainable`, `ConfigBuilder`, `IContainerItem.java`, `EntityVariantList`, `HeadType.java`, `EntityTypeContainer.java`, `.registerPlacement`, `.HeadType`, `Strategy`, `ModEntities.java`?**
+  _High betweenness centrality (0.252) - this node is a cross-community bridge._
+- **Why does `IVariantTypes` connect `IVariant` to `Builder`, `EntitySquirrel.java`, `EntityPheasant`, `HeadType.java`, `EntityBearNeutral.java`, `IContainerItem.java`?**
+  _High betweenness centrality (0.134) - this node is a cross-community bridge._
+- **Why does `IVariant` connect `IVariant` to `Builder`, `TabSupplier`, `HeadBlockEntity`, `EntityDeer.java`, `EntityTypeDefinition`, `IEntityTypeDefinition`, `AbstractEntityBuilder`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `IEntityBuilder`, `HeadType.java`, `EntityBearNeutral.java`, `EntityTypeContainer.java`, `.HeadType`, `ItemBlockSkull.java`, `IContainerItem.java`, `EntityVariantList`?**
+  _High betweenness centrality (0.129) - this node is a cross-community bridge._
 - **What connects `SINGLE`, `MAPPER`, `MAPPER_CONDITION` to the rest of the system?**
   _44 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Builder` be split into smaller, more focused modules?**
-  _Cohesion score 0.1349206349206349 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05133161512027491 - nodes in this community are weakly interconnected._
 - **Should `IMDLib.java` be split into smaller, more focused modules?**
-  _Cohesion score 0.05516431924882629 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.051929824561403506 - nodes in this community are weakly interconnected._
 - **Should `IVariant` be split into smaller, more focused modules?**
-  _Cohesion score 0.07597895967270601 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05981981981981982 - nodes in this community are weakly interconnected._

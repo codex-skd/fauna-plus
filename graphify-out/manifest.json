@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795781112.6289546,
-    "ast_hash": "12fc83359bda3b90a60b0419098ee6bc",
+    "mtime": 1795784171.6106398,
+    "ast_hash": "5e205c7276587b9b717fd7549b4624f9",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795782191.488552,
-    "ast_hash": "36e6bae2dcdc92d88bf46c71098a91d8",
+    "mtime": 1795806984.6982381,
+    "ast_hash": "da628c9db8c66a43077dba4f85d55e69",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -612,6 +612,16 @@
   "src/main/java/com/skd/faunaplus/entity/projectile/EntityBadgerDirt.java": {
     "mtime": 1795781218.2966866,
     "ast_hash": "208d306a645067fa7e22cc0062024e7c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/renderer/layers/LayerEyes.java": {
+    "mtime": 1795784149.0996149,
+    "ast_hash": "b073665f9f98c3874639f10bf7310cde",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/renderer/layers/LayerEyesCondition.java": {
+    "mtime": 1795784154.049127,
+    "ast_hash": "2478f80183701ec8b18e54c5bd26ecbd",
     "semantic_hash": ""
   }
 }

@@ -71,5 +71,6 @@
   "69": ".onPickupSuccess",
   "70": "SuperCallApplyRotations",
   "71": "Strategy",
-  "72": ".getAttributeBuilder"
+  "72": ".getAttributeBuilder",
+  "73": "ModEntities.java"
 }
