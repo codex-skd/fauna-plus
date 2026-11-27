@@ -1,0 +1,29 @@
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+package com.skd.faunaplus.client.renderer.layers;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Mob;
+
+public class LayerEyes<T extends Mob, A extends EntityModel<T>> extends RenderLayer<T, A> {
+
+    protected RenderType GLOW_STATE;
+
+    public LayerEyes(RenderLayerParent<T, A> baseRenderer, ResourceLocation texture) {
+        super(baseRenderer);
+        this.GLOW_STATE = RenderType.eyes(texture);
+    }
+
+    @Override
+    public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        if (!entity.isInvisible() && !entity.isBaby()) {
+            this.getParentModel().renderToBuffer(matrixStackIn, bufferIn.getBuffer(GLOW_STATE), 15728640, OverlayTexture.NO_OVERLAY, -1);
+        }
+    }
+}

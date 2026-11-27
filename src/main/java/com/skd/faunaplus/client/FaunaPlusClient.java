@@ -7,6 +7,8 @@ import com.skd.faunaplus.client.model.entity.ModelDeer;
 import com.skd.faunaplus.client.model.entity.ModelMoose;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
 import com.skd.faunaplus.client.model.entity.ModelSquirrel;
+import com.skd.faunaplus.client.renderer.layers.LayerEyesCondition;
+import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.imdlib.client.render.RenderFactory;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -33,9 +35,8 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.SQUIRREL::getEntityType, 0.3F, r -> r.tVariant().mSingle(ModelSquirrel::new, "squirrel").ageScale(0.5F, 0.35F));
         R.addRender(ModEntities.BADGER::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelBadger::new, "badger").ageScale(0.7F, 0.35F));
         RenderFactory.addRender(ModEntities.PROJECTILE_BADGER_DIRT::get, RenderFactory.nothing());
-        R.addRender(ModEntities.DEER::getEntityType, 1F, r -> r.tBabyVariant("deer_baby").mSingle(ModelDeer::new, "deer").childScale(0.6F));
+        R.addRender(ModEntities.DEER::getEntityType, 1F, r -> r.tBabyVariant("deer_baby").mSingle(ModelDeer::new, "deer").childScale(0.6F).layer(t -> new LayerEyesCondition<>(t, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/deer_christmas_glow.png"), e -> EntityDeer.EntityDeerVariant.isChristmas)));
         R.addRender(ModEntities.MOOSE::getEntityType, 0.8F, r -> r.tVariant().mSingle(ModelMoose::new, "moose").simpleScale(e -> 1.5F));
-        // TODO(glow): christmas eyes layer
         R.addRender(ModEntities.BLACK_BEAR::getEntityType, 1F, r -> r.tVariant().mSingle(ModelBlackBear::new, "black_bear").childScale(0.5F));
     }
 
