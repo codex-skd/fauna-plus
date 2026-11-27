@@ -44,7 +44,7 @@ Ultima actualizacion: 2026-11-26.
 Estado al pausar: rama `minecraft/1.21.1/neoforge-21.1.259/production`, limpia y al día con el remoto (incluye este plan de ruta, `bb2eb8c`). Hechas las Tandas 0-2 y, de la Tanda 3, faisán, G1a y G1b (probados en `runClient`). Sin procesos abiertos.
 
 ### Pendientes inmediatos (antes de seguir con grupos nuevos)
-1. Aviso WARN al cargar entidades guardadas: `ArrayIndexOutOfBounds` en `IVariantTypes.registerTypeKey` (`SynchedEntityData.define`, hilo entity-deserializer). No afecta al juego; investigar en IMDLib.
+1. ~~Aviso WARN `ArrayIndexOutOfBounds` en `IVariantTypes.registerTypeKey`~~ Resuelto (2026-11-27): las claves de datos de IMDLib se definen al crear el contenedor, tras forzar la carga de las superclases de la entidad; probado en `runClient` sin el aviso. Queda un WARN informativo de vanilla `defineId called for ... from class EntityTypeContainer` (uno por entidad), propio del diseño de IMDLib.
 2. `TODO(badger-dirt)`: proyectil de tierra del tejón.
 3. `TODO(glow)` ciervo navideño y `MobType.WATER` del alce.
 4. CHANGELOG: entrada de IMDLib. Verificar permisos de sonidos y texturas del original.
