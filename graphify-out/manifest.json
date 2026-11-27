@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795706670.393947,
-    "ast_hash": "a42c602787d390dfadbd8d37367d83e8",
+    "mtime": 1795781112.6289546,
+    "ast_hash": "12fc83359bda3b90a60b0419098ee6bc",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -65,8 +65,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityBadger.java": {
-    "mtime": 1795695217.944605,
-    "ast_hash": "ffd91cf749370cf5a338d42613cfb370",
+    "mtime": 1795781103.6207504,
+    "ast_hash": "66a3e432af08d5eccc2ad3b45ad06bd1",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityBearNeutral.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795706588.334799,
-    "ast_hash": "e441a4e01c00c6de971f485b7fc39965",
+    "mtime": 1795781061.8691912,
+    "ast_hash": "dcd6fc83ca8f4a5bb2766e9e54bcb9f7",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795706600.3314483,
-    "ast_hash": "bbf051c1b967f67334b5deb242c33817",
+    "mtime": 1795781122.9364104,
+    "ast_hash": "2a225d31c91214598307e4c557ba2d74",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795706601.5752778,
-    "ast_hash": "7a4c270900abb9e81e7e703684a937fb",
+    "mtime": 1795781124.0192244,
+    "ast_hash": "3b7b023520ef21066b04e333c38f2f65",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795770769.2496326,
-    "ast_hash": "d45e2070697fbecd734a319a81130696",
+    "mtime": 1795782191.488552,
+    "ast_hash": "36e6bae2dcdc92d88bf46c71098a91d8",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -607,6 +607,11 @@
   "src/main/resources/icon.png": {
     "mtime": 1792280072.1417556,
     "ast_hash": "8eeeb11b3a0b502dd2332ca8366bcd58",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/projectile/EntityBadgerDirt.java": {
+    "mtime": 1795781218.2966866,
+    "ast_hash": "208d306a645067fa7e22cc0062024e7c",
     "semantic_hash": ""
   }
 }

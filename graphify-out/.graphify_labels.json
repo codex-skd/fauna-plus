@@ -67,5 +67,9 @@
   "65": ".ModSpawnEggItem",
   "66": "Changelog",
   "67": "build.gradle",
-  "68": "settings.gradle"
+  "68": "settings.gradle",
+  "69": ".onPickupSuccess",
+  "70": "SuperCallApplyRotations",
+  "71": "Strategy",
+  "72": ".getAttributeBuilder"
 }
