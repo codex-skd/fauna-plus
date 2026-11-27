@@ -45,7 +45,7 @@ Estado al pausar: rama `minecraft/1.21.1/neoforge-21.1.259/production`, limpia y
 
 ### Pendientes inmediatos (antes de seguir con grupos nuevos)
 1. ~~Aviso WARN `ArrayIndexOutOfBounds` en `IVariantTypes.registerTypeKey`~~ Resuelto (2026-11-27): las claves de datos de IMDLib se definen al crear el contenedor, tras forzar la carga de las superclases de la entidad; probado en `runClient` sin el aviso. Queda un WARN informativo de vanilla `defineId called for ... from class EntityTypeContainer` (uno por entidad), propio del diseño de IMDLib.
-2. `TODO(badger-dirt)`: proyectil de tierra del tejón.
+2. ~~`TODO(badger-dirt)`~~ Hecho (2026-11-27): proyectil `badgerdirt` y objetivo de cavar y lanzar; probado en `runClient` por el usuario (OK). Pendiente el logro "Get Badgered" (`TODO(advancement)`, con el resto de logros).
 3. `TODO(glow)` ciervo navideño y `MobType.WATER` del alce.
 4. ~~CHANGELOG y licencias~~ Hecho (2026-11-27): CHANGELOG con IMDLib y G1; el `LICENSE` del original cubre código y assets (CC BY-NC-SA 4.0, sin licencias aparte ni créditos de sonidos de terceros). Añadidos `LICENSE`, créditos en README y `neoforge.mods.toml` (Cybercat5555, its_meow, Wolverbyte). Revisar el origen de `walrus_tune.ogg` al portar la morsa (G6).
 
