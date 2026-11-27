@@ -8,9 +8,15 @@ import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
 import com.skd.faunaplus.entity.EntitySquirrel;
+import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
+import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
+import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -54,6 +60,10 @@ public class ModEntities {
             .size(0.8F, 0.8F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
             .variants("american", "european", "honey"));
+
+    public static final RegistrySupplier<EntityType<EntityBadgerDirt>> PROJECTILE_BADGER_DIRT =
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "badgerdirt"),
+                    () -> EntityType.Builder.<EntityBadgerDirt>of(EntityBadgerDirt::new, MobCategory.MISC).sized(1.2F, 1.2F).clientTrackingRange(4).updateInterval(10).build("badgerdirt"));
 
     public static final EntityTypeContainer<EntityBearNeutral> BLACK_BEAR = H.add(EntityBearNeutral.class, EntityBearNeutral::new, "blackbear", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)
