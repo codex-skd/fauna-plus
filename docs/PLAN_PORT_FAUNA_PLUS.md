@@ -49,14 +49,14 @@ Estado al pausar: rama `minecraft/1.21.1/neoforge-21.1.259/production`, limpia y
 3. ~~`TODO(glow)` ciervo navideño~~ Hecho (2026-11-27): `LayerEyes`/`LayerEyesCondition` en `client/renderer/layers/` (reutilizables para lobo salvaje, coyote y reno); compila, sin probar en cliente (solo se ve del 24 al 26 de diciembre). Pendiente `MobType.WATER` del alce.
 4. ~~CHANGELOG y licencias~~ Hecho (2026-11-27): CHANGELOG con IMDLib y G1; el `LICENSE` del original cubre código y assets (CC BY-NC-SA 4.0, sin licencias aparte ni créditos de sonidos de terceros). Añadidos `LICENSE`, créditos en README y `neoforge.mods.toml` (Cybercat5555, its_meow, Wolverbyte). Revisar el origen de `walrus_tune.ogg` al portar la morsa (G6).
 
-### Tanda 3: entidades que faltan (propuesta de grupos, a confirmar al retomar)
-Hechas: Pheasant, Squirrel, Badger, Deer, Moose, BearNeutral. Faltan, según el original 1.19.3:
-- **G1c (terrestres grandes):** Bear (hostil), Boar, Coyote, FeralWolf, Reindeer, Gazelle. Coyote y FeralWolf son domesticables: antes hay que portar la base `EntityTameableBetterAnimalsPlus` / `EntityTameableWithTypes` / `EntityTameableWithSelectiveTypes` y el paquete `ClientConfigurationPacket` (con `CustomPacketPayload`).
-- **G2 (aves):** Turkey, Goose (necesita `HonkPacket` y `EntityTameableFlying*`), Songbird, Lammergeier, Quetzal, Hoatzin, huevos (Goose, GoldenGoose, Turkey, Pheasant).
-- **G3 (pequeños e invertebrados):** Butterfly, Dragonfly, Tarantula, Crab, Crayfish, HorseshoeCrab.
-- **G4 (reptiles):** Alligator, Crocodile, Crocidilian.
-- **G5 (agua dulce y peces):** Arapaima, Barracuda, Piranha, Lamprey, FreshwaterEel, SaltwaterEel, FlyingFish.
-- **G6 (marinos grandes):** Shark, Whale, Walrus, Jellyfish, Octopus, Squid (BAP/Giant/Colossal), Nautilus, BobbitWorm.
+### Tanda 3: entidades que faltan (grupos confirmados por el usuario, 2026-11-27)
+Hechas: Pheasant, Squirrel, Badger, Deer, Moose, BearNeutral. Faltan 36, agrupadas por la infraestructura que comparten (cada base se porta una sola vez):
+- **G1c (terrestres sencillos):** Bear (hostil), Boar, Gazelle, Reindeer. Sin bases nuevas; el reno reutiliza `LayerEyesCondition`.
+- **G2 (domesticables):** Coyote, FeralWolf, Lammergeier. Bases `EntityTameableBetterAnimalsPlus`, `EntityTameableWithTypes`, `EntityTameableWithSelectiveTypes`, `EntityTameableFlying(WithTypes)` y `ClientConfigurationPacket` (con `CustomPacketPayload`).
+- **G3 (aves):** Goose, Turkey, Songbird, Hoatzin, Quetzal + huevos (goose, golden goose, turkey, pheasant). `EntityModEgg` y `HonkPacket`.
+- **G4 (pequeños, invertebrados y reptiles):** Butterfly, Dragonfly, Crab, HorseshoeCrab, Crayfish, Tarantula, BobbitWorm, Alligator, Crocodile. Bases `EntityAnimalWithTypesAndSize(Containable)`, `EntityCrabLikeBase`, `EntityCrocidilian` y proyectil `EntityTarantulaHair`. 9 entidades: partir en dos si hace falta.
+- **G5 (peces y agua dulce):** Arapaima, Barracuda, Piranha, Lamprey, FreshwaterEel, SaltwaterEel, FlyingFish, Jellyfish, Nautilus. Bases `EntityWaterMob*` (con cubo) y `EntityEelBase`. 9 entidades: partir en dos si hace falta.
+- **G6 (marinos grandes):** Shark, Whale, Walrus, Octopus, GiantSquid, ColossalSquid. Bases `EntitySharkBase`, `EntityBAPCephalopod`, `EntityBAPSquid`, `EntityWaterMobPathingWithTypesAirBreathing`; revisar origen de `walrus_tune.ogg`.
 Método por grupo: portar con OpenCode (prompt acotado) → `compileJava` → `runServer` → usuario prueba en `runClient` (`/summon fauna_plus:<id>` + huevo en pestaña) → commit + nota en este plan.
 
 ### Después de la Tanda 3
