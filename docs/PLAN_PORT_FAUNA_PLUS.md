@@ -31,7 +31,7 @@ Ultima actualizacion: 2026-11-26.
 
 - Hecho: cabeceras de atribucion MIT en los 47 ficheros de `imdlib/` (`8cd1706`); Access Transformer para `ModelPart.cubes` en lugar de reflexion (`8988209`); `ClassLoadHacks` sin `Class#newInstance`; Javadoc de "registrar en el constructor" en `Registrar`, `RegistrarManager` e `IMDDataComponents`.
 - Hecho: `mod_license=CC BY-NC-SA 4.0`, `mod_group_id=com.skd.faunaplus` y `rootProject.name=fauna_plus` (`a0160f8`, `01721eb`). Compila (`compileJava` OK).
-- `runServer` (2026-11-26): arranca sin errores del mod tras corregir 2 fallos de IMDLib: `bucketVariant().get()` en el constructor (valor sin enlazar; ahora `IMDDataComponents.init()` separado) y eventos `ServerStarting/Stopped` registrados en el bus del mod en vez de `NeoForge.EVENT_BUS`. Faisan con modelo, renderer y 3 texturas (`0588fe9`): `runClient` probado por el usuario el 2026-11-26, se ve bien. Aviso pendiente: falta `models/item/pheasant_spawn_egg.json`.
+- `runServer` (2026-11-26): arranca sin errores del mod tras corregir 2 fallos de IMDLib: `bucketVariant().get()` en el constructor (valor sin enlazar; ahora `IMDDataComponents.init()` separado) y eventos `ServerStarting/Stopped` registrados en el bus del mod en vez de `NeoForge.EVENT_BUS`. Faisan con modelo, renderer y 3 texturas (`0588fe9`): `runClient` probado por el usuario el 2026-11-26, se ve bien. Modelo de ítem del huevo del faisán añadido en `c98d8f5`.
 - Descartado: colision de nombres de config SERVER/CLIENT (NeoForge usa `<modid>-client.toml` / `-server.toml` por defecto); logger estatico (cosmetico).
 
 ## Pendiente fuera de la Tanda 1
@@ -41,7 +41,7 @@ Ultima actualizacion: 2026-11-26.
 
 ## Plan de ruta para retomar (pausa del desarrollo, 2026-11-26)
 
-Estado al pausar: rama `minecraft/1.21.1/neoforge-21.1.259/production`, limpia y al día con el remoto (último commit `45c1d1b`). Hechas las Tandas 0-2 y, de la Tanda 3, faisán, G1a y G1b (probados en `runClient`). Sin procesos abiertos.
+Estado al pausar: rama `minecraft/1.21.1/neoforge-21.1.259/production`, limpia y al día con el remoto (incluye este plan de ruta, `bb2eb8c`). Hechas las Tandas 0-2 y, de la Tanda 3, faisán, G1a y G1b (probados en `runClient`). Sin procesos abiertos.
 
 ### Pendientes inmediatos (antes de seguir con grupos nuevos)
 1. Aviso WARN al cargar entidades guardadas: `ArrayIndexOutOfBounds` en `IVariantTypes.registerTypeKey` (`SynchedEntityData.define`, hilo entity-deserializer). No afecta al juego; investigar en IMDLib.
@@ -51,8 +51,8 @@ Estado al pausar: rama `minecraft/1.21.1/neoforge-21.1.259/production`, limpia y
 
 ### Tanda 3: entidades que faltan (propuesta de grupos, a confirmar al retomar)
 Hechas: Pheasant, Squirrel, Badger, Deer, Moose, BearNeutral. Faltan, según el original 1.19.3:
-- **G1c (terrestres grandes):** Bear (hostil), Boar, Coyote, FeralWolf, Reindeer, Gazelle.
-- **G2 (aves):** Turkey, Goose, Songbird, Lammergeier, Quetzal, Hoatzin, huevos (Goose, GoldenGoose, Turkey, Pheasant).
+- **G1c (terrestres grandes):** Bear (hostil), Boar, Coyote, FeralWolf, Reindeer, Gazelle. Coyote y FeralWolf son domesticables: antes hay que portar la base `EntityTameableBetterAnimalsPlus` / `EntityTameableWithTypes` / `EntityTameableWithSelectiveTypes` y el paquete `ClientConfigurationPacket` (con `CustomPacketPayload`).
+- **G2 (aves):** Turkey, Goose (necesita `HonkPacket` y `EntityTameableFlying*`), Songbird, Lammergeier, Quetzal, Hoatzin, huevos (Goose, GoldenGoose, Turkey, Pheasant).
 - **G3 (pequeños e invertebrados):** Butterfly, Dragonfly, Tarantula, Crab, Crayfish, HorseshoeCrab.
 - **G4 (reptiles):** Alligator, Crocodile, Crocidilian.
 - **G5 (agua dulce y peces):** Arapaima, Barracuda, Piranha, Lamprey, FreshwaterEel, SaltwaterEel, FlyingFish.
@@ -73,7 +73,7 @@ Retomar por el grupo G1c (terrestres grandes) o por los pendientes inmediatos, a
 
 ## Notas operativas
 
-- Implementacion delegada en OpenCode con modelos free (`opencode-go/hy4-flash-free` funciono; `iceman-contributor-free` y `longcat-2.5-free` fallaron o no respondieron). Prompts en ingles con las restricciones del proyecto.
+- Implementacion delegada en OpenCode. Desde el 2026-11-21 hay cuota de OpenCode Go: elegir entre los modelos de `~/.claude/reference/opencode-go-models/MODELOS_ELEGIDOS.md` y preguntar el modelo en cada delegación (al principio, sin cuota, se usaron modelos free como `opencode-go/hy4-flash-free`). Prompts en ingles con las restricciones del proyecto.
 - `opencode run` es no interactivo: rechaza leer fuera del proyecto. Pasar `OPENCODE_PERMISSION` con `external_directory` acotado (fuentes de referencia, cache de Gradle y carpetas de scratch) antes de lanzarlo.
 - Parar a OpenCode si no escribe nada en ~10 min. Prompts acotados (ficheros exactos, prohibir buscar en `~/.gradle`): deepseek-v4.1-flash se colgo 30 min explorando con un prompt amplio; glm-5.3-flash con prompt acotado fue bien. `session-services.ps1 start` fallo con comandos entrecomillados: usar un `.ps1` envoltorio. `opencode run` no puede escribir en `%TEMP%` (external_directory).
 - Antes de `runClient`: `options.txt` con `lang:es_es`, `soundCategory_music:0.0` y `guiScale:2`.
