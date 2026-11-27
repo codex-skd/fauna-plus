@@ -68,6 +68,9 @@ public class EntityTypeContainer<T extends Mob> {
         if (this.hasVariants()) {
             variantList = new EntityVariantList(def.getVariantAmount());
             variantList.add(def.getVariants());
+            // Define the synched data key eagerly: SynchedEntityData.Builder sizes its array
+            // from the class's defined ids, so a lazy defineId during defineSynchedData overflows it.
+            this.getVariantDataKey();
         }
         spawnBiomesSupplier = def.getDefaultSpawnBiomes() != null ? def.getDefaultSpawnBiomes() : HashSet::new;
         spawnCostBiomesSupplier = spawnBiomesSupplier;
@@ -256,9 +259,26 @@ public class EntityTypeContainer<T extends Mob> {
 
     public EntityDataAccessor<String> getVariantDataKey() {
         if (this.variantDataKey == null) {
+            initSuperclasses(this.getEntityClass());
             this.variantDataKey = SynchedEntityData.defineId(this.getEntityClass(), EntityDataSerializers.STRING);
         }
         return this.variantDataKey;
+    }
+
+    /**
+     * Forces static initialization of the superclasses of an entity class, so their synched data
+     * ids are defined before a container defines an id on the entity class itself. Otherwise the
+     * new id overlaps a parent id (e.g. AgeableMob) and the SynchedEntityData array is too small.
+     */
+    public static void initSuperclasses(Class<?> entityClass) {
+        Class<?> parent = entityClass.getSuperclass();
+        if (parent != null) {
+            try {
+                Class.forName(parent.getName(), true, parent.getClassLoader());
+            } catch (ClassNotFoundException e) {
+                throw new IllegalStateException("Could not initialize " + parent.getName(), e);
+            }
+        }
     }
 
     public static class Builder<T extends Mob> extends AbstractEntityBuilder<T, EntityTypeContainer<T>, Builder<T>> {

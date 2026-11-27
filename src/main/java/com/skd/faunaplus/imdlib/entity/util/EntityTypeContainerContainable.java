@@ -38,10 +38,13 @@ public class EntityTypeContainerContainable<T extends Mob & IContainable, I exte
         this.emptyContainerItem = new LazyLoadedValue<>(() -> def.getEmptyContainerSupplier().apply(this));
         this.containerItemName = def.getContainerNameSupplier().apply(this);
         this.emptyContainerItemName = def.getEmptyContainerNameSupplier().apply(this);
+        // Eager for the same reason as EntityTypeContainer#getVariantDataKey.
+        this.getFromContainerDataKey();
     }
 
     public EntityDataAccessor<Boolean> getFromContainerDataKey() {
         if (this.fromContainerDataKey == null) {
+            initSuperclasses(this.getEntityClass());
             this.fromContainerDataKey = SynchedEntityData.defineId(this.getEntityClass(), EntityDataSerializers.BOOLEAN);
         }
         return this.fromContainerDataKey;
