@@ -21,5 +21,12 @@
   "item.fauna_plus.boar_spawn_egg": "Huevo generador de jabalí",
   "entity.fauna_plus.gazelle": "Gacela",
   "item.fauna_plus.gazelle_spawn_egg": "Huevo generador de gacela",
-  "misc.fauna_plus.eggorder": "Huevo generador de %s"
+  "misc.fauna_plus.eggorder": "Huevo generador de %s",
+  "entity.fauna_plus.coyote": "Coyote",
+  "item.fauna_plus.coyote_spawn_egg": "Huevo generador de coyote",
+  "entity.fauna_plus.feralwolf": "Lobo salvaje",
+  "item.fauna_plus.feralwolf_spawn_egg": "Huevo generador de lobo salvaje",
+  "entity.fauna_plus.coyote.message.always_hostile": "Este coyote es siempre hostil y no se puede domesticar.",
+  "entity.fauna_plus.coyote.message.currently_hostile": "Este coyote es hostil ahora mismo y no se puede domesticar.",
+  "entity.fauna_plus.feralwolf.message.wear_head": "Debes llevar una cabeza de dragón para domesticar a este lobo."
 }

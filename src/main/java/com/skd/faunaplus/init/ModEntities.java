@@ -6,19 +6,23 @@ import com.skd.faunaplus.entity.EntityBadger;
 import com.skd.faunaplus.entity.EntityBear;
 import com.skd.faunaplus.entity.EntityBearNeutral;
 import com.skd.faunaplus.entity.EntityBoar;
+import com.skd.faunaplus.entity.EntityCoyote;
 import com.skd.faunaplus.entity.EntityDeer;
+import com.skd.faunaplus.entity.EntityFeralWolf;
 import com.skd.faunaplus.entity.EntityGazelle;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
 import com.skd.faunaplus.entity.EntityReindeer;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
+import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import com.skd.faunaplus.imdlib.entity.util.variant.EntityVariant;
 import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
+import com.skd.faunaplus.util.EntityRegistrarHandlerBAP;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -33,7 +37,7 @@ import java.util.LinkedHashMap;
 
 public class ModEntities {
 
-    private static final EntityRegistrarHandler H = new EntityRegistrarHandler(FaunaPlus.MODID);
+    public static final EntityRegistrarHandlerBAP H = new EntityRegistrarHandlerBAP();
 
     public static final EntityTypeContainer<EntityPheasant> PHEASANT = H.add(EntityPheasant.class, EntityPheasant::new, "pheasant", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 4.0D)
@@ -96,6 +100,34 @@ public class ModEntities {
             .egg(0x4F2900, 0x8E500E)
             .size(2F, 2F)
             .biomesOverworld(BiomeTypes.FOREST));
+
+    public static final EntityTypeContainerBAPTameable<EntityFeralWolf> FERAL_WOLF = H.addTame(EntityFeralWolf.class, EntityFeralWolf::new, "feralwolf", () -> Mob.createMobAttributes()
+            .add(Attributes.MOVEMENT_SPEED, 0.3D)
+            .add(Attributes.MAX_HEALTH, 10.0D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 5.0D), b -> b
+            .spawn(MobCategory.CREATURE, 7, 1, 6)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0xbababa, 0x232323)
+            .size(1.35F, 1.5F)
+            .tameItems("minecraft:bone")
+            .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL, BiomeTypes.SPOOKY)
+            .variants(EntityFeralWolf.WolfVariant::new, "black", "snowy", "timber", "arctic", "brown", "red"));
+    // TODO(head)
+
+    public static final EntityTypeContainerBAPTameable<EntityCoyote> COYOTE = H.addTame(EntityCoyote.class, EntityCoyote::new, "coyote", () -> Mob.createMobAttributes()
+            .add(Attributes.MOVEMENT_SPEED, 0.3D)
+            .add(Attributes.MAX_HEALTH, 10.0D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 5.0D), b -> b
+            .spawn(MobCategory.CREATURE, 5, 1, 6)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0x866a31, 0xb69762)
+            .size(0.8F, 0.9F)
+            .tameItems("minecraft:rabbit", "minecraft:chicken", "fauna_plus:pheasantraw", "minecraft:cooked_rabbit", "minecraft:cooked_chicken", "fauna_plus:pheasantcooked")
+            .biomesOverworld(BiomeTypes.SANDY, BiomeTypes.PLAINS)
+            .config((holder, builder) -> holder.put(EntityCoyote.HOSTILE_DAYTIME_KEY, Boolean.class, builder.define(EntityCoyote.HOSTILE_DAYTIME_KEY, "Makes coyote always hostile (removes ability to tame!)", false))));
+    // TODO(head)
 
     public static final EntityTypeContainer<EntityBoar> BOAR = H.add(EntityBoar.class, EntityBoar::new, "boar", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 12.0D)

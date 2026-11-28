@@ -21,5 +21,12 @@
   "item.fauna_plus.boar_spawn_egg": "Boar Spawn Egg",
   "entity.fauna_plus.gazelle": "Gazelle",
   "item.fauna_plus.gazelle_spawn_egg": "Gazelle Spawn Egg",
-  "misc.fauna_plus.eggorder": "%s Spawn Egg"
+  "misc.fauna_plus.eggorder": "%s Spawn Egg",
+  "entity.fauna_plus.coyote": "Coyote",
+  "item.fauna_plus.coyote_spawn_egg": "Coyote Spawn Egg",
+  "entity.fauna_plus.feralwolf": "Feral Wolf",
+  "item.fauna_plus.feralwolf_spawn_egg": "Feral Wolf Spawn Egg",
+  "entity.fauna_plus.coyote.message.always_hostile": "This coyote is always hostile and cannot be tamed.",
+  "entity.fauna_plus.coyote.message.currently_hostile": "This coyote is currently hostile and cannot be tamed.",
+  "entity.fauna_plus.feralwolf.message.wear_head": "You must wear a dragon head to tame this wolf."
 }

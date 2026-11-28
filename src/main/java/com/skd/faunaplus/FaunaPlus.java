@@ -5,6 +5,7 @@ import com.skd.faunaplus.client.FaunaPlusClient;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.network.ModNetwork;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -35,6 +36,7 @@ public class FaunaPlus {
     public FaunaPlus(IEventBus modBus, ModContainer container) {
         IMDLib.setRegistry(MODID);
         ModEntities.init();
+        ModNetwork.init(modBus);
         TABS.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             FaunaPlusClient.init(modBus);
