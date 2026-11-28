@@ -84,5 +84,10 @@
   "82": ".getAmbientSound",
   "83": "HurtByTargetGoal",
   "84": "CustomConfigurationInit",
-  "85": ".onPickupSuccess"
+  "85": ".onPickupSuccess",
+  "86": "RegistrarManager",
+  "87": "AgeableTypeData",
+  "88": "IMDDataComponents",
+  "89": "EntityAnimalWithSelectiveTypes",
+  "90": "EntityTameableWithSelectiveTypes"
 }

@@ -15,13 +15,13 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/FaunaPlus.java": {
-    "mtime": 1795658162.473383,
-    "ast_hash": "3012320c81961b6d6b2e8e964d35a63b",
+    "mtime": 1795862487.2222207,
+    "ast_hash": "3794fda743753592761af8f9a1d9aa70",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795830351.0494707,
-    "ast_hash": "940e4b99ce81b04bc65374baa1aceb22",
+    "mtime": 1795862495.2404742,
+    "ast_hash": "9bfc1ea9f7c70b9dfd823362594e2100",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795830340.3239026,
-    "ast_hash": "36fd6ec9ce580d22e83f8ac00b5459d9",
+    "mtime": 1795862486.3263931,
+    "ast_hash": "6511fbea3354e15191d825eb4ca7b45e",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795830357.0200994,
-    "ast_hash": "56ab39b1c3500767243a74157da3387b",
+    "mtime": 1795862504.9357615,
+    "ast_hash": "921999182ca2f53157235dd6e9a7cfe6",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795830357.8126142,
-    "ast_hash": "752b77ad32da9ed66aebc5c0c3225b09",
+    "mtime": 1795862504.9357615,
+    "ast_hash": "c2411f5631797a6656437b2ac647c2f2",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795836911.5643914,
-    "ast_hash": "5b4b15260f2f6db24694616b05525af8",
+    "mtime": 1795873201.5240233,
+    "ast_hash": "11e5488e11a0b1a7d14a83c53e2b918b",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -787,6 +787,166 @@
   "src/main/resources/assets/fauna_plus/textures/entity/reindeer_christmas_glow.png": {
     "mtime": 1795830034.4330645,
     "ast_hash": "203fe0052915131f0fa51d49bf0eaf4f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelCoyote.java": {
+    "mtime": 1795862415.2128153,
+    "ast_hash": "29522751ae0b76d5293f09b5c4e9fcec",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelFeralWolf.java": {
+    "mtime": 1795862459.9959755,
+    "ast_hash": "c7a78fecd75dc9c336f06626ceb1ff93",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityCoyote.java": {
+    "mtime": 1795862555.1338475,
+    "ast_hash": "feb2f2fc11ae4449224d8ef574119ce5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityFeralWolf.java": {
+    "mtime": 1795862555.1534064,
+    "ast_hash": "a2211bf7f3ecccb52d4d7b312c0b41c2",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/ai/HungerNonTamedTargetGoal.java": {
+    "mtime": 1795862320.4359524,
+    "ast_hash": "9ef2b19113da94419894fcf96f9c7836",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/EntityTypeContainerBAPTameable.java": {
+    "mtime": 1795862582.2071118,
+    "ast_hash": "76e0203e89a3a4294fc89820718758ac",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityTameableBetterAnimalsPlus.java": {
+    "mtime": 1795862302.532963,
+    "ast_hash": "46b709ed6cec7dbe9f48f2e240160e95",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityTameableWithSelectiveTypes.java": {
+    "mtime": 1795862306.8199017,
+    "ast_hash": "de5baaae41fc513cfad67bbc804b75a8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityTameableWithTypes.java": {
+    "mtime": 1795862305.5722175,
+    "ast_hash": "388f35090d5c49732cd265b417c50e7b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/network/ClientConfigurationPacket.java": {
+    "mtime": 1795862469.106408,
+    "ast_hash": "d0027723ac0339e7989bc08dd55033cb",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/network/ModNetwork.java": {
+    "mtime": 1795862472.1390698,
+    "ast_hash": "402c24f0b8933fb96c5a447c13c5e41d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/util/EntityRegistrarHandlerBAP.java": {
+    "mtime": 1795862318.4484084,
+    "ast_hash": "54cc301c81334417c97369d0cd105f67",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/coyote_spawn_egg.json": {
+    "mtime": 1795862496.2508278,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/feralwolf_spawn_egg.json": {
+    "mtime": 1795862496.2508278,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/tags/item/feral_wolf_tame_armor.json": {
+    "mtime": 1795862496.2498267,
+    "ast_hash": "e495f41c535c923920415e4182b81a30",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/coyote.png": {
+    "mtime": 1795862096.5787594,
+    "ast_hash": "2d2aa377fa17a1dfcad94e4743ff733b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/coyote_hostile.png": {
+    "mtime": 1795862096.5873408,
+    "ast_hash": "ccdc6748e1841d8bab4412a7a50ede6a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/coyote_hostile_eyes.png": {
+    "mtime": 1795862096.599631,
+    "ast_hash": "0477744f1249c8329266c363cdd343b7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_arctic.png": {
+    "mtime": 1795862096.607267,
+    "ast_hash": "bb8466e67d90c8cc556ceee250b7a6f5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_arctic_neutral.png": {
+    "mtime": 1795862096.6177998,
+    "ast_hash": "0d56a8ae0c931398291b767da26d3678",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_black.png": {
+    "mtime": 1795862096.6278296,
+    "ast_hash": "32b0936c9e0277ce2898ba78a77986c7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_black_neutral.png": {
+    "mtime": 1795862096.6370132,
+    "ast_hash": "20c82e921dd8df63ac1ba2631ccc89a4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_brown.png": {
+    "mtime": 1795862096.6471925,
+    "ast_hash": "01fc423d12490e5503548315544190ce",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_brown_neutral.png": {
+    "mtime": 1795862096.6562402,
+    "ast_hash": "c569e295b80b2491ab5cda75b7d58a93",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_eyes.png": {
+    "mtime": 1795862096.6663775,
+    "ast_hash": "8bb25b8a98241d412c5770469d0d4e58",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_red.png": {
+    "mtime": 1795862096.6789148,
+    "ast_hash": "d5de08c58d2ee4a675a912826f851a36",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_red_neutral.png": {
+    "mtime": 1795862096.6881652,
+    "ast_hash": "d2e7d3f950a5f5fcff717bbf5797bff0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_snowy.png": {
+    "mtime": 1795862096.7008126,
+    "ast_hash": "3811efcec73898a3251e4419d2992342",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_snowy_neutral.png": {
+    "mtime": 1795862096.7129362,
+    "ast_hash": "4d09772ee67aeecf656f911bff955c04",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_timber.png": {
+    "mtime": 1795862096.725909,
+    "ast_hash": "9a897987a4c5de11492240ba5052ce0c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/feralwolf_timber_neutral.png": {
+    "mtime": 1795862096.7398582,
+    "ast_hash": "b3708bd73cb77ddecec050610f28c7d5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/newwolf_tame_collar.png": {
+    "mtime": 1795862096.752464,
+    "ast_hash": "b822b87af82c2527717b4b5a58f3c3f5",
     "semantic_hash": ""
   }
 }
