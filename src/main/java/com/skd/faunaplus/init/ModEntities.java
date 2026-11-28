@@ -10,12 +10,14 @@ import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityGazelle;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
+import com.skd.faunaplus.entity.EntityReindeer;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
+import com.skd.faunaplus.imdlib.entity.util.variant.EntityVariant;
 import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -133,6 +135,28 @@ public class ModEntities {
             .size(1.2F, 1.6F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL)
             .variants(EntityDeer.EntityDeerVariant::new, "1", "2", "3", "4"));
+
+    public static final EntityTypeContainer<EntityReindeer> REINDEER = H.add(EntityReindeer.class, EntityReindeer::new, "reindeer", () -> Mob.createMobAttributes()
+            .add(Attributes.JUMP_STRENGTH)
+            .add(Attributes.MAX_HEALTH, 53.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.225D)
+            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .spawn(MobCategory.CREATURE, 10, 1, 4)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0x8e510b, 0x017700)
+            .size(1.3964844F, 1.8F)
+            .biomes(d -> d.withTypes(BiomeTypes.SNOWY).withoutTypes(BiomeTypes.OCEAN).onlyOverworld())
+            .variants(
+                    new EntityVariant(FaunaPlus.MODID, "1", "reindeer_1"),
+                    new EntityVariant(FaunaPlus.MODID, "2", "reindeer_2"),
+                    new EntityVariant(FaunaPlus.MODID, "3", "reindeer_3"),
+                    new EntityVariant(FaunaPlus.MODID, "4", "reindeer_4"),
+                    new EntityVariant(FaunaPlus.MODID, "1_christmas", "reindeer_1_christmas", false),
+                    new EntityVariant(FaunaPlus.MODID, "2_christmas", "reindeer_2_christmas", false),
+                    new EntityVariant(FaunaPlus.MODID, "3_christmas", "reindeer_3_christmas", false),
+                    new EntityVariant(FaunaPlus.MODID, "4_christmas", "reindeer_4_christmas", false))
+            // TODO(head)
+            .clientConfig((holder, builder) -> holder.put(EntityReindeer.CREATE_SNOW_KEY, Boolean.class, builder.define("create_snow", "Generates snow particles around reindeer.", true))));
 
     public static final EntityTypeContainer<EntityMoose> MOOSE = H.add(EntityMoose.class, EntityMoose::new, "moose", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 52.0D)
