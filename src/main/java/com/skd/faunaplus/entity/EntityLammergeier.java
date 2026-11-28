@@ -139,7 +139,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(EntityLammergeier.DATA_HEALTH_ID, this.getHealth());
+        builder.define(EntityLammergeier.DATA_HEALTH_ID, 1.0F);
     }
 
     @Override

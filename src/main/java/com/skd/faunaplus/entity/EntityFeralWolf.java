@@ -151,7 +151,7 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(DATA_HEALTH_ID, this.getHealth());
+        builder.define(DATA_HEALTH_ID, 1.0F);
     }
 
     @Override
