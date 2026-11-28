@@ -10,6 +10,7 @@ import com.skd.faunaplus.entity.EntityCoyote;
 import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityFeralWolf;
 import com.skd.faunaplus.entity.EntityGazelle;
+import com.skd.faunaplus.entity.EntityLammergeier;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
 import com.skd.faunaplus.entity.EntityReindeer;
@@ -128,6 +129,24 @@ public class ModEntities {
             .biomesOverworld(BiomeTypes.SANDY, BiomeTypes.PLAINS)
             .config((holder, builder) -> holder.put(EntityCoyote.HOSTILE_DAYTIME_KEY, Boolean.class, builder.define(EntityCoyote.HOSTILE_DAYTIME_KEY, "Makes coyote always hostile (removes ability to tame!)", false))));
     // TODO(head)
+
+    public static final EntityTypeContainerBAPTameable<EntityLammergeier> LAMMERGEIER = H.addTame(EntityLammergeier.class, EntityLammergeier::new, "lammergeier", () -> Mob.createMobAttributes()
+            .add(Attributes.ATTACK_SPEED)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.FLYING_SPEED)
+            .add(Attributes.MAX_HEALTH, 6.0D)
+            .add(Attributes.FOLLOW_RANGE, 100.0D)
+            .add(Attributes.ATTACK_DAMAGE, 2.0D)
+            .add(Attributes.ATTACK_SPEED, 1.0D)
+            .add(Attributes.FLYING_SPEED, 1.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.4D), b -> b
+            .spawn(MobCategory.CREATURE, 7, 1, 2)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, Mob::checkMobSpawnRules)
+            .egg(0xd8d8d8, 0xd82b11)
+            .size(0.75F, 0.5F)
+            .tameItems("minecraft:bone")
+            .biomesOverworld(BiomeTypes.HILL, BiomeTypes.MOUNTAIN)
+            .variants("orange", "red", "white", "yellow"));
 
     public static final EntityTypeContainer<EntityBoar> BOAR = H.add(EntityBoar.class, EntityBoar::new, "boar", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 12.0D)
