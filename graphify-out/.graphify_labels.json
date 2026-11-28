@@ -107,5 +107,7 @@
   "105": "ClientConfigurationPacket",
   "106": "AILanding",
   "107": "LammerMoveHelper",
-  "108": ".playStepSound"
+  "108": ".playStepSound",
+  "109": ".createNavigation",
+  "110": ".playStepSound"
 }
