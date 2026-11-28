@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795881832.2602644,
-    "ast_hash": "5e131ac80c20bed1fd86cbf845350e1b",
+    "mtime": 1795895698.8907442,
+    "ast_hash": "e0d4c036410f4e23969ff251b5b2662f",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795882256.9178276,
-    "ast_hash": "52d8392631043fb0d21b5d9c40398b1c",
+    "mtime": 1795895686.6883576,
+    "ast_hash": "308e41f80502aa87cd2eb28f02c4a5a7",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795881844.0754044,
-    "ast_hash": "0f6e2730f9015367adccef200b944ea6",
+    "mtime": 1795895717.4991562,
+    "ast_hash": "81a2027e224366d9f6ef1e5123963b4e",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795881850.606912,
-    "ast_hash": "ea49b966b9d6a058fc205368f5fcbb3e",
+    "mtime": 1795895718.6857183,
+    "ast_hash": "b4cb699bba449996640a654b88203574",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795884165.120105,
-    "ast_hash": "600e9d1a105f242d4a79d4dbe81ff457",
+    "mtime": 1795896409.176173,
+    "ast_hash": "6940403000ad8f27979792100d5bcbea",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -1087,6 +1087,116 @@
   "src/main/resources/assets/fauna_plus/textures/entity/turkey_baby.png": {
     "mtime": 1795881452.6095002,
     "ast_hash": "82dc22e0a9b34083a602103deeb24be1",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelHoatzin.java": {
+    "mtime": 1795895662.6394992,
+    "ast_hash": "a56bf34eaa6f5ffd7651b6344fc0078d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelQuetzal.java": {
+    "mtime": 1795895673.1894922,
+    "ast_hash": "82f0470487c67fe601dd3651e1b895a7",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelSongbird.java": {
+    "mtime": 1795895614.8834674,
+    "ast_hash": "787730abfc1e0e8577b2ad1247e2e806",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelSongbirdSmall.java": {
+    "mtime": 1795895647.1827297,
+    "ast_hash": "eb884ed656a5aad61d2c7e6388c52ae1",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityHoatzin.java": {
+    "mtime": 1795895755.729199,
+    "ast_hash": "6b6c7623fdfe90cff543dc518ea81f60",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityQuetzal.java": {
+    "mtime": 1795895756.0555718,
+    "ast_hash": "1b6e8b0a59035214fdf6c8afc6d32d66",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntitySongbird.java": {
+    "mtime": 1795895756.567172,
+    "ast_hash": "505430a5139795c8db1e2b46f6e43ee7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/hoatzin_spawn_egg.json": {
+    "mtime": 1795895708.4507003,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/quetzal_spawn_egg.json": {
+    "mtime": 1795895708.7180507,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/songbird_spawn_egg.json": {
+    "mtime": 1795895707.8389513,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/hoatzin.png": {
+    "mtime": 1795894744.6642556,
+    "ast_hash": "ca1bc387e0d752a68316a3ddda2ef68f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/quetzal.png": {
+    "mtime": 1795894744.6711156,
+    "ast_hash": "bac76e0eef3217ce06146275613a11e1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_1.png": {
+    "mtime": 1795894744.5583403,
+    "ast_hash": "e079687c5f8bd669c8ba67bb872bac59",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_2.png": {
+    "mtime": 1795894744.5692217,
+    "ast_hash": "0c9d6ede5361cce45bce4e6840a95b3f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_3.png": {
+    "mtime": 1795894744.5800269,
+    "ast_hash": "36a2fbd42606ed6bf5ea2258d4b8aebc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_4.png": {
+    "mtime": 1795894744.5904064,
+    "ast_hash": "470c5a10d06c166fe4b6ceac5b23434d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_small_1.png": {
+    "mtime": 1795894744.6006832,
+    "ast_hash": "84d4e1830cc41e1ed480cccb1210714b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_small_2.png": {
+    "mtime": 1795894744.6106944,
+    "ast_hash": "885a191f68f173a19a9b4d2471733230",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_small_3.png": {
+    "mtime": 1795894744.6196425,
+    "ast_hash": "b8f2457f515007393c426b3b9c183b4e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_small_4.png": {
+    "mtime": 1795894744.6310234,
+    "ast_hash": "cfa704842225a9679bd371a06d64c410",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_small_5.png": {
+    "mtime": 1795894744.6426916,
+    "ast_hash": "8c7f8998286e4e7b2e3bb81ba235244b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/songbird_small_6.png": {
+    "mtime": 1795894744.653173,
+    "ast_hash": "2aa77bb8e7993ee274d378d081c6ad33",
     "semantic_hash": ""
   }
 }
