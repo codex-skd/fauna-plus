@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795813486.2477746,
-    "ast_hash": "b0788f7b268b59f05a09fc38d0477cb6",
+    "mtime": 1795830351.0494707,
+    "ast_hash": "940e4b99ce81b04bc65374baa1aceb22",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795813470.278093,
-    "ast_hash": "b6a5cacd63b04e780076a6302d26b5fb",
+    "mtime": 1795830340.3239026,
+    "ast_hash": "36fd6ec9ce580d22e83f8ac00b5459d9",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795813492.7443006,
-    "ast_hash": "eb71b8e7ed39f08d1e44ad2728c1d893",
+    "mtime": 1795830357.0200994,
+    "ast_hash": "56ab39b1c3500767243a74157da3387b",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795813493.9481237,
-    "ast_hash": "723c2ded9b6841f37bf38c39ac3641ab",
+    "mtime": 1795830357.8126142,
+    "ast_hash": "752b77ad32da9ed66aebc5c0c3225b09",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795828053.1724389,
-    "ast_hash": "fe3346862d3dc8bd639de9b66e4ecd61",
+    "mtime": 1795836911.5643914,
+    "ast_hash": "5b4b15260f2f6db24694616b05525af8",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -727,6 +727,66 @@
   "src/main/resources/assets/fauna_plus/textures/entity/gazelle_springbok.png": {
     "mtime": 1795813215.3552265,
     "ast_hash": "a12efebdc28ec61ef4b31a3b2f2b68df",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelReindeer.java": {
+    "mtime": 1795830328.3430214,
+    "ast_hash": "39277b09c0616ca255f8823293b83704",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityReindeer.java": {
+    "mtime": 1795830578.692631,
+    "ast_hash": "1415f1b5f67e833643cbd8e948bb7e0a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/reindeer_spawn_egg.json": {
+    "mtime": 1795830356.2587368,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/reindeer_1.png": {
+    "mtime": 1795830034.3134782,
+    "ast_hash": "e063c29634a4c2605b910bdc91b3dce5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/reindeer_1_christmas.png": {
+    "mtime": 1795830034.3286085,
+    "ast_hash": "0f0bc58a749f61c0ee59d41e365b23f2",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/reindeer_2.png": {
+    "mtime": 1795830034.3455014,
+    "ast_hash": "d080f59391c52554e7fcb94455e09cab",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/reindeer_2_christmas.png": {
+    "mtime": 1795830034.3615923,
+    "ast_hash": "371f2a35d2b49d61ff71c7e66cdef3dc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/reindeer_3.png": {
+    "mtime": 1795830034.3786974,
+    "ast_hash": "8157cd524bc88539d7d8cb633ef744be",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/reindeer_3_christmas.png": {
+    "mtime": 1795830034.3910701,
+    "ast_hash": "72aab63c106d7107491d830af4b6551a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/reindeer_4.png": {
+    "mtime": 1795830034.4062154,
+    "ast_hash": "79cf997f5c71a8f96926d81738da2231",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/reindeer_4_christmas.png": {
+    "mtime": 1795830034.418758,
+    "ast_hash": "c09326191ff72870801ddca7039c5286",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/reindeer_christmas_glow.png": {
+    "mtime": 1795830034.4330645,
+    "ast_hash": "203fe0052915131f0fa51d49bf0eaf4f",
     "semantic_hash": ""
   }
 }

@@ -72,5 +72,17 @@
   "70": "SuperCallApplyRotations",
   "71": "Strategy",
   "72": ".getAttributeBuilder",
-  "73": "ModEntities.java"
+  "73": "ModEntities.java",
+  "74": "EntityGazelle",
+  "75": "ModelReindeer",
+  "76": "BiomeTypes.java",
+  "77": "EntityAIEatGrassCustom",
+  "78": "BiomeListBuilder",
+  "79": "FollowParentGoalButNotStupid",
+  "80": "IMDLibClient.java",
+  "81": ".mobInteract",
+  "82": ".getAmbientSound",
+  "83": "HurtByTargetGoal",
+  "84": "CustomConfigurationInit",
+  "85": ".onPickupSuccess"
 }
