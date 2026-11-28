@@ -52,6 +52,7 @@ Estado al pausar: rama `minecraft/1.21.1/neoforge-21.1.259/production`, limpia y
 ### Tanda 3: entidades que faltan (grupos confirmados por el usuario, 2026-11-27)
 Hechas: Pheasant, Squirrel, Badger, Deer, Moose, BearNeutral. Faltan 36, agrupadas por la infraestructura que comparten (cada base se porta una sola vez):
 - **G1c (terrestres sencillos):** Bear (hostil), Boar, Gazelle, Reindeer. Sin bases nuevas; el reno reutiliza `LayerEyesCondition`.
+  - G1c-a hecho (2026-11-28): oso pardo (`brownbear`), jabalí y gacela, con huevos y lang; comprobados en `runClient` por el usuario (OK). Sin cabezas, loot ni logros (`TODO`); el golpe del oso no aplica efectos de encantamiento (`EnchantmentHelper.doPostAttackEffects` pendiente). Falta G1c-b (reno).
 - **G2 (domesticables):** Coyote, FeralWolf, Lammergeier. Bases `EntityTameableBetterAnimalsPlus`, `EntityTameableWithTypes`, `EntityTameableWithSelectiveTypes`, `EntityTameableFlying(WithTypes)` y `ClientConfigurationPacket` (con `CustomPacketPayload`).
 - **G3 (aves):** Goose, Turkey, Songbird, Hoatzin, Quetzal + huevos (goose, golden goose, turkey, pheasant). `EntityModEgg` y `HonkPacket`.
 - **G4 (pequeños, invertebrados y reptiles):** Butterfly, Dragonfly, Crab, HorseshoeCrab, Crayfish, Tarantula, BobbitWorm, Alligator, Crocodile. Bases `EntityAnimalWithTypesAndSize(Containable)`, `EntityCrabLikeBase`, `EntityCrocidilian` y proyectil `EntityTarantulaHair`. 9 entidades: partir en dos si hace falta.

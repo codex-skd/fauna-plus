@@ -13,5 +13,11 @@
   "item.fauna_plus.moose_spawn_egg": "Moose Spawn Egg",
   "entity.fauna_plus.blackbear": "Black Bear",
   "item.fauna_plus.blackbear_spawn_egg": "Black Bear Spawn Egg",
+  "entity.fauna_plus.brownbear": "Brown Bear",
+  "item.fauna_plus.brownbear_spawn_egg": "Brown Bear Spawn Egg",
+  "entity.fauna_plus.boar": "Boar",
+  "item.fauna_plus.boar_spawn_egg": "Boar Spawn Egg",
+  "entity.fauna_plus.gazelle": "Gazelle",
+  "item.fauna_plus.gazelle_spawn_egg": "Gazelle Spawn Egg",
   "misc.fauna_plus.eggorder": "%s Spawn Egg"
 }

@@ -3,7 +3,10 @@ package com.skd.faunaplus.client;
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.client.model.entity.ModelBadger;
 import com.skd.faunaplus.client.model.entity.ModelBlackBear;
+import com.skd.faunaplus.client.model.entity.ModelBoar;
+import com.skd.faunaplus.client.model.entity.ModelBrownBear;
 import com.skd.faunaplus.client.model.entity.ModelDeer;
+import com.skd.faunaplus.client.model.entity.ModelGazelle;
 import com.skd.faunaplus.client.model.entity.ModelMoose;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
 import com.skd.faunaplus.client.model.entity.ModelSquirrel;
@@ -14,6 +17,7 @@ import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.AgeableMob;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
@@ -38,6 +42,18 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.DEER::getEntityType, 1F, r -> r.tBabyVariant("deer_baby").mSingle(ModelDeer::new, "deer").childScale(0.6F).layer(t -> new LayerEyesCondition<>(t, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/deer_christmas_glow.png"), e -> EntityDeer.EntityDeerVariant.isChristmas)));
         R.addRender(ModEntities.MOOSE::getEntityType, 0.8F, r -> r.tVariant().mSingle(ModelMoose::new, "moose").simpleScale(e -> 1.5F));
         R.addRender(ModEntities.BLACK_BEAR::getEntityType, 1F, r -> r.tVariant().mSingle(ModelBlackBear::new, "black_bear").childScale(0.5F));
+        R.addRender(ModEntities.BROWN_BEAR::getEntityType, 1F, r -> r.tCondition(AgeableMob::isBaby, "brownbear_baby", "brownbear").mSingle(ModelBrownBear::new, "brown_bear").childScale(0.5F));
+        R.addRender(ModEntities.BOAR::getEntityType, 0.6F, r -> r.tBabyVariant("boar_baby").mSingle(ModelBoar::new, "boar").childScale(0.6F));
+        R.addRender(ModEntities.GAZELLE::getEntityType, 0.8F, r -> r.tVariant().childScale(0.6F).mMapped(e -> {
+                    String v = e.getVariantNameOrEmpty();
+                    if(v.equals("blackbuck_light") || v.equals("blackbuck_dark")) {
+                        return "blackbuck_gazelle";
+                    }
+                    return v.isEmpty() ? "blackbuck_gazelle" : v + "_gazelle";
+                }, ModelGazelle::new, "blackbuck_gazelle")
+                .mEntry(ModelGazelle::new, "chinkara_gazelle")
+                .mEntry(ModelGazelle::new, "erlanger_gazelle")
+                .mEntry(ModelGazelle::new, "springbok_gazelle"));
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -47,5 +63,11 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "deer"), "main"), ModelDeer::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "moose"), "main"), ModelMoose::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "black_bear"), "main"), ModelBlackBear::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "boar"), "main"), ModelBoar::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "brown_bear"), "main"), ModelBrownBear::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "blackbuck_gazelle"), "main"), ModelGazelle::createBlackbuck);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "chinkara_gazelle"), "main"), ModelGazelle::createChinkara);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "erlanger_gazelle"), "main"), ModelGazelle::createErlanger);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "springbok_gazelle"), "main"), ModelGazelle::createSpringbok);
     }
 }

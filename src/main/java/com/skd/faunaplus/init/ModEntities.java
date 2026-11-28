@@ -3,8 +3,11 @@ package com.skd.faunaplus.init;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.EntityBadger;
+import com.skd.faunaplus.entity.EntityBear;
 import com.skd.faunaplus.entity.EntityBearNeutral;
+import com.skd.faunaplus.entity.EntityBoar;
 import com.skd.faunaplus.entity.EntityDeer;
+import com.skd.faunaplus.entity.EntityGazelle;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
 import com.skd.faunaplus.entity.EntitySquirrel;
@@ -77,6 +80,49 @@ public class ModEntities {
             .size(2F, 1.5F)
             .biomesOverworld(BiomeTypes.FOREST)
             .variants(EntityBearNeutral.BlackBearVariant::new, "black", "kermode"));
+
+    public static final EntityTypeContainer<EntityBear> BROWN_BEAR = H.add(EntityBear.class, EntityBear::new, "brownbear", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 30.0D)
+            .add(Attributes.FOLLOW_RANGE, 20.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.3D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 6.0D)
+            .add(Attributes.ATTACK_SPEED)
+            .add(Attributes.ATTACK_SPEED, 1D), b -> b
+            .spawn(MobCategory.CREATURE, 7, 1, 1)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0x4F2900, 0x8E500E)
+            .size(2F, 2F)
+            .biomesOverworld(BiomeTypes.FOREST));
+
+    public static final EntityTypeContainer<EntityBoar> BOAR = H.add(EntityBoar.class, EntityBoar::new, "boar", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 12.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.38D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 3.5D), b -> b
+            .spawn(MobCategory.CREATURE, 9, 1, 4)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0x3d3c3b, 0xbca895).size(0.9F, 0.9F)
+            .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.JUNGLE, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
+            .variants("gray", "light_brown", "dark_brown")
+            .config((holder, builder) -> {
+                builder.push("nerf_options");
+                holder.put("nerf_options/breed_from_kill", Boolean.class, builder.define("breed_from_kill", "Sets boars in breeding mode if they kill something", true));
+                holder.put("nerf_options/breed_from_crops", Boolean.class, builder.define("breed_from_crops", "Sets boars in breeding mode if they eat crops or berries", true));
+                holder.put("nerf_options/eat_crops", Boolean.class, builder.define("eat_crops", "Makes boars eat crops", true));
+                holder.put("nerf_options/target_chance", Integer.class, builder.defineInRange("target_chance", "Chance out of 100 the boar will execute targeting AI: lower number = less common attacks", 100, 0, 100));
+                builder.pop();
+            }));
+
+    public static final EntityTypeContainer<EntityGazelle> GAZELLE = H.add(EntityGazelle.class, EntityGazelle::new, "gazelle", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 15.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.45D), b -> b
+            .spawn(MobCategory.CREATURE, 14, 1, 4)
+            .defaultPlacement(Mob::checkMobSpawnRules)
+            .egg(0x593306, 0xedc391)
+            .size(1F, 1.5F)
+            .biomesOverworld(BiomeTypes.SAVANNA)
+            .variants("blackbuck_dark", "blackbuck_light", "chinkara", "erlanger", "springbok"));
 
     public static final EntityTypeContainer<EntityDeer> DEER = H.add(EntityDeer.class, EntityDeer::new, "deer", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)

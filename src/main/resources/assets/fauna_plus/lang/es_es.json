@@ -13,5 +13,11 @@
   "item.fauna_plus.moose_spawn_egg": "Huevo generador de alce",
   "entity.fauna_plus.blackbear": "Oso negro",
   "item.fauna_plus.blackbear_spawn_egg": "Huevo generador de oso negro",
+  "entity.fauna_plus.brownbear": "Oso pardo",
+  "item.fauna_plus.brownbear_spawn_egg": "Huevo generador de oso pardo",
+  "entity.fauna_plus.boar": "Jabalí",
+  "item.fauna_plus.boar_spawn_egg": "Huevo generador de jabalí",
+  "entity.fauna_plus.gazelle": "Gacela",
+  "item.fauna_plus.gazelle_spawn_egg": "Huevo generador de gacela",
   "misc.fauna_plus.eggorder": "Huevo generador de %s"
 }
