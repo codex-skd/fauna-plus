@@ -34,5 +34,11 @@
   "entity.fauna_plus.goose": "Ganso",
   "item.fauna_plus.goose_spawn_egg": "Huevo generador de ganso",
   "entity.fauna_plus.turkey": "Pavo",
-  "item.fauna_plus.turkey_spawn_egg": "Huevo generador de pavo"
+  "item.fauna_plus.turkey_spawn_egg": "Huevo generador de pavo",
+  "entity.fauna_plus.songbird": "Pájaro cantor",
+  "item.fauna_plus.songbird_spawn_egg": "Huevo generador de pájaro cantor",
+  "entity.fauna_plus.hoatzin": "Hoatzín",
+  "item.fauna_plus.hoatzin_spawn_egg": "Huevo generador de hoatzín",
+  "entity.fauna_plus.quetzal": "Quetzal",
+  "item.fauna_plus.quetzal_spawn_egg": "Huevo generador de quetzal"
 }

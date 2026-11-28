@@ -12,10 +12,13 @@ import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityFeralWolf;
 import com.skd.faunaplus.entity.EntityGazelle;
 import com.skd.faunaplus.entity.EntityGoose;
+import com.skd.faunaplus.entity.EntityHoatzin;
 import com.skd.faunaplus.entity.EntityLammergeier;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
+import com.skd.faunaplus.entity.EntityQuetzal;
 import com.skd.faunaplus.entity.EntityReindeer;
+import com.skd.faunaplus.entity.EntitySongbird;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.entity.EntityTurkey;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
@@ -65,6 +68,40 @@ public class ModEntities {
             .size(1F, 1F)
             .biomes(c -> c.withTypes(BiomeTypes.FOREST).withoutTypes(BiomeTypes.SNOWY).onlyOverworld())
             .variants(4));
+
+    public static final EntityTypeContainer<EntitySongbird> SONGBIRD = H.add(EntitySongbird.class, EntitySongbird::new, "songbird", () -> Mob.createMobAttributes()
+            .add(Attributes.FLYING_SPEED)
+            .add(Attributes.MAX_HEALTH, 6.0D)
+            .add(Attributes.FLYING_SPEED, 0.4D)
+            .add(Attributes.MOVEMENT_SPEED, 0.2D), b -> b
+            .spawn(MobCategory.CREATURE, 11, 1, 4)
+            .placement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING, EntitySongbird::canSongbirdSpawn)
+            .egg(0x46f4d2, 0x7df442)
+            .size(0.5F, 0.5F)
+            .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.PLAINS)
+            .variants("1", "2", "3", "4", "small_1", "small_2", "small_3", "small_4", "small_5", "small_6"));
+
+    public static final EntityTypeContainer<EntityQuetzal> QUETZAL = H.add(EntityQuetzal.class, EntityQuetzal::new, "quetzal", () -> Mob.createMobAttributes()
+            .add(Attributes.FLYING_SPEED)
+            .add(Attributes.MAX_HEALTH, 6.0D)
+            .add(Attributes.FLYING_SPEED, 0.4D)
+            .add(Attributes.MOVEMENT_SPEED, 0.2D), b -> b
+            .spawn(MobCategory.AMBIENT, 11, 1, 4)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityQuetzal::canQuetzalSpawn)
+            .egg(0x00A55F, 0x940E0E)
+            .size(0.5F, 0.5F)
+            .biomesOverworld(BiomeTypes.JUNGLE));
+
+    public static final EntityTypeContainer<EntityHoatzin> HOATZIN = H.add(EntityHoatzin.class, EntityHoatzin::new, "hoatzin", () -> Mob.createMobAttributes()
+            .add(Attributes.FLYING_SPEED)
+            .add(Attributes.MAX_HEALTH, 6.0D)
+            .add(Attributes.FLYING_SPEED, 0.4D)
+            .add(Attributes.MOVEMENT_SPEED, 0.2D), b -> b
+            .spawn(MobCategory.AMBIENT, 11, 1, 4)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityHoatzin::canHoatzinSpawn)
+            .egg(0x7A3518, 0xE1B886)
+            .size(0.5F, 0.5F)
+            .biomesOverworld(BiomeTypes.JUNGLE));
 
     public static final EntityTypeContainer<EntityGoose> GOOSE = H.add(EntityGoose.class, EntityGoose::new, "goose", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 8D)

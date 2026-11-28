@@ -10,10 +10,14 @@ import com.skd.faunaplus.client.model.entity.ModelDeer;
 import com.skd.faunaplus.client.model.entity.ModelFeralWolf;
 import com.skd.faunaplus.client.model.entity.ModelGazelle;
 import com.skd.faunaplus.client.model.entity.ModelGoose;
+import com.skd.faunaplus.client.model.entity.ModelHoatzin;
 import com.skd.faunaplus.client.model.entity.ModelLammergeier;
 import com.skd.faunaplus.client.model.entity.ModelMoose;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
+import com.skd.faunaplus.client.model.entity.ModelQuetzal;
 import com.skd.faunaplus.client.model.entity.ModelReindeer;
+import com.skd.faunaplus.client.model.entity.ModelSongbird;
+import com.skd.faunaplus.client.model.entity.ModelSongbirdSmall;
 import com.skd.faunaplus.client.model.entity.ModelSquirrel;
 import com.skd.faunaplus.client.model.entity.ModelTurkey;
 import com.skd.faunaplus.client.renderer.layers.GooseItemLayerRenderer;
@@ -61,6 +65,9 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.FERAL_WOLF::getEntityType, 0.5F, r -> r.tVariant().mSingle(ModelFeralWolf::new, "feral_wolf").handleRotation((e, p) -> e.getTailRotation()).childScale(0.5F).layer(t -> new LayerEyesCondition<>(t, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/feralwolf_eyes.png"), e -> !e.isTame())));
         R.addRender(ModEntities.COYOTE::getEntityType, 0.5F, r -> r.tMapped(e -> e.isTame() || (e.isDaytime() && !e.isHostileDaytime()) ? "coyote" : "coyote_hostile").mSingle(ModelCoyote::new, "coyote").handleRotation((e, p) -> e.getTailRotation()).childScale(0.5F).layer(t -> new LayerEyesCondition<>(t, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/coyote_hostile_eyes.png"), e -> !e.isTame() && !(e.isDaytime() && !e.isHostileDaytime()))));
         R.addRender(ModEntities.LAMMERGEIER::getEntityType, 0.3F, r -> r.tVariant().mSingle(ModelLammergeier::new, "lammergeier"));
+        R.addRender(ModEntities.SONGBIRD::getEntityType, 0.3F, r -> r.tVariant().mCondition(e -> e.getVariantNameOrEmpty().isEmpty() || !e.getVariantNameOrEmpty().startsWith("small"), ModelSongbird::new, "songbird", ModelSongbirdSmall::new, "songbird_small").ageScale(0.5F, 0.3F));
+        R.addRender(ModEntities.QUETZAL::getEntityType, 0.4F, r -> r.tSingle("quetzal").mSingle(ModelQuetzal::new, "quetzal"));
+        R.addRender(ModEntities.HOATZIN::getEntityType, 0.4F, r -> r.tSingle("hoatzin").mSingle(ModelHoatzin::new, "hoatzin"));
         R.addRender(ModEntities.GAZELLE::getEntityType, 0.8F, r -> r.tVariant().childScale(0.6F).mMapped(e -> {
                     String v = e.getVariantNameOrEmpty();
                     if(v.equals("blackbuck_light") || v.equals("blackbuck_dark")) {
@@ -92,5 +99,9 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "chinkara_gazelle"), "main"), ModelGazelle::createChinkara);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "erlanger_gazelle"), "main"), ModelGazelle::createErlanger);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "springbok_gazelle"), "main"), ModelGazelle::createSpringbok);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "songbird"), "main"), ModelSongbird::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "songbird_small"), "main"), ModelSongbirdSmall::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "quetzal"), "main"), ModelQuetzal::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "hoatzin"), "main"), ModelHoatzin::createBodyLayer);
     }
 }

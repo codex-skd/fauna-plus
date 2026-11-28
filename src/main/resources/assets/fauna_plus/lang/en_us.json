@@ -34,5 +34,11 @@
   "entity.fauna_plus.goose": "Goose",
   "item.fauna_plus.goose_spawn_egg": "Goose Spawn Egg",
   "entity.fauna_plus.turkey": "Turkey",
-  "item.fauna_plus.turkey_spawn_egg": "Turkey Spawn Egg"
+  "item.fauna_plus.turkey_spawn_egg": "Turkey Spawn Egg",
+  "entity.fauna_plus.songbird": "Songbird",
+  "item.fauna_plus.songbird_spawn_egg": "Songbird Spawn Egg",
+  "entity.fauna_plus.hoatzin": "Hoatzin",
+  "item.fauna_plus.hoatzin_spawn_egg": "Hoatzin Spawn Egg",
+  "entity.fauna_plus.quetzal": "Quetzal",
+  "item.fauna_plus.quetzal_spawn_egg": "Quetzal Spawn Egg"
 }
