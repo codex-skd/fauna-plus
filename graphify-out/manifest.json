@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795862495.2404742,
-    "ast_hash": "9bfc1ea9f7c70b9dfd823362594e2100",
+    "mtime": 1795873985.0694854,
+    "ast_hash": "6c168e24e2682baa2caab3c5894e902f",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795862486.3263931,
-    "ast_hash": "6511fbea3354e15191d825eb4ca7b45e",
+    "mtime": 1795873971.4826887,
+    "ast_hash": "67a7c7728b0515b1001fa3a8c10c600f",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795862504.9357615,
-    "ast_hash": "921999182ca2f53157235dd6e9a7cfe6",
+    "mtime": 1795874007.3896396,
+    "ast_hash": "3bfd7e9c1476a3c5cf5eb813fe0aa307",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795862504.9357615,
-    "ast_hash": "c2411f5631797a6656437b2ac647c2f2",
+    "mtime": 1795874008.656483,
+    "ast_hash": "7a571385dc6b943853f2c63aa5a78ad8",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795873201.5240233,
-    "ast_hash": "11e5488e11a0b1a7d14a83c53e2b918b",
+    "mtime": 1795874584.0166378,
+    "ast_hash": "9c35eb9a1e4ce1339748cfe9c7987bc9",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -947,6 +947,61 @@
   "src/main/resources/assets/fauna_plus/textures/entity/newwolf_tame_collar.png": {
     "mtime": 1795862096.752464,
     "ast_hash": "b822b87af82c2527717b4b5a58f3c3f5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelLammergeier.java": {
+    "mtime": 1795873930.8689532,
+    "ast_hash": "59f34d60ff93e874f67521ba48074989",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityLammergeier.java": {
+    "mtime": 1795874045.9523854,
+    "ast_hash": "96c26778d1bfe09aa75194bb30823a83",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/ai/EntityAIFollowOwnerFlying.java": {
+    "mtime": 1795873832.0453858,
+    "ast_hash": "554b434b6f50ba97fbb44e54c43f8d75",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/ai/LammerMoveHelper.java": {
+    "mtime": 1795873835.3763354,
+    "ast_hash": "efdc15af1f456a6c1df22c215c57ad87",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityTameableFlying.java": {
+    "mtime": 1795874046.1034312,
+    "ast_hash": "b8f258ef34385a230416a34ad6021f9c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityTameableFlyingWithTypes.java": {
+    "mtime": 1795873814.5658429,
+    "ast_hash": "e0949bff0fc2e8a68acdbf3aa9754470",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/lammergeier_spawn_egg.json": {
+    "mtime": 1795874006.6895704,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/lammergeier_orange.png": {
+    "mtime": 1795873609.7314425,
+    "ast_hash": "88160bdf3dfcf7f96f83e09c7ff4c302",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/lammergeier_red.png": {
+    "mtime": 1795873609.7441306,
+    "ast_hash": "ac5a70de188e512beabb06e4a0d557c1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/lammergeier_white.png": {
+    "mtime": 1795873609.7540388,
+    "ast_hash": "85adc04ef2237edf76ad8822f729a8a1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/lammergeier_yellow.png": {
+    "mtime": 1795873609.7647579,
+    "ast_hash": "cee5e02fa31aef07e29f3f9f39ebd825",
     "semantic_hash": ""
   }
 }
