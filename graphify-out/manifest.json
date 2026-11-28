@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795784171.6106398,
-    "ast_hash": "5e205c7276587b9b717fd7549b4624f9",
+    "mtime": 1795813486.2477746,
+    "ast_hash": "b0788f7b268b59f05a09fc38d0477cb6",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795781061.8691912,
-    "ast_hash": "dcd6fc83ca8f4a5bb2766e9e54bcb9f7",
+    "mtime": 1795813470.278093,
+    "ast_hash": "b6a5cacd63b04e780076a6302d26b5fb",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795781122.9364104,
-    "ast_hash": "2a225d31c91214598307e4c557ba2d74",
+    "mtime": 1795813492.7443006,
+    "ast_hash": "eb71b8e7ed39f08d1e44ad2728c1d893",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795781124.0192244,
-    "ast_hash": "3b7b023520ef21066b04e333c38f2f65",
+    "mtime": 1795813493.9481237,
+    "ast_hash": "723c2ded9b6841f37bf38c39ac3641ab",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795806984.6982381,
-    "ast_hash": "da628c9db8c66a43077dba4f85d55e69",
+    "mtime": 1795828053.1724389,
+    "ast_hash": "fe3346862d3dc8bd639de9b66e4ecd61",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -622,6 +622,111 @@
   "src/main/java/com/skd/faunaplus/client/renderer/layers/LayerEyesCondition.java": {
     "mtime": 1795784154.049127,
     "ast_hash": "2478f80183701ec8b18e54c5bd26ecbd",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelBoar.java": {
+    "mtime": 1795813445.4507089,
+    "ast_hash": "c782dc2c9525ebde6d8d3cb86fbaa1b4",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelBrownBear.java": {
+    "mtime": 1795813457.802672,
+    "ast_hash": "66f147e222cad21fb6a773e926a1c08f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelGazelle.java": {
+    "mtime": 1795813445.4517095,
+    "ast_hash": "dfab17e899ad2b273e02f3d9f23c05c1",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityBear.java": {
+    "mtime": 1795813540.396466,
+    "ast_hash": "aaeabd19da5d270c87ae7eff0da62f9a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityBoar.java": {
+    "mtime": 1795813420.707296,
+    "ast_hash": "23a8e190e82278191a15ebcea036c54f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityGazelle.java": {
+    "mtime": 1795813540.396466,
+    "ast_hash": "585dde119eba64c6f5bb9791ba5faf75",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/ai/FollowParentGoalButNotStupid.java": {
+    "mtime": 1795813385.1887321,
+    "ast_hash": "45c6ad940f8a96feea22bf4e7f85783c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/boar_spawn_egg.json": {
+    "mtime": 1795813489.348758,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/brownbear_spawn_egg.json": {
+    "mtime": 1795813489.348758,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/gazelle_spawn_egg.json": {
+    "mtime": 1795813489.348758,
+    "ast_hash": "41f0b2fdfc4cd51f1905f0b6eecdd7f7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/boar_baby.png": {
+    "mtime": 1795813215.098094,
+    "ast_hash": "a254d6b1fb2108424af908570d24d303",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/boar_dark_brown.png": {
+    "mtime": 1795813215.121712,
+    "ast_hash": "98f3164c41b42f7ae94a48a2b3a46552",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/boar_gray.png": {
+    "mtime": 1795813215.1497738,
+    "ast_hash": "c931cf216d3bf8fd6f4f7f838d7a101a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/boar_light_brown.png": {
+    "mtime": 1795813215.1739204,
+    "ast_hash": "f116d25dd700fc0d02c61a49305b18cc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/brownbear.png": {
+    "mtime": 1795813215.200713,
+    "ast_hash": "3bf0a55f18d4795086188085ff903a27",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/brownbear_baby.png": {
+    "mtime": 1795813215.2239158,
+    "ast_hash": "1115ee2da5c5315548514a6cc8d25984",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/gazelle_blackbuck_dark.png": {
+    "mtime": 1795813215.249736,
+    "ast_hash": "3a2beca6a9ecc7ad75310f9dd12956eb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/gazelle_blackbuck_light.png": {
+    "mtime": 1795813215.274415,
+    "ast_hash": "2330378b80f77fb61ecd4fe65c87e528",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/gazelle_chinkara.png": {
+    "mtime": 1795813215.2999866,
+    "ast_hash": "07d438f2d85fcf82728e762924a63cb9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/gazelle_erlanger.png": {
+    "mtime": 1795813215.327105,
+    "ast_hash": "1b5d1c32dfde6ac42bd96e7ca349c788",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/gazelle_springbok.png": {
+    "mtime": 1795813215.3552265,
+    "ast_hash": "a12efebdc28ec61ef4b31a3b2f2b68df",
     "semantic_hash": ""
   }
 }
