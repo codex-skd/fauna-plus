@@ -1,6 +1,7 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.init;
 
+import com.google.common.collect.Lists;
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.EntityBadger;
 import com.skd.faunaplus.entity.EntityBear;
@@ -10,11 +11,13 @@ import com.skd.faunaplus.entity.EntityCoyote;
 import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityFeralWolf;
 import com.skd.faunaplus.entity.EntityGazelle;
+import com.skd.faunaplus.entity.EntityGoose;
 import com.skd.faunaplus.entity.EntityLammergeier;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
 import com.skd.faunaplus.entity.EntityReindeer;
 import com.skd.faunaplus.entity.EntitySquirrel;
+import com.skd.faunaplus.entity.EntityTurkey;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
 import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
 import com.skd.faunaplus.imdlib.IMDLib;
@@ -35,6 +38,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 
 public class ModEntities {
 
@@ -49,6 +53,34 @@ public class ModEntities {
             .size(1F, 1F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
             .variants(2));
+
+    public static final EntityTypeContainer<EntityTurkey> TURKEY = H.add(EntityTurkey.class, EntityTurkey::new, "turkey", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 6.5D)
+            .add(Attributes.MOVEMENT_SPEED, 0.25D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 1D), b -> b
+            .spawn(MobCategory.CREATURE, 11, 1, 3)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, level, reason, pos, random) -> true)
+            .egg(0x857445, 0x5099ba)
+            .size(1F, 1F)
+            .biomes(c -> c.withTypes(BiomeTypes.FOREST).withoutTypes(BiomeTypes.SNOWY).onlyOverworld())
+            .variants(4));
+
+    public static final EntityTypeContainer<EntityGoose> GOOSE = H.add(EntityGoose.class, EntityGoose::new, "goose", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 8D)
+            .add(Attributes.MOVEMENT_SPEED, 0.3D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
+            .spawn(MobCategory.CREATURE, 15, 2, 5)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityGoose::canGooseSpawn)
+            .egg(0xd3cfcf, 0x5e5752)
+            .size(1F, 1F)
+            .biomes(c -> c
+                    .withTypes(BiomeTypes.FOREST)
+                    .withoutTypes(BiomeTypes.DRY, BiomeTypes.COLD, BiomeTypes.HOT, BiomeTypes.DENSE, BiomeTypes.DEAD, BiomeTypes.SPARSE, BiomeTypes.OCEAN)
+                    .extra(BiomeTypes.RIVER).onlyOverworld())
+            .config((holder, builder) -> holder.put(EntityGoose.PICKUP_BLOCK_LIST_KEY, List.class, builder.defineList(EntityGoose.PICKUP_BLOCK_LIST_KEY, "List of blacklisted item IDs that cannot be picked up. Accepts tags by prefixing them with '#'.", Lists.newArrayList("fauna_plus:goose_egg", "fauna_plus:golden_goose_egg"), "", input -> input instanceof String)))
+            .variants(3));
 
     public static final EntityTypeContainer<EntitySquirrel> SQUIRREL = H.add(EntitySquirrel.class, EntitySquirrel::new, "squirrel", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 4.5D)

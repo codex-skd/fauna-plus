@@ -30,5 +30,9 @@
   "item.fauna_plus.lammergeier_spawn_egg": "Huevo generador de quebrantahuesos",
   "entity.fauna_plus.coyote.message.always_hostile": "Este coyote es siempre hostil y no se puede domesticar.",
   "entity.fauna_plus.coyote.message.currently_hostile": "Este coyote es hostil ahora mismo y no se puede domesticar.",
-  "entity.fauna_plus.feralwolf.message.wear_head": "Debes llevar una cabeza de dragón para domesticar a este lobo."
+  "entity.fauna_plus.feralwolf.message.wear_head": "Debes llevar una cabeza de dragón para domesticar a este lobo.",
+  "entity.fauna_plus.goose": "Ganso",
+  "item.fauna_plus.goose_spawn_egg": "Huevo generador de ganso",
+  "entity.fauna_plus.turkey": "Pavo",
+  "item.fauna_plus.turkey_spawn_egg": "Huevo generador de pavo"
 }

@@ -9,11 +9,14 @@ import com.skd.faunaplus.client.model.entity.ModelBrownBear;
 import com.skd.faunaplus.client.model.entity.ModelDeer;
 import com.skd.faunaplus.client.model.entity.ModelFeralWolf;
 import com.skd.faunaplus.client.model.entity.ModelGazelle;
+import com.skd.faunaplus.client.model.entity.ModelGoose;
 import com.skd.faunaplus.client.model.entity.ModelLammergeier;
 import com.skd.faunaplus.client.model.entity.ModelMoose;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
 import com.skd.faunaplus.client.model.entity.ModelReindeer;
 import com.skd.faunaplus.client.model.entity.ModelSquirrel;
+import com.skd.faunaplus.client.model.entity.ModelTurkey;
+import com.skd.faunaplus.client.renderer.layers.GooseItemLayerRenderer;
 import com.skd.faunaplus.client.renderer.layers.LayerEyesCondition;
 import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.imdlib.client.render.RenderFactory;
@@ -40,6 +43,12 @@ public class FaunaPlusClient {
             float f1 = e.oFlapSpeed + (e.destPos - e.oFlapSpeed) * p;
             return (Mth.sin(f) + 1.0F) * f1;
         }));
+        R.addRender(ModEntities.TURKEY::getEntityType, 0.5F, r -> r.tBabyVariant("turkey_baby").mSingle(ModelTurkey::new, "turkey").ageScale(0.8F, 0.5F).handleRotation((e, p) -> {
+            float f = e.oFlap + (e.wingRotation - e.oFlap) * p;
+            float f1 = e.oFlapSpeed + (e.destPos - e.oFlapSpeed) * p;
+            return (Mth.sin(f) + 1.0F) * f1;
+        }));
+        R.addRender(ModEntities.GOOSE::getEntityType, 0.5F, r -> r.tBabyVariant("goose_baby").mSingle(ModelGoose::new, "goose").ageScale(0.8F, 0.5F).layer(GooseItemLayerRenderer::new));
         R.addRender(ModEntities.SQUIRREL::getEntityType, 0.3F, r -> r.tVariant().mSingle(ModelSquirrel::new, "squirrel").ageScale(0.5F, 0.35F));
         R.addRender(ModEntities.BADGER::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelBadger::new, "badger").ageScale(0.7F, 0.35F));
         RenderFactory.addRender(ModEntities.PROJECTILE_BADGER_DIRT::get, RenderFactory.nothing());
@@ -69,6 +78,8 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "lammergeier"), "main"), ModelLammergeier::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "feral_wolf"), "main"), ModelFeralWolf::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant"), "main"), ModelPheasant::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "turkey"), "main"), ModelTurkey::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "goose"), "main"), ModelGoose::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel"), "main"), ModelSquirrel::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "badger"), "main"), ModelBadger::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "deer"), "main"), ModelDeer::createBodyLayer);

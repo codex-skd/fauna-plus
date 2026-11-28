@@ -30,5 +30,9 @@
   "item.fauna_plus.lammergeier_spawn_egg": "Lammergeier Spawn Egg",
   "entity.fauna_plus.coyote.message.always_hostile": "This coyote is always hostile and cannot be tamed.",
   "entity.fauna_plus.coyote.message.currently_hostile": "This coyote is currently hostile and cannot be tamed.",
-  "entity.fauna_plus.feralwolf.message.wear_head": "You must wear a dragon head to tame this wolf."
+  "entity.fauna_plus.feralwolf.message.wear_head": "You must wear a dragon head to tame this wolf.",
+  "entity.fauna_plus.goose": "Goose",
+  "item.fauna_plus.goose_spawn_egg": "Goose Spawn Egg",
+  "entity.fauna_plus.turkey": "Turkey",
+  "item.fauna_plus.turkey_spawn_egg": "Turkey Spawn Egg"
 }
