@@ -40,5 +40,15 @@
   "entity.fauna_plus.hoatzin": "Hoatzín",
   "item.fauna_plus.hoatzin_spawn_egg": "Huevo generador de hoatzín",
   "entity.fauna_plus.quetzal": "Quetzal",
-  "item.fauna_plus.quetzal_spawn_egg": "Huevo generador de quetzal"
+  "item.fauna_plus.quetzal_spawn_egg": "Huevo generador de quetzal",
+  "entity.fauna_plus.crab": "Cangrejo",
+  "item.fauna_plus.crab_spawn_egg": "Huevo generador de cangrejo",
+  "item.fauna_plus.crab_bucket": "Cubo con cangrejo",
+  "entity.fauna_plus.horseshoecrab": "Cacerola de mar",
+  "item.fauna_plus.horseshoecrab_spawn_egg": "Huevo generador de cacerola de mar",
+  "item.fauna_plus.horseshoecrab_bucket": "Cubo con cacerola de mar",
+  "entity.fauna_plus.crayfish": "Cangrejo de río",
+  "item.fauna_plus.crayfish_spawn_egg": "Huevo generador de cangrejo de río",
+  "entity.fauna_plus.bobbit_worm": "Gusano bobbit",
+  "item.fauna_plus.bobbit_worm_spawn_egg": "Huevo generador de gusano bobbit"
 }

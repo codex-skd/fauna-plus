@@ -4,13 +4,17 @@ import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.client.model.entity.ModelBadger;
 import com.skd.faunaplus.client.model.entity.ModelBlackBear;
 import com.skd.faunaplus.client.model.entity.ModelBoar;
+import com.skd.faunaplus.client.model.entity.ModelBobbitWorm;
 import com.skd.faunaplus.client.model.entity.ModelCoyote;
+import com.skd.faunaplus.client.model.entity.ModelCrab;
+import com.skd.faunaplus.client.model.entity.ModelCrayfish;
 import com.skd.faunaplus.client.model.entity.ModelBrownBear;
 import com.skd.faunaplus.client.model.entity.ModelDeer;
 import com.skd.faunaplus.client.model.entity.ModelFeralWolf;
 import com.skd.faunaplus.client.model.entity.ModelGazelle;
 import com.skd.faunaplus.client.model.entity.ModelGoose;
 import com.skd.faunaplus.client.model.entity.ModelHoatzin;
+import com.skd.faunaplus.client.model.entity.ModelHorseshoeCrab;
 import com.skd.faunaplus.client.model.entity.ModelLammergeier;
 import com.skd.faunaplus.client.model.entity.ModelMoose;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
@@ -78,6 +82,10 @@ public class FaunaPlusClient {
                 .mEntry(ModelGazelle::new, "chinkara_gazelle")
                 .mEntry(ModelGazelle::new, "erlanger_gazelle")
                 .mEntry(ModelGazelle::new, "springbok_gazelle"));
+        R.addRender(ModEntities.CRAB::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelCrab::new, "crab").childScale(0.45F));
+        R.addRender(ModEntities.HORSESHOE_CRAB::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelHorseshoeCrab::new, "horseshoe_crab").childScale(0.45F));
+        R.addRender(ModEntities.BOBBIT_WORM::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelBobbitWorm::new, "bobbit_worm"));
+        R.addRender(ModEntities.CRAYFISH::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelCrayfish::new, "crayfish"));
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -103,5 +111,9 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "songbird_small"), "main"), ModelSongbirdSmall::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "quetzal"), "main"), ModelQuetzal::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "hoatzin"), "main"), ModelHoatzin::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "bobbit_worm"), "main"), ModelBobbitWorm::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crab"), "main"), ModelCrab::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "horseshoe_crab"), "main"), ModelHorseshoeCrab::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crayfish"), "main"), ModelCrayfish::createBodyLayer);
     }
 }

@@ -7,12 +7,16 @@ import com.skd.faunaplus.entity.EntityBadger;
 import com.skd.faunaplus.entity.EntityBear;
 import com.skd.faunaplus.entity.EntityBearNeutral;
 import com.skd.faunaplus.entity.EntityBoar;
+import com.skd.faunaplus.entity.EntityBobbitWorm;
 import com.skd.faunaplus.entity.EntityCoyote;
+import com.skd.faunaplus.entity.EntityCrab;
+import com.skd.faunaplus.entity.EntityCrayfish;
 import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityFeralWolf;
 import com.skd.faunaplus.entity.EntityGazelle;
 import com.skd.faunaplus.entity.EntityGoose;
 import com.skd.faunaplus.entity.EntityHoatzin;
+import com.skd.faunaplus.entity.EntityHorseshoeCrab;
 import com.skd.faunaplus.entity.EntityLammergeier;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityPheasant;
@@ -23,11 +27,14 @@ import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.entity.EntityTurkey;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
 import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
+import com.skd.faunaplus.entity.util.abstracts.EntityCrabLikeBase;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
+import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
 import com.skd.faunaplus.imdlib.entity.util.variant.EntityVariant;
+import com.skd.faunaplus.imdlib.item.ItemModFishBucket;
 import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
 import com.skd.faunaplus.util.EntityRegistrarHandlerBAP;
 import net.minecraft.core.registries.Registries;
@@ -37,6 +44,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -235,6 +243,55 @@ public class ModEntities {
                 holder.put("nerf_options/target_chance", Integer.class, builder.defineInRange("target_chance", "Chance out of 100 the boar will execute targeting AI: lower number = less common attacks", 100, 0, 100));
                 builder.pop();
             }));
+
+    public static final EntityTypeContainerContainable<EntityCrab, ItemModFishBucket<EntityCrab>> CRAB = H.addContainableB(EntityCrab.class, EntityCrab::new, "crab", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 6.5D)
+            .add(Attributes.MOVEMENT_SPEED, 0.3D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
+            .spawn(MobCategory.AMBIENT, 10, 1, 3)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.OCEAN_FLOOR, EntityCrabLikeBase::canCrabSpawn)
+            .egg(0xe21d16, 0x2d0504)
+            .size(1F, 0.65F)
+            .biomesOverworld(BiomeTypes.BEACH, BiomeTypes.SWAMP)
+            .variants("red", "pink", "brown", "blue")
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntityHorseshoeCrab, ItemModFishBucket<EntityHorseshoeCrab>> HORSESHOE_CRAB = H.addContainableB(EntityHorseshoeCrab.class, EntityHorseshoeCrab::new, "horseshoecrab", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 6.5D)
+            .add(Attributes.MOVEMENT_SPEED, 0.3D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
+            .spawn(MobCategory.AMBIENT, 8, 1, 3)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.OCEAN_FLOOR, EntityCrabLikeBase::canCrabSpawn)
+            .egg(0xba1111, 0x520807)
+            .size(1F, 0.65F)
+            .biomesOverworld(BiomeTypes.BEACH)
+            .variants("brown", "dark_brown", "green", "orange")
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainer<EntityBobbitWorm> BOBBIT_WORM = H.add(EntityBobbitWorm.class, EntityBobbitWorm::new, "bobbit_worm", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 15D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 4D)
+            .add(Attributes.KNOCKBACK_RESISTANCE, 10D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 2, 1, 1)
+            .waterPlacement()
+            .egg(0xffe38f, 0x0f27bf)
+            .size(1F, 1F)
+            .despawn()
+            .biomesOverworld(BiomeTypes.OCEAN)
+            .variants("1", "2"));
+
+    public static final EntityTypeContainer<EntityCrayfish> CRAYFISH = H.add(EntityCrayfish.class, EntityCrayfish::new, "crayfish", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 3.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.5D), b -> b
+            .spawn(MobCategory.AMBIENT, 11, 1, 4)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityCrayfish::canCrayfishSpawn)
+            .egg(0x54481E, 0xBBA893)
+            .size(0.5F, 0.5F)
+            .biomesOverworld(BiomeTypes.SWAMP, BiomeTypes.RIVER)
+            .variants("common", "blue"));
 
     public static final EntityTypeContainer<EntityGazelle> GAZELLE = H.add(EntityGazelle.class, EntityGazelle::new, "gazelle", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)

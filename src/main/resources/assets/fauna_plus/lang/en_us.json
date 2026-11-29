@@ -40,5 +40,15 @@
   "entity.fauna_plus.hoatzin": "Hoatzin",
   "item.fauna_plus.hoatzin_spawn_egg": "Hoatzin Spawn Egg",
   "entity.fauna_plus.quetzal": "Quetzal",
-  "item.fauna_plus.quetzal_spawn_egg": "Quetzal Spawn Egg"
+  "item.fauna_plus.quetzal_spawn_egg": "Quetzal Spawn Egg",
+  "entity.fauna_plus.crab": "Crab",
+  "item.fauna_plus.crab_spawn_egg": "Crab Spawn Egg",
+  "item.fauna_plus.crab_bucket": "Bucket of Crab",
+  "entity.fauna_plus.horseshoecrab": "Horseshoe Crab",
+  "item.fauna_plus.horseshoecrab_spawn_egg": "Horseshoe Crab Spawn Egg",
+  "item.fauna_plus.horseshoecrab_bucket": "Bucket of Horseshoe Crab",
+  "entity.fauna_plus.crayfish": "Crayfish",
+  "item.fauna_plus.crayfish_spawn_egg": "Crayfish Spawn Egg",
+  "entity.fauna_plus.bobbit_worm": "Bobbit Worm",
+  "item.fauna_plus.bobbit_worm_spawn_egg": "Bobbit Worm Spawn Egg"
 }

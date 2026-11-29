@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.skd.faunaplus.client.FaunaPlusClient;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
+import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.network.ModNetwork;
 import net.minecraft.core.registries.Registries;
@@ -32,6 +33,7 @@ public class FaunaPlus {
                     .filter(EntityTypeContainer::hasEgg)
                     .forEach(c -> output.accept(c.getEggItem().get())))
             .build());
+    public static final CreativeTabRegistry.TabSupplier TAB_SUPPLIER = () -> TAB.get();
 
     public FaunaPlus(IEventBus modBus, ModContainer container) {
         IMDLib.setRegistry(MODID);
