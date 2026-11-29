@@ -4,6 +4,10 @@
         "fauna_plus:crab",
         "fauna_plus:horseshoecrab",
         "fauna_plus:crayfish",
-        "fauna_plus:bobbit_worm"
+        "fauna_plus:bobbit_worm",
+        "fauna_plus:arapaima",
+        "fauna_plus:barracuda",
+        "fauna_plus:piranha",
+        "fauna_plus:nautilus"
     ]
 }

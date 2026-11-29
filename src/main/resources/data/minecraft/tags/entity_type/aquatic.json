@@ -3,6 +3,10 @@
     "values": [
         "fauna_plus:bobbit_worm",
         "fauna_plus:crocodile",
-        "fauna_plus:alligator"
+        "fauna_plus:alligator",
+        "fauna_plus:arapaima",
+        "fauna_plus:barracuda",
+        "fauna_plus:piranha",
+        "fauna_plus:nautilus"
     ]
 }

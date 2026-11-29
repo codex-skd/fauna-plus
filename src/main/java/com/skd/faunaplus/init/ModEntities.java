@@ -4,7 +4,9 @@ package com.skd.faunaplus.init;
 import com.google.common.collect.Lists;
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.EntityAlligator;
+import com.skd.faunaplus.entity.EntityArapaima;
 import com.skd.faunaplus.entity.EntityBadger;
+import com.skd.faunaplus.entity.EntityBarracuda;
 import com.skd.faunaplus.entity.EntityBear;
 import com.skd.faunaplus.entity.EntityBearNeutral;
 import com.skd.faunaplus.entity.EntityBoar;
@@ -23,7 +25,9 @@ import com.skd.faunaplus.entity.EntityHoatzin;
 import com.skd.faunaplus.entity.EntityHorseshoeCrab;
 import com.skd.faunaplus.entity.EntityLammergeier;
 import com.skd.faunaplus.entity.EntityMoose;
+import com.skd.faunaplus.entity.EntityNautilus;
 import com.skd.faunaplus.entity.EntityPheasant;
+import com.skd.faunaplus.entity.EntityPiranha;
 import com.skd.faunaplus.entity.EntityQuetzal;
 import com.skd.faunaplus.entity.EntityReindeer;
 import com.skd.faunaplus.entity.EntitySongbird;
@@ -317,6 +321,56 @@ public class ModEntities {
             .size(1F, 0.65F)
             .biomesOverworld(BiomeTypes.BEACH)
             .variants("brown", "dark_brown", "green", "orange")
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntityArapaima, ItemModFishBucket<EntityArapaima>> ARAPAIMA = H.addContainableB(EntityArapaima.class, EntityArapaima::new, "arapaima", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 10D)
+            .add(Attributes.MOVEMENT_SPEED, 2D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 2D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 3, 1, 2)
+            .waterPlacement()
+            .egg(0x575556, 0x9A2C23)
+            .size(1.5F, 1F)
+            .despawn()
+            .biomesOverworld(BiomeTypes.SWAMP)
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntityBarracuda, ItemModFishBucket<EntityBarracuda>> BARRACUDA = H.addContainableB(EntityBarracuda.class, EntityBarracuda::new, "barracuda", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 10D)
+            .add(Attributes.MOVEMENT_SPEED, 2D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 2D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 3, 1, 1)
+            .waterPlacement()
+            .egg(0x575963, 0xCFCFCF)
+            .size(1.5F, 1F)
+            .despawn()
+            .biomes(c -> c.extra(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN))
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntityPiranha, ItemModFishBucket<EntityPiranha>> PIRANHA = H.addContainableB(EntityPiranha.class, EntityPiranha::new, "piranha", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 5.0D)
+            .add(Attributes.MOVEMENT_SPEED, 1D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 4D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 7, 1, 5)
+            .waterPlacement()
+            .egg(0x545454, 0xB51B15)
+            .size(0.5F, 0.5F)
+            .despawn()
+            .biomesOverworld(BiomeTypes.JUNGLE)
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntityNautilus, ItemModFishBucket<EntityNautilus>> NAUTILUS = H.addContainableB(EntityNautilus.class, EntityNautilus::new, "nautilus", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 5.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.25D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 2, 1, 1)
+            .waterPlacement()
+            .egg(0xFF9659, 0x241682)
+            .size(0.75F, 0.75F)
+            .despawn()
+            .biomesOverworld(BiomeTypes.OCEAN)
             .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
 
     public static final EntityTypeContainer<EntityBobbitWorm> BOBBIT_WORM = H.add(EntityBobbitWorm.class, EntityBobbitWorm::new, "bobbit_worm", () -> Mob.createMobAttributes()

@@ -3,7 +3,9 @@ package com.skd.faunaplus.client;
 import com.skd.faunaplus.FaunaPlus;
 import com.mojang.math.Axis;
 import com.skd.faunaplus.client.model.entity.ModelAlligator;
+import com.skd.faunaplus.client.model.entity.ModelArapaima;
 import com.skd.faunaplus.client.model.entity.ModelBadger;
+import com.skd.faunaplus.client.model.entity.ModelBarracuda;
 import com.skd.faunaplus.client.model.entity.ModelBlackBear;
 import com.skd.faunaplus.client.model.entity.ModelBoar;
 import com.skd.faunaplus.client.model.entity.ModelBobbitWorm;
@@ -22,7 +24,9 @@ import com.skd.faunaplus.client.model.entity.ModelHoatzin;
 import com.skd.faunaplus.client.model.entity.ModelHorseshoeCrab;
 import com.skd.faunaplus.client.model.entity.ModelLammergeier;
 import com.skd.faunaplus.client.model.entity.ModelMoose;
+import com.skd.faunaplus.client.model.entity.ModelNautilus;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
+import com.skd.faunaplus.client.model.entity.ModelPiranha;
 import com.skd.faunaplus.client.model.entity.ModelQuetzal;
 import com.skd.faunaplus.client.model.entity.ModelReindeer;
 import com.skd.faunaplus.client.model.entity.ModelSongbird;
@@ -97,6 +101,10 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.HORSESHOE_CRAB::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelHorseshoeCrab::new, "horseshoe_crab").childScale(0.45F));
         R.addRender(ModEntities.BOBBIT_WORM::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelBobbitWorm::new, "bobbit_worm"));
         R.addRender(ModEntities.CRAYFISH::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelCrayfish::new, "crayfish"));
+        R.addRender(ModEntities.ARAPAIMA::getEntityType, 0.6F, r -> r.tSingle("arapaima").mSingle(ModelArapaima::new, "arapaima"));
+        R.addRender(ModEntities.BARRACUDA::getEntityType, 1F, r -> r.tSingle("barracuda").mSingle(ModelBarracuda::new, "barracuda").simpleScale(e -> 0.6F));
+        R.addRender(ModEntities.PIRANHA::getEntityType, 0.4F, r -> r.tSingle("piranha").mSingle(ModelPiranha::new, "piranha").simpleScale(e -> 0.3F));
+        R.addRender(ModEntities.NAUTILUS::getEntityType, 0.4F, r -> r.tSingle("nautilus").mSingle(ModelNautilus::new, "nautilus"));
         R.addRender(ModEntities.TARANTULA::getEntityType, 1F, r -> r.tVariant().mSingle(ModelTarantula::new, "tarantula").preRender((e, s, p) -> {
             if(e.isClimbing()) {
                 s.mulPose(Axis.XP.rotationDegrees(-90F));
@@ -137,6 +145,10 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crab"), "main"), ModelCrab::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "horseshoe_crab"), "main"), ModelHorseshoeCrab::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crayfish"), "main"), ModelCrayfish::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "arapaima"), "main"), ModelArapaima::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "barracuda"), "main"), ModelBarracuda::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "piranha"), "main"), ModelPiranha::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "nautilus"), "main"), ModelNautilus::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tarantula"), "main"), ModelTarantula::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crocodile"), "main"), ModelCrocodile::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "alligator"), "main"), ModelAlligator::createBodyLayer);

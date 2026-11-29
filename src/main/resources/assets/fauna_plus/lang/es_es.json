@@ -74,5 +74,18 @@
   "item.fauna_plus.crocodile_spawn_egg": "Huevo generador de cocodrilo",
   "entity.fauna_plus.alligator": "Aligátor",
   "item.fauna_plus.alligator_spawn_egg": "Huevo generador de aligátor",
+  "entity.fauna_plus.arapaima": "Arapaima",
+  "item.fauna_plus.arapaima_spawn_egg": "Huevo generador de arapaima",
+  "item.fauna_plus.arapaima_bucket": "Cubo con arapaima",
+  "entity.fauna_plus.barracuda": "Barracuda",
+  "item.fauna_plus.barracuda_spawn_egg": "Huevo generador de barracuda",
+  "item.fauna_plus.barracuda_bucket": "Cubo con barracuda",
+  "entity.fauna_plus.piranha": "Piraña",
+  "item.fauna_plus.piranha_spawn_egg": "Huevo generador de piraña",
+  "item.fauna_plus.piranha_bucket": "Cubo con piraña",
+  "entity.fauna_plus.nautilus": "Nautilo",
+  "item.fauna_plus.nautilus_spawn_egg": "Huevo generador de nautilo",
+  "item.fauna_plus.nautilus_bucket": "Cubo con nautilo",
+  "death.attack.fauna_plus.piranha": "%1$s fue devorado hasta los huesos por pirañas",
   "tooltip.fauna_plus.nectar": "Néctar"
 }

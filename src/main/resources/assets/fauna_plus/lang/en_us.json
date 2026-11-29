@@ -74,5 +74,18 @@
   "item.fauna_plus.crocodile_spawn_egg": "Crocodile Spawn Egg",
   "entity.fauna_plus.alligator": "Alligator",
   "item.fauna_plus.alligator_spawn_egg": "Alligator Spawn Egg",
+  "entity.fauna_plus.arapaima": "Arapaima",
+  "item.fauna_plus.arapaima_spawn_egg": "Arapaima Spawn Egg",
+  "item.fauna_plus.arapaima_bucket": "Bucket of Arapaima",
+  "entity.fauna_plus.barracuda": "Barracuda",
+  "item.fauna_plus.barracuda_spawn_egg": "Barracuda Spawn Egg",
+  "item.fauna_plus.barracuda_bucket": "Bucket of Barracuda",
+  "entity.fauna_plus.piranha": "Piranha",
+  "item.fauna_plus.piranha_spawn_egg": "Piranha Spawn Egg",
+  "item.fauna_plus.piranha_bucket": "Bucket of Piranha",
+  "entity.fauna_plus.nautilus": "Nautilus",
+  "item.fauna_plus.nautilus_spawn_egg": "Nautilus Spawn Egg",
+  "item.fauna_plus.nautilus_bucket": "Bucket of Nautilus",
+  "death.attack.fauna_plus.piranha": "%1$s was eaten to the bone by piranhas",
   "tooltip.fauna_plus.nectar": "Nectar"
 }
