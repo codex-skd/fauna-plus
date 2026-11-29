@@ -8,10 +8,12 @@ import com.skd.faunaplus.entity.EntityBear;
 import com.skd.faunaplus.entity.EntityBearNeutral;
 import com.skd.faunaplus.entity.EntityBoar;
 import com.skd.faunaplus.entity.EntityBobbitWorm;
+import com.skd.faunaplus.entity.EntityButterfly;
 import com.skd.faunaplus.entity.EntityCoyote;
 import com.skd.faunaplus.entity.EntityCrab;
 import com.skd.faunaplus.entity.EntityCrayfish;
 import com.skd.faunaplus.entity.EntityDeer;
+import com.skd.faunaplus.entity.EntityDragonfly;
 import com.skd.faunaplus.entity.EntityFeralWolf;
 import com.skd.faunaplus.entity.EntityGazelle;
 import com.skd.faunaplus.entity.EntityGoose;
@@ -34,11 +36,13 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
 import com.skd.faunaplus.imdlib.entity.util.variant.EntityVariant;
+import com.skd.faunaplus.imdlib.item.ItemModEntityContainer;
 import com.skd.faunaplus.imdlib.item.ItemModFishBucket;
 import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
 import com.skd.faunaplus.util.EntityRegistrarHandlerBAP;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
@@ -46,6 +50,7 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.LinkedHashMap;
@@ -88,6 +93,40 @@ public class ModEntities {
             .size(0.5F, 0.5F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.PLAINS)
             .variants("1", "2", "3", "4", "small_1", "small_2", "small_3", "small_4", "small_5", "small_6"));
+
+    public static final EntityTypeContainerContainable<EntityButterfly, ItemModEntityContainer<EntityButterfly>> BUTTERFLY = H.addContainable(EntityButterfly.class, EntityButterfly::new, "butterfly", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 2.0D), b -> b
+            .spawn(MobCategory.AMBIENT, 10, 1, 3)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, (t, w, r, p, rng) -> p.getY() > w.getSeaLevel() && w.getBlockState(p).isAir() && (w.getBlockState(p.below()).is(BlockTags.LEAVES) || w.getBlockState(p.below()).getBlock() == Blocks.GRASS_BLOCK))
+            .egg(0x161d27, 0xb42d10)
+            .size(0.35F, 0.35F)
+            .despawn()
+            .variants(
+                    "monarch",
+                    "morpho",
+                    "purple_emperor",
+                    "red_admiral",
+                    "sulphur",
+                    "swallowtail"
+            )
+            .biomes(EntityButterfly::getSpawnBiomes)
+            .containers("bottled_%s", ItemModEntityContainer.get(FaunaPlus.TAB_SUPPLIER), "", c -> Items.GLASS_BOTTLE, EntityButterfly::bottleTooltip));
+
+    public static final EntityTypeContainerContainable<EntityDragonfly, ItemModEntityContainer<EntityDragonfly>> DRAGONFLY = H.addContainable(EntityDragonfly.class, EntityDragonfly::new, "dragonfly", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 2.0D), b -> b
+            .spawn(MobCategory.AMBIENT, 10, 1, 3)
+            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, (t, w, r, p, rng) -> p.getY() > w.getSeaLevel() && w.getBlockState(p).isAir() && (w.getBlockState(p.below()).is(BlockTags.LEAVES) || w.getBlockState(p.below()).getBlock() == Blocks.GRASS_BLOCK))
+            .egg(0x40a605, 0x522601)
+            .size(0.35F, 0.35F)
+            .despawn()
+            .variants(
+                    "blue_dasher",
+                    "broad_tailed_shadowdragon",
+                    "green_darner",
+                    "yellow_winged_darter"
+            )
+            .biomesOverworld(BiomeTypes.SWAMP, BiomeTypes.RIVER)
+            .containers("bottled_%s", ItemModEntityContainer.get(FaunaPlus.TAB_SUPPLIER), "", c -> Items.GLASS_BOTTLE, EntityDragonfly::bottleTooltip));
 
     public static final EntityTypeContainer<EntityQuetzal> QUETZAL = H.add(EntityQuetzal.class, EntityQuetzal::new, "quetzal", () -> Mob.createMobAttributes()
             .add(Attributes.FLYING_SPEED)

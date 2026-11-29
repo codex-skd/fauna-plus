@@ -50,5 +50,22 @@
   "entity.fauna_plus.crayfish": "Crayfish",
   "item.fauna_plus.crayfish_spawn_egg": "Crayfish Spawn Egg",
   "entity.fauna_plus.bobbit_worm": "Bobbit Worm",
-  "item.fauna_plus.bobbit_worm_spawn_egg": "Bobbit Worm Spawn Egg"
+  "item.fauna_plus.bobbit_worm_spawn_egg": "Bobbit Worm Spawn Egg",
+  "entity.fauna_plus.butterfly": "Butterfly",
+  "item.fauna_plus.butterfly_spawn_egg": "Butterfly Spawn Egg",
+  "item.fauna_plus.bottled_butterfly": "Bottled Butterfly",
+  "entity.fauna_plus.butterfly.type.monarch": "Monarch",
+  "entity.fauna_plus.butterfly.type.morpho": "Morpho",
+  "entity.fauna_plus.butterfly.type.purple_emperor": "Purple Emperor",
+  "entity.fauna_plus.butterfly.type.red_admiral": "Red Admiral",
+  "entity.fauna_plus.butterfly.type.sulphur": "Sulphur",
+  "entity.fauna_plus.butterfly.type.swallowtail": "Swallowtail",
+  "entity.fauna_plus.dragonfly": "Dragonfly",
+  "item.fauna_plus.dragonfly_spawn_egg": "Dragonfly Spawn Egg",
+  "item.fauna_plus.bottled_dragonfly": "Bottled Dragonfly",
+  "entity.fauna_plus.dragonfly.type.blue_dasher": "Blue Dasher",
+  "entity.fauna_plus.dragonfly.type.broad_tailed_shadowdragon": "Broad-Tailed Shadowdragon",
+  "entity.fauna_plus.dragonfly.type.green_darner": "Green Darner",
+  "entity.fauna_plus.dragonfly.type.yellow_winged_darter": "Yellow Winged Darter",
+  "tooltip.fauna_plus.nectar": "Nectar"
 }

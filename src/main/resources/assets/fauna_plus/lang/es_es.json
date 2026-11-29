@@ -50,5 +50,22 @@
   "entity.fauna_plus.crayfish": "Cangrejo de río",
   "item.fauna_plus.crayfish_spawn_egg": "Huevo generador de cangrejo de río",
   "entity.fauna_plus.bobbit_worm": "Gusano bobbit",
-  "item.fauna_plus.bobbit_worm_spawn_egg": "Huevo generador de gusano bobbit"
+  "item.fauna_plus.bobbit_worm_spawn_egg": "Huevo generador de gusano bobbit",
+  "entity.fauna_plus.butterfly": "Mariposa",
+  "item.fauna_plus.butterfly_spawn_egg": "Huevo generador de mariposa",
+  "item.fauna_plus.bottled_butterfly": "Mariposa embotellada",
+  "entity.fauna_plus.butterfly.type.monarch": "Monarca",
+  "entity.fauna_plus.butterfly.type.morpho": "Morfo",
+  "entity.fauna_plus.butterfly.type.purple_emperor": "Tornasol",
+  "entity.fauna_plus.butterfly.type.red_admiral": "Almirante rojo",
+  "entity.fauna_plus.butterfly.type.sulphur": "Azufrada",
+  "entity.fauna_plus.butterfly.type.swallowtail": "Macaón",
+  "entity.fauna_plus.dragonfly": "Libélula",
+  "item.fauna_plus.dragonfly_spawn_egg": "Huevo generador de libélula",
+  "item.fauna_plus.bottled_dragonfly": "Libélula embotellada",
+  "entity.fauna_plus.dragonfly.type.blue_dasher": "Rayador azul",
+  "entity.fauna_plus.dragonfly.type.broad_tailed_shadowdragon": "Sombra de cola ancha",
+  "entity.fauna_plus.dragonfly.type.green_darner": "Libélula verde",
+  "entity.fauna_plus.dragonfly.type.yellow_winged_darter": "Rayador de alas amarillas",
+  "tooltip.fauna_plus.nectar": "Néctar"
 }
