@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795914711.9899342,
-    "ast_hash": "968536fcf7fddd8e9b6510c19ec0c65c",
+    "mtime": 1795955251.3198428,
+    "ast_hash": "70a54180c65462ba94b9a3e00f7eab98",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795914686.2147446,
-    "ast_hash": "5fd99faf4a3f80f6f2ad200441763f45",
+    "mtime": 1795955137.8848875,
+    "ast_hash": "ebfc1ada7796d51598650100993420c7",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795914733.0294023,
-    "ast_hash": "efa08032b37f0d0591eb488da667ee09",
+    "mtime": 1795955188.8356638,
+    "ast_hash": "e5791af220ecaabef6717367eb47c376",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795914739.596536,
-    "ast_hash": "440bec573de9e66c26830aa3bdb574e7",
+    "mtime": 1795955191.7544212,
+    "ast_hash": "f1cb69ec9b40fb0692fb541a2406bf59",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795953860.2757597,
-    "ast_hash": "35dc90a150abeeeb8f993a35476ef872",
+    "mtime": 1795964200.2177508,
+    "ast_hash": "eb51796d883bb6d175a0dc3555f63589",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -1362,6 +1362,126 @@
   "src/main/resources/assets/fauna_plus/textures/item/lower_bucket.png": {
     "mtime": 1795904607.795241,
     "ast_hash": "59620d81ca94c06d90d2a1ee4ea2c93b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelButterfly.java": {
+    "mtime": 1795955262.7164352,
+    "ast_hash": "cb5d4b8899c3450b3b5766ca70dcc358",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelDragonfly.java": {
+    "mtime": 1795955262.7328944,
+    "ast_hash": "a9df11682b2ed629c38585a59cd96cb8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityButterfly.java": {
+    "mtime": 1795955274.9837883,
+    "ast_hash": "2e3d07c0fe19f5d29811e007205c655a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityDragonfly.java": {
+    "mtime": 1795955276.063517,
+    "ast_hash": "105d4fb2903c479565e1b1f7d3ad2e7c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityAnimalWithTypesAndSize.java": {
+    "mtime": 1795955251.2534614,
+    "ast_hash": "866d0dc4fd9315a6dc8e8982450f281d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityAnimalWithTypesAndSizeContainable.java": {
+    "mtime": 1795954989.4996543,
+    "ast_hash": "676e68e9807f81ae2f3190e0bb572b33",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/bottled_butterfly.json": {
+    "mtime": 1795955169.6610966,
+    "ast_hash": "6bdc05b8000924c12f9e0bde0b6fda78",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/bottled_dragonfly.json": {
+    "mtime": 1795955170.26644,
+    "ast_hash": "34da00a4be692cf4c9fa7611b420e8da",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/butterfly_spawn_egg.json": {
+    "mtime": 1795955168.4940567,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/dragonfly_spawn_egg.json": {
+    "mtime": 1795955169.0706985,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/tags/block/butterfly_growables.json": {
+    "mtime": 1795955167.4402554,
+    "ast_hash": "65ef45f74f69d824ad0fdff68d1be031",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/minecraft/tags/entity_type/arthropod.json": {
+    "mtime": 1795955168.000846,
+    "ast_hash": "f42b23a9353c5a308934961995961d5a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/butterfly_monarch.png": {
+    "mtime": 1795954305.1757233,
+    "ast_hash": "1310c13d741ff982a4415a601baa4b5f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/butterfly_morpho.png": {
+    "mtime": 1795954305.1892679,
+    "ast_hash": "77a7a07e9ae1db0b49b68d0c2c18db4b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/butterfly_purple_emperor.png": {
+    "mtime": 1795954305.199808,
+    "ast_hash": "c34090f1ad97c6ef933740f835930901",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/butterfly_red_admiral.png": {
+    "mtime": 1795954305.212921,
+    "ast_hash": "dc4934a010e85146ab9fe01036bd590a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/butterfly_sulphur.png": {
+    "mtime": 1795954305.2279727,
+    "ast_hash": "f75bacc21afbfcfeaeed4a06fe3f7a2e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/butterfly_swallowtail.png": {
+    "mtime": 1795954305.2397985,
+    "ast_hash": "b0a2d56ba43fb138b9b69b439eb6e564",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/dragonfly_blue_dasher.png": {
+    "mtime": 1795954305.248952,
+    "ast_hash": "62740d9e2ffc8db66cc283bafc5ace8c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/dragonfly_broad_tailed_shadowdragon.png": {
+    "mtime": 1795954305.2585106,
+    "ast_hash": "35ea6b528151f22ac9a6ffc285c85996",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/dragonfly_green_darner.png": {
+    "mtime": 1795954305.271582,
+    "ast_hash": "35bb130e0ef78ddcd1cb41ba62a11745",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/dragonfly_yellow_winged_darter.png": {
+    "mtime": 1795954305.2826116,
+    "ast_hash": "8f6ef8a2240ebedc29181f2e6ba249a4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bottled_butterfly.png": {
+    "mtime": 1795954305.5037987,
+    "ast_hash": "593262422a64a616f535715e70067d54",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bottled_dragonfly.png": {
+    "mtime": 1795954305.5138273,
+    "ast_hash": "258d2dae8b295c9111935751446496e3",
     "semantic_hash": ""
   }
 }
