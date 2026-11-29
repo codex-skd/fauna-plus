@@ -3,6 +3,7 @@ package com.skd.faunaplus.init;
 
 import com.google.common.collect.Lists;
 import com.skd.faunaplus.FaunaPlus;
+import com.skd.faunaplus.entity.EntityAlligator;
 import com.skd.faunaplus.entity.EntityBadger;
 import com.skd.faunaplus.entity.EntityBear;
 import com.skd.faunaplus.entity.EntityBearNeutral;
@@ -11,6 +12,7 @@ import com.skd.faunaplus.entity.EntityBobbitWorm;
 import com.skd.faunaplus.entity.EntityButterfly;
 import com.skd.faunaplus.entity.EntityCoyote;
 import com.skd.faunaplus.entity.EntityCrab;
+import com.skd.faunaplus.entity.EntityCrocodile;
 import com.skd.faunaplus.entity.EntityCrayfish;
 import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityDragonfly;
@@ -26,8 +28,10 @@ import com.skd.faunaplus.entity.EntityQuetzal;
 import com.skd.faunaplus.entity.EntityReindeer;
 import com.skd.faunaplus.entity.EntitySongbird;
 import com.skd.faunaplus.entity.EntitySquirrel;
+import com.skd.faunaplus.entity.EntityTarantula;
 import com.skd.faunaplus.entity.EntityTurkey;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
+import com.skd.faunaplus.entity.projectile.EntityTarantulaHair;
 import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
 import com.skd.faunaplus.entity.util.abstracts.EntityCrabLikeBase;
 import com.skd.faunaplus.imdlib.IMDLib;
@@ -48,6 +52,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
@@ -191,6 +197,10 @@ public class ModEntities {
             IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "badgerdirt"),
                     () -> EntityType.Builder.<EntityBadgerDirt>of(EntityBadgerDirt::new, MobCategory.MISC).sized(1.2F, 1.2F).clientTrackingRange(4).updateInterval(10).build("badgerdirt"));
 
+    public static final RegistrySupplier<EntityType<EntityTarantulaHair>> PROJECTILE_TARANTULA_HAIR =
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tarantulahair"),
+                    () -> EntityType.Builder.<EntityTarantulaHair>of(EntityTarantulaHair::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(10).build("tarantulahair"));
+
     public static final EntityTypeContainer<EntityBearNeutral> BLACK_BEAR = H.add(EntityBearNeutral.class, EntityBearNeutral::new, "blackbear", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)
             .add(Attributes.FOLLOW_RANGE, 20.0D)
@@ -331,6 +341,41 @@ public class ModEntities {
             .size(0.5F, 0.5F)
             .biomesOverworld(BiomeTypes.SWAMP, BiomeTypes.RIVER)
             .variants("common", "blue"));
+
+    public static final EntityTypeContainer<EntityTarantula> TARANTULA = H.add(EntityTarantula.class, EntityTarantula::new, "tarantula", Spider::createAttributes, b -> b
+            .spawn(MobCategory.MONSTER, 40, 1, 3)
+            .egg(0x1e1e1e, 0x8c0c0c)
+            .size(1.4F, 0.9F)
+            .defaultPlacement(Monster::checkMonsterSpawnRules)
+            .despawn()
+            .biomesOverworld(BiomeTypes.SANDY, BiomeTypes.JUNGLE)
+            .variants("desert_1", "desert_2", "desert_3", "jungle_1", "jungle_2", "jungle_3"));
+
+    public static final EntityTypeContainer<EntityCrocodile> CROCODILE = H.add(EntityCrocodile.class, EntityCrocodile::new, "crocodile", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 25.0D)
+            .add(Attributes.MOVEMENT_SPEED, 1.2D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 3D)
+            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .spawn(MobCategory.WATER_CREATURE, 3, 1, 3)
+            .waterPlacement()
+            .egg(0x4d4732, 0x404a42)
+            .size(2.2F, 0.8F)
+            .biomesOverworld(BiomeTypes.SWAMP, BiomeTypes.SAVANNA)
+            .variants("american", "nile"));
+
+    public static final EntityTypeContainer<EntityAlligator> ALLIGATOR = H.add(EntityAlligator.class, EntityAlligator::new, "alligator", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 25.0D)
+            .add(Attributes.MOVEMENT_SPEED, 1.2D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 3D)
+            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .spawn(MobCategory.WATER_CREATURE, 3, 1, 3)
+            .waterPlacement()
+            .egg(0x113d0c, 0x362f21)
+            .size(2.2F, 0.8F)
+            .biomesOverworld(BiomeTypes.SWAMP)
+            .variants("american", "albino"));
 
     public static final EntityTypeContainer<EntityGazelle> GAZELLE = H.add(EntityGazelle.class, EntityGazelle::new, "gazelle", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)

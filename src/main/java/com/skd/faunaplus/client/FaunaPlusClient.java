@@ -1,12 +1,15 @@
 package com.skd.faunaplus.client;
 
 import com.skd.faunaplus.FaunaPlus;
+import com.mojang.math.Axis;
+import com.skd.faunaplus.client.model.entity.ModelAlligator;
 import com.skd.faunaplus.client.model.entity.ModelBadger;
 import com.skd.faunaplus.client.model.entity.ModelBlackBear;
 import com.skd.faunaplus.client.model.entity.ModelBoar;
 import com.skd.faunaplus.client.model.entity.ModelBobbitWorm;
 import com.skd.faunaplus.client.model.entity.ModelButterfly;
 import com.skd.faunaplus.client.model.entity.ModelCoyote;
+import com.skd.faunaplus.client.model.entity.ModelCrocodile;
 import com.skd.faunaplus.client.model.entity.ModelDragonfly;
 import com.skd.faunaplus.client.model.entity.ModelCrab;
 import com.skd.faunaplus.client.model.entity.ModelCrayfish;
@@ -25,8 +28,11 @@ import com.skd.faunaplus.client.model.entity.ModelReindeer;
 import com.skd.faunaplus.client.model.entity.ModelSongbird;
 import com.skd.faunaplus.client.model.entity.ModelSongbirdSmall;
 import com.skd.faunaplus.client.model.entity.ModelSquirrel;
+import com.skd.faunaplus.client.model.entity.ModelTarantula;
 import com.skd.faunaplus.client.model.entity.ModelTurkey;
+import com.skd.faunaplus.client.renderer.entity.RenderTarantulaHair;
 import com.skd.faunaplus.client.renderer.layers.GooseItemLayerRenderer;
+import com.skd.faunaplus.client.renderer.layers.LayerEyes;
 import com.skd.faunaplus.client.renderer.layers.LayerEyesCondition;
 import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.imdlib.client.render.RenderFactory;
@@ -91,6 +97,15 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.HORSESHOE_CRAB::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelHorseshoeCrab::new, "horseshoe_crab").childScale(0.45F));
         R.addRender(ModEntities.BOBBIT_WORM::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelBobbitWorm::new, "bobbit_worm"));
         R.addRender(ModEntities.CRAYFISH::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelCrayfish::new, "crayfish"));
+        R.addRender(ModEntities.TARANTULA::getEntityType, 1F, r -> r.tVariant().mSingle(ModelTarantula::new, "tarantula").preRender((e, s, p) -> {
+            if(e.isClimbing()) {
+                s.mulPose(Axis.XP.rotationDegrees(-90F));
+                s.translate(0.0F, 0.75F, -0.5F);
+            }
+        }).layer(t -> new LayerEyes<>(t, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/tarantula_eyes.png"))));
+        RenderFactory.addRender(ModEntities.PROJECTILE_TARANTULA_HAIR::get, RenderTarantulaHair::new);
+        R.addRender(ModEntities.CROCODILE::getEntityType, 0.8F, r -> r.tVariant().mSingle(ModelCrocodile::new, "crocodile").childScale(0.6F));
+        R.addRender(ModEntities.ALLIGATOR::getEntityType, 0.8F, r -> r.tVariant().mSingle(ModelAlligator::new, "alligator").childScale(0.6F));
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -122,5 +137,8 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crab"), "main"), ModelCrab::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "horseshoe_crab"), "main"), ModelHorseshoeCrab::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crayfish"), "main"), ModelCrayfish::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tarantula"), "main"), ModelTarantula::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crocodile"), "main"), ModelCrocodile::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "alligator"), "main"), ModelAlligator::createBodyLayer);
     }
 }

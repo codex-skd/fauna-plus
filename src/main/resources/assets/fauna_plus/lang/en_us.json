@@ -67,5 +67,12 @@
   "entity.fauna_plus.dragonfly.type.broad_tailed_shadowdragon": "Broad-Tailed Shadowdragon",
   "entity.fauna_plus.dragonfly.type.green_darner": "Green Darner",
   "entity.fauna_plus.dragonfly.type.yellow_winged_darter": "Yellow Winged Darter",
+  "entity.fauna_plus.tarantula": "Tarantula",
+  "item.fauna_plus.tarantula_spawn_egg": "Tarantula Spawn Egg",
+  "entity.fauna_plus.tarantulahair": "Tarantula Hair",
+  "entity.fauna_plus.crocodile": "Crocodile",
+  "item.fauna_plus.crocodile_spawn_egg": "Crocodile Spawn Egg",
+  "entity.fauna_plus.alligator": "Alligator",
+  "item.fauna_plus.alligator_spawn_egg": "Alligator Spawn Egg",
   "tooltip.fauna_plus.nectar": "Nectar"
 }

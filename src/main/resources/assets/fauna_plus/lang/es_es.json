@@ -67,5 +67,12 @@
   "entity.fauna_plus.dragonfly.type.broad_tailed_shadowdragon": "Sombra de cola ancha",
   "entity.fauna_plus.dragonfly.type.green_darner": "Libélula verde",
   "entity.fauna_plus.dragonfly.type.yellow_winged_darter": "Rayador de alas amarillas",
+  "entity.fauna_plus.tarantula": "Tarántula",
+  "item.fauna_plus.tarantula_spawn_egg": "Huevo generador de tarántula",
+  "entity.fauna_plus.tarantulahair": "Pelo de tarántula",
+  "entity.fauna_plus.crocodile": "Cocodrilo",
+  "item.fauna_plus.crocodile_spawn_egg": "Huevo generador de cocodrilo",
+  "entity.fauna_plus.alligator": "Aligátor",
+  "item.fauna_plus.alligator_spawn_egg": "Huevo generador de aligátor",
   "tooltip.fauna_plus.nectar": "Néctar"
 }

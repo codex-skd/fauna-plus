@@ -1,6 +1,8 @@
 {
     "replace": false,
     "values": [
-        "fauna_plus:bobbit_worm"
+        "fauna_plus:bobbit_worm",
+        "fauna_plus:crocodile",
+        "fauna_plus:alligator"
     ]
 }
