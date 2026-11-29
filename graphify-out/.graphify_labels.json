@@ -109,5 +109,19 @@
   "107": "LammerMoveHelper",
   "108": ".playStepSound",
   "109": ".createNavigation",
-  "110": ".playStepSound"
+  "110": ".playStepSound",
+  "111": "EntityHorseshoeCrab.java",
+  "112": "EntityCrab",
+  "113": "EntityCrab.java",
+  "114": "IHaveHunger",
+  "115": "IContainerEntity",
+  "116": "ModelCrab",
+  "117": "ModelCrayfish",
+  "118": "ModelHorseshoeCrab",
+  "119": "AgeableTypeData",
+  "120": "HungerNonTamedTargetGoal.java",
+  "121": "EntityUtil.java",
+  "122": ".createNavigation",
+  "123": "EntityTameableWithSelectiveTypes",
+  "124": ".playStepSound"
 }

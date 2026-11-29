@@ -15,13 +15,13 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/FaunaPlus.java": {
-    "mtime": 1795862487.2222207,
-    "ast_hash": "3794fda743753592761af8f9a1d9aa70",
+    "mtime": 1795914645.2383714,
+    "ast_hash": "4097fbff164e5491a2602ce39942033e",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795895698.8907442,
-    "ast_hash": "e0d4c036410f4e23969ff251b5b2662f",
+    "mtime": 1795914711.9899342,
+    "ast_hash": "968536fcf7fddd8e9b6510c19ec0c65c",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795895686.6883576,
-    "ast_hash": "308e41f80502aa87cd2eb28f02c4a5a7",
+    "mtime": 1795914686.2147446,
+    "ast_hash": "5fd99faf4a3f80f6f2ad200441763f45",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795895717.4991562,
-    "ast_hash": "81a2027e224366d9f6ef1e5123963b4e",
+    "mtime": 1795914733.0294023,
+    "ast_hash": "efa08032b37f0d0591eb488da667ee09",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795895718.6857183,
-    "ast_hash": "b4cb699bba449996640a654b88203574",
+    "mtime": 1795914739.596536,
+    "ast_hash": "440bec573de9e66c26830aa3bdb574e7",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795896409.176173,
-    "ast_hash": "6940403000ad8f27979792100d5bcbea",
+    "mtime": 1795953860.2757597,
+    "ast_hash": "35dc90a150abeeeb8f993a35476ef872",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -1197,6 +1197,171 @@
   "src/main/resources/assets/fauna_plus/textures/entity/songbird_small_6.png": {
     "mtime": 1795894744.653173,
     "ast_hash": "2aa77bb8e7993ee274d378d081c6ad33",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelBobbitWorm.java": {
+    "mtime": 1795914631.9004214,
+    "ast_hash": "c410245a5f2df65c5cb9ee2f406c3223",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelCrab.java": {
+    "mtime": 1795914561.7776492,
+    "ast_hash": "2ca04e243ad52c9e3df0b0eceeda5e7c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelCrayfish.java": {
+    "mtime": 1795914594.7448523,
+    "ast_hash": "a50fd58423e20315e504d69fa7ec1738",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelHorseshoeCrab.java": {
+    "mtime": 1795914582.9717176,
+    "ast_hash": "9566293bc8d7f098ad613f3444929172",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityBobbitWorm.java": {
+    "mtime": 1795915008.4925363,
+    "ast_hash": "ae1792215a88a5a8490840d245663d71",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityCrab.java": {
+    "mtime": 1795914481.7708666,
+    "ast_hash": "ac17584f13e2bddbd028f669a383d196",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityCrayfish.java": {
+    "mtime": 1795915008.490951,
+    "ast_hash": "703c3a373ee2d8038a04f3e8a5765143",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityHorseshoeCrab.java": {
+    "mtime": 1795914490.9604545,
+    "ast_hash": "3e68676041922d8f10e6f4915a86a09d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityCrabLikeBase.java": {
+    "mtime": 1795915008.490951,
+    "ast_hash": "6eca8c37223790c2031f4547a7fc8a7f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/bobbit_worm_spawn_egg.json": {
+    "mtime": 1795914724.6857107,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/crab_bucket.json": {
+    "mtime": 1795914725.140713,
+    "ast_hash": "2be34268158198f7aee6d5a118b47ce4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/crab_spawn_egg.json": {
+    "mtime": 1795914723.5939322,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/crayfish_spawn_egg.json": {
+    "mtime": 1795914724.3105302,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/horseshoecrab_bucket.json": {
+    "mtime": 1795914725.6723087,
+    "ast_hash": "6a276926f49e8bd9bffd1297e827e865",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/horseshoecrab_spawn_egg.json": {
+    "mtime": 1795914724.0978,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/tags/block/bobbit_burrowable.json": {
+    "mtime": 1795914723.272598,
+    "ast_hash": "e441e9e95f53e366c57a074a6a114bb4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/minecraft/tags/entity_type/aquatic.json": {
+    "mtime": 1795915008.7235112,
+    "ast_hash": "68ae2bd733ebbb3f8e6f237f4fd0ad7b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/minecraft/tags/entity_type/can_breathe_under_water.json": {
+    "mtime": 1795915008.7235112,
+    "ast_hash": "d4c3fc816b7e1f46349f3e8f5e0ebf05",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/bobbit_worm_1.png": {
+    "mtime": 1795904607.4407828,
+    "ast_hash": "493a80af9344e7a55e7a1e7d75eacd9d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/bobbit_worm_2.png": {
+    "mtime": 1795904607.4574053,
+    "ast_hash": "a2acd16edfaa19995a45bf0ceedbcd85",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/crab_blue.png": {
+    "mtime": 1795904607.2322206,
+    "ast_hash": "9b702be51104616bf53b6a0182257ac9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/crab_brown.png": {
+    "mtime": 1795904607.252433,
+    "ast_hash": "e2a8b65f5aac96c173fe32a934010982",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/crab_pink.png": {
+    "mtime": 1795904607.270016,
+    "ast_hash": "e74f7972d21f94d78dfabcbe21da5772",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/crab_red.png": {
+    "mtime": 1795904607.2862031,
+    "ast_hash": "b3c66e049cf9bc953f7ae358e20b2c0a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/crayfish_blue.png": {
+    "mtime": 1795904607.3957849,
+    "ast_hash": "0b5c6ba532ffef5cf9846537d0261525",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/crayfish_common.png": {
+    "mtime": 1795904607.4230063,
+    "ast_hash": "62b51f75dd87197ee5125401841a6c88",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/horseshoecrab_brown.png": {
+    "mtime": 1795904607.3056455,
+    "ast_hash": "33487c93a2a98af440f6552ee8588087",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/horseshoecrab_dark_brown.png": {
+    "mtime": 1795904607.3263528,
+    "ast_hash": "3a4d9e97e78325a1a828cd0c77bf3364",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/horseshoecrab_green.png": {
+    "mtime": 1795904607.3484826,
+    "ast_hash": "5c9de1cd15911dfbcb8f24d4ac43fd6b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/horseshoecrab_orange.png": {
+    "mtime": 1795904607.3650198,
+    "ast_hash": "aebd7ad6f5a5345ad63364dfe97c446d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bucket_content/crab.png": {
+    "mtime": 1795904608.0389829,
+    "ast_hash": "e1d802fb956564de246f2d322dbe3e3e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bucket_content/horseshoecrab.png": {
+    "mtime": 1795904608.0550892,
+    "ast_hash": "5b0659c8fc2ccf21da11df478077629e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/lower_bucket.png": {
+    "mtime": 1795904607.795241,
+    "ast_hash": "59620d81ca94c06d90d2a1ee4ea2c93b",
     "semantic_hash": ""
   }
 }
