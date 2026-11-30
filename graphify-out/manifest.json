@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795976323.2274497,
-    "ast_hash": "599e86de049cedb15e99f09424ffb435",
+    "mtime": 1795982799.554496,
+    "ast_hash": "58639b5eb8bba72008ced2f18e4eb8e9",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795976505.62258,
-    "ast_hash": "9b92f4fa5fb076db6a7e95b6f7024e61",
+    "mtime": 1795982711.13454,
+    "ast_hash": "6c6ccaed2650e12602a63f7615dc245a",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795976350.2436194,
-    "ast_hash": "be7fa6920517dd1c517bdac25d03adfc",
+    "mtime": 1795982766.9503136,
+    "ast_hash": "9661674462bbe85b1df1fb3e8fcfd909",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795976352.4335878,
-    "ast_hash": "ebb2da3f020dc5942691ac6f5fa9a022",
+    "mtime": 1795982770.2646048,
+    "ast_hash": "b70988a2d0d42dbf871e4449e8610c6e",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1795981681.0876322,
-    "ast_hash": "6646c4286e9e850cf35a9f68c787794a",
+    "mtime": 1796055276.4775634,
+    "ast_hash": "2d4f2997cc317a148775f9a0fb33d098",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -1220,8 +1220,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityBobbitWorm.java": {
-    "mtime": 1795915008.4925363,
-    "ast_hash": "ae1792215a88a5a8490840d245663d71",
+    "mtime": 1795982745.0605786,
+    "ast_hash": "a841fcba86ef53bfbb5104d83cb6f88c",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityCrab.java": {
@@ -1280,13 +1280,13 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/minecraft/tags/entity_type/aquatic.json": {
-    "mtime": 1795976347.1509645,
-    "ast_hash": "a363f9adf898fc861b01789d3dd1b66f",
+    "mtime": 1795982750.5406182,
+    "ast_hash": "d09edd765309134429933649ca1895bc",
     "semantic_hash": ""
   },
   "src/main/resources/data/minecraft/tags/entity_type/can_breathe_under_water.json": {
-    "mtime": 1795976553.1309278,
-    "ast_hash": "d9df2faf41dcf01e1af86017971f0c63",
+    "mtime": 1795982751.254991,
+    "ast_hash": "d835c7703836675196efe11089295dcd",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/textures/entity/bobbit_worm_1.png": {
@@ -1792,6 +1792,251 @@
   "src/main/resources/assets/fauna_plus/textures/item/bucket_content/piranha.png": {
     "mtime": 1795975005.0626454,
     "ast_hash": "7a111d4a4d98e868882f255c50dd2022",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelFlyingFish.java": {
+    "mtime": 1795982670.156174,
+    "ast_hash": "06c69248273e254cf71192ad7f9cf613",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelFreshwaterEel.java": {
+    "mtime": 1795982658.7598507,
+    "ast_hash": "168bad3ca9644983d08d5c18698276dc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelJellyfish.java": {
+    "mtime": 1795982670.1576846,
+    "ast_hash": "99e45ecd5cb3153df6e1ec48316c242e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelLamprey.java": {
+    "mtime": 1795982646.451116,
+    "ast_hash": "777991dcd5627d15c142c15ee7ef8144",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelSaltwaterEel.java": {
+    "mtime": 1795982799.553498,
+    "ast_hash": "53a250284b8c34a7cbe535dd1dab2f72",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityFlyingFish.java": {
+    "mtime": 1795982799.554496,
+    "ast_hash": "70548016bd62c0434060d9732bfb3bdf",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityFreshwaterEel.java": {
+    "mtime": 1795982596.053621,
+    "ast_hash": "1492f4f107f5083eafe45a8bd077e79b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityJellyfish.java": {
+    "mtime": 1795982799.554496,
+    "ast_hash": "f05fb17c6e6d5a1dced22df13161016a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityLamprey.java": {
+    "mtime": 1795982872.01457,
+    "ast_hash": "900b49c7c9342400f0bbd428770d7de4",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntitySaltwaterEel.java": {
+    "mtime": 1795982598.6025155,
+    "ast_hash": "b8a354edca5eb122bb6e330230cd602a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/ai/EfficientMoveTowardsTargetGoal.java": {
+    "mtime": 1795982893.8585114,
+    "ast_hash": "105ba40c52e32d09f5b01f75fc248eb8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityEelBase.java": {
+    "mtime": 1795982799.553498,
+    "ast_hash": "f2523c7774a4bd688f80677548f61fac",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/eel_freshwater_bucket.json": {
+    "mtime": 1795982231.5417588,
+    "ast_hash": "a33e18c7619b4cc84484dc885420b616",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/eel_freshwater_spawn_egg.json": {
+    "mtime": 1795982757.3024428,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/eel_saltwater_bucket.json": {
+    "mtime": 1795982231.6839411,
+    "ast_hash": "425effa5feeabee30f1b337e9a2279c9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/eel_saltwater_spawn_egg.json": {
+    "mtime": 1795982757.3024428,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/flying_fish_bucket.json": {
+    "mtime": 1795982231.8160288,
+    "ast_hash": "f3262587acf8ab1a43a5e9684759a99f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/flying_fish_bucket_purple.json": {
+    "mtime": 1795982231.9562151,
+    "ast_hash": "9a0128d44229a53732893a709be5b386",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/flying_fish_bucket_yellow.json": {
+    "mtime": 1795982232.0974226,
+    "ast_hash": "c2454ceb9821a1edbb03ec781c1c69b9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/flying_fish_spawn_egg.json": {
+    "mtime": 1795982757.3034513,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/jellyfish_bucket.json": {
+    "mtime": 1795982232.2375555,
+    "ast_hash": "022e332442624df7de2b11658217fac7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/jellyfish_spawn_egg.json": {
+    "mtime": 1795982757.3034513,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/lamprey_bucket.json": {
+    "mtime": 1795982232.3776727,
+    "ast_hash": "c766fcbcf54cd48023837e43a8237467",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/lamprey_spawn_egg.json": {
+    "mtime": 1795982757.3009334,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/eel_freshwater_longfin.png": {
+    "mtime": 1795982232.6481466,
+    "ast_hash": "84a7e800b41a5589738fc1e9fff11b0b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/eel_freshwater_silver.png": {
+    "mtime": 1795982232.6575,
+    "ast_hash": "de8bf81dce67e17a3fce95448c26e4a6",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/eel_saltwater_conger.png": {
+    "mtime": 1795982232.664044,
+    "ast_hash": "9e4bafdd0beee3c96ed90d80ae974254",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/eel_saltwater_dragon.png": {
+    "mtime": 1795982232.6715517,
+    "ast_hash": "840fe830082021c395c7f73fc584be2b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/eel_saltwater_moray.png": {
+    "mtime": 1795982232.6790843,
+    "ast_hash": "fef9fc95539f1c92ffa8f03914e28be1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/eel_saltwater_ribbon.png": {
+    "mtime": 1795982232.6861758,
+    "ast_hash": "a8e7992358e843110549ff9f9e2aff2b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/eel_saltwater_snowflake.png": {
+    "mtime": 1795982232.6942081,
+    "ast_hash": "a9a3e34f05045c5ca1b31c22fe557048",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/flying_fish_purple.png": {
+    "mtime": 1795982232.7002194,
+    "ast_hash": "f0ca714d1881abfbc76f08b10163b272",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/flying_fish_yellow.png": {
+    "mtime": 1795982232.7097757,
+    "ast_hash": "df55a2f63390d88061e4acc38e096012",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/jellyfish_barrel.png": {
+    "mtime": 1795982232.7167027,
+    "ast_hash": "bec181ca9b682723a276264c8a79375e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/jellyfish_crown.png": {
+    "mtime": 1795982232.7252336,
+    "ast_hash": "ff41670cb9ac71568b915eac1f5747cd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/jellyfish_japanese_sea_nettle.png": {
+    "mtime": 1795982232.7325804,
+    "ast_hash": "8ea03b6cdd0c94a6fc6e9055cc1bbd70",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/jellyfish_moon.png": {
+    "mtime": 1795982232.7396245,
+    "ast_hash": "5bf62ad3966f7030de33dd5bbec06ac4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/jellyfish_purple_striped.png": {
+    "mtime": 1795982232.747143,
+    "ast_hash": "247b86f9da06e3fb025ee979c6fe2149",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/jellyfish_white_spotted.png": {
+    "mtime": 1795982232.752541,
+    "ast_hash": "b3cab54f87992426e17b65a4742e3ddf",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/lamprey_brown.png": {
+    "mtime": 1795982232.7606354,
+    "ast_hash": "a6ff02287a8bbdf9a34ad107fa83fd7e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/lamprey_spotted.png": {
+    "mtime": 1795982232.7661536,
+    "ast_hash": "c2a9e3a42e96c9867c1c419e24323496",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/lamprey_yellow.png": {
+    "mtime": 1795982232.774204,
+    "ast_hash": "a0b574dc5026bd8e93b6cd01b3574c34",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bucket_content/eel_freshwater.png": {
+    "mtime": 1795982232.9121923,
+    "ast_hash": "566248960c779d2c27b614fc1069767e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bucket_content/eel_saltwater.png": {
+    "mtime": 1795982232.921872,
+    "ast_hash": "28940cdfcc5ac52ebb3d2a00c62e001d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bucket_content/flying_fish.png": {
+    "mtime": 1795982232.9290936,
+    "ast_hash": "5adb533fc294564aa9eab0e5439f8193",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bucket_content/flying_fish_purple.png": {
+    "mtime": 1795982232.935603,
+    "ast_hash": "2ad3fe5bd23fe72ba7f721d56b00406a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bucket_content/flying_fish_yellow.png": {
+    "mtime": 1795982232.944842,
+    "ast_hash": "4f5d9b2220707d4480c662b41eaea084",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bucket_content/jellyfish.png": {
+    "mtime": 1795982232.9497192,
+    "ast_hash": "c61c0e39dfaf3abc2fe1952c74d13adb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bucket_content/lamprey.png": {
+    "mtime": 1795982232.9587955,
+    "ast_hash": "5e27863df0bb57192ea282d5032c410d",
     "semantic_hash": ""
   }
 }
