@@ -61,7 +61,7 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
         Set<Class<? extends LivingEntity>> blackList = new HashSet<>();
         blackList.add(Skeleton.class);
         blackList.add(EnderMan.class);
-        // TODO(mobtype): EntityJellyfish is not ported yet
+        blackList.add(EntityJellyfish.class);
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 0, true, true, e -> e.getBbWidth() < 3 && !(e instanceof Enemy) && !(e instanceof EntityBobbitWorm) && !(e.level().getDifficulty() == Difficulty.PEACEFUL && e instanceof Player) && !blackList.contains(e.getClass())));
     }
 

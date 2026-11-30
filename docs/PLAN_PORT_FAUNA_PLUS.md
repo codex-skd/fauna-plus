@@ -13,7 +13,7 @@ Ultima actualizacion: 2026-11-26.
 | 0 | Scaffold NeoForge 21.1.259 (build OK) | Hecho |
 | 1 | IMDLib (libreria base) portada a `com.skd.faunaplus.imdlib` | Hecho y limpiado, compila; validacion runtime en Tanda 2 |
 | 2 | Infraestructura minima (main con IEventBus, pestana creativa, entidad piloto Pheasant, lang, toml) | Hecho; `runServer` arranca (2026-11-26). Red, mixins y resto de init pasan a la Tanda 3 |
-| 3 | Entidades (40+), por grupos de 5-8 | En curso: faisán y G1a (ardilla, tejón; sin proyectil de tierra `TODO(badger-dirt)`) compilan y `runServer` arranca (2026-11-26); G1a comprobado en `runClient` por el usuario (OK); G1b (ciervo, alce, oso negro neutral) portado y compila, `runServer` arranca sin errores (2026-11-26; sin cabezas `TODO(head)` Tanda 4, sin loot `TODO(loot)` Tanda 6, sin brillo navideño del ciervo `TODO(glow)`); comprobado en `runClient` por el usuario (OK) |
+| 3 | Entidades (40+), por grupos de 5-8 | En curso: G1-G5 hechos y comprobados en `runClient` por el usuario (2026-11-30); falta G6 (marinos grandes). Detalle por grupo en «Plan de ruta para retomar» |
 | 4 | Bloques e items propios | Pendiente |
 | 5 | Client (render, modelos, texturas, sonidos) | Pendiente |
 | 6 | Data gen (loot, lang, item models) | Pendiente |
@@ -64,6 +64,7 @@ Hechas: Pheasant, Squirrel, Badger, Deer, Moose, BearNeutral. Faltan 36, agrupad
   - G4b hecho (2026-11-29): bases `EntityAnimalWithTypesAndSize(Containable)`, mariposa y libélula (con botella); `MobType.ARTHROPOD` por la etiqueta `minecraft:arthropod`. Comprobado en `runClient` por el usuario con el datapack de pruebas. Nota: `/summon` con NBT no llama a `finalizeSpawn` y deja el tamaño a 0 (igual que el original); el datapack invoca sin NBT.
   - G4c hecho (2026-11-29): base `EntityCrocidilian` (con `HybridMoveController` y `HybridPathNavigator`, también para morsa y pulpo en G6), tarántula con pelo (proyectil) y ojos, cocodrilo y aligátor; etiquetas `minecraft:arthropod`/`aquatic`; `STEP_HEIGHT` 1 en cocodrilos. Comprobado en `runClient` por el usuario con el datapack. G4 completo.
   - G5a hecho (2026-11-29): 9 bases `EntityWaterMob*` (incluida la de respirar aire, para G6), `WaterMoveHelper`, arapaima (renderer añadido: el original no tenía), barracuda, piraña (tipo de daño `fauna_plus:piranha`) y nautilo, con cubo; peces en `minecraft:can_breathe_under_water` y `aquatic`. Comprobado en `runClient` por el usuario con el datapack.
+  - G5b hecho (2026-11-30): base `EntityEelBase` y `EfficientMoveTowardsTargetGoal`, lamprea (persecución y enganche corregidos a mano), anguila de agua dulce, anguila de agua salada, pez volador y medusa, todos con cubo; exclusión de la medusa en el gusano bobbit; etiquetas `aquatic` y `can_breathe_under_water`. Comprobado en `runClient` por el usuario con el datapack. El `FALTA flying_fish` de esa prueba no se reproduce con `runServer` (vivo a los 100 ticks en agua, en tierra y junto a una pared): fue el punto de aparición. G5 completo.
 - **G4 (pequeños, invertebrados y reptiles):** Butterfly, Dragonfly, Crab, HorseshoeCrab, Crayfish, Tarantula, BobbitWorm, Alligator, Crocodile. Bases `EntityAnimalWithTypesAndSize(Containable)`, `EntityCrabLikeBase`, `EntityCrocidilian` y proyectil `EntityTarantulaHair`. 9 entidades: partir en dos si hace falta.
 - **G5 (peces y agua dulce):** Arapaima, Barracuda, Piranha, Lamprey, FreshwaterEel, SaltwaterEel, FlyingFish, Jellyfish, Nautilus. Bases `EntityWaterMob*` (con cubo) y `EntityEelBase`. 9 entidades: partir en dos si hace falta.
 - **G6 (marinos grandes):** Shark, Whale, Walrus, Octopus, GiantSquid, ColossalSquid. Bases `EntitySharkBase`, `EntityBAPCephalopod`, `EntityBAPSquid`, `EntityWaterMobPathingWithTypesAirBreathing`; revisar origen de `walrus_tune.ogg`.
@@ -79,7 +80,7 @@ Método por grupo: portar con OpenCode (prompt acotado) → `compileJava` → `r
 
 ## Siguiente paso
 
-Retomar por el grupo G1c (terrestres grandes) o por los pendientes inmediatos, a elegir por el usuario.
+G6 (marinos grandes): tiburón, ballena, morsa, pulpo, calamar gigante y calamar colosal. Antes, revisar el origen de `walrus_tune.ogg`.
 
 ## Notas operativas
 

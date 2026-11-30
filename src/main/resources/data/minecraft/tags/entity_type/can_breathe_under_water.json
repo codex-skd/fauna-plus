@@ -8,6 +8,11 @@
         "fauna_plus:arapaima",
         "fauna_plus:barracuda",
         "fauna_plus:piranha",
-        "fauna_plus:nautilus"
+        "fauna_plus:nautilus",
+        "fauna_plus:lamprey",
+        "fauna_plus:eel_freshwater",
+        "fauna_plus:eel_saltwater",
+        "fauna_plus:flying_fish",
+        "fauna_plus:jellyfish"
     ]
 }

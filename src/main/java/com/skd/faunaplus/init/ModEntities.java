@@ -19,17 +19,22 @@ import com.skd.faunaplus.entity.EntityCrayfish;
 import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.entity.EntityDragonfly;
 import com.skd.faunaplus.entity.EntityFeralWolf;
+import com.skd.faunaplus.entity.EntityFlyingFish;
+import com.skd.faunaplus.entity.EntityFreshwaterEel;
 import com.skd.faunaplus.entity.EntityGazelle;
 import com.skd.faunaplus.entity.EntityGoose;
 import com.skd.faunaplus.entity.EntityHoatzin;
 import com.skd.faunaplus.entity.EntityHorseshoeCrab;
+import com.skd.faunaplus.entity.EntityJellyfish;
 import com.skd.faunaplus.entity.EntityLammergeier;
+import com.skd.faunaplus.entity.EntityLamprey;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityNautilus;
 import com.skd.faunaplus.entity.EntityPheasant;
 import com.skd.faunaplus.entity.EntityPiranha;
 import com.skd.faunaplus.entity.EntityQuetzal;
 import com.skd.faunaplus.entity.EntityReindeer;
+import com.skd.faunaplus.entity.EntitySaltwaterEel;
 import com.skd.faunaplus.entity.EntitySongbird;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.entity.EntityTarantula;
@@ -372,6 +377,75 @@ public class ModEntities {
             .despawn()
             .biomesOverworld(BiomeTypes.OCEAN)
             .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntityLamprey, ItemModFishBucket<EntityLamprey>> LAMPREY = H.addContainableB(EntityLamprey.class, EntityLamprey::new, "lamprey", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 3.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.8D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 0.5D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 7, 1, 3)
+            .waterPlacement()
+            .egg(0x0000ad, 0x0a0a0a)
+            .size(1.0F, 0.7F)
+            .despawn()
+            .biomesOverworld(BiomeTypes.RIVER, BiomeTypes.SWAMP)
+            .variants("yellow", "spotted", "brown")
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntityFreshwaterEel, ItemModFishBucket<EntityFreshwaterEel>> EEL_FRESHWATER = H.addContainableB(EntityFreshwaterEel.class, EntityFreshwaterEel::new, "eel_freshwater", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 5.0D)
+            .add(Attributes.MOVEMENT_SPEED, 2D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 2.5D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 7, 1, 3)
+            .waterPlacement()
+            .egg(0x818077, 0x726c4f)
+            .size(1F, 1F)
+            .despawn()
+            .biomesOverworld(BiomeTypes.RIVER, BiomeTypes.SWAMP)
+            .variants("longfin", "silver")
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntitySaltwaterEel, ItemModFishBucket<EntitySaltwaterEel>> EEL_SALTWATER = H.addContainableB(EntitySaltwaterEel.class, EntitySaltwaterEel::new, "eel_saltwater", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 5.0D)
+            .add(Attributes.MOVEMENT_SPEED, 2D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 2.5D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 4, 1, 3)
+            .waterPlacement()
+            .egg(0xa5a5a5, 0x515168)
+            .size(1F, 1F)
+            .despawn()
+            .biomes(c -> c
+                    .withTypes(BiomeTypes.OCEAN)
+                    .withoutTypes(BiomeTypes.COLD)
+                    .withoutBiomes(Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN)
+                    .onlyOverworld())
+            .variants("conger", "dragon", "moray", "ribbon", "snowflake")
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntityFlyingFish, ItemModFishBucket<EntityFlyingFish>> FLYING_FISH = H.addContainableB(EntityFlyingFish.class, EntityFlyingFish::new, "flying_fish", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 4D)
+            .add(Attributes.MOVEMENT_SPEED, 1D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 10, 1, 5)
+            .waterPlacement()
+            .egg(0x0D3563, 0xEBC90E)
+            .size(1F, 0.8F)
+            .despawn()
+            .variants("purple", "yellow")
+            .biomes(c -> c.extra(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN))
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET));
+
+    public static final EntityTypeContainerContainable<EntityJellyfish, ItemModFishBucket<EntityJellyfish>> JELLYFISH = H.addContainableB(EntityJellyfish.class, EntityJellyfish::new, "jellyfish", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 10.0D), b -> b
+            .spawn(MobCategory.WATER_AMBIENT, 10, 1, 5)
+            .waterPlacement()
+            .egg(0x226fe2, 0xf2b3b3)
+            .size(0.8F, 0.8F)
+            .despawn()
+            .biomesOverworld(BiomeTypes.OCEAN)
+            .variants("japanese_sea_nettle", "moon", "barrel", "white_spotted", "crown", "purple_striped")
+            .containers("%s_bucket", ItemModFishBucket.waterBucket(FaunaPlus.TAB_SUPPLIER), "", c -> Items.WATER_BUCKET, EntityJellyfish::bucketTooltip));
 
     public static final EntityTypeContainer<EntityBobbitWorm> BOBBIT_WORM = H.add(EntityBobbitWorm.class, EntityBobbitWorm::new, "bobbit_worm", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15D)

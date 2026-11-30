@@ -18,17 +18,22 @@ import com.skd.faunaplus.client.model.entity.ModelCrayfish;
 import com.skd.faunaplus.client.model.entity.ModelBrownBear;
 import com.skd.faunaplus.client.model.entity.ModelDeer;
 import com.skd.faunaplus.client.model.entity.ModelFeralWolf;
+import com.skd.faunaplus.client.model.entity.ModelFlyingFish;
+import com.skd.faunaplus.client.model.entity.ModelFreshwaterEel;
 import com.skd.faunaplus.client.model.entity.ModelGazelle;
 import com.skd.faunaplus.client.model.entity.ModelGoose;
 import com.skd.faunaplus.client.model.entity.ModelHoatzin;
 import com.skd.faunaplus.client.model.entity.ModelHorseshoeCrab;
+import com.skd.faunaplus.client.model.entity.ModelJellyfish;
 import com.skd.faunaplus.client.model.entity.ModelLammergeier;
+import com.skd.faunaplus.client.model.entity.ModelLamprey;
 import com.skd.faunaplus.client.model.entity.ModelMoose;
 import com.skd.faunaplus.client.model.entity.ModelNautilus;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
 import com.skd.faunaplus.client.model.entity.ModelPiranha;
 import com.skd.faunaplus.client.model.entity.ModelQuetzal;
 import com.skd.faunaplus.client.model.entity.ModelReindeer;
+import com.skd.faunaplus.client.model.entity.ModelSaltwaterEel;
 import com.skd.faunaplus.client.model.entity.ModelSongbird;
 import com.skd.faunaplus.client.model.entity.ModelSongbirdSmall;
 import com.skd.faunaplus.client.model.entity.ModelSquirrel;
@@ -47,6 +52,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Pose;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public class FaunaPlusClient {
@@ -56,6 +62,11 @@ public class FaunaPlusClient {
     public static void init(IEventBus modBus) {
         modBus.addListener(FaunaPlusClient::registerRenderers);
         modBus.addListener(FaunaPlusClient::registerLayerDefinitions);
+        modBus.addListener(FaunaPlusClient::clientSetup);
+    }
+
+    public static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ModEntities.FLYING_FISH.getContainerItem().addPropertyOverrides(ModEntities.FLYING_FISH.getContainerItem()));
     }
 
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -105,6 +116,21 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.BARRACUDA::getEntityType, 1F, r -> r.tSingle("barracuda").mSingle(ModelBarracuda::new, "barracuda").simpleScale(e -> 0.6F));
         R.addRender(ModEntities.PIRANHA::getEntityType, 0.4F, r -> r.tSingle("piranha").mSingle(ModelPiranha::new, "piranha").simpleScale(e -> 0.3F));
         R.addRender(ModEntities.NAUTILUS::getEntityType, 0.4F, r -> r.tSingle("nautilus").mSingle(ModelNautilus::new, "nautilus"));
+        R.addRender(ModEntities.JELLYFISH::getEntityType, 0.5F, r -> r.tVariant().mSingle(ModelJellyfish::new, "jellyfish").preRender((e, s, p) -> {
+            float a = e.getDimensions(Pose.STANDING).width();
+            s.scale(a, a, a);
+            s.translate(0F, 1F, 0F);
+        }));
+        R.addRender(ModEntities.LAMPREY::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelLamprey::new, "lamprey").preRender((e, s, p) -> {
+            s.scale(0.5F, 0.5F, 0.5F);
+            if (e.getVehicle() != null) {
+                s.mulPose(Axis.YP.rotationDegrees(180F));
+                s.translate(0, 0, 0.5F);
+            }
+        }));
+        R.addRender(ModEntities.EEL_FRESHWATER::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelFreshwaterEel::new, "freshwater_eel"));
+        R.addRender(ModEntities.EEL_SALTWATER::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelSaltwaterEel::new, "saltwater_eel"));
+        R.addRender(ModEntities.FLYING_FISH::getEntityType, 1F, r -> r.tVariant().mSingle(ModelFlyingFish::new, "flying_fish").simpleScale(e -> 0.4F));
         R.addRender(ModEntities.TARANTULA::getEntityType, 1F, r -> r.tVariant().mSingle(ModelTarantula::new, "tarantula").preRender((e, s, p) -> {
             if(e.isClimbing()) {
                 s.mulPose(Axis.XP.rotationDegrees(-90F));
@@ -149,6 +175,11 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "barracuda"), "main"), ModelBarracuda::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "piranha"), "main"), ModelPiranha::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "nautilus"), "main"), ModelNautilus::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "flying_fish"), "main"), ModelFlyingFish::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "freshwater_eel"), "main"), ModelFreshwaterEel::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "jellyfish"), "main"), ModelJellyfish::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "lamprey"), "main"), ModelLamprey::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "saltwater_eel"), "main"), ModelSaltwaterEel::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tarantula"), "main"), ModelTarantula::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crocodile"), "main"), ModelCrocodile::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "alligator"), "main"), ModelAlligator::createBodyLayer);
