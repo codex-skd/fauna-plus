@@ -132,6 +132,18 @@
   "entity.fauna_plus.shark.type.great_white": "Great White Shark",
   "entity.fauna_plus.shark.type.basking": "Basking Shark",
   "entity.fauna_plus.shark.type.whale": "Whale Shark",
+  "entity.fauna_plus.whale": "Whale",
+  "item.fauna_plus.whale_spawn_egg": "Whale Spawn Egg",
+  "entity.fauna_plus.whale.type.beluga": "Beluga",
+  "entity.fauna_plus.whale.type.bottlenose": "Northern Bottlenose Whale",
+  "entity.fauna_plus.whale.type.cuviers": "Cuvier's Beaked Whale",
+  "entity.fauna_plus.whale.type.false_killer": "False Killer Whale",
+  "entity.fauna_plus.whale.type.narwhal": "Narwhal",
+  "entity.fauna_plus.whale.type.pilot": "Pilot Whale",
+  "entity.fauna_plus.whale.type.sperm": "Sperm Whale",
+  "entity.fauna_plus.whale.type.sperm_albino": "Albino Sperm Whale",
+  "entity.fauna_plus.whale.type.right": "Right Whale",
+  "entity.fauna_plus.whale.type.blue": "Blue Whale",
   "death.attack.fauna_plus.piranha": "%1$s was eaten to the bone by piranhas",
   "tooltip.fauna_plus.nectar": "Nectar"
 }

@@ -37,6 +37,7 @@ import com.skd.faunaplus.entity.EntityReindeer;
 import com.skd.faunaplus.entity.EntitySaltwaterEel;
 import com.skd.faunaplus.entity.EntityShark;
 import com.skd.faunaplus.entity.EntitySongbird;
+import com.skd.faunaplus.entity.EntityWhale;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.entity.EntityTarantula;
 import com.skd.faunaplus.entity.EntityTurkey;
@@ -518,6 +519,23 @@ public class ModEntities {
             .despawn()
             .biomesOverworld(BiomeTypes.OCEAN)
             .variants("blue", "bull", "tiger", "whitetip", "greenland", "hammerhead", "goblin", "mako", "great_white", "basking", "whale"));
+    // TODO(head)
+    // TODO(loot)
+    // TODO(sound): Tanda 5
+
+    public static final EntityTypeContainer<EntityWhale> WHALE = H.add(EntityWhale.class, EntityWhale::new, "whale", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 50D)
+            .add(Attributes.MOVEMENT_SPEED, 2D)
+            .add(Attributes.KNOCKBACK_RESISTANCE, 1D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 8D), b -> b
+            .spawn(MobCategory.WATER_CREATURE, 2, 1, 3)
+            .waterPlacement()
+            .egg(0x328da8, 0x001c4f)
+            .size(5F, 2.7F)
+            .despawn()
+            .biomesOverworld(BiomeTypes.OCEAN)
+            .variants("beluga", "bottlenose", "cuviers", "false_killer", "narwhal", "pilot", "sperm", "sperm_albino", "right", "blue"));
     // TODO(head)
     // TODO(loot)
     // TODO(sound): Tanda 5

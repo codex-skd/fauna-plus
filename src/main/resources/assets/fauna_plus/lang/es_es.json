@@ -132,6 +132,18 @@
   "entity.fauna_plus.shark.type.great_white": "Gran tiburón blanco",
   "entity.fauna_plus.shark.type.basking": "Tiburón peregrino",
   "entity.fauna_plus.shark.type.whale": "Tiburón ballena",
+  "entity.fauna_plus.whale": "Ballena",
+  "item.fauna_plus.whale_spawn_egg": "Huevo generador de ballena",
+  "entity.fauna_plus.whale.type.beluga": "Beluga",
+  "entity.fauna_plus.whale.type.bottlenose": "Ballena hocico de botella del norte",
+  "entity.fauna_plus.whale.type.cuviers": "Zifio de Cuvier",
+  "entity.fauna_plus.whale.type.false_killer": "Falsa orca",
+  "entity.fauna_plus.whale.type.narwhal": "Narval",
+  "entity.fauna_plus.whale.type.pilot": "Calderón",
+  "entity.fauna_plus.whale.type.sperm": "Cachalote",
+  "entity.fauna_plus.whale.type.sperm_albino": "Cachalote albino",
+  "entity.fauna_plus.whale.type.right": "Ballena franca",
+  "entity.fauna_plus.whale.type.blue": "Ballena azul",
   "death.attack.fauna_plus.piranha": "%1$s fue devorado hasta los huesos por pirañas",
   "tooltip.fauna_plus.nectar": "Néctar"
 }

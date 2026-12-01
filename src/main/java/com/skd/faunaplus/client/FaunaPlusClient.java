@@ -50,6 +50,15 @@ import com.skd.faunaplus.client.model.entity.shark.ModelMakoShark;
 import com.skd.faunaplus.client.model.entity.shark.ModelTigerShark;
 import com.skd.faunaplus.client.model.entity.shark.ModelWhaleShark;
 import com.skd.faunaplus.client.model.entity.shark.ModelWhiteTipShark;
+import com.skd.faunaplus.client.model.entity.whale.ModelWhaleBeluga;
+import com.skd.faunaplus.client.model.entity.whale.ModelWhaleBlue;
+import com.skd.faunaplus.client.model.entity.whale.ModelWhaleCuviers;
+import com.skd.faunaplus.client.model.entity.whale.ModelWhaleFalseKiller;
+import com.skd.faunaplus.client.model.entity.whale.ModelWhaleNarwhal;
+import com.skd.faunaplus.client.model.entity.whale.ModelWhaleNorthernBottlenose;
+import com.skd.faunaplus.client.model.entity.whale.ModelWhalePilot;
+import com.skd.faunaplus.client.model.entity.whale.ModelWhaleRight;
+import com.skd.faunaplus.client.model.entity.whale.ModelWhaleSperm;
 import com.skd.faunaplus.client.renderer.entity.RenderTarantulaHair;
 import com.skd.faunaplus.client.renderer.layers.GooseItemLayerRenderer;
 import com.skd.faunaplus.client.renderer.layers.LayerEyes;
@@ -199,6 +208,23 @@ public class FaunaPlusClient {
                         default:
                     }
                 }));
+        R.addRender(ModEntities.WHALE::getEntityType, 3F, r -> r.tVariant()
+                .mMapped(e -> {
+                    String v = e.getVariantNameOrEmpty();
+                    if(v.equals("sperm_albino")) {
+                        return "sperm_whale";
+                    }
+                    return v.isEmpty() ? "beluga_whale" : v + "_whale";
+                }, ModelWhaleBeluga::new, "beluga_whale")
+                .mEntry(ModelWhaleCuviers::new, "cuviers_whale")
+                .mEntry(ModelWhaleFalseKiller::new, "false_killer_whale")
+                .mEntry(ModelWhaleNarwhal::new, "narwhal_whale")
+                .mEntry(ModelWhaleNorthernBottlenose::new, "bottlenose_whale")
+                .mEntry(ModelWhalePilot::new, "pilot_whale")
+                .mEntry(ModelWhaleSperm::new, "sperm_whale")
+                .mEntry(ModelWhaleBlue::new, "blue_whale")
+                .mEntry(ModelWhaleRight::new, "right_whale")
+                );
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -253,5 +279,14 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tiger_shark"), "main"), ModelTigerShark::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "whale_shark"), "main"), ModelWhaleShark::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "white_tip_shark"), "main"), ModelWhiteTipShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "beluga_whale"), "main"), ModelWhaleBeluga::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "cuviers_whale"), "main"), ModelWhaleCuviers::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "false_killer_whale"), "main"), ModelWhaleFalseKiller::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "narwhal_whale"), "main"), ModelWhaleNarwhal::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "bottlenose_whale"), "main"), ModelWhaleNorthernBottlenose::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "pilot_whale"), "main"), ModelWhalePilot::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "sperm_whale"), "main"), ModelWhaleSperm::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "blue_whale"), "main"), ModelWhaleBlue::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "right_whale"), "main"), ModelWhaleRight::createBodyLayer);
     }
 }

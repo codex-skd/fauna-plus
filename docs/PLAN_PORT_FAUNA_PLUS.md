@@ -66,6 +66,7 @@ Hechas: Pheasant, Squirrel, Badger, Deer, Moose, BearNeutral. Faltan 36, agrupad
   - G5a hecho (2026-11-29): 9 bases `EntityWaterMob*` (incluida la de respirar aire, para G6), `WaterMoveHelper`, arapaima (renderer añadido: el original no tenía), barracuda, piraña (tipo de daño `fauna_plus:piranha`) y nautilo, con cubo; peces en `minecraft:can_breathe_under_water` y `aquatic`. Comprobado en `runClient` por el usuario con el datapack.
   - G5b hecho (2026-11-30): base `EntityEelBase` y `EfficientMoveTowardsTargetGoal`, lamprea (persecución y enganche corregidos a mano), anguila de agua dulce, anguila de agua salada, pez volador y medusa, todos con cubo; exclusión de la medusa en el gusano bobbit; etiquetas `aquatic` y `can_breathe_under_water`. Comprobado en `runClient` por el usuario con el datapack. El `FALTA flying_fish` de esa prueba no se reproduce con `runServer` (vivo a los 100 ticks en agua, en tierra y junto a una pared): fue el punto de aparición. G5 completo.
   - G6a hecho (2026-12-01): base `EntitySharkBase`, `IPeacefulAware`, `OceanBiomeHelper` y tiburón con 11 especies (modelo y escala por especie, especie según el bioma oceánico, peregrino y ballena pacíficos); logro `TODO(advancement)`. Portado con OpenCode glm-5.3-flash. Comprobado en `runClient` por el usuario con el datapack.
+  - G6b hecho (2026-12-01): ballena con 10 especies y 9 modelos (el cachalote albino usa el del cachalote), especie según el bioma oceánico, caja por especie, `ModMathHelper.interpolateRotation`; alcance de ataque rehecho con `canPerformAttack` (1.21.1). Portado con OpenCode glm-5.3-flash. Comprobado en `runClient` por el usuario con el datapack.
 - **G4 (pequeños, invertebrados y reptiles):** Butterfly, Dragonfly, Crab, HorseshoeCrab, Crayfish, Tarantula, BobbitWorm, Alligator, Crocodile. Bases `EntityAnimalWithTypesAndSize(Containable)`, `EntityCrabLikeBase`, `EntityCrocidilian` y proyectil `EntityTarantulaHair`. 9 entidades: partir en dos si hace falta.
 - **G5 (peces y agua dulce):** Arapaima, Barracuda, Piranha, Lamprey, FreshwaterEel, SaltwaterEel, FlyingFish, Jellyfish, Nautilus. Bases `EntityWaterMob*` (con cubo) y `EntityEelBase`. 9 entidades: partir en dos si hace falta.
 - **G6 (marinos grandes):** Shark, Whale, Walrus, Octopus, GiantSquid, ColossalSquid. Bases `EntitySharkBase`, `EntityBAPCephalopod`, `EntityBAPSquid`, `EntityWaterMobPathingWithTypesAirBreathing`; revisar origen de `walrus_tune.ogg`.
@@ -81,7 +82,7 @@ Método por grupo: portar con OpenCode (prompt acotado) → `compileJava` → `r
 
 ## Siguiente paso
 
-G6b (ballena, 9 modelos); luego G6c (pulpo, calamar gigante y calamar colosal) y G6d (morsa, con `walrus_tune.ogg` del original).
+G6c (pulpo, calamar gigante y calamar colosal) y G6d (morsa, con `walrus_tune.ogg` del original).
 
 ## Notas operativas
 
