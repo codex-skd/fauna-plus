@@ -156,5 +156,15 @@
   "154": "EntityTypeDefinition.java",
   "155": "IMDDataComponents",
   "156": "LammerMoveHelper",
-  "158": "EntityUtil.java"
+  "157": "ModelGreatWhiteShark",
+  "158": "EntityUtil.java",
+  "159": "ModelGreenlandShark",
+  "160": "ModelHammerheadShark",
+  "161": "ModelMakoShark",
+  "162": "ModelTigerShark",
+  "163": "ModelWhaleShark.java",
+  "164": "ModelWhiteTipShark",
+  "165": "EntityTarantulaHair",
+  "166": "LammerMoveHelper",
+  "167": "ModelBlackBear.java"
 }

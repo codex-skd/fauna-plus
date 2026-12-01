@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1795982799.554496,
-    "ast_hash": "58639b5eb8bba72008ced2f18e4eb8e9",
+    "mtime": 1796090761.595803,
+    "ast_hash": "bcd620545a3ec12ff771584463a59d0f",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1795982711.13454,
-    "ast_hash": "6c6ccaed2650e12602a63f7615dc245a",
+    "mtime": 1796090718.210209,
+    "ast_hash": "3f6bcff534222148dc0895443a154908",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1795982766.9503136,
-    "ast_hash": "9661674462bbe85b1df1fb3e8fcfd909",
+    "mtime": 1796090782.9820168,
+    "ast_hash": "48b780938e907b447c93fabaf0304a2b",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1795982770.2646048,
-    "ast_hash": "b70988a2d0d42dbf871e4449e8610c6e",
+    "mtime": 1796090790.9847438,
+    "ast_hash": "1fef58359059a3bc1fa811b26da8b666",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1796055276.4775634,
-    "ast_hash": "2d4f2997cc317a148775f9a0fb33d098",
+    "mtime": 1796112619.2997224,
+    "ast_hash": "47a5aaa14a5c877a7306278c57ddcc1e",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -1280,13 +1280,13 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/minecraft/tags/entity_type/aquatic.json": {
-    "mtime": 1795982750.5406182,
-    "ast_hash": "d09edd765309134429933649ca1895bc",
+    "mtime": 1796090771.3477576,
+    "ast_hash": "0f29e54400ec0c7c342cc2d3a0004306",
     "semantic_hash": ""
   },
   "src/main/resources/data/minecraft/tags/entity_type/can_breathe_under_water.json": {
-    "mtime": 1795982751.254991,
-    "ast_hash": "d835c7703836675196efe11089295dcd",
+    "mtime": 1796090773.5769668,
+    "ast_hash": "437616cb20dd37eb807066c341e0703f",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/textures/entity/bobbit_worm_1.png": {
@@ -2037,6 +2037,141 @@
   "src/main/resources/assets/fauna_plus/textures/item/bucket_content/lamprey.png": {
     "mtime": 1795982232.9587955,
     "ast_hash": "5e27863df0bb57192ea282d5032c410d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelBaskingShark.java": {
+    "mtime": 1796090571.8368344,
+    "ast_hash": "19149baf00b625fec053f55315838c9d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelBlueShark.java": {
+    "mtime": 1796089492.0936143,
+    "ast_hash": "c846f0d0b1c4013a58d6c059eb5ce195",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelBullShark.java": {
+    "mtime": 1796089366.165281,
+    "ast_hash": "d2fa4ef677f852e34d49c1335f8a7fd8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelGoblinShark.java": {
+    "mtime": 1796090150.2040696,
+    "ast_hash": "1b56e5c7423413b4576d69ba32d1ed41",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelGreatWhiteShark.java": {
+    "mtime": 1796090289.1661568,
+    "ast_hash": "30124133119387ecd058594194a4ebcd",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelGreenlandShark.java": {
+    "mtime": 1796089875.2862115,
+    "ast_hash": "21016a44e8a9c1b35d1476ececbc3640",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelHammerheadShark.java": {
+    "mtime": 1796090014.1524577,
+    "ast_hash": "e93b08fe458bcf81f29bcc09eefce70d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelMakoShark.java": {
+    "mtime": 1796090444.33891,
+    "ast_hash": "b294bfda5f61e78faf5afab2ba621fe8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelTigerShark.java": {
+    "mtime": 1796089619.9730217,
+    "ast_hash": "0e4baec1ab726ca89fa1da226fd33e11",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelWhaleShark.java": {
+    "mtime": 1796090695.3954413,
+    "ast_hash": "999a420b4e07ccd59a32781d7eb25d4c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/shark/ModelWhiteTipShark.java": {
+    "mtime": 1796089753.1383255,
+    "ast_hash": "9fad76ac6e7e2e3dd88fef4fbae8bcbe",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityShark.java": {
+    "mtime": 1796090854.032212,
+    "ast_hash": "bd9e959905b10d79661a27718b71aaa5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/IPeacefulAware.java": {
+    "mtime": 1796089094.063578,
+    "ast_hash": "85946c03c2efb7bd4d0aa63f895caad3",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntitySharkBase.java": {
+    "mtime": 1796089161.0978234,
+    "ast_hash": "8e6a7f46f83b0e1cc1f12d6aa9dac4e9",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/util/OceanBiomeHelper.java": {
+    "mtime": 1796089117.792026,
+    "ast_hash": "b77e04a266dff4564eb0828af4712501",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/shark_spawn_egg.json": {
+    "mtime": 1796090774.9207609,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_basking.png": {
+    "mtime": 1796088363.3501494,
+    "ast_hash": "2282fe4f03fc06843ce210a6683133f8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_blue.png": {
+    "mtime": 1796088364.268134,
+    "ast_hash": "4e1247df855422604c7f88862f155372",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_bull.png": {
+    "mtime": 1796088364.7706113,
+    "ast_hash": "42c38cc94e1841131ee91643a74021a5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_goblin.png": {
+    "mtime": 1796088365.731722,
+    "ast_hash": "975e59fd625e6d142a6022eaed08ceeb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_great_white.png": {
+    "mtime": 1796088366.5248053,
+    "ast_hash": "3feec51e59cd00907c7c68e326b9d133",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_greenland.png": {
+    "mtime": 1796088367.245313,
+    "ast_hash": "ae12573803a2f84d9e35e84de8274855",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_hammerhead.png": {
+    "mtime": 1796088367.8675535,
+    "ast_hash": "611c2c4e7969fddbd574d247c0a6befa",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_mako.png": {
+    "mtime": 1796088368.844453,
+    "ast_hash": "ef0a61cf8f0ed7a2304c65d25f76194d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_tiger.png": {
+    "mtime": 1796088369.4448817,
+    "ast_hash": "dc6f4e24d2c7e72fe4386f836dfa45fe",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_whale.png": {
+    "mtime": 1796088370.1070526,
+    "ast_hash": "401f0e2570d6eec41117f933d0583b22",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/shark_whitetip.png": {
+    "mtime": 1796088370.6120794,
+    "ast_hash": "9b6296c8a95b1a9f694a3170cb5140af",
     "semantic_hash": ""
   }
 }
