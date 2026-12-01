@@ -39,6 +39,17 @@ import com.skd.faunaplus.client.model.entity.ModelSongbirdSmall;
 import com.skd.faunaplus.client.model.entity.ModelSquirrel;
 import com.skd.faunaplus.client.model.entity.ModelTarantula;
 import com.skd.faunaplus.client.model.entity.ModelTurkey;
+import com.skd.faunaplus.client.model.entity.shark.ModelBaskingShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelBlueShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelBullShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelGoblinShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelGreatWhiteShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelGreenlandShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelHammerheadShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelMakoShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelTigerShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelWhaleShark;
+import com.skd.faunaplus.client.model.entity.shark.ModelWhiteTipShark;
 import com.skd.faunaplus.client.renderer.entity.RenderTarantulaHair;
 import com.skd.faunaplus.client.renderer.layers.GooseItemLayerRenderer;
 import com.skd.faunaplus.client.renderer.layers.LayerEyes;
@@ -140,6 +151,54 @@ public class FaunaPlusClient {
         RenderFactory.addRender(ModEntities.PROJECTILE_TARANTULA_HAIR::get, RenderTarantulaHair::new);
         R.addRender(ModEntities.CROCODILE::getEntityType, 0.8F, r -> r.tVariant().mSingle(ModelCrocodile::new, "crocodile").childScale(0.6F));
         R.addRender(ModEntities.ALLIGATOR::getEntityType, 0.8F, r -> r.tVariant().mSingle(ModelAlligator::new, "alligator").childScale(0.6F));
+        R.addRender(ModEntities.SHARK::getEntityType, 2F, r -> r.tVariant().mMapped(e -> {
+                    String v = e.getVariantNameOrEmpty();
+                    if(v.equals("whitetip")) {
+                        return "white_tip_shark";
+                    }
+                    return v.isEmpty() ? "bull_shark" : v + "_shark";
+                }, ModelBullShark::new, "bull_shark")
+                .mEntry(ModelBlueShark::new, "blue_shark")
+                .mEntry(ModelTigerShark::new, "tiger_shark")
+                .mEntry(ModelWhiteTipShark::new, "white_tip_shark")
+                .mEntry(ModelGreenlandShark::new, "greenland_shark")
+                .mEntry(ModelHammerheadShark::new, "hammerhead_shark")
+                .mEntry(ModelGoblinShark::new, "goblin_shark")
+                .mEntry(ModelMakoShark::new, "mako_shark")
+                .mEntry(ModelGreatWhiteShark::new, "great_white_shark")
+                .mEntry(ModelBaskingShark::new, "basking_shark")
+                .mEntry(ModelWhaleShark::new, "whale_shark")
+                .preRender((e, s, p) -> {
+                    switch(e.getVariantNameOrEmpty()) {
+                        case "blue":
+                        case "bull":
+                            s.scale(0.8F, 0.8F, 0.8F);
+                            break;
+                        case "tiger":
+                            s.scale(1.1F, 1.1F, 1.1F);
+                            break;
+                        case "whitetip":
+                            s.scale(0.9F, 0.9F, 0.9F);
+                            break;
+                        case "greenland":
+                            s.scale(1.7F, 1.7F, 1.7F);
+                            s.translate(0F, 0.3F, 0F);
+                            break;
+                        case "hammerhead":
+                            s.scale(1.3F, 1.3F, 1.3F);
+                            break;
+                        case "goblin":
+                            s.scale(0.7F, 0.7F, 0.7F);
+                            break;
+                        case "great_white":
+                            s.scale(1.2F, 1.2F, 1.2F);
+                            break;
+                        case "basking":
+                        case "mako":
+                        case "whale":
+                        default:
+                    }
+                }));
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -183,5 +242,16 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tarantula"), "main"), ModelTarantula::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "crocodile"), "main"), ModelCrocodile::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "alligator"), "main"), ModelAlligator::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "basking_shark"), "main"), ModelBaskingShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "blue_shark"), "main"), ModelBlueShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "bull_shark"), "main"), ModelBullShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "goblin_shark"), "main"), ModelGoblinShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "great_white_shark"), "main"), ModelGreatWhiteShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "greenland_shark"), "main"), ModelGreenlandShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "hammerhead_shark"), "main"), ModelHammerheadShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "mako_shark"), "main"), ModelMakoShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tiger_shark"), "main"), ModelTigerShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "whale_shark"), "main"), ModelWhaleShark::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "white_tip_shark"), "main"), ModelWhiteTipShark::createBodyLayer);
     }
 }

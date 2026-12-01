@@ -35,6 +35,7 @@ import com.skd.faunaplus.entity.EntityPiranha;
 import com.skd.faunaplus.entity.EntityQuetzal;
 import com.skd.faunaplus.entity.EntityReindeer;
 import com.skd.faunaplus.entity.EntitySaltwaterEel;
+import com.skd.faunaplus.entity.EntityShark;
 import com.skd.faunaplus.entity.EntitySongbird;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.entity.EntityTarantula;
@@ -504,6 +505,22 @@ public class ModEntities {
             .size(2.2F, 0.8F)
             .biomesOverworld(BiomeTypes.SWAMP)
             .variants("american", "albino"));
+
+    public static final EntityTypeContainer<EntityShark> SHARK = H.add(EntityShark.class, EntityShark::new, "shark", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 30D)
+            .add(Attributes.MOVEMENT_SPEED, 1.5D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 6D), b -> b
+            .spawn(MobCategory.WATER_CREATURE, 4, 1, 3)
+            .waterPlacement()
+            .egg(0x787878, 0xbdbdbd)
+            .size(2.5F, 1.2F)
+            .despawn()
+            .biomesOverworld(BiomeTypes.OCEAN)
+            .variants("blue", "bull", "tiger", "whitetip", "greenland", "hammerhead", "goblin", "mako", "great_white", "basking", "whale"));
+    // TODO(head)
+    // TODO(loot)
+    // TODO(sound): Tanda 5
 
     public static final EntityTypeContainer<EntityGazelle> GAZELLE = H.add(EntityGazelle.class, EntityGazelle::new, "gazelle", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)

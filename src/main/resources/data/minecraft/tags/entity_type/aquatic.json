@@ -12,6 +12,7 @@
         "fauna_plus:eel_freshwater",
         "fauna_plus:eel_saltwater",
         "fauna_plus:flying_fish",
-        "fauna_plus:jellyfish"
+        "fauna_plus:jellyfish",
+        "fauna_plus:shark"
     ]
 }
