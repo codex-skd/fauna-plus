@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1796090761.595803,
-    "ast_hash": "bcd620545a3ec12ff771584463a59d0f",
+    "mtime": 1796115245.5909579,
+    "ast_hash": "f9893d0e546ae1b1e8045a0a6241b09d",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1796090718.210209,
-    "ast_hash": "3f6bcff534222148dc0895443a154908",
+    "mtime": 1796115227.9957943,
+    "ast_hash": "327285331fdf13b4443ab1d621cb0353",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1796090782.9820168,
-    "ast_hash": "48b780938e907b447c93fabaf0304a2b",
+    "mtime": 1796115255.075784,
+    "ast_hash": "7ef0a6ecc510e8080e99104e138992b9",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1796090790.9847438,
-    "ast_hash": "1fef58359059a3bc1fa811b26da8b666",
+    "mtime": 1796115268.8832285,
+    "ast_hash": "d26bab45a4ec49524c1bd1cb82b4beac",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1796112619.2997224,
-    "ast_hash": "47a5aaa14a5c877a7306278c57ddcc1e",
+    "mtime": 1796130041.318561,
+    "ast_hash": "6dd4a91f2b8fe9a77bb68b2eb9b6d42b",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -1280,8 +1280,8 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/minecraft/tags/entity_type/aquatic.json": {
-    "mtime": 1796090771.3477576,
-    "ast_hash": "0f29e54400ec0c7c342cc2d3a0004306",
+    "mtime": 1796115251.042164,
+    "ast_hash": "f5cdb366fd23196a0b2f8083c164bdea",
     "semantic_hash": ""
   },
   "src/main/resources/data/minecraft/tags/entity_type/can_breathe_under_water.json": {
@@ -2172,6 +2172,116 @@
   "src/main/resources/assets/fauna_plus/textures/entity/shark_whitetip.png": {
     "mtime": 1796088370.6120794,
     "ast_hash": "9b6296c8a95b1a9f694a3170cb5140af",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/whale/ModelWhaleBeluga.java": {
+    "mtime": 1796114766.91328,
+    "ast_hash": "73bd7dec243eed97bcab30f5e0cf2339",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/whale/ModelWhaleBlue.java": {
+    "mtime": 1796114825.5272324,
+    "ast_hash": "7e4431953e1f0ee1bf68f2c109e0d209",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/whale/ModelWhaleCuviers.java": {
+    "mtime": 1796114880.5459065,
+    "ast_hash": "92b3d84dd50fe824b58d51f9ca285daa",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/whale/ModelWhaleFalseKiller.java": {
+    "mtime": 1796114936.3300488,
+    "ast_hash": "1a821a82bf269d9bc76cd0d79e42ffd8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/whale/ModelWhaleNarwhal.java": {
+    "mtime": 1796114982.524196,
+    "ast_hash": "44e451940c8e0ebae61db1245a05146c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/whale/ModelWhaleNorthernBottlenose.java": {
+    "mtime": 1796115037.0702972,
+    "ast_hash": "4f9da25e7686965a1eefd06e33d077e6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/whale/ModelWhalePilot.java": {
+    "mtime": 1796115097.1920662,
+    "ast_hash": "221eb43063e21ddf0eb4752391c4f5a9",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/whale/ModelWhaleRight.java": {
+    "mtime": 1796115160.8603268,
+    "ast_hash": "789c67933ed515dd3ae1b7ef74b00713",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/whale/ModelWhaleSperm.java": {
+    "mtime": 1796115217.3911526,
+    "ast_hash": "2d65109805c115d0f4cb564f35c8c845",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityWhale.java": {
+    "mtime": 1796115431.1058526,
+    "ast_hash": "aee1574d80cd862ca3f939eb0ec4e5dd",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/util/ModMathHelper.java": {
+    "mtime": 1796114679.9935794,
+    "ast_hash": "f1754aa836d1378a0474d1ec0ecbe0cd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/whale_spawn_egg.json": {
+    "mtime": 1796115251.7951996,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_beluga.png": {
+    "mtime": 1796114255.4255579,
+    "ast_hash": "79699da964fe89e45738a74a97eb59bd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_blue.png": {
+    "mtime": 1796114255.6552525,
+    "ast_hash": "77e508414f77d7168f0b5b7c8f55228e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_bottlenose.png": {
+    "mtime": 1796114255.8736708,
+    "ast_hash": "07da081303b9e35ea160659de38e2678",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_cuviers.png": {
+    "mtime": 1796114256.2093127,
+    "ast_hash": "09262b36c4d4f10c0e1dd3c8ace33c0c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_false_killer.png": {
+    "mtime": 1796114256.4630854,
+    "ast_hash": "c0db3562e37d2aabb212eeb5db69ea90",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_narwhal.png": {
+    "mtime": 1796114256.7300189,
+    "ast_hash": "7dfbf4eef9c6617cdaa826a6d71aa0bb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_pilot.png": {
+    "mtime": 1796114257.026361,
+    "ast_hash": "bac4e608f75508c0703a60499c82df78",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_right.png": {
+    "mtime": 1796114257.2637935,
+    "ast_hash": "1624a5f870383324587d5f406d279e77",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_sperm.png": {
+    "mtime": 1796114257.5007758,
+    "ast_hash": "45fbc9071b7390961e3bd5a2324ffbca",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/whale_sperm_albino.png": {
+    "mtime": 1796114257.7394223,
+    "ast_hash": "6a335bac4dc5b46f86fa0edc3f0122c8",
     "semantic_hash": ""
   }
 }
