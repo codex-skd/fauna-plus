@@ -13,6 +13,7 @@ import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import com.skd.faunaplus.imdlib.entity.util.variant.EntityVariant;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -297,8 +298,7 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
 
     @Override
     public boolean isFood(ItemStack stack) {
-        // TODO(item): antler
-        return false;
+        return stack.is(ModItems.ANTLER.get());
     }
 
     @Override

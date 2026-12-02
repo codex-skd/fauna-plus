@@ -7,6 +7,7 @@ import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
 import com.skd.faunaplus.entity.util.IHaveHunger;
 import com.skd.faunaplus.entity.util.abstracts.EntityTameableBetterAnimalsPlus;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -337,8 +338,7 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
 
     @Override
     public boolean isFood(ItemStack stack) {
-        // TODO(item): antler
-        return false;
+        return stack.is(ModItems.ANTLER.get());
     }
 
     @Override

@@ -6,6 +6,7 @@ import com.skd.faunaplus.entity.ai.HybridPathNavigator;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.interfaces.IContainerEntity;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -76,7 +77,15 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        // TODO(item): fried egg (Tanda 4)
+        if(!this.advancementGiven && stack.getItem() == ModItems.FRIED_EGG.get()) {
+            this.usePlayerItem(player, hand, stack);
+            this.level().broadcastEntityEvent(this, (byte) 90);
+            this.advancementGiven = true;
+            if(this.level() instanceof ServerLevel) {
+                ((ServerLevel) this.level()).sendParticles(ParticleTypes.NOTE, this.getX(), this.getY(), this.getZ(), 10, 1F, 1F, 1F, 0F);
+            }
+            return InteractionResult.SUCCESS;
+        }
         // TODO(sound): walrus_tune (Tanda 5)
         // TODO(advancement)
         return super.mobInteract(player, hand);

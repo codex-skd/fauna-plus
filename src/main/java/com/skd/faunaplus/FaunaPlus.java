@@ -6,6 +6,7 @@ import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.init.ModItems;
 import com.skd.faunaplus.network.ModNetwork;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -29,9 +30,31 @@ public class FaunaPlus {
     private static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + MODID + ".main"))
             .icon(() -> new ItemStack(ModEntities.PHEASANT.getEggItem().get()))
-            .displayItems((params, output) -> ModEntities.getEntities().values().stream()
-                    .filter(EntityTypeContainer::hasEgg)
-                    .forEach(c -> output.accept(c.getEggItem().get())))
+            .displayItems((params, output) -> {
+                ModEntities.getEntities().values().stream()
+                        .filter(EntityTypeContainer::hasEgg)
+                        .forEach(c -> output.accept(c.getEggItem().get()));
+                output.accept(ModItems.VENISON_RAW.get());
+                output.accept(ModItems.VENISON_COOKED.get());
+                output.accept(ModItems.ANTLER.get());
+                output.accept(ModItems.BLUBBER.get());
+                output.accept(ModItems.PHEASANT_RAW.get());
+                output.accept(ModItems.PHEASANT_COOKED.get());
+                output.accept(ModItems.CRAB_MEAT_RAW.get());
+                output.accept(ModItems.CRAB_MEAT_COOKED.get());
+                output.accept(ModItems.CRAYFISH_RAW.get());
+                output.accept(ModItems.CRAYFISH_COOKED.get());
+                output.accept(ModItems.CRAYFISH_BLUE.get());
+                output.accept(ModItems.TURKEY_LEG_RAW.get());
+                output.accept(ModItems.TURKEY_LEG_COOKED.get());
+                output.accept(ModItems.EEL_MEAT_RAW.get());
+                output.accept(ModItems.EEL_MEAT_COOKED.get());
+                output.accept(ModItems.FRIED_EGG.get());
+                output.accept(ModItems.CALAMARI_RAW.get());
+                output.accept(ModItems.CALAMARI_COOKED.get());
+                output.accept(ModItems.HORSESHOE_CRAB_BLOOD.get());
+                output.accept(ModItems.QUETZAL_FEATHER.get());
+            })
             .build());
     public static final CreativeTabRegistry.TabSupplier TAB_SUPPLIER = () -> TAB.get();
 
@@ -39,6 +62,7 @@ public class FaunaPlus {
         IMDLib.setRegistry(MODID);
         ModEntities.init();
         ModNetwork.init(modBus);
+        ModItems.init(modBus);
         TABS.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             FaunaPlusClient.init(modBus);

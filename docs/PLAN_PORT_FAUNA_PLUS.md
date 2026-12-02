@@ -14,7 +14,7 @@ Ultima actualizacion: 2026-11-26.
 | 1 | IMDLib (libreria base) portada a `com.skd.faunaplus.imdlib` | Hecho y limpiado, compila; validacion runtime en Tanda 2 |
 | 2 | Infraestructura minima (main con IEventBus, pestana creativa, entidad piloto Pheasant, lang, toml) | Hecho; `runServer` arranca (2026-11-26). Red, mixins y resto de init pasan a la Tanda 3 |
 | 3 | Entidades (40+), por grupos de 5-8 | Hecha (2026-12-02): G1-G6 comprobados en `runClient` por el usuario. Detalle por grupo en «Plan de ruta para retomar» |
-| 4 | Bloques e items propios | Pendiente |
+| 4 | Bloques e items propios | En curso: 4a hecho (2026-12-02, ítems simples y comida); siguen 4b huevos, 4c cabezas, 4d bloques, 4e capas |
 | 5 | Client (render, modelos, texturas, sonidos) | Pendiente |
 | 6 | Data gen (loot, lang, item models) | Pendiente |
 | 7 | Build + runServer + runClient | Pendiente |
@@ -84,7 +84,7 @@ Método por grupo: portar con OpenCode (prompt acotado) → `compileJava` → `r
 
 ## Siguiente paso
 
-Tanda 3 terminada (G1-G6). Siguiente: Tanda 4 (bloques e ítems propios, cabezas `TODO(head)`, puesta de huevos `TODO(egg-laying)`, ítems `TODO(item)`: cuerna, sangre de cacerola, huevo frito).
+Tanda 4a hecha (2026-12-02): `ModItems` con 20 ítems (comida, cuerna, grasa, pluma de quetzal, sangre de cacerola), `TODO(item)` resueltos (cuerna en coyote/lobo, huevo frito en morsa, sangre en cacerola). Portado con OpenCode glm-5.3-flash; compila, sin probar en cliente. Siguiente: 4b huevos (`TODO(egg-laying)`), 4c cabezas, 4d bloques, 4e capas.
 
 ## Notas operativas
 

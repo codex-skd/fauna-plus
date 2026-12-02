@@ -6,20 +6,25 @@ import com.skd.faunaplus.entity.util.abstracts.EntityCrabLikeBase;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.init.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 public class EntityHorseshoeCrab extends EntityCrabLikeBase {
 
-    private int bloodLeft = 5;
+    private int bloodLeft = this.random.nextInt(3) + 3;
 
     public EntityHorseshoeCrab(EntityType<? extends EntityHorseshoeCrab> entityType, Level worldIn) {
         super(entityType, worldIn);
@@ -31,7 +36,20 @@ public class EntityHorseshoeCrab extends EntityCrabLikeBase {
         this.goalSelector.addGoal(2, new RandomStrollGoal(this, 0.3D));
     }
 
-    // TODO(item): horseshoe_crab_blood, Tanda 4
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if(player.getItemInHand(hand).getItem() == Items.GLASS_BOTTLE && this.bloodLeft > 0) {
+            this.hurt(this.damageSources().playerAttack(player), 1.3F);
+            this.bloodLeft--;
+            if(this.bloodLeft == 0 && this.getHealth() >= 0F) {
+                this.hurt(this.damageSources().playerAttack(player), this.getHealth() * 10F);
+            }
+            player.getItemInHand(hand).shrink(1);
+            player.addItem(new ItemStack(ModItems.HORSESHOE_CRAB_BLOOD.get()));
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        }
+        return super.mobInteract(player, hand);
+    }
 
     @Override
     protected EntityHorseshoeCrab getBaseChild() {
