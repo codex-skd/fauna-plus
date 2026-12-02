@@ -154,6 +154,8 @@
   "item.fauna_plus.squid_giant_spawn_egg": "Huevo generador de calamar gigante",
   "entity.fauna_plus.squid_colossal": "Calamar colosal",
   "item.fauna_plus.squid_colossal_spawn_egg": "Huevo generador de calamar colosal",
+  "entity.fauna_plus.walrus": "Morsa",
+  "item.fauna_plus.walrus_spawn_egg": "Huevo generador de morsa",
   "death.attack.fauna_plus.piranha": "%1$s fue devorado hasta los huesos por pirañas",
   "tooltip.fauna_plus.nectar": "Néctar"
 }

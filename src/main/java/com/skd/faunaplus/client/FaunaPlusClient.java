@@ -42,6 +42,7 @@ import com.skd.faunaplus.client.model.entity.ModelSongbirdSmall;
 import com.skd.faunaplus.client.model.entity.ModelSquirrel;
 import com.skd.faunaplus.client.model.entity.ModelTarantula;
 import com.skd.faunaplus.client.model.entity.ModelTurkey;
+import com.skd.faunaplus.client.model.entity.ModelWalrus;
 import com.skd.faunaplus.client.model.entity.shark.ModelBaskingShark;
 import com.skd.faunaplus.client.model.entity.shark.ModelBlueShark;
 import com.skd.faunaplus.client.model.entity.shark.ModelBullShark;
@@ -255,6 +256,7 @@ public class FaunaPlusClient {
                 s.mulPose(Axis.YP.rotationDegrees(f1));
             }
         }));
+        R.addRender(ModEntities.WALRUS::getEntityType, 1.5F, r -> r.tSingle("walrus").mSingle(ModelWalrus::new, "walrus"));
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -321,5 +323,6 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "octopus"), "main"), ModelOctopus::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "giant_squid"), "main"), ModelGiantSquid::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "colossal_squid"), "main"), ModelColossalSquid::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "walrus"), "main"), ModelWalrus::createBodyLayer);
     }
 }

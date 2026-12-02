@@ -44,6 +44,7 @@ import com.skd.faunaplus.entity.EntityWhale;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.entity.EntityTarantula;
 import com.skd.faunaplus.entity.EntityTurkey;
+import com.skd.faunaplus.entity.EntityWalrus;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
 import com.skd.faunaplus.entity.projectile.EntityTarantulaHair;
 import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
@@ -645,6 +646,20 @@ public class ModEntities {
                     .extra(BiomeTypes.SWAMP)
                     .extra(Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA))
             .variants(4));
+
+    public static final EntityTypeContainer<EntityWalrus> WALRUS = H.add(EntityWalrus.class, EntityWalrus::new, "walrus", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 30.0D)
+            .add(Attributes.ARMOR, 5D)
+            .add(Attributes.MOVEMENT_SPEED, 0.25D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 4D)
+            .add(Attributes.KNOCKBACK_RESISTANCE, 1D)
+            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .spawn(MobCategory.CREATURE, 4, 1, 5)
+            .defaultPlacement(EntityWalrus::canSpawn)
+            .egg(0x854c03, 0x42300f)
+            .size(3F, 1.25F)
+            .biomes(c -> c.extra(Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.SNOWY_BEACH, Biomes.STONY_SHORE)));
 
     public static LinkedHashMap<String, EntityTypeContainer<? extends Mob>> getEntities() {
         return H.ENTITIES;

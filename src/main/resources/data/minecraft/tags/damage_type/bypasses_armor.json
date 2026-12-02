@@ -1,6 +1,7 @@
 {
     "replace": false,
     "values": [
-        "fauna_plus:piranha"
+        "fauna_plus:piranha",
+        "fauna_plus:walrus"
     ]
 }

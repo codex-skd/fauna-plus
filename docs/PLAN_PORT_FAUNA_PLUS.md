@@ -13,7 +13,7 @@ Ultima actualizacion: 2026-11-26.
 | 0 | Scaffold NeoForge 21.1.259 (build OK) | Hecho |
 | 1 | IMDLib (libreria base) portada a `com.skd.faunaplus.imdlib` | Hecho y limpiado, compila; validacion runtime en Tanda 2 |
 | 2 | Infraestructura minima (main con IEventBus, pestana creativa, entidad piloto Pheasant, lang, toml) | Hecho; `runServer` arranca (2026-11-26). Red, mixins y resto de init pasan a la Tanda 3 |
-| 3 | Entidades (40+), por grupos de 5-8 | En curso: G1-G5 hechos y comprobados en `runClient` por el usuario (2026-11-30); falta G6 (marinos grandes). Detalle por grupo en «Plan de ruta para retomar» |
+| 3 | Entidades (40+), por grupos de 5-8 | Hecha (2026-12-02): G1-G6 comprobados en `runClient` por el usuario. Detalle por grupo en «Plan de ruta para retomar» |
 | 4 | Bloques e items propios | Pendiente |
 | 5 | Client (render, modelos, texturas, sonidos) | Pendiente |
 | 6 | Data gen (loot, lang, item models) | Pendiente |
@@ -68,6 +68,7 @@ Hechas: Pheasant, Squirrel, Badger, Deer, Moose, BearNeutral. Faltan 36, agrupad
   - G6a hecho (2026-12-01): base `EntitySharkBase`, `IPeacefulAware`, `OceanBiomeHelper` y tiburón con 11 especies (modelo y escala por especie, especie según el bioma oceánico, peregrino y ballena pacíficos); logro `TODO(advancement)`. Portado con OpenCode glm-5.3-flash. Comprobado en `runClient` por el usuario con el datapack.
   - G6b hecho (2026-12-01): ballena con 10 especies y 9 modelos (el cachalote albino usa el del cachalote), especie según el bioma oceánico, caja por especie, `ModMathHelper.interpolateRotation`; alcance de ataque rehecho con `canPerformAttack` (1.21.1). Portado con OpenCode glm-5.3-flash. Comprobado en `runClient` por el usuario con el datapack.
   - G6c hecho (2026-12-02): bases `EntityBAPCephalopod` y `EntityBAPSquid`, pulpo (4 especies, hambre, amigo, movimiento híbrido), calamar gigante y calamar colosal (atacan y se agarran a jugadores); logro `TODO(advancement)`. Portado con OpenCode glm-5.3-flash. Comprobado en `runClient` por el usuario con el datapack.
+  - G6d hecho (2026-12-02): morsa anfibia (cría, ataque que atraviesa armadura 1 de cada 3 golpes con el tipo de daño `fauna_plus:walrus`, etiqueta `aquatic`); huevo frito `TODO(item)` (Tanda 4), `walrus_tune` `TODO(sound)` (Tanda 5) y logro `TODO(advancement)`. Portado con OpenCode glm-5.3-flash. Comprobado en `runClient` por el usuario con el datapack. G6 completo: Tanda 3 terminada.
 - **G4 (pequeños, invertebrados y reptiles):** Butterfly, Dragonfly, Crab, HorseshoeCrab, Crayfish, Tarantula, BobbitWorm, Alligator, Crocodile. Bases `EntityAnimalWithTypesAndSize(Containable)`, `EntityCrabLikeBase`, `EntityCrocidilian` y proyectil `EntityTarantulaHair`. 9 entidades: partir en dos si hace falta.
 - **G5 (peces y agua dulce):** Arapaima, Barracuda, Piranha, Lamprey, FreshwaterEel, SaltwaterEel, FlyingFish, Jellyfish, Nautilus. Bases `EntityWaterMob*` (con cubo) y `EntityEelBase`. 9 entidades: partir en dos si hace falta.
 - **G6 (marinos grandes):** Shark, Whale, Walrus, Octopus, GiantSquid, ColossalSquid. Bases `EntitySharkBase`, `EntityBAPCephalopod`, `EntityBAPSquid`, `EntityWaterMobPathingWithTypesAirBreathing`; revisar origen de `walrus_tune.ogg`.
@@ -83,7 +84,7 @@ Método por grupo: portar con OpenCode (prompt acotado) → `compileJava` → `r
 
 ## Siguiente paso
 
-G6d (morsa, con `walrus_tune.ogg` del original).
+Tanda 3 terminada (G1-G6). Siguiente: Tanda 4 (bloques e ítems propios, cabezas `TODO(head)`, puesta de huevos `TODO(egg-laying)`, ítems `TODO(item)`: cuerna, sangre de cacerola, huevo frito).
 
 ## Notas operativas
 

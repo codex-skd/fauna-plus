@@ -154,6 +154,8 @@
   "item.fauna_plus.squid_giant_spawn_egg": "Giant Squid Spawn Egg",
   "entity.fauna_plus.squid_colossal": "Colossal Squid",
   "item.fauna_plus.squid_colossal_spawn_egg": "Colossal Squid Spawn Egg",
+  "entity.fauna_plus.walrus": "Walrus",
+  "item.fauna_plus.walrus_spawn_egg": "Walrus Spawn Egg",
   "death.attack.fauna_plus.piranha": "%1$s was eaten to the bone by piranhas",
   "tooltip.fauna_plus.nectar": "Nectar"
 }
