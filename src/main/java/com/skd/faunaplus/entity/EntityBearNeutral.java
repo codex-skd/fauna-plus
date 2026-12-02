@@ -205,7 +205,7 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
     @Override
     public void die(DamageSource cause) {
         super.die(cause);
-        // TODO(head): Tanda 4
+        this.doHeadDrop();
     }
 
     // TODO(loot): Tanda 6

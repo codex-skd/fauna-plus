@@ -131,7 +131,7 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
     @Override
     public void die(DamageSource cause) {
         super.die(cause);
-        // TODO(head)
+        this.doHeadDrop();
     }
 
     // TODO(loot)

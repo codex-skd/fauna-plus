@@ -431,7 +431,12 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
     @Override
     public void die(DamageSource cause) {
         super.die(cause);
-        // TODO(head)
+        this.doHeadDrop();
+    }
+
+    @Override
+    public void doHeadDrop() {
+        this.getHeadType().drop(this, 12, this.getContainer().getVariantForName(this.getVariantNameOrEmpty().substring(0, 1)).get());
     }
 
     protected void mountTo(Player player) {

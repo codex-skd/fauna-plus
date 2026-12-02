@@ -3,7 +3,15 @@ package com.skd.faunaplus.init;
 
 import com.google.common.collect.Lists;
 import com.skd.faunaplus.FaunaPlus;
+import com.skd.faunaplus.client.model.block.head.ModelBlackBearHead;
 import com.skd.faunaplus.client.model.block.head.ModelBoarHead;
+import com.skd.faunaplus.client.model.block.head.ModelBrownBearHead;
+import com.skd.faunaplus.client.model.block.head.ModelCoyoteHead;
+import com.skd.faunaplus.client.model.block.head.ModelDeerHead;
+import com.skd.faunaplus.client.model.block.head.ModelFeralWolfHead;
+import com.skd.faunaplus.client.model.block.head.ModelGazelleHead;
+import com.skd.faunaplus.client.model.block.head.ModelMooseHead;
+import com.skd.faunaplus.client.model.block.head.ModelReindeerHead;
 import com.skd.faunaplus.entity.EntityAlligator;
 import com.skd.faunaplus.entity.EntityArapaima;
 import com.skd.faunaplus.entity.EntityBadger;
@@ -250,7 +258,8 @@ public class ModEntities {
             .egg(0x000000, 0x333333)
             .size(2F, 1.5F)
             .biomesOverworld(BiomeTypes.FOREST)
-            .variants(EntityBearNeutral.BlackBearVariant::new, "black", "kermode"));
+            .variants(EntityBearNeutral.BlackBearVariant::new, "black", "kermode")
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelBlackBearHead::new, "black_bear_head").done());
 
     public static final EntityTypeContainer<EntityBear> BROWN_BEAR = H.add(EntityBear.class, EntityBear::new, "brownbear", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)
@@ -264,7 +273,8 @@ public class ModEntities {
             .defaultPlacement(Mob::checkMobSpawnRules)
             .egg(0x4F2900, 0x8E500E)
             .size(2F, 2F)
-            .biomesOverworld(BiomeTypes.FOREST));
+            .biomesOverworld(BiomeTypes.FOREST)
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).singleton("1", "brownbear").setModel(() -> ModelBrownBearHead::new, "brown_bear_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityFeralWolf> FERAL_WOLF = H.addTame(EntityFeralWolf.class, EntityFeralWolf::new, "feralwolf", () -> Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
@@ -277,8 +287,8 @@ public class ModEntities {
             .size(1.35F, 1.5F)
             .tameItems("minecraft:bone")
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL, BiomeTypes.SPOOKY)
-            .variants(EntityFeralWolf.WolfVariant::new, "black", "snowy", "timber", "arctic", "brown", "red"));
-    // TODO(head)
+            .variants(EntityFeralWolf.WolfVariant::new, "black", "snowy", "timber", "arctic", "brown", "red")
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().allowFloor().setModel(() -> ModelFeralWolfHead::new, "feral_wolf_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityCoyote> COYOTE = H.addTame(EntityCoyote.class, EntityCoyote::new, "coyote", () -> Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
@@ -291,8 +301,8 @@ public class ModEntities {
             .size(0.8F, 0.9F)
             .tameItems("minecraft:rabbit", "minecraft:chicken", "fauna_plus:pheasantraw", "minecraft:cooked_rabbit", "minecraft:cooked_chicken", "fauna_plus:pheasantcooked")
             .biomesOverworld(BiomeTypes.SANDY, BiomeTypes.PLAINS)
-            .config((holder, builder) -> holder.put(EntityCoyote.HOSTILE_DAYTIME_KEY, Boolean.class, builder.define(EntityCoyote.HOSTILE_DAYTIME_KEY, "Makes coyote always hostile (removes ability to tame!)", false))));
-    // TODO(head)
+            .config((holder, builder) -> holder.put(EntityCoyote.HOSTILE_DAYTIME_KEY, Boolean.class, builder.define(EntityCoyote.HOSTILE_DAYTIME_KEY, "Makes coyote always hostile (removes ability to tame!)", false)))
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).allowFloor().singleton("1", "coyote_hostile").setModel(() -> ModelCoyoteHead::new, "coyote_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityLammergeier> LAMMERGEIER = H.addTame(EntityLammergeier.class, EntityLammergeier::new, "lammergeier", () -> Mob.createMobAttributes()
             .add(Attributes.ATTACK_SPEED)
@@ -547,7 +557,6 @@ public class ModEntities {
             .despawn()
             .biomesOverworld(BiomeTypes.OCEAN)
             .variants("blue", "bull", "tiger", "whitetip", "greenland", "hammerhead", "goblin", "mako", "great_white", "basking", "whale"));
-    // TODO(head)
     // TODO(loot)
     // TODO(sound): Tanda 5
 
@@ -564,7 +573,6 @@ public class ModEntities {
             .despawn()
             .biomesOverworld(BiomeTypes.OCEAN)
             .variants("beluga", "bottlenose", "cuviers", "false_killer", "narwhal", "pilot", "sperm", "sperm_albino", "right", "blue"));
-    // TODO(head)
     // TODO(loot)
     // TODO(sound): Tanda 5
 
@@ -593,7 +601,6 @@ public class ModEntities {
             .size(3F, 3F)
             .despawn()
             .biomes(() -> OceanBiomeHelper.removeIf(biome -> !OceanBiomeHelper.isDeepOcean(biome))));
-    // TODO(head)
     // TODO(loot)
     // TODO(sound): Tanda 5
 
@@ -608,7 +615,6 @@ public class ModEntities {
             .size(5F, 5F)
             .despawn()
             .biomes(() -> OceanBiomeHelper.removeIf(biome -> !OceanBiomeHelper.isDeepOcean(biome))));
-    // TODO(head)
     // TODO(loot)
     // TODO(sound): Tanda 5
 
@@ -620,7 +626,8 @@ public class ModEntities {
             .egg(0x593306, 0xedc391)
             .size(1F, 1.5F)
             .biomesOverworld(BiomeTypes.SAVANNA)
-            .variants("blackbuck_dark", "blackbuck_light", "chinkara", "erlanger", "springbok"));
+            .variants("blackbuck_dark", "blackbuck_light", "chinkara", "erlanger", "springbok")
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModelMapped(() -> headTypeName -> ModelGazelleHead::new, headTypeName -> headTypeName.startsWith("blackbuck") ? "blackbuck_gazelle_head" : headTypeName + "_gazelle_head").done());
 
     public static final EntityTypeContainer<EntityDeer> DEER = H.add(EntityDeer.class, EntityDeer::new, "deer", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)
@@ -630,7 +637,8 @@ public class ModEntities {
             .egg(0x8e510b, 0xc6863b)
             .size(1.2F, 1.6F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL)
-            .variants(EntityDeer.EntityDeerVariant::new, "1", "2", "3", "4"));
+            .variants(EntityDeer.EntityDeerVariant::new, "1", "2", "3", "4")
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelDeerHead::new, "deer_head").done());
 
     public static final EntityTypeContainer<EntityReindeer> REINDEER = H.add(EntityReindeer.class, EntityReindeer::new, "reindeer", () -> Mob.createMobAttributes()
             .add(Attributes.JUMP_STRENGTH)
@@ -651,7 +659,7 @@ public class ModEntities {
                     new EntityVariant(FaunaPlus.MODID, "2_christmas", "reindeer_2_christmas", false),
                     new EntityVariant(FaunaPlus.MODID, "3_christmas", "reindeer_3_christmas", false),
                     new EntityVariant(FaunaPlus.MODID, "4_christmas", "reindeer_4_christmas", false))
-            // TODO(head)
+            .head("reindeerhead").itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelReindeerHead::new, "reindeer_head").done()
             .clientConfig((holder, builder) -> holder.put(EntityReindeer.CREATE_SNOW_KEY, Boolean.class, builder.define("create_snow", "Generates snow particles around reindeer.", true))));
 
     public static final EntityTypeContainer<EntityMoose> MOOSE = H.add(EntityMoose.class, EntityMoose::new, "moose", () -> Mob.createMobAttributes()
@@ -667,7 +675,8 @@ public class ModEntities {
             .biomes(c -> c
                     .extra(BiomeTypes.SWAMP)
                     .extra(Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA))
-            .variants(4));
+            .variants(4)
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelMooseHead::new, "moose_head").done());
 
     public static final EntityTypeContainer<EntityWalrus> WALRUS = H.add(EntityWalrus.class, EntityWalrus::new, "walrus", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)

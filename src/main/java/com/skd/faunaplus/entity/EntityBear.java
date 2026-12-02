@@ -6,6 +6,7 @@ import com.skd.faunaplus.entity.ai.FollowParentGoalButNotStupid;
 import com.skd.faunaplus.entity.ai.HungerNearestAttackableTargetGoal;
 import com.skd.faunaplus.entity.util.IHaveHunger;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
+import com.skd.faunaplus.imdlib.entity.interfaces.IContainerEntity;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
@@ -58,7 +59,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
-public class EntityBear extends Animal implements IHaveHunger<EntityBear> {
+public class EntityBear extends Animal implements IHaveHunger<EntityBear>, IContainerEntity<EntityBear> {
     private static final EntityDataAccessor<Boolean> IS_STANDING = SynchedEntityData.defineId(EntityBear.class, EntityDataSerializers.BOOLEAN);
     private float clientSideStandAnimation0;
     private float clientSideStandAnimation;
@@ -369,7 +370,7 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear> {
     @Override
     public void die(DamageSource cause) {
         super.die(cause);
-        // TODO(head)
+        this.doHeadDrop();
     }
 
     // TODO(advancement)

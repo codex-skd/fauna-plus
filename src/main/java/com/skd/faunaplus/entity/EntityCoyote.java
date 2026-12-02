@@ -244,7 +244,7 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
     @Override
     public void die(DamageSource cause) {
         super.die(cause);
-        // TODO(head)
+        this.doHeadDrop();
     }
 
     // TODO(loot)

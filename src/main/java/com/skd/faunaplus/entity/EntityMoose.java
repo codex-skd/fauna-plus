@@ -114,7 +114,7 @@ public class EntityMoose extends EntityAnimalEatsGrassWithTypes {
     @Override
     public void die(DamageSource cause) {
         super.die(cause);
-        // TODO(head): Tanda 4
+        this.doHeadDrop();
     }
 
     @Override
