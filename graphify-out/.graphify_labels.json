@@ -187,5 +187,10 @@
   "185": "LayerEyesCondition.java",
   "186": "FaunaPlusClient.java",
   "187": "EntityWaterMobPathingWithSelectiveTypes",
-  "188": ".getBreedOffspring"
+  "188": ".getBreedOffspring",
+  "189": "AIRandomFly",
+  "190": ".getBreedOffspring",
+  "191": "BlackBearVariant",
+  "192": "EntityAnimalWithSelectiveTypes",
+  "193": ".doHurtTarget"
 }
