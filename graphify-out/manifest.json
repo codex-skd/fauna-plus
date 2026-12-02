@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1796131851.3592174,
-    "ast_hash": "665218431f0dad3a8badcc394f951b1d",
+    "mtime": 1796213603.3713088,
+    "ast_hash": "d05b0bb31f1524c9caec3b33a4631e7d",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1796131833.6625628,
-    "ast_hash": "990d58f6a934c4e482268a5ed5fca967",
+    "mtime": 1796213600.0841944,
+    "ast_hash": "6098082a9472330e8ced3dc4b6236ac2",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1796131860.8148758,
-    "ast_hash": "20c7ecfe88d44940cc4af31986213cf8",
+    "mtime": 1796213614.6582644,
+    "ast_hash": "5db92b8c9bb8334349203d7e581e9145",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1796131862.7037754,
-    "ast_hash": "1c321d99e80138f03e15b50438872843",
+    "mtime": 1796213615.6033616,
+    "ast_hash": "39d4dd5bc9ef0893721386052aa3f4de",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -455,8 +455,8 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1796213156.6636326,
-    "ast_hash": "02140617ad8232d96104f00d47385bdb",
+    "mtime": 1796222036.602093,
+    "ast_hash": "41e219dbc058adfcac8a2e5a6d1e0360",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
@@ -1280,8 +1280,8 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/minecraft/tags/entity_type/aquatic.json": {
-    "mtime": 1796131854.813673,
-    "ast_hash": "80a216a70a767b66b5f90ba193460241",
+    "mtime": 1796213870.1724315,
+    "ast_hash": "11a4bb699b59ef07bc748cf8f9a56de8",
     "semantic_hash": ""
   },
   "src/main/resources/data/minecraft/tags/entity_type/can_breathe_under_water.json": {
@@ -1750,8 +1750,8 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/minecraft/tags/damage_type/bypasses_armor.json": {
-    "mtime": 1795976348.2195933,
-    "ast_hash": "c397ee73ac43f2ce90a3a9f89de2ca91",
+    "mtime": 1796213613.1172502,
+    "ast_hash": "a634356f5c3c71c993c51085687a3c30",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/textures/entity/arapaima.png": {
@@ -2367,6 +2367,31 @@
   "src/main/resources/assets/fauna_plus/textures/entity/squid_giant.png": {
     "mtime": 1796131139.4775615,
     "ast_hash": "3f61d63007630f55ec9682d09580046d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/entity/ModelWalrus.java": {
+    "mtime": 1796213591.546391,
+    "ast_hash": "41f7d5c528e3d960158a114d684a0170",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/EntityWalrus.java": {
+    "mtime": 1796213770.7210786,
+    "ast_hash": "6832fab862361834ce2d2a3060216f0f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/walrus_spawn_egg.json": {
+    "mtime": 1796213613.5990036,
+    "ast_hash": "25e4c4e58a1d6f4c794054459486d710",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/damage_type/walrus.json": {
+    "mtime": 1796213612.2103145,
+    "ast_hash": "cb312646047f48a3e5bd479f14671505",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/walrus.png": {
+    "mtime": 1796213307.0380478,
+    "ast_hash": "fb70597188c947e744f1ca17ca817f72",
     "semantic_hash": ""
   }
 }

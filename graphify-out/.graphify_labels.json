@@ -192,5 +192,18 @@
   "190": ".getBreedOffspring",
   "191": "BlackBearVariant",
   "192": "EntityAnimalWithSelectiveTypes",
-  "193": ".doHurtTarget"
+  "193": ".doHurtTarget",
+  "194": ".registerGoals",
+  "195": "BlockPos",
+  "196": "GoHomeGoal",
+  "197": "FaunaPlusClient.java",
+  "198": "EntityGiantSquid.java",
+  "199": "MoveHelperController",
+  "200": "TravelGoal",
+  "201": "LammerMoveHelper",
+  "202": "GoToWaterGoal",
+  "203": "HurtByTargetGoal",
+  "204": "ModelBlackBear.java",
+  "205": "BlockPos",
+  "206": ".playStepSound"
 }
