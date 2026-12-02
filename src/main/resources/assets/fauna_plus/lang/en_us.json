@@ -144,6 +144,16 @@
   "entity.fauna_plus.whale.type.sperm_albino": "Albino Sperm Whale",
   "entity.fauna_plus.whale.type.right": "Right Whale",
   "entity.fauna_plus.whale.type.blue": "Blue Whale",
+  "entity.fauna_plus.octopus": "Octopus",
+  "item.fauna_plus.octopus_spawn_egg": "Octopus Spawn Egg",
+  "entity.fauna_plus.octopus.type.east_pacific_red": "East Pacific Red Octopus",
+  "entity.fauna_plus.octopus.type.common": "Common Octopus",
+  "entity.fauna_plus.octopus.type.giant_pacific": "Giant Pacific Octopus",
+  "entity.fauna_plus.octopus.type.blue_ringed": "Blue-Ringed Octopus",
+  "entity.fauna_plus.squid_giant": "Giant Squid",
+  "item.fauna_plus.squid_giant_spawn_egg": "Giant Squid Spawn Egg",
+  "entity.fauna_plus.squid_colossal": "Colossal Squid",
+  "item.fauna_plus.squid_colossal_spawn_egg": "Colossal Squid Spawn Egg",
   "death.attack.fauna_plus.piranha": "%1$s was eaten to the bone by piranhas",
   "tooltip.fauna_plus.nectar": "Nectar"
 }

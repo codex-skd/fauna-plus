@@ -14,6 +14,7 @@ import com.skd.faunaplus.client.model.entity.ModelCoyote;
 import com.skd.faunaplus.client.model.entity.ModelCrocodile;
 import com.skd.faunaplus.client.model.entity.ModelDragonfly;
 import com.skd.faunaplus.client.model.entity.ModelCrab;
+import com.skd.faunaplus.client.model.entity.ModelColossalSquid;
 import com.skd.faunaplus.client.model.entity.ModelCrayfish;
 import com.skd.faunaplus.client.model.entity.ModelBrownBear;
 import com.skd.faunaplus.client.model.entity.ModelDeer;
@@ -21,6 +22,7 @@ import com.skd.faunaplus.client.model.entity.ModelFeralWolf;
 import com.skd.faunaplus.client.model.entity.ModelFlyingFish;
 import com.skd.faunaplus.client.model.entity.ModelFreshwaterEel;
 import com.skd.faunaplus.client.model.entity.ModelGazelle;
+import com.skd.faunaplus.client.model.entity.ModelGiantSquid;
 import com.skd.faunaplus.client.model.entity.ModelGoose;
 import com.skd.faunaplus.client.model.entity.ModelHoatzin;
 import com.skd.faunaplus.client.model.entity.ModelHorseshoeCrab;
@@ -29,6 +31,7 @@ import com.skd.faunaplus.client.model.entity.ModelLammergeier;
 import com.skd.faunaplus.client.model.entity.ModelLamprey;
 import com.skd.faunaplus.client.model.entity.ModelMoose;
 import com.skd.faunaplus.client.model.entity.ModelNautilus;
+import com.skd.faunaplus.client.model.entity.ModelOctopus;
 import com.skd.faunaplus.client.model.entity.ModelPheasant;
 import com.skd.faunaplus.client.model.entity.ModelPiranha;
 import com.skd.faunaplus.client.model.entity.ModelQuetzal;
@@ -225,6 +228,33 @@ public class FaunaPlusClient {
                 .mEntry(ModelWhaleBlue::new, "blue_whale")
                 .mEntry(ModelWhaleRight::new, "right_whale")
                 );
+        R.addRender(ModEntities.SQUID_COLOSSAL::getEntityType, 5F, r -> r.tSingle("squid_colossal").mSingle(ModelColossalSquid::new, "colossal_squid").simpleScale(e -> 1.9F).handleRotation((e, p) -> Mth.lerp(p, e.lastTentacleAngle, e.tentacleAngle)).applyRotations((e, s, a, y, p) -> {
+            float f = Mth.lerp(p, e.prevSquidPitch, e.squidPitch);
+            float f1 = Mth.lerp(p, e.prevSquidYaw, e.squidYaw);
+            s.translate(0.0F, 0.5F, 0.0F);
+            s.mulPose(Axis.YP.rotationDegrees(180.0F - y));
+            s.mulPose(Axis.XP.rotationDegrees(f));
+            s.mulPose(Axis.YP.rotationDegrees(f1));
+            s.translate(0.0F, -1.2F, 0.0F);
+        }));
+        R.addRender(ModEntities.SQUID_GIANT::getEntityType, 3F, r -> r.tSingle("squid_giant").mSingle(ModelGiantSquid::new, "giant_squid").simpleScale(e -> 2.2F).handleRotation((e, p) -> Mth.lerp(p, e.lastTentacleAngle, e.tentacleAngle)).applyRotations((e, s, a, y, p) -> {
+            float f = Mth.lerp(p, e.prevSquidPitch, e.squidPitch);
+            float f1 = Mth.lerp(p, e.prevSquidYaw, e.squidYaw);
+            s.translate(0.0F, 0.5F, 0.0F);
+            s.mulPose(Axis.YP.rotationDegrees(180.0F - y));
+            s.mulPose(Axis.XP.rotationDegrees(f));
+            s.mulPose(Axis.YP.rotationDegrees(f1));
+            s.translate(0.0F, -1.2F, 0.0F);
+        }));
+        R.addRender(ModEntities.OCTOPUS::getEntityType, 1F, r -> r.tVariant().mSingle(ModelOctopus::new, "octopus").handleRotation((e, p) -> Mth.lerp(p, e.lastTentacleAngle, e.tentacleAngle)).applyRotations((e, s, a, y, p) -> {
+            s.mulPose(Axis.YP.rotationDegrees(180.0F - y));
+            if(e.isInWaterOrBubble() && (!e.isAboveBlock() || e.getDeltaMovement().length() > 0.01)) {
+                float f = Mth.lerp(p, e.prevSquidPitch, e.squidPitch);
+                float f1 = Mth.lerp(p, e.prevSquidYaw, e.squidYaw);
+                s.mulPose(Axis.XP.rotationDegrees(f));
+                s.mulPose(Axis.YP.rotationDegrees(f1));
+            }
+        }));
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -288,5 +318,8 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "sperm_whale"), "main"), ModelWhaleSperm::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "blue_whale"), "main"), ModelWhaleBlue::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "right_whale"), "main"), ModelWhaleRight::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "octopus"), "main"), ModelOctopus::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "giant_squid"), "main"), ModelGiantSquid::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "colossal_squid"), "main"), ModelColossalSquid::createBodyLayer);
     }
 }

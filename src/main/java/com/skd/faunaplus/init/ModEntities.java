@@ -14,6 +14,7 @@ import com.skd.faunaplus.entity.EntityBobbitWorm;
 import com.skd.faunaplus.entity.EntityButterfly;
 import com.skd.faunaplus.entity.EntityCoyote;
 import com.skd.faunaplus.entity.EntityCrab;
+import com.skd.faunaplus.entity.EntityColossalSquid;
 import com.skd.faunaplus.entity.EntityCrocodile;
 import com.skd.faunaplus.entity.EntityCrayfish;
 import com.skd.faunaplus.entity.EntityDeer;
@@ -22,6 +23,7 @@ import com.skd.faunaplus.entity.EntityFeralWolf;
 import com.skd.faunaplus.entity.EntityFlyingFish;
 import com.skd.faunaplus.entity.EntityFreshwaterEel;
 import com.skd.faunaplus.entity.EntityGazelle;
+import com.skd.faunaplus.entity.EntityGiantSquid;
 import com.skd.faunaplus.entity.EntityGoose;
 import com.skd.faunaplus.entity.EntityHoatzin;
 import com.skd.faunaplus.entity.EntityHorseshoeCrab;
@@ -30,6 +32,7 @@ import com.skd.faunaplus.entity.EntityLammergeier;
 import com.skd.faunaplus.entity.EntityLamprey;
 import com.skd.faunaplus.entity.EntityMoose;
 import com.skd.faunaplus.entity.EntityNautilus;
+import com.skd.faunaplus.entity.EntityOctopus;
 import com.skd.faunaplus.entity.EntityPheasant;
 import com.skd.faunaplus.entity.EntityPiranha;
 import com.skd.faunaplus.entity.EntityQuetzal;
@@ -44,6 +47,7 @@ import com.skd.faunaplus.entity.EntityTurkey;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
 import com.skd.faunaplus.entity.projectile.EntityTarantulaHair;
 import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
+import com.skd.faunaplus.entity.util.abstracts.EntityBAPSquid;
 import com.skd.faunaplus.entity.util.abstracts.EntityCrabLikeBase;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
@@ -55,6 +59,7 @@ import com.skd.faunaplus.imdlib.item.ItemModEntityContainer;
 import com.skd.faunaplus.imdlib.item.ItemModFishBucket;
 import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
 import com.skd.faunaplus.util.EntityRegistrarHandlerBAP;
+import com.skd.faunaplus.util.OceanBiomeHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -536,6 +541,50 @@ public class ModEntities {
             .despawn()
             .biomesOverworld(BiomeTypes.OCEAN)
             .variants("beluga", "bottlenose", "cuviers", "false_killer", "narwhal", "pilot", "sperm", "sperm_albino", "right", "blue"));
+    // TODO(head)
+    // TODO(loot)
+    // TODO(sound): Tanda 5
+
+    public static final EntityTypeContainer<EntityOctopus> OCTOPUS = H.add(EntityOctopus.class, EntityOctopus::new, "octopus", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 18D)
+            .add(Attributes.MOVEMENT_SPEED, 1D)
+            .add(Attributes.STEP_HEIGHT, 1.0D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
+            .spawn(MobCategory.WATER_CREATURE, 5, 1, 3)
+            .waterPlacement()
+            .egg(0xE09226, 0xA23420)
+            .size(1F, 1F)
+            .despawn()
+            .variants("east_pacific_red", "common", "giant_pacific", "blue_ringed")
+            .biomes(() -> OceanBiomeHelper.returnIf(biome -> OceanBiomeHelper.isWarmOcean(biome) || OceanBiomeHelper.isLukewarmOcean(biome))));
+
+    public static final EntityTypeContainer<EntityGiantSquid> SQUID_GIANT = H.add(EntityGiantSquid.class, EntityGiantSquid::new, "squid_giant", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 30D)
+            .add(Attributes.MOVEMENT_SPEED, 1D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 5D), b -> b
+            .spawn(MobCategory.WATER_CREATURE, 1, 1, 1)
+            .waterPlacement(EntityBAPSquid::placement)
+            .egg(0x741921, 0xFAD64A)
+            .size(3F, 3F)
+            .despawn()
+            .biomes(() -> OceanBiomeHelper.removeIf(biome -> !OceanBiomeHelper.isDeepOcean(biome))));
+    // TODO(head)
+    // TODO(loot)
+    // TODO(sound): Tanda 5
+
+    public static final EntityTypeContainer<EntityColossalSquid> SQUID_COLOSSAL = H.add(EntityColossalSquid.class, EntityColossalSquid::new, "squid_colossal", () -> Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 30D)
+            .add(Attributes.MOVEMENT_SPEED, 1D)
+            .add(Attributes.ATTACK_DAMAGE)
+            .add(Attributes.ATTACK_DAMAGE, 5D), b -> b
+            .spawn(MobCategory.WATER_CREATURE, 1, 1, 1)
+            .waterPlacement(EntityBAPSquid::placement)
+            .egg(0x8C354A, 0xFAD64A)
+            .size(5F, 5F)
+            .despawn()
+            .biomes(() -> OceanBiomeHelper.removeIf(biome -> !OceanBiomeHelper.isDeepOcean(biome))));
     // TODO(head)
     // TODO(loot)
     // TODO(sound): Tanda 5

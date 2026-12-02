@@ -144,6 +144,16 @@
   "entity.fauna_plus.whale.type.sperm_albino": "Cachalote albino",
   "entity.fauna_plus.whale.type.right": "Ballena franca",
   "entity.fauna_plus.whale.type.blue": "Ballena azul",
+  "entity.fauna_plus.octopus": "Pulpo",
+  "item.fauna_plus.octopus_spawn_egg": "Huevo generador de pulpo",
+  "entity.fauna_plus.octopus.type.east_pacific_red": "Pulpo rojo del Pacífico oriental",
+  "entity.fauna_plus.octopus.type.common": "Pulpo común",
+  "entity.fauna_plus.octopus.type.giant_pacific": "Pulpo gigante del Pacífico",
+  "entity.fauna_plus.octopus.type.blue_ringed": "Pulpo de anillos azules",
+  "entity.fauna_plus.squid_giant": "Calamar gigante",
+  "item.fauna_plus.squid_giant_spawn_egg": "Huevo generador de calamar gigante",
+  "entity.fauna_plus.squid_colossal": "Calamar colosal",
+  "item.fauna_plus.squid_colossal_spawn_egg": "Huevo generador de calamar colosal",
   "death.attack.fauna_plus.piranha": "%1$s fue devorado hasta los huesos por pirañas",
   "tooltip.fauna_plus.nectar": "Néctar"
 }
