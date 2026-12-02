@@ -84,7 +84,7 @@ Método por grupo: portar con OpenCode (prompt acotado) → `compileJava` → `r
 
 ## Siguiente paso
 
-Tanda 4a hecha (2026-12-02): `ModItems` con 20 ítems (comida, cuerna, grasa, pluma de quetzal, sangre de cacerola), `TODO(item)` resueltos (cuerna en coyote/lobo, huevo frito en morsa, sangre en cacerola). Portado con OpenCode glm-5.3-flash; compila, sin probar en cliente. Siguiente: 4b huevos (`TODO(egg-laying)`), 4c cabezas, 4d bloques, 4e capas.
+Tanda 4a y 4b hechas (2026-12-02; 4b: huevos lanzables y puesta de huevos de faisán, pavo y ganso, sin probar en cliente). 4a: `ModItems` con 20 ítems (comida, cuerna, grasa, pluma de quetzal, sangre de cacerola), `TODO(item)` resueltos (cuerna en coyote/lobo, huevo frito en morsa, sangre en cacerola). Portado con OpenCode glm-5.3-flash; compila, sin probar en cliente. Siguiente: 4c cabezas, 4d bloques, 4e capas.
 
 ## Notas operativas
 

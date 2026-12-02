@@ -178,5 +178,14 @@
   "item.fauna_plus.calamari_cooked": "Calamar cocinado",
   "item.fauna_plus.horseshoe_crab_blood": "Sangre de cacerola",
   "item.fauna_plus.quetzal_feather": "Pluma de quetzal",
-  "tooltip.fauna_plus.cures_wither": "Cura Wither"
+  "tooltip.fauna_plus.cures_wither": "Cura Wither",
+  "item.fauna_plus.pheasant_egg": "Huevo de faisán",
+  "item.fauna_plus.turkey_egg": "Huevo de pavo",
+  "item.fauna_plus.goose_egg": "Huevo de ganso",
+  "item.fauna_plus.golden_goose_egg": "Huevo de ganso dorado",
+  "entity.fauna_plus.pheasant_egg": "Huevo de faisán",
+  "entity.fauna_plus.turkey_egg": "Huevo de pavo",
+  "entity.fauna_plus.goose_egg": "Huevo de ganso",
+  "entity.fauna_plus.golden_goose_egg": "Huevo de ganso dorado",
+  "tooltip.fauna_plus.golden_goose_egg": "¡Dorado! ¿Quizás puedas fundirlo para obtener recursos?"
 }

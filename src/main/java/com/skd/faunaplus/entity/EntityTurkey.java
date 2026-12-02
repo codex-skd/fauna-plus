@@ -5,6 +5,7 @@ import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalWithTypes;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -170,7 +171,11 @@ public class EntityTurkey extends EntityAnimalWithTypes {
                 this.setPeckTime(this.getNewPeck());
             }
 
-            // TODO(egg-laying): Tanda 4
+            if(!this.level().isClientSide && !this.isBaby() && --this.timeUntilNextEgg <= 0) {
+                this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
+                this.spawnAtLocation(ModItems.TURKEY_EGG.get(), 1);
+                this.timeUntilNextEgg = this.random.nextInt(6000) + 6000;
+            }
 
             if(this.isInLove() && !this.isTailUp()) {
                 this.setTailUp(true);

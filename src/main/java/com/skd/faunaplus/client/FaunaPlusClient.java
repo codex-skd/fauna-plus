@@ -71,6 +71,7 @@ import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.imdlib.client.render.RenderFactory;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AgeableMob;
@@ -162,6 +163,10 @@ public class FaunaPlusClient {
             }
         }).layer(t -> new LayerEyes<>(t, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/tarantula_eyes.png"))));
         RenderFactory.addRender(ModEntities.PROJECTILE_TARANTULA_HAIR::get, RenderTarantulaHair::new);
+        RenderFactory.addRender(ModEntities.PROJECTILE_PHEASANT_EGG::get, ThrownItemRenderer::new);
+        RenderFactory.addRender(ModEntities.PROJECTILE_TURKEY_EGG::get, ThrownItemRenderer::new);
+        RenderFactory.addRender(ModEntities.PROJECTILE_GOOSE_EGG::get, ThrownItemRenderer::new);
+        RenderFactory.addRender(ModEntities.PROJECTILE_GOLDEN_GOOSE_EGG::get, ThrownItemRenderer::new);
         R.addRender(ModEntities.CROCODILE::getEntityType, 0.8F, r -> r.tVariant().mSingle(ModelCrocodile::new, "crocodile").childScale(0.6F));
         R.addRender(ModEntities.ALLIGATOR::getEntityType, 0.8F, r -> r.tVariant().mSingle(ModelAlligator::new, "alligator").childScale(0.6F));
         R.addRender(ModEntities.SHARK::getEntityType, 2F, r -> r.tVariant().mMapped(e -> {

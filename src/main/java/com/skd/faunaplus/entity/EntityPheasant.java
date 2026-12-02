@@ -4,6 +4,7 @@ package com.skd.faunaplus.entity;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalWithTypes;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.init.ModItems;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -42,11 +43,13 @@ public class EntityPheasant extends EntityAnimalWithTypes {
     public float oFlapSpeed;
     public float oFlap;
     public float wingRotDelta = 0.3F;
+    public int timeUntilNextEgg;
 
     public EntityPheasant(EntityType<? extends EntityPheasant> entityType, Level worldIn) {
         super(entityType, worldIn);
         this.setPeckTime(this.getNewPeck());
         this.setPathfindingMalus(PathType.WATER, 0.0F);
+        this.timeUntilNextEgg = this.random.nextInt(6000) + 6000;
     }
 
     @Override
@@ -94,7 +97,11 @@ public class EntityPheasant extends EntityAnimalWithTypes {
             this.setPeckTime(this.getNewPeck());
         }
 
-        // TODO(egg-laying): Tanda 4
+        if(!this.level().isClientSide && !this.isBaby() && --this.timeUntilNextEgg <= 0) {
+            this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
+            this.spawnAtLocation(ModItems.PHEASANT_EGG.get(), 1);
+            this.timeUntilNextEgg = this.random.nextInt(6000) + 6000;
+        }
     }
 
     @Override

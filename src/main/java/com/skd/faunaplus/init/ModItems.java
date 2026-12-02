@@ -2,12 +2,22 @@
 package com.skd.faunaplus.init;
 
 import com.skd.faunaplus.FaunaPlus;
+import com.skd.faunaplus.entity.projectile.EntityGoldenGooseEgg;
+import com.skd.faunaplus.entity.projectile.EntityGooseEgg;
+import com.skd.faunaplus.entity.projectile.EntityPheasantEgg;
+import com.skd.faunaplus.entity.projectile.EntityTurkeyEgg;
 import com.skd.faunaplus.item.ItemBetterFood;
 import com.skd.faunaplus.item.ItemHorseshoeCrabBlood;
+import com.skd.faunaplus.item.ItemThrowableCustomEgg;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.RecipeType;
+
+import java.util.List;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -41,6 +51,15 @@ public class ModItems {
     public static final DeferredItem<Item> CALAMARI_COOKED = ITEMS.registerItem("calamari_cooked", p -> new ItemBetterFood(7, 0.65F, 32, true));
     public static final DeferredItem<Item> HORSESHOE_CRAB_BLOOD = ITEMS.registerItem("horseshoe_crab_blood", p -> new ItemHorseshoeCrabBlood(p.stacksTo(1).craftRemainder(Items.GLASS_BOTTLE)));
     public static final DeferredItem<Item> QUETZAL_FEATHER = ITEMS.registerItem("quetzal_feather", Item::new);
+    public static final DeferredItem<Item> PHEASANT_EGG = ITEMS.registerItem("pheasant_egg", p -> new ItemThrowableCustomEgg<>(p, () -> ModEntities.PROJECTILE_PHEASANT_EGG.get(), EntityPheasantEgg::new, EntityPheasantEgg::new));
+    public static final DeferredItem<Item> TURKEY_EGG = ITEMS.registerItem("turkey_egg", p -> new ItemThrowableCustomEgg<>(p, () -> ModEntities.PROJECTILE_TURKEY_EGG.get(), EntityTurkeyEgg::new, EntityTurkeyEgg::new));
+    public static final DeferredItem<Item> GOOSE_EGG = ITEMS.registerItem("goose_egg", p -> new ItemThrowableCustomEgg<>(p, () -> ModEntities.PROJECTILE_GOOSE_EGG.get(), EntityGooseEgg::new, EntityGooseEgg::new));
+    public static final DeferredItem<Item> GOLDEN_GOOSE_EGG = ITEMS.registerItem("golden_goose_egg", p -> new ItemThrowableCustomEgg<>(p, () -> ModEntities.PROJECTILE_GOLDEN_GOOSE_EGG.get(), EntityGoldenGooseEgg::new, EntityGoldenGooseEgg::new) {
+        @Override
+        public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+            tooltip.add(Component.translatable("tooltip.fauna_plus.golden_goose_egg").withStyle(ChatFormatting.YELLOW).withStyle(ChatFormatting.BOLD));
+        }
+    });
 
     public static void init(IEventBus bus) {
         ITEMS.register(bus);

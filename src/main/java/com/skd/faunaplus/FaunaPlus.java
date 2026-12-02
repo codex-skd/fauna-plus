@@ -54,6 +54,10 @@ public class FaunaPlus {
                 output.accept(ModItems.CALAMARI_COOKED.get());
                 output.accept(ModItems.HORSESHOE_CRAB_BLOOD.get());
                 output.accept(ModItems.QUETZAL_FEATHER.get());
+                output.accept(ModItems.PHEASANT_EGG.get());
+                output.accept(ModItems.TURKEY_EGG.get());
+                output.accept(ModItems.GOOSE_EGG.get());
+                output.accept(ModItems.GOLDEN_GOOSE_EGG.get());
             })
             .build());
     public static final CreativeTabRegistry.TabSupplier TAB_SUPPLIER = () -> TAB.get();

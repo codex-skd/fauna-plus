@@ -46,7 +46,11 @@ import com.skd.faunaplus.entity.EntityTarantula;
 import com.skd.faunaplus.entity.EntityTurkey;
 import com.skd.faunaplus.entity.EntityWalrus;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
+import com.skd.faunaplus.entity.projectile.EntityGoldenGooseEgg;
+import com.skd.faunaplus.entity.projectile.EntityGooseEgg;
+import com.skd.faunaplus.entity.projectile.EntityPheasantEgg;
 import com.skd.faunaplus.entity.projectile.EntityTarantulaHair;
+import com.skd.faunaplus.entity.projectile.EntityTurkeyEgg;
 import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
 import com.skd.faunaplus.entity.util.abstracts.EntityBAPSquid;
 import com.skd.faunaplus.entity.util.abstracts.EntityCrabLikeBase;
@@ -217,6 +221,22 @@ public class ModEntities {
     public static final RegistrySupplier<EntityType<EntityTarantulaHair>> PROJECTILE_TARANTULA_HAIR =
             IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tarantulahair"),
                     () -> EntityType.Builder.<EntityTarantulaHair>of(EntityTarantulaHair::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(10).build("tarantulahair"));
+
+    public static final RegistrySupplier<EntityType<EntityPheasantEgg>> PROJECTILE_PHEASANT_EGG =
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant_egg"),
+                    () -> EntityType.Builder.<EntityPheasantEgg>of(EntityPheasantEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("pheasant_egg"));
+
+    public static final RegistrySupplier<EntityType<EntityTurkeyEgg>> PROJECTILE_TURKEY_EGG =
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "turkey_egg"),
+                    () -> EntityType.Builder.<EntityTurkeyEgg>of(EntityTurkeyEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("turkey_egg"));
+
+    public static final RegistrySupplier<EntityType<EntityGooseEgg>> PROJECTILE_GOOSE_EGG =
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "goose_egg"),
+                    () -> EntityType.Builder.<EntityGooseEgg>of(EntityGooseEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("goose_egg"));
+
+    public static final RegistrySupplier<EntityType<EntityGoldenGooseEgg>> PROJECTILE_GOLDEN_GOOSE_EGG =
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "golden_goose_egg"),
+                    () -> EntityType.Builder.<EntityGoldenGooseEgg>of(EntityGoldenGooseEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("golden_goose_egg"));
 
     public static final EntityTypeContainer<EntityBearNeutral> BLACK_BEAR = H.add(EntityBearNeutral.class, EntityBearNeutral::new, "blackbear", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)

@@ -178,5 +178,14 @@
   "item.fauna_plus.calamari_cooked": "Cooked Calamari",
   "item.fauna_plus.horseshoe_crab_blood": "Horseshoe Crab Blood",
   "item.fauna_plus.quetzal_feather": "Quetzal Feather",
-  "tooltip.fauna_plus.cures_wither": "Cures Wither"
+  "tooltip.fauna_plus.cures_wither": "Cures Wither",
+  "item.fauna_plus.pheasant_egg": "Pheasant Egg",
+  "item.fauna_plus.turkey_egg": "Turkey Egg",
+  "item.fauna_plus.goose_egg": "Goose Egg",
+  "item.fauna_plus.golden_goose_egg": "Golden Goose Egg",
+  "entity.fauna_plus.pheasant_egg": "Pheasant Egg",
+  "entity.fauna_plus.turkey_egg": "Turkey Egg",
+  "entity.fauna_plus.goose_egg": "Goose Egg",
+  "entity.fauna_plus.golden_goose_egg": "Golden Goose Egg",
+  "tooltip.fauna_plus.golden_goose_egg": "Golden! Maybe you can melt this down for resources?"
 }

@@ -5,6 +5,7 @@ import com.google.common.collect.Sets;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalWithTypes;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
+import com.skd.faunaplus.init.ModItems;
 import com.skd.faunaplus.imdlib.entity.interfaces.IVariantTypes;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.init.ModEntities;
@@ -205,7 +206,11 @@ public class EntityGoose extends EntityAnimalWithTypes {
                     }
                 }
             }
-            // TODO(egg-laying): Tanda 4
+            if(!this.level().isClientSide && !this.isBaby() && --this.timeUntilNextEgg <= 0) {
+                this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
+                this.spawnAtLocation(this.getRandom().nextInt(128) == 0 ? ModItems.GOLDEN_GOOSE_EGG.get() : ModItems.GOOSE_EGG.get(), 1);
+                this.timeUntilNextEgg = this.random.nextInt(6000) + 6000;
+            }
         }
     }
 
