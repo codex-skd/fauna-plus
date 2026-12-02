@@ -33,6 +33,6 @@ public class ItemBlockHeadType extends ItemBlockSkull {
 
     @Override
     public String getDescriptionId() {
-        return "block" + "." + type.getMod() + "." + this.type.getName();
+        return "block" + "." + type.getMod() + "." + this.type.getName() + "_" + this.id;
     }
 }

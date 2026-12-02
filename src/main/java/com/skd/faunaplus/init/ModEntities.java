@@ -3,6 +3,7 @@ package com.skd.faunaplus.init;
 
 import com.google.common.collect.Lists;
 import com.skd.faunaplus.FaunaPlus;
+import com.skd.faunaplus.client.model.block.head.ModelBoarHead;
 import com.skd.faunaplus.entity.EntityAlligator;
 import com.skd.faunaplus.entity.EntityArapaima;
 import com.skd.faunaplus.entity.EntityBadger;
@@ -321,6 +322,7 @@ public class ModEntities {
             .egg(0x3d3c3b, 0xbca895).size(0.9F, 0.9F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.JUNGLE, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
             .variants("gray", "light_brown", "dark_brown")
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelBoarHead::new, "boar_head").done()
             .config((holder, builder) -> {
                 builder.push("nerf_options");
                 holder.put("nerf_options/breed_from_kill", Boolean.class, builder.define("breed_from_kill", "Sets boars in breeding mode if they kill something", true));

@@ -7,6 +7,7 @@ import com.skd.faunaplus.client.model.entity.ModelArapaima;
 import com.skd.faunaplus.client.model.entity.ModelBadger;
 import com.skd.faunaplus.client.model.entity.ModelBarracuda;
 import com.skd.faunaplus.client.model.entity.ModelBlackBear;
+import com.skd.faunaplus.client.model.block.head.ModelBoarHead;
 import com.skd.faunaplus.client.model.entity.ModelBoar;
 import com.skd.faunaplus.client.model.entity.ModelBobbitWorm;
 import com.skd.faunaplus.client.model.entity.ModelButterfly;
@@ -278,6 +279,7 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "moose"), "main"), ModelMoose::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "black_bear"), "main"), ModelBlackBear::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "boar"), "main"), ModelBoar::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "boar_head"), "main"), ModelBoarHead::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "brown_bear"), "main"), ModelBrownBear::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "blackbuck_gazelle"), "main"), ModelGazelle::createBlackbuck);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "chinkara_gazelle"), "main"), ModelGazelle::createChinkara);

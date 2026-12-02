@@ -187,5 +187,8 @@
   "entity.fauna_plus.turkey_egg": "Huevo de pavo",
   "entity.fauna_plus.goose_egg": "Huevo de ganso",
   "entity.fauna_plus.golden_goose_egg": "Huevo de ganso dorado",
-  "tooltip.fauna_plus.golden_goose_egg": "¡Dorado! ¿Quizás puedas fundirlo para obtener recursos?"
+  "tooltip.fauna_plus.golden_goose_egg": "¡Dorado! ¿Quizás puedas fundirlo para obtener recursos?",
+  "block.fauna_plus.boarhead_gray": "Cabeza de jabalí gris",
+  "block.fauna_plus.boarhead_light_brown": "Cabeza de jabalí marrón claro",
+  "block.fauna_plus.boarhead_dark_brown": "Cabeza de jabalí marrón oscuro"
 }

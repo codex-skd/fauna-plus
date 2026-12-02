@@ -33,6 +33,9 @@ public class RenderGenericHead implements BlockEntityRenderer<HeadBlockEntity> {
         for (HeadType type : HeadType.values()) {
             modelMap.computeIfAbsent(type, t -> new HashMap<>());
             HashMap<String, EntityModel<?>> typeMap = modelMap.get(type);
+            if (type.getModelSupplier() == null) {
+                continue;
+            }
             for (RegistrySupplier<ItemBlockHeadType> regObj : type.getItemObjects()) {
                 ItemBlockHeadType headItem = regObj.getOrNull();
                 if (headItem == null) {

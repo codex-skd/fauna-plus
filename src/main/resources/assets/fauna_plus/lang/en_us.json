@@ -187,5 +187,8 @@
   "entity.fauna_plus.turkey_egg": "Turkey Egg",
   "entity.fauna_plus.goose_egg": "Goose Egg",
   "entity.fauna_plus.golden_goose_egg": "Golden Goose Egg",
-  "tooltip.fauna_plus.golden_goose_egg": "Golden! Maybe you can melt this down for resources?"
+  "tooltip.fauna_plus.golden_goose_egg": "Golden! Maybe you can melt this down for resources?",
+  "block.fauna_plus.boarhead_gray": "Gray Boar Head",
+  "block.fauna_plus.boarhead_light_brown": "Light Brown Boar Head",
+  "block.fauna_plus.boarhead_dark_brown": "Dark Brown Boar Head"
 }
