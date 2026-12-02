@@ -5,6 +5,8 @@ import com.skd.faunaplus.client.FaunaPlusClient;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
+import com.skd.faunaplus.init.ModBlockEntities;
+import com.skd.faunaplus.init.ModBlocks;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
 import com.skd.faunaplus.network.ModNetwork;
@@ -58,6 +60,9 @@ public class FaunaPlus {
                 output.accept(ModItems.TURKEY_EGG.get());
                 output.accept(ModItems.GOOSE_EGG.get());
                 output.accept(ModItems.GOLDEN_GOOSE_EGG.get());
+                output.accept(ModItems.TRILLIUM.get());
+                output.accept(ModItems.TURKEY_RAW_BLOCK.get());
+                output.accept(ModItems.TURKEY_COOKED_BLOCK.get());
             })
             .build());
     public static final CreativeTabRegistry.TabSupplier TAB_SUPPLIER = () -> TAB.get();
@@ -66,6 +71,8 @@ public class FaunaPlus {
         IMDLib.setRegistry(MODID);
         ModEntities.init();
         ModNetwork.init(modBus);
+        ModBlocks.init(modBus);
+        ModBlockEntities.init(modBus);
         ModItems.init(modBus);
         TABS.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) {

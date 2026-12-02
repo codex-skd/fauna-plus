@@ -217,5 +217,8 @@
   "block.fauna_plus.reindeerhead_1": "Cabeza de reno (1)",
   "block.fauna_plus.reindeerhead_2": "Cabeza de reno (2)",
   "block.fauna_plus.reindeerhead_3": "Cabeza de reno (3)",
-  "block.fauna_plus.reindeerhead_4": "Cabeza de reno (4)"
+  "block.fauna_plus.reindeerhead_4": "Cabeza de reno (4)",
+  "block.fauna_plus.trillium": "Trillium",
+  "block.fauna_plus.turkey_raw": "Pavo crudo",
+  "block.fauna_plus.turkey_cooked": "Pavo asado"
 }

@@ -2,6 +2,10 @@ package com.skd.faunaplus.client;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.mojang.math.Axis;
+import com.skd.faunaplus.blockentity.BlockEntityTrillium;
+import com.skd.faunaplus.client.model.block.ModelTrillium;
+import com.skd.faunaplus.client.model.block.ModelTrilliumMulti;
+import com.skd.faunaplus.client.model.block.ModelTrilliumMulti2;
 import com.skd.faunaplus.client.model.entity.ModelAlligator;
 import com.skd.faunaplus.client.model.entity.ModelArapaima;
 import com.skd.faunaplus.client.model.entity.ModelBadger;
@@ -72,12 +76,14 @@ import com.skd.faunaplus.client.model.entity.whale.ModelWhaleNorthernBottlenose;
 import com.skd.faunaplus.client.model.entity.whale.ModelWhalePilot;
 import com.skd.faunaplus.client.model.entity.whale.ModelWhaleRight;
 import com.skd.faunaplus.client.model.entity.whale.ModelWhaleSperm;
+import com.skd.faunaplus.client.renderer.blockentity.RenderBlockTrillium;
 import com.skd.faunaplus.client.renderer.entity.RenderTarantulaHair;
 import com.skd.faunaplus.client.renderer.layers.GooseItemLayerRenderer;
 import com.skd.faunaplus.client.renderer.layers.LayerEyes;
 import com.skd.faunaplus.client.renderer.layers.LayerEyesCondition;
 import com.skd.faunaplus.entity.EntityDeer;
 import com.skd.faunaplus.imdlib.client.render.RenderFactory;
+import com.skd.faunaplus.init.ModBlockEntities;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -95,6 +101,7 @@ public class FaunaPlusClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(FaunaPlusClient::registerRenderers);
+        modBus.addListener(FaunaPlusClient::registerBlockEntityRenderers);
         modBus.addListener(FaunaPlusClient::registerLayerDefinitions);
         modBus.addListener(FaunaPlusClient::clientSetup);
     }
@@ -273,6 +280,10 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.WALRUS::getEntityType, 1.5F, r -> r.tSingle("walrus").mSingle(ModelWalrus::new, "walrus"));
     }
 
+    public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.TRILLIUM_TYPE.get(), RenderBlockTrillium::new);
+    }
+
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "coyote"), "main"), ModelCoyote::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "lammergeier"), "main"), ModelLammergeier::createBodyLayer);
@@ -287,6 +298,9 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "moose"), "main"), ModelMoose::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "black_bear"), "main"), ModelBlackBear::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "boar"), "main"), ModelBoar::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_single"), "main"), ModelTrillium::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_double"), "main"), ModelTrilliumMulti::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_triple"), "main"), ModelTrilliumMulti2::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "boar_head"), "main"), ModelBoarHead::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "black_bear_head"), "main"), ModelBlackBearHead::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "brown_bear_head"), "main"), ModelBrownBearHead::createBodyLayer);

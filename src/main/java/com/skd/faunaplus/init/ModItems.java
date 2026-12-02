@@ -11,6 +11,7 @@ import com.skd.faunaplus.item.ItemHorseshoeCrabBlood;
 import com.skd.faunaplus.item.ItemThrowableCustomEgg;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -60,6 +61,9 @@ public class ModItems {
             tooltip.add(Component.translatable("tooltip.fauna_plus.golden_goose_egg").withStyle(ChatFormatting.YELLOW).withStyle(ChatFormatting.BOLD));
         }
     });
+    public static final DeferredItem<BlockItem> TRILLIUM = ITEMS.registerSimpleBlockItem(ModBlocks.TRILLIUM);
+    public static final DeferredItem<BlockItem> TURKEY_RAW_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.TURKEY_RAW);
+    public static final DeferredItem<BlockItem> TURKEY_COOKED_BLOCK = ITEMS.registerSimpleBlockItem(ModBlocks.TURKEY_COOKED);
 
     public static void init(IEventBus bus) {
         ITEMS.register(bus);
