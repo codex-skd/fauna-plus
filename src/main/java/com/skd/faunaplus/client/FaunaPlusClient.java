@@ -12,6 +12,8 @@ import com.skd.faunaplus.client.model.entity.ModelBadger;
 import com.skd.faunaplus.client.model.entity.ModelBarracuda;
 import com.skd.faunaplus.client.model.entity.ModelBlackBear;
 import com.skd.faunaplus.client.model.block.head.ModelBlackBearHead;
+import com.skd.faunaplus.client.model.armor.ModelBearCape;
+import com.skd.faunaplus.client.model.armor.ModelWolfCape;
 import com.skd.faunaplus.client.model.block.head.ModelBoarHead;
 import com.skd.faunaplus.client.model.block.head.ModelBrownBearHead;
 import com.skd.faunaplus.client.model.block.head.ModelCoyoteHead;
@@ -104,6 +106,7 @@ public class FaunaPlusClient {
         modBus.addListener(FaunaPlusClient::registerBlockEntityRenderers);
         modBus.addListener(FaunaPlusClient::registerLayerDefinitions);
         modBus.addListener(FaunaPlusClient::clientSetup);
+        ArmorClientExtensions.init(modBus);
     }
 
     public static void clientSetup(FMLClientSetupEvent event) {
@@ -319,6 +322,8 @@ public class FaunaPlusClient {
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "erlanger_gazelle"), "main"), ModelGazelle::createErlanger);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "springbok_gazelle"), "main"), ModelGazelle::createSpringbok);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "songbird"), "main"), ModelSongbird::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "wolf_cape"), "main"), ModelWolfCape::createBodyLayer);
+        event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "bear_cape"), "main"), ModelBearCape::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "songbird_small"), "main"), ModelSongbirdSmall::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "butterfly"), "main"), ModelButterfly::createBodyLayer);
         event.registerLayerDefinition(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "dragonfly"), "main"), ModelDragonfly::createBodyLayer);
