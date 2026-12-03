@@ -6,6 +6,7 @@ import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
 import com.skd.faunaplus.init.ModArmorMaterials;
+import com.skd.faunaplus.init.ModAttachments;
 import com.skd.faunaplus.init.ModBlockEntities;
 import com.skd.faunaplus.init.ModBlocks;
 import com.skd.faunaplus.init.ModEntities;
@@ -98,6 +99,7 @@ public class FaunaPlus {
         ModArmorMaterials.init(modBus);
         ModItems.init(modBus);
         ModTriggers.init(modBus);
+        ModAttachments.init(modBus);
         TABS.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             FaunaPlusClient.init(modBus);
