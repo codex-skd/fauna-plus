@@ -57,6 +57,7 @@ import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.animal.Salmon;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -231,7 +232,12 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
 
     @Override
     public boolean doHurtTarget(Entity entityIn) {
-        return entityIn.hurt(this.damageSources().mobAttack(this), (float) ((int) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue()));
+        DamageSource source = this.damageSources().mobAttack(this);
+        boolean flag = entityIn.hurt(source, (float) ((int) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue()));
+        if (flag && this.level() instanceof ServerLevel serverLevel) {
+            EnchantmentHelper.doPostAttackEffects(serverLevel, entityIn, source);
+        }
+        return flag;
     }
 
     protected void playWarningSound() {
