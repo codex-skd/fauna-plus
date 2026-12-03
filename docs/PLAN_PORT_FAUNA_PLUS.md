@@ -15,7 +15,7 @@ Ultima actualizacion: 2026-11-26.
 | 2 | Infraestructura minima (main con IEventBus, pestana creativa, entidad piloto Pheasant, lang, toml) | Hecho; `runServer` arranca (2026-11-26). Red, mixins y resto de init pasan a la Tanda 3 |
 | 3 | Entidades (40+), por grupos de 5-8 | Hecha (2026-12-02): G1-G6 comprobados en `runClient` por el usuario. Detalle por grupo en «Plan de ruta para retomar» |
 | 4 | Bloques e items propios | Hecha y probada en `runClient` por el usuario (2026-12-03, datapack `fauna_test:tanda4/*`). Detalle: 4a hecho (2026-12-02, ítems simples y comida); siguen 4b huevos, 4c cabezas, 4d bloques, 4e capas |
-| 5 | Client (render, modelos, texturas, sonidos) | Pendiente |
+| 5 | Client (render, modelos, texturas, sonidos) | Hecha y probada en `runClient` por el usuario (2026-12-03, `25d6f91`): los 7 sonidos del original (ganso y `walrus_tune`) se usan tal cual, decisión del usuario de reutilizar todo del mod original (CC BY-NC-SA 4.0; autor de `walrus_tune` no especificado upstream). Render, modelos y texturas ya estaban hechos en las Tandas 3-4 |
 | 6 | Data gen (loot, lang, item models) | Pendiente |
 | 7 | Build + runServer + runClient | Pendiente |
 | 8 | CurseForge (beta) bajo CC BY-NC-SA 4.0 | Pendiente |
