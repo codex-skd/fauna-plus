@@ -23,6 +23,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -141,7 +142,11 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
         this.doHeadDrop();
     }
 
-    // TODO(loot)
+    @Override
+    protected ResourceKey<LootTable> getDefaultLootTable() {
+        String variant = this.getVariantNameOrEmpty().replaceFirst("^feralwolf_", "");
+        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "entities/feralwolf_" + (variant.isEmpty() ? "brown" : variant)));
+    }
 
     @Override
     protected void customServerAiStep() {

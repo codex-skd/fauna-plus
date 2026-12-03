@@ -134,8 +134,6 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
         this.doHeadDrop();
     }
 
-    // TODO(loot)
-
     @Override
     protected EntityGazelle getBaseChild() {
         return getContainer().getEntityType().create(this.level());

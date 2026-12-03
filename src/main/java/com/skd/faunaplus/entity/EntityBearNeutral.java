@@ -12,7 +12,10 @@ import com.skd.faunaplus.imdlib.entity.util.variant.EntityVariant;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -208,7 +211,10 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
         this.doHeadDrop();
     }
 
-    // TODO(loot): Tanda 6
+    @Override
+    protected ResourceKey<LootTable> getDefaultLootTable() {
+        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "kermode".equals(this.getVariantNameOrEmpty()) ? "entities/bear_kermode" : "entities/bear_black"));
+    }
 
     @Override
     protected EntityBearNeutral getBaseChild() {

@@ -1,6 +1,7 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.ai.EntityAIEatBerries;
 import com.skd.faunaplus.entity.ai.FollowParentGoalButNotStupid;
 import com.skd.faunaplus.entity.ai.HungerNearestAttackableTargetGoal;
@@ -9,12 +10,15 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.interfaces.IContainerEntity;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -167,7 +171,10 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
         return 0.6D;
     }
 
-    // TODO(loot)
+    @Override
+    protected ResourceKey<LootTable> getDefaultLootTable() {
+        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "entities/bear_brown"));
+    }
 
     @Override
     public void tick() {

@@ -247,8 +247,6 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
         this.doHeadDrop();
     }
 
-    // TODO(loot)
-
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();

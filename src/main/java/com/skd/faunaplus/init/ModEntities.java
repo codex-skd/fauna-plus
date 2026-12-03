@@ -557,8 +557,6 @@ public class ModEntities {
             .despawn()
             .biomesOverworld(BiomeTypes.OCEAN)
             .variants("blue", "bull", "tiger", "whitetip", "greenland", "hammerhead", "goblin", "mako", "great_white", "basking", "whale"));
-    // TODO(loot)
-
     public static final EntityTypeContainer<EntityWhale> WHALE = H.add(EntityWhale.class, EntityWhale::new, "whale", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 50D)
             .add(Attributes.MOVEMENT_SPEED, 2D)
@@ -572,8 +570,6 @@ public class ModEntities {
             .despawn()
             .biomesOverworld(BiomeTypes.OCEAN)
             .variants("beluga", "bottlenose", "cuviers", "false_killer", "narwhal", "pilot", "sperm", "sperm_albino", "right", "blue"));
-    // TODO(loot)
-
     public static final EntityTypeContainer<EntityOctopus> OCTOPUS = H.add(EntityOctopus.class, EntityOctopus::new, "octopus", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 18D)
             .add(Attributes.MOVEMENT_SPEED, 1D)
@@ -599,8 +595,6 @@ public class ModEntities {
             .size(3F, 3F)
             .despawn()
             .biomes(() -> OceanBiomeHelper.removeIf(biome -> !OceanBiomeHelper.isDeepOcean(biome))));
-    // TODO(loot)
-
     public static final EntityTypeContainer<EntityColossalSquid> SQUID_COLOSSAL = H.add(EntityColossalSquid.class, EntityColossalSquid::new, "squid_colossal", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30D)
             .add(Attributes.MOVEMENT_SPEED, 1D)
@@ -612,8 +606,6 @@ public class ModEntities {
             .size(5F, 5F)
             .despawn()
             .biomes(() -> OceanBiomeHelper.removeIf(biome -> !OceanBiomeHelper.isDeepOcean(biome))));
-    // TODO(loot)
-
     public static final EntityTypeContainer<EntityGazelle> GAZELLE = H.add(EntityGazelle.class, EntityGazelle::new, "gazelle", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.45D), b -> b

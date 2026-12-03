@@ -171,8 +171,6 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
         this.doHeadDrop();
     }
 
-    // TODO(loot)
-
     @Override
     public boolean doHurtTarget(Entity entityIn) {
         Vec3 pos = this.position();
