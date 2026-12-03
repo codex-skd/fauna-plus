@@ -558,7 +558,6 @@ public class ModEntities {
             .biomesOverworld(BiomeTypes.OCEAN)
             .variants("blue", "bull", "tiger", "whitetip", "greenland", "hammerhead", "goblin", "mako", "great_white", "basking", "whale"));
     // TODO(loot)
-    // TODO(sound): Tanda 5
 
     public static final EntityTypeContainer<EntityWhale> WHALE = H.add(EntityWhale.class, EntityWhale::new, "whale", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 50D)
@@ -574,7 +573,6 @@ public class ModEntities {
             .biomesOverworld(BiomeTypes.OCEAN)
             .variants("beluga", "bottlenose", "cuviers", "false_killer", "narwhal", "pilot", "sperm", "sperm_albino", "right", "blue"));
     // TODO(loot)
-    // TODO(sound): Tanda 5
 
     public static final EntityTypeContainer<EntityOctopus> OCTOPUS = H.add(EntityOctopus.class, EntityOctopus::new, "octopus", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 18D)
@@ -602,7 +600,6 @@ public class ModEntities {
             .despawn()
             .biomes(() -> OceanBiomeHelper.removeIf(biome -> !OceanBiomeHelper.isDeepOcean(biome))));
     // TODO(loot)
-    // TODO(sound): Tanda 5
 
     public static final EntityTypeContainer<EntityColossalSquid> SQUID_COLOSSAL = H.add(EntityColossalSquid.class, EntityColossalSquid::new, "squid_colossal", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30D)
@@ -616,7 +613,6 @@ public class ModEntities {
             .despawn()
             .biomes(() -> OceanBiomeHelper.removeIf(biome -> !OceanBiomeHelper.isDeepOcean(biome))));
     // TODO(loot)
-    // TODO(sound): Tanda 5
 
     public static final EntityTypeContainer<EntityGazelle> GAZELLE = H.add(EntityGazelle.class, EntityGazelle::new, "gazelle", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)

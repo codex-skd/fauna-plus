@@ -10,6 +10,7 @@ import com.skd.faunaplus.init.ModBlockEntities;
 import com.skd.faunaplus.init.ModBlocks;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
+import com.skd.faunaplus.init.ModSounds;
 import com.skd.faunaplus.network.ModNetwork;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -92,6 +93,7 @@ public class FaunaPlus {
         ModNetwork.init(modBus);
         ModBlocks.init(modBus);
         ModBlockEntities.init(modBus);
+        ModSounds.init(modBus);
         ModArmorMaterials.init(modBus);
         ModItems.init(modBus);
         TABS.register(modBus);

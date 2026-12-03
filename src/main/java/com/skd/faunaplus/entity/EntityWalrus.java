@@ -7,6 +7,7 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.interfaces.IContainerEntity;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
+import com.skd.faunaplus.init.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -84,9 +85,9 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
             if(this.level() instanceof ServerLevel) {
                 ((ServerLevel) this.level()).sendParticles(ParticleTypes.NOTE, this.getX(), this.getY(), this.getZ(), 10, 1F, 1F, 1F, 0F);
             }
+            this.playSound(ModSounds.WALRUS_TUNE.get(), 1F, 1F);
             return InteractionResult.SUCCESS;
         }
-        // TODO(sound): walrus_tune (Tanda 5)
         // TODO(advancement)
         return super.mobInteract(player, hand);
     }

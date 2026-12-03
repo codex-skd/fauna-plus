@@ -6,3 +6,4 @@
 - Embedded port of IMDLib (MIT, by itsmeow) under `com.skd.faunaplus.imdlib`, adapted to NeoForge 1.21.1.
 - Added Fauna Plus creative tab.
 - Added pheasant, squirrel, badger, deer, moose and neutral black bear, with spawn eggs.
+- Added goose sounds and the walrus tune (sound events from Better Animals Plus).

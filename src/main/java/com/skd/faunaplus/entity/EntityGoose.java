@@ -9,6 +9,7 @@ import com.skd.faunaplus.init.ModItems;
 import com.skd.faunaplus.imdlib.entity.interfaces.IVariantTypes;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.init.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -313,20 +314,17 @@ public class EntityGoose extends EntityAnimalWithTypes {
 
     @Override
     public SoundEvent getAmbientSound() {
-        // TODO(sound): Tanda 5
-        return null;
+        return ModSounds.GOOSE_AMBIENT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        // TODO(sound): Tanda 5
-        return null;
+        return ModSounds.GOOSE_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        // TODO(sound): Tanda 5
-        return null;
+        return ModSounds.GOOSE_DEATH.get();
     }
 
     @Override

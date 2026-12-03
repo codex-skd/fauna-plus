@@ -29,3 +29,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Sounds
+
+The 7 `.ogg` files in `assets/fauna_plus/sounds` (goose_ambient1-3, goose_hurt1-2,
+goose_death and walrus_tune) come unmodified from
+[Better Animals Plus](https://github.com/itsmeow/betteranimalsplus), licensed
+CC BY-NC-SA 4.0. The original author of `walrus_tune.ogg` is not specified upstream.
