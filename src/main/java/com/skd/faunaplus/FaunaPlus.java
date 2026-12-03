@@ -10,6 +10,7 @@ import com.skd.faunaplus.init.ModBlockEntities;
 import com.skd.faunaplus.init.ModBlocks;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
+import com.skd.faunaplus.init.ModTriggers;
 import com.skd.faunaplus.init.ModSounds;
 import com.skd.faunaplus.network.ModNetwork;
 import net.minecraft.core.registries.Registries;
@@ -96,6 +97,7 @@ public class FaunaPlus {
         ModSounds.init(modBus);
         ModArmorMaterials.init(modBus);
         ModItems.init(modBus);
+        ModTriggers.init(modBus);
         TABS.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             FaunaPlusClient.init(modBus);

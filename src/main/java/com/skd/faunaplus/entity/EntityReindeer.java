@@ -5,6 +5,7 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.interfaces.IVariantTypes;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.init.ModEntities;
+import com.skd.faunaplus.init.ModTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -444,7 +445,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
         player.setXRot(this.getXRot());
         this.setEatingHaystack(false);
         this.setRearing(false);
-        // TODO(advancement)
+        ModTriggers.fire(player, "ride_reindeer");
 
         if (!this.level().isClientSide) {
             player.startRiding(this);

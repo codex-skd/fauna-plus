@@ -3,6 +3,7 @@ package com.skd.faunaplus.entity.util.abstracts;
 
 import com.skd.faunaplus.entity.util.IHaveHunger;
 import com.skd.faunaplus.entity.util.IPeacefulAware;
+import com.skd.faunaplus.init.ModTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Difficulty;
@@ -55,7 +56,7 @@ public abstract class EntitySharkBase extends EntityWaterMobPathingWithSelective
     @Override
     public void setTarget(LivingEntity entitylivingbaseIn) {
         if(!this.isPeaceful()) {
-            // TODO(advancement)
+            ModTriggers.fire(entitylivingbaseIn, "shark_targeted");
             super.setTarget(entitylivingbaseIn);
         }
     }

@@ -386,8 +386,6 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
         this.doHeadDrop();
     }
 
-    // TODO(advancement)
-
     @Override
     public boolean removeWhenFarAway(double range) {
         return getContainer().despawns() && !this.hasCustomName();

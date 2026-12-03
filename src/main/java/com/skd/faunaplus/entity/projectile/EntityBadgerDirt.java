@@ -1,6 +1,7 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.entity.projectile;
 
+import com.skd.faunaplus.init.ModTriggers;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -70,8 +71,7 @@ public class EntityBadgerDirt extends ThrowableProjectile {
                     player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, blindnessTicks, 2, false, false));
                 }
             }
-
-            // TODO(advancement): trigger badgerdirt_impact for ServerPlayer
+            ModTriggers.fire(rayR.getEntity(), "badgerdirt_impact");
         }
 
         if (!this.level().isClientSide) {
