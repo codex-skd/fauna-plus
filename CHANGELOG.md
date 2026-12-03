@@ -9,3 +9,22 @@
 - Added goose sounds and the walrus tune (sound events from Better Animals Plus).
 - Added entity loot tables, recipes, item tags and 24 advancements (with a custom `fauna_plus:custom` trigger).
 - Bear attacks now apply enchantment effects.
+- Added the remaining land animals: brown bear, hostile bear variants, boar, gazelle,
+  rideable reindeer (with holiday eye-glow variants), coyote, feral wolf (tameable with a
+  dragon head) and lammergeier, plus the badger dirt projectile.
+- Added birds: goose, turkey, songbird, hoatzin and quetzal, with throwable
+  pheasant, turkey, goose and golden goose eggs.
+- Added small creatures: crab, horseshoe crab, crayfish, bobbit worm, butterfly and
+  dragonfly (catchable in bottles), tarantula (with hair projectile), crocodile and alligator.
+- Added aquatic mobs with water buckets: arapaima, barracuda, piranha, nautilus, lamprey,
+  freshwater eel, saltwater eel, flying fish and jellyfish.
+- Added large marine mobs: shark (11 species), whale (10 species), octopus, giant squid,
+  colossal squid and walrus.
+- Added spawn eggs for all 42 spawnable mobs.
+- Added items: food (raw/cooked venison, pheasant, crab meat, crayfish, turkey legs,
+  eel meat, calamari, fried egg, horseshoe crab blood, quetzal feather), antler, blubber,
+  wolf and bear pelts/skins, wolf and bear capes, tarantula hair and bottled bugs.
+- Added blocks: 30 decorative mob heads (boar, bears, coyote, deer, feral wolf, gazelle,
+  moose, reindeer), the trillium flower and raw/cooked turkey blocks.
+- Added block loot tables (including head drops and turkey cooking blocks) to round out
+  the 64 total loot tables.
