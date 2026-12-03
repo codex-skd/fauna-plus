@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "c c",
+    "ccc",
+    " c "
+  ],
+  "key": {
+    "c": {
+      "item": "fauna_plus:bear_skin_kermode"
+    }
+  },
+  "result": {
+    "id": "fauna_plus:bear_cape_kermode",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "c c",
+    "ccc",
+    " c "
+  ],
+  "key": {
+    "c": {
+      "item": "fauna_plus:bear_skin_brown"
+    }
+  },
+  "result": {
+    "id": "fauna_plus:bear_cape_brown",
+    "count": 1
+  }
+}

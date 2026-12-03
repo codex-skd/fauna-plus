@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": {
+    "item": "fauna_plus:crab_meat_raw"
+  },
+  "result": {
+    "id": "fauna_plus:crab_meat_cooked"
+  },
+  "experience": 0.0
+}
