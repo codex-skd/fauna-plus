@@ -4,7 +4,7 @@ Fuente: Better Animals Plus 1.19.3 (CC BY-NC-SA 4.0), en `C:/Users/llagu/Downloa
 Licencia del mod: CC BY-NC-SA 4.0 (no comercial, share-alike). Mod independiente.
 Dependencia: IMDLib (itsmeow, MIT), commit `2ac0ebc`. No viene dentro de la fuente de Better Animals Plus: es una libreria externa de la que dependen 86 ficheros del mod original.
 
-Ultima actualizacion: 2026-11-26.
+Ultima actualizacion: 2026-12-03.
 
 ## Tandas
 
@@ -16,7 +16,7 @@ Ultima actualizacion: 2026-11-26.
 | 3 | Entidades (40+), por grupos de 5-8 | Hecha (2026-12-02): G1-G6 comprobados en `runClient` por el usuario. Detalle por grupo en «Plan de ruta para retomar» |
 | 4 | Bloques e items propios | Hecha y probada en `runClient` por el usuario (2026-12-03, datapack `fauna_test:tanda4/*`). Detalle: 4a hecho (2026-12-02, ítems simples y comida); siguen 4b huevos, 4c cabezas, 4d bloques, 4e capas |
 | 5 | Client (render, modelos, texturas, sonidos) | Hecha y probada en `runClient` por el usuario (2026-12-03, `25d6f91`): los 7 sonidos del original (ganso y `walrus_tune`) se usan tal cual, decisión del usuario de reutilizar todo del mod original (CC BY-NC-SA 4.0; autor de `walrus_tune` no especificado upstream). Render, modelos y texturas ya estaban hechos en las Tandas 3-4 |
-| 6 | Data gen (loot, lang, item models) | Pendiente |
+| 6 | Datos: loot, recetas, logros y encantamientos (JSON a mano, sin datagen) | Hecha (2026-12-03), compila y `runServer` carga sin errores; sin probar en `runClient`. 6a loot (`11a4eed`), 6b recetas y tags (`e7a0ffe`), 6c encantamientos del oso (`c68141c`), 6d trigger y 24 logros (`badc930`), 6e eventos de logros (`f71f773`). Pendiente: `squid.json` (inyección en el calamar vanilla, requiere modificador global de loot); `no_bam` y jukebox portátil no se portan |
 | 7 | Build + runServer + runClient | Pendiente |
 | 8 | CurseForge (beta) bajo CC BY-NC-SA 4.0 | Pendiente |
 
