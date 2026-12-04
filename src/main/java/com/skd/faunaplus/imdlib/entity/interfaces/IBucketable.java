@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.interfaces;
 
@@ -17,7 +17,7 @@ public interface IBucketable extends IContainable {
     @Override
     default void onPickupSuccess(Player player, InteractionHand hand, ItemStack stack) {
         this.getImplementation().playSound(SoundEvents.BUCKET_FILL_FISH, 1.0F, 1.0F);
-        if (!this.getImplementation().level().isClientSide) {
+        if (!this.getImplementation().level().isClientSide()) {
             CriteriaTriggers.FILLED_BUCKET.trigger((ServerPlayer) player, stack);
         }
     }

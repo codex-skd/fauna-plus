@@ -1,13 +1,13 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util.registry;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -26,7 +26,7 @@ public class Registrar<T> {
     private final ResourceKey<? extends Registry<T>> registryKey;
     private final IEventBus eventBus;
     private final Map<String, DeferredRegister<T>> deferredRegisters = new LinkedHashMap<>();
-    private final Map<ResourceLocation, RegistrySupplier<?>> entries = new LinkedHashMap<>();
+    private final Map<Identifier, RegistrySupplier<?>> entries = new LinkedHashMap<>();
 
     public Registrar(String modid, ResourceKey<? extends Registry<T>> registryKey, IEventBus eventBus) {
         this.modid = modid;
@@ -48,20 +48,20 @@ public class Registrar<T> {
         });
     }
 
-    public <I extends T> RegistrySupplier<I> register(ResourceLocation id, Supplier<? extends I> supplier) {
+    public <I extends T> RegistrySupplier<I> register(Identifier id, Supplier<? extends I> supplier) {
         DeferredHolder<T, ? extends I> holder = registerFor(id.getNamespace()).register(id.getPath(), supplier);
         RegistrySupplier<I> entry = new RegistrySupplier<>(holder::get, id);
         entries.put(id, entry);
         return entry;
     }
 
-    public boolean contains(ResourceLocation id) {
+    public boolean contains(Identifier id) {
         return entries.containsKey(id);
     }
 
     @SuppressWarnings("unchecked")
     public Optional<ResourceKey<T>> getKey(T value) {
-        for (Map.Entry<ResourceLocation, RegistrySupplier<?>> entry : entries.entrySet()) {
+        for (Map.Entry<Identifier, RegistrySupplier<?>> entry : entries.entrySet()) {
             if (entry.getValue().getOrNull() == value) {
                 return Optional.of(ResourceKey.create((ResourceKey<Registry<T>>) registryKey, entry.getKey()));
             }
@@ -70,7 +70,7 @@ public class Registrar<T> {
     }
 
     @SuppressWarnings("unchecked")
-    public T get(ResourceLocation id) {
+    public T get(Identifier id) {
         RegistrySupplier<?> entry = entries.get(id);
         return entry == null ? null : (T) entry.get();
     }

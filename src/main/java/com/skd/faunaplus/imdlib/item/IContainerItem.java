@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.item;
 
@@ -12,16 +12,14 @@ import com.skd.faunaplus.imdlib.entity.interfaces.IVariantTypes;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.imdlib.util.registry.IMDDataComponents;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -52,16 +50,9 @@ public interface IContainerItem<T extends Mob & IContainable> {
         stack.set(IMDDataComponents.bucketVariant(), variant);
     }
 
+    // TODO(T3): client model hook, port to 26.1.2 render states (was net.minecraft.client.renderer.item.ItemProperties.register unlisted-model override)
     @SuppressWarnings("unchecked")
     default <A extends Item & IContainerItem<T>> void addPropertyOverrides(A item) {
-        ItemProperties.register(item, ResourceLocation.fromNamespaceAndPath(item.getContainer().getModId(), "variant"), (stack, world, entity, i) -> {
-            String variant = IContainerItem.getVariantIfPresent(stack);
-            if (!variant.isEmpty()) {
-                Optional<IVariant> variantO = item.getContainer().getVariantForName(variant);
-                return variantO.isPresent() ? item.getContainer().getVariantIndex(variantO.get()) + 1 : 0;
-            }
-            return 0;
-        });
     }
 
     EntityTypeContainer<T> getContainer();
@@ -82,7 +73,7 @@ public interface IContainerItem<T extends Mob & IContainable> {
             if (!customTag.isEmpty()) {
                 entity.readFromContainerTag(customTag);
             }
-        }, worldIn, stack, null), pos, MobSpawnType.BUCKET, true, false);
+        }, worldIn, stack, null), pos, EntitySpawnReason.BUCKET, true, false);
     }
 
     @FunctionalInterface

@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.block;
 
@@ -12,10 +12,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -25,8 +26,8 @@ import java.util.Map;
 
 public abstract class AnimalSkullBlock extends Block implements SimpleWaterloggedBlock {
 
-    public static final DirectionProperty FACING_EXCEPT_DOWN = DirectionProperty.create("facing", Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.UP);
-    public static final DirectionProperty TOP_FACING = DirectionProperty.create("top", Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
+    public static final EnumProperty<Direction> FACING_EXCEPT_DOWN = EnumProperty.create("facing", Direction.class, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.UP);
+    public static final EnumProperty<Direction> TOP_FACING = EnumProperty.create("top", Direction.class, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
     private static final Map<Direction, VoxelShape> SHAPES = Maps.newEnumMap(ImmutableMap.of(
             Direction.NORTH, Block.box(4.0D, 4.0D, 8.0D, 12.0D, 12.0D, 16.0D),
             Direction.SOUTH, Block.box(4.0D, 4.0D, 0.0D, 12.0D, 12.0D, 8.0D),
@@ -34,8 +35,8 @@ public abstract class AnimalSkullBlock extends Block implements SimpleWaterlogge
             Direction.WEST, Block.box(8.0D, 4.0D, 4.0D, 16.0D, 12.0D, 12.0D),
             Direction.UP, Block.box(4.0D, 0.0D, 4.0D, 12.0D, 8.0D, 12.0D)));
 
-    public AnimalSkullBlock() {
-        super(Block.Properties.of().sound(SoundType.STONE).strength(0.8F));
+    public AnimalSkullBlock(BlockBehaviour.Properties props) {
+        super(props);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING_EXCEPT_DOWN, Direction.NORTH).setValue(BlockStateProperties.WATERLOGGED, false).setValue(TOP_FACING, Direction.NORTH));
     }
 
@@ -46,7 +47,8 @@ public abstract class AnimalSkullBlock extends Block implements SimpleWaterlogge
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        // NOTE(port): RenderShape.ENTITYBLOCK_ANIMATED no longer exists in 26.1.2; INVISIBLE keeps the old behaviour (no static block render, block entity renderer draws it)
+        return RenderShape.INVISIBLE;
     }
 
     @Override

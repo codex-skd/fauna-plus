@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.interfaces;
 
@@ -10,12 +10,15 @@ import com.skd.faunaplus.imdlib.item.IContainerItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.TypedEntityData;
 
 public interface IContainable {
 
@@ -38,9 +41,10 @@ public interface IContainable {
             }
         }
         CustomData.set(DataComponents.CUSTOM_DATA, container, customTag);
-        CompoundTag entityTag = new CompoundTag();
-        if (entity.saveAsPassenger(entityTag)) {
-            CustomData.set(DataComponents.ENTITY_DATA, container, entityTag);
+        // NOTE(port): 26.1.2 saves entities through ValueOutput and stores them as TypedEntityData (DataComponents.ENTITY_DATA), not CustomData.
+        TagValueOutput output = TagValueOutput.createWithoutContext(ProblemReporter.DISCARDING);
+        if (entity.saveAsPassenger(output)) {
+            container.set(DataComponents.ENTITY_DATA, TypedEntityData.of(entity.getType(), output.buildResult()));
         }
     }
 
@@ -49,7 +53,7 @@ public interface IContainable {
     }
 
     default void readFromContainerToEntity(CompoundTag compound) {
-        this.setFromContainer(compound.getBoolean("FromBucket"));
+        this.setFromContainer(compound.getBooleanOr("FromBucket", false));
     }
 
     default ItemStack getContainerItem() {

@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity;
 
@@ -93,12 +93,11 @@ public abstract class AbstractEntityBuilder<T extends Mob, C extends EntityTypeC
             Set<ResourceKey<Biome>> set = new HashSet<>();
             Registry<Biome> reg;
             try {
-                reg = IMDLib.getStaticServerInstance().registryAccess().registryOrThrow(Registries.BIOME);
+                reg = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
             } catch (RuntimeException e) {
                 return set;
             }
-            for (Biome biome : reg) {
-                ResourceKey<Biome> biomeResourceKey = reg.getResourceKey(biome).orElseThrow(RuntimeException::new);
+            for (ResourceKey<Biome> biomeResourceKey : reg.registryKeySet()) {
                 for (BiomeTypes.Type predicate : biomeTypes) {
                     if (predicate.hasType(biomeResourceKey) && (!overworldOnly || BiomeTypes.OVERWORLD.hasType(biomeResourceKey))) {
                         set.add(biomeResourceKey);

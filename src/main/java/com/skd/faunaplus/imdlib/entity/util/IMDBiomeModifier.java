@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.util;
 
@@ -64,14 +64,15 @@ public final class IMDBiomeModifier implements BiomeModifier {
             try {
                 if (container.getSpawnBiomes().contains(biomeKey.get())) {
                     container.registerPlacement();
-                    spawns.addSpawn(container.getDefinition().getSpawnClassification(), container.getSpawnEntry());
+                    // NOTE(port): MobSpawnSettings.Builder#addSpawn now takes the spawn weight separately; SpawnerData no longer carries it.
+                    spawns.addSpawn(container.getDefinition().getSpawnClassification(), config.spawnWeight.get(), container.getSpawnEntry());
                 }
                 if (config.useSpawnCosts.get() && config.spawnCostPer.get() != 0 && config.spawnMaxCost.get() != 0
                         && container.getSpawnCostBiomes().contains(biomeKey.get())) {
                     spawns.addMobCharge(container.getEntityType(), config.spawnCostPer.get(), config.spawnMaxCost.get());
                 }
             } catch (RuntimeException e) {
-                LogManager.getLogger().warn("Failed to inject spawns for entity {} into biome {}", container.getEntityName(), biomeKey.get().location(), e);
+                LogManager.getLogger().warn("Failed to inject spawns for entity {} into biome {}", container.getEntityName(), biomeKey.get().identifier(), e);
             }
         }
     }

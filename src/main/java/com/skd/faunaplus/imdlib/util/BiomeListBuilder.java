@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util;
 
@@ -75,7 +75,7 @@ public class BiomeListBuilder {
         if (required.size() > 0 || blacklist.size() > 0) {
             Registry<Biome> registry;
             try {
-                registry = IMDLib.getStaticServerInstance().registryAccess().registryOrThrow(Registries.BIOME);
+                registry = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
             } catch (RuntimeException e) {
                 LogManager.getLogger().warn("Failed to access biome registry", e);
                 return new ResourceKey[0];

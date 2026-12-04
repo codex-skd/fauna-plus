@@ -1,39 +1,39 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.util.variant;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 
 public class EntityVariant implements IVariant {
 
     protected final String name;
-    protected final ResourceLocation texture;
+    protected final Identifier texture;
     protected final boolean hasHead;
 
     public EntityVariant(String modid, String nameTexture) {
-        this.texture = ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + nameTexture + ".png");
+        this.texture = Identifier.fromNamespaceAndPath(modid, "textures/entity/" + nameTexture + ".png");
         this.name = nameTexture;
         this.hasHead = true;
     }
 
     public EntityVariant(String modid, String nameTexture, boolean hasHead) {
-        this.texture = ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + nameTexture + ".png");
+        this.texture = Identifier.fromNamespaceAndPath(modid, "textures/entity/" + nameTexture + ".png");
         this.name = nameTexture;
         this.hasHead = hasHead;
     }
 
     public EntityVariant(String modid, String name, String texture) {
-        this.texture = ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + texture + ".png");
+        this.texture = Identifier.fromNamespaceAndPath(modid, "textures/entity/" + texture + ".png");
         this.name = name;
         this.hasHead = true;
     }
 
     public EntityVariant(String modid, String name, String texture, boolean hasHead) {
-        this.texture = ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + texture + ".png");
+        this.texture = Identifier.fromNamespaceAndPath(modid, "textures/entity/" + texture + ".png");
         this.name = name;
         this.hasHead = hasHead;
     }
@@ -44,7 +44,7 @@ public class EntityVariant implements IVariant {
     }
 
     @Override
-    public ResourceLocation getTexture(Entity entity) {
+    public Identifier getTexture(Entity entity) {
         return texture;
     }
 

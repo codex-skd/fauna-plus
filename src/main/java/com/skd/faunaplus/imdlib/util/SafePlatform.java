@@ -1,12 +1,11 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util;
 
 import com.skd.faunaplus.imdlib.IMDLib;
-import com.skd.faunaplus.imdlib.client.util.ModelReplacementHandler;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -18,7 +17,7 @@ public class SafePlatform {
     }
 
     public static boolean isClientEnv() {
-        return FMLEnvironment.dist == Dist.CLIENT;
+        return FMLEnvironment.getDist() == Dist.CLIENT;
     }
 
     public static boolean isServerEnv() {
@@ -33,9 +32,8 @@ public class SafePlatform {
         return false;
     }
 
+    // TODO(T3): client model hook, port to 26.1.2 render states (ModelReplacementHandler was client-only)
     public static String modId() {
-        return ModelReplacementHandler.INSTANCE != null
-                ? ModelReplacementHandler.INSTANCE.parent_modid
-                : IMDLib.getRegistries().get().getModId();
+        return IMDLib.getRegistries().get().getModId();
     }
 }

@@ -1,20 +1,20 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util.registry;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.function.Supplier;
 
 public class RegistrySupplier<T> {
 
     private final Supplier<? extends T> getter;
-    private final ResourceLocation id;
+    private final Identifier id;
 
-    public RegistrySupplier(Supplier<? extends T> getter, ResourceLocation id) {
+    public RegistrySupplier(Supplier<? extends T> getter, Identifier id) {
         this.getter = getter;
         this.id = id;
     }
@@ -31,7 +31,7 @@ public class RegistrySupplier<T> {
         }
     }
 
-    public ResourceLocation getId() {
+    public Identifier getId() {
         return id;
     }
 

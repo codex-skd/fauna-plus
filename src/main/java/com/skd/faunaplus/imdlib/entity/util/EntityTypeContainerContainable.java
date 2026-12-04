@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.util;
 
@@ -14,11 +14,12 @@ import com.skd.faunaplus.imdlib.item.IContainerItem.ITooltipFunction;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.Item;
+
+import com.google.common.base.Suppliers;
 
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -27,15 +28,15 @@ import java.util.function.Supplier;
 public class EntityTypeContainerContainable<T extends Mob & IContainable, I extends Item & IContainerItem<T>> extends EntityTypeContainer<T> {
 
     protected EntityDataAccessor<Boolean> fromContainerDataKey;
-    protected LazyLoadedValue<I> containerItem;
-    protected LazyLoadedValue<Item> emptyContainerItem;
+    protected Supplier<I> containerItem;
+    protected Supplier<Item> emptyContainerItem;
     protected String containerItemName;
     protected String emptyContainerItemName;
 
     protected EntityTypeContainerContainable(ContainableEntityTypeDefinition<T, I, EntityTypeContainerContainable<T, I>> def) {
         super(def);
-        this.containerItem = new LazyLoadedValue<>(() -> def.getContainerSupplier().apply(this, def.getTooltipFunction()));
-        this.emptyContainerItem = new LazyLoadedValue<>(() -> def.getEmptyContainerSupplier().apply(this));
+        this.containerItem = Suppliers.memoize(() -> def.getContainerSupplier().apply(this, def.getTooltipFunction()));
+        this.emptyContainerItem = Suppliers.memoize(() -> def.getEmptyContainerSupplier().apply(this));
         this.containerItemName = def.getContainerNameSupplier().apply(this);
         this.emptyContainerItemName = def.getEmptyContainerNameSupplier().apply(this);
         // Eager for the same reason as EntityTypeContainer#getVariantDataKey.

@@ -1,19 +1,19 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.util;
 
+import com.google.common.base.Suppliers;
 import com.google.common.collect.Lists;
 import com.skd.faunaplus.imdlib.IMDLib;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.neoforge.common.Tags;
 import org.apache.logging.log4j.LogManager;
@@ -23,6 +23,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public class BiomeTypes {
@@ -73,7 +74,7 @@ public class BiomeTypes {
     public static Type NETHER;
     public static Type END;
 
-    public static final LazyLoadedValue<Registry<Biome>> REG = new LazyLoadedValue(() -> IMDLib.getStaticServerInstance().registryAccess().registryOrThrow(Registries.BIOME));
+    public static final Supplier<Registry<Biome>> REG = Suppliers.memoize(() -> IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME));
 
     static {
         init();
@@ -96,7 +97,7 @@ public class BiomeTypes {
         MAGICAL = get(Tags.Biomes.IS_MAGICAL);
         RARE = get(Tags.Biomes.IS_RARE);
         PLATEAU = get(Tags.Biomes.IS_PLATEAU);
-        MODIFIED = get(TagKey.create(Registries.BIOME, ResourceLocation.parse("fauna_plus:is_modified")));
+        MODIFIED = get(TagKey.create(Registries.BIOME, Identifier.parse("fauna_plus:is_modified")));
         OCEAN = get(Tags.Biomes.IS_OCEAN);
         RIVER = get(Tags.Biomes.IS_RIVER);
         WATER = get(Tags.Biomes.IS_AQUATIC);
@@ -120,7 +121,8 @@ public class BiomeTypes {
     }
 
     private static BiomeTypes.Type get(TagKey<Biome> tagKey) {
-        return new BiomeTypes.Type(biome -> REG.get().getHolderOrThrow(ResourceKey.create(Registries.BIOME, biome.location())).is(tagKey));
+        // NOTE(port): Registry#getHolderOrThrow was removed; RegistryLookup#get(ResourceKey) returns the Holder.
+        return new BiomeTypes.Type(biome -> REG.get().get(biome).orElseThrow().is(tagKey));
     }
 
     public static Set<Type> getTypes(ResourceKey<Biome> biome) {
@@ -130,7 +132,7 @@ public class BiomeTypes {
     public static Set<ResourceKey<Biome>> getBiomes(Type type) {
         Registry<Biome> reg;
         try {
-            reg = IMDLib.getStaticServerInstance().registryAccess().registryOrThrow(Registries.BIOME);
+            reg = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
         } catch (RuntimeException e) {
             LogManager.getLogger().warn("Failed to access biome registry", e);
             return new HashSet<>();
@@ -150,7 +152,7 @@ public class BiomeTypes {
         }
 
         public Type(Predicate<ResourceKey<Biome>> validator, Predicate<Biome> ctxValidator) {
-            this.validator = biome -> validator.test(biome) || ctxValidator.test(REG.get().getHolderOrThrow(ResourceKey.create(Registries.BIOME, biome.location())).value());
+            this.validator = biome -> validator.test(biome) || ctxValidator.test(REG.get().get(biome).orElseThrow().value());
             TYPES.add(this);
         }
 

@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util;
 
@@ -14,9 +14,9 @@ import java.util.function.Supplier;
 public final class ClassLoadHacks {
 
     public static void runOnDist(Supplier<Runnable> clientTarget, Supplier<Runnable> serverTarget) {
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             clientTarget.get().run();
-        } else if (FMLEnvironment.dist == Dist.DEDICATED_SERVER) {
+        } else if (FMLEnvironment.getDist() == Dist.DEDICATED_SERVER) {
             serverTarget.get().run();
         } else {
             throw new IllegalArgumentException("UNSIDED?");

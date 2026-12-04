@@ -1,20 +1,20 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.interfaces;
 
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.level.LevelAccessor;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -50,7 +50,7 @@ public interface IVariantTypes<T extends Mob> extends IContainerEntity<T> {
     }
 
     default void readType(CompoundTag compound) {
-        this.setType(compound.getString("VariantId"));
+        compound.getString("VariantId").ifPresent(this::setType);
     }
 
     default IVariant getOffspringType(IVariantTypes<?> parent1, IVariantTypes<?> parent2) {
@@ -72,12 +72,12 @@ public interface IVariantTypes<T extends Mob> extends IContainerEntity<T> {
     }
 
     @Nullable
-    default SpawnGroupData initData(LevelAccessor world, MobSpawnType reason, SpawnGroupData livingdata) {
+    default SpawnGroupData initData(LevelAccessor world, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return dataFromVariant(this.getRandomType(), livingdata);
     }
 
     @Nullable
-    default SpawnGroupData initAgeableData(LevelAccessor world, MobSpawnType reason, SpawnGroupData livingdata) {
+    default SpawnGroupData initAgeableData(LevelAccessor world, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return ageableDataFromVariant(this.getRandomType(), livingdata);
     }
 
@@ -86,7 +86,7 @@ public interface IVariantTypes<T extends Mob> extends IContainerEntity<T> {
     }
 
     @Nullable
-    default ResourceLocation getVariantTextureOrNull() {
+    default Identifier getVariantTextureOrNull() {
         return getVariant().map(v -> v.getTexture(this.getImplementation())).orElse(null);
     }
 

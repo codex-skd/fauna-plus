@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity;
 
@@ -21,14 +21,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
@@ -38,6 +37,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 
 import java.util.*;
+import com.google.common.base.Suppliers;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
@@ -56,12 +56,13 @@ public class EntityTypeContainer<T extends Mob> {
     protected Set<ResourceKey<Biome>> spawnCostBiomesCache = null;
     protected HeadType headType;
     protected RegistrySupplier<ModSpawnEggItem> egg;
-    protected LazyLoadedValue<EntityType<T>> entityType;
+    protected Supplier<EntityType<T>> entityType;
 
     protected final CustomConfigurationHolder<T> customConfigHolder = new CustomConfigurationHolder<>(this);
     protected final CustomConfigurationHolder<T> customConfigHolderClient = new CustomConfigurationHolder<>(this);
 
-    protected final LazyLoadedValue<MobSpawnSettings.SpawnerData> spawnEntry = new LazyLoadedValue<>(() -> new MobSpawnSettings.SpawnerData(this.entityType.get(), config.spawnWeight.get(), config.spawnMinGroup.get(), config.spawnMaxGroup.get()));
+    // NOTE(port): SpawnerData no longer carries the spawn weight in 26.1.2; weight is passed to MobSpawnSettings.Builder#addSpawn.
+    protected final Supplier<MobSpawnSettings.SpawnerData> spawnEntry = Suppliers.memoize(() -> new MobSpawnSettings.SpawnerData(this.entityType.get(), config.spawnMinGroup.get(), config.spawnMaxGroup.get()));
 
     public EntityTypeContainer(IEntityTypeDefinition<T> def) {
         this.definition = def;
@@ -77,12 +78,12 @@ public class EntityTypeContainer<T extends Mob> {
     }
 
     @SuppressWarnings("deprecation")
-    public static <T extends Mob> boolean waterSpawn(EntityType<T> type, ServerLevelAccessor world, MobSpawnType reason, BlockPos pos, RandomSource rand) {
+    public static <T extends Mob> boolean waterSpawn(EntityType<T> type, ServerLevelAccessor world, EntitySpawnReason reason, BlockPos pos, RandomSource rand) {
         return pos.getY() > 45 && pos.getY() < (world.getSeaLevel() - 1) && world.getFluidState(pos).getType() == Fluids.WATER;
     }
 
     public static List<String> setBiomesToIDs(Set<ResourceKey<Biome>> set) {
-        return set.parallelStream().filter(Objects::nonNull).map(biomeResourceKey -> biomeResourceKey.location().toString()).collect(Collectors.toList());
+        return set.parallelStream().filter(Objects::nonNull).map(biomeResourceKey -> biomeResourceKey.identifier().toString()).collect(Collectors.toList());
     }
 
     public IEntityTypeDefinition<T> getDefinition() {
@@ -353,11 +354,10 @@ public class EntityTypeContainer<T extends Mob> {
                 Function<Supplier<List<? extends String>>, Set<ResourceKey<Biome>>> biomesLoader = configList -> {
                     HashSet<ResourceKey<Biome>> biomeKeys = new HashSet<>();
                     for (String biomeName : configList.get()) {
-                        ResourceLocation rl = ResourceLocation.parse(biomeName);
+                        Identifier rl = Identifier.parse(biomeName);
                         try {
-                            Registry<Biome> reg = IMDLib.getStaticServerInstance().registryAccess().registryOrThrow(Registries.BIOME);
-                            Biome biome = reg.get(rl);
-                            if (biome == null) {
+                            Registry<Biome> reg = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
+                            if (!reg.containsKey(rl)) {
                                 LogManager.getLogger().error("Invalid biome \"" + biomeName + "\" for entity " + getEntityName() + ". No biome exists with that name. Skipping.");
                             } else {
                                 biomeKeys.add(ResourceKey.create(Registries.BIOME, rl));

@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util;
 
@@ -17,14 +17,11 @@ import com.skd.faunaplus.imdlib.item.ItemBlockHeadType;
 import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
 import com.skd.faunaplus.imdlib.util.registry.RegistrarManager;
 import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
-import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -44,21 +41,22 @@ public class HeadType {
 
     protected static final Set<HeadType> HEADS = new HashSet<>();
     protected static final Map<String, HeadType> HEADS_MAP = new HashMap<>();
-    protected static final Map<ResourceLocation, HeadType> HEADS_BLOCK_MAP = new HashMap<>();
+    protected static final Map<Identifier, HeadType> HEADS_BLOCK_MAP = new HashMap<>();
     private final String name;
     private final PlacementType placement;
-    private final EntityTypeContainer<? extends LivingEntity> container;
+    private final EntityTypeContainer<? extends Mob> container;
     private final String modid;
-    public Supplier<Function<String, Function<ModelPart, EntityModel<? extends Entity>>>> modelSupplier;
+    // TODO(T3): client model hook, port to 26.1.2 render states (was Supplier<Function<String, Function<ModelPart, EntityModel<? extends Entity>>>>)
+    public Supplier<Function<String, Function<Object, Object>>> modelSupplier;
     public Function<String, String> modelLocation;
     private IVariant singletonVariant;
     private final Map<IVariant, Pair<RegistrySupplier<GenericSkullBlock>, RegistrySupplier<ItemBlockHeadType>>> heads = new HashMap<>();
     private final Set<RegistrySupplier<ItemBlockHeadType>> items = new HashSet<>();
     private final Set<RegistrySupplier<GenericSkullBlock>> blocks = new HashSet<>();
-    private final Map<ResourceLocation, IVariant> reverseVariantMap = new HashMap<>();
+    private final Map<Identifier, IVariant> reverseVariantMap = new HashMap<>();
     private final Consumer<RegistrarManager> registerVariants;
 
-    public HeadType(String modid, CreativeModeTab group, CreativeTabRegistry.TabSupplier group_Supplied, String name, PlacementType placement, HeadIDMapping mapping, @Nullable Function<IVariant, String> variantMapper, @Nullable IVariant singletonVariant, @Nullable String singletonID, EntityTypeContainer<? extends LivingEntity> container) {
+    public HeadType(String modid, CreativeModeTab group, CreativeTabRegistry.TabSupplier group_Supplied, String name, PlacementType placement, HeadIDMapping mapping, @Nullable Function<IVariant, String> variantMapper, @Nullable IVariant singletonVariant, @Nullable String singletonID, EntityTypeContainer<? extends Mob> container) {
         this.name = name;
         this.modid = modid;
         this.placement = placement;
@@ -106,7 +104,7 @@ public class HeadType {
     }
 
     protected void setupVariant(RegistrarManager registries, IVariant variant, CreativeModeTab group, CreativeTabRegistry.TabSupplier group_Supplied, String id) {
-        ResourceLocation rl = ResourceLocation.fromNamespaceAndPath(this.getMod(), this.getName() + "_" + id);
+        Identifier rl = Identifier.fromNamespaceAndPath(this.getMod(), this.getName() + "_" + id);
         RegistrySupplier<GenericSkullBlock> block = registries.get(Registries.BLOCK).register(rl, () -> new GenericSkullBlock(this, id));
         RegistrySupplier<ItemBlockHeadType> item;
         if (group != null) {
@@ -141,7 +139,7 @@ public class HeadType {
 
     public IVariant getVariantForBlock(Block block) {
         Optional<ResourceKey<Block>> opt = IMDLib.getRegistry(Registries.BLOCK).getKey(block);
-        return opt.isPresent() ? reverseVariantMap.get(opt.get().location()) : null;
+        return opt.isPresent() ? reverseVariantMap.get(opt.get().identifier()) : null;
     }
 
     public Pair<RegistrySupplier<GenericSkullBlock>, RegistrySupplier<ItemBlockHeadType>> getPairForVariant(IVariant variant) {
@@ -192,7 +190,8 @@ public class HeadType {
         return placement;
     }
 
-    public Supplier<Function<String, Function<ModelPart, EntityModel<? extends Entity>>>> getModelSupplier() {
+    // TODO(T3): client model hook, port to 26.1.2 render states (was Supplier<Function<String, Function<ModelPart, EntityModel<? extends Entity>>>>)
+    public Supplier<Function<String, Function<Object, Object>>> getModelSupplier() {
         return modelSupplier;
     }
 
@@ -200,7 +199,7 @@ public class HeadType {
         return modelLocation;
     }
 
-    public EntityTypeContainer<? extends LivingEntity> getContainer() {
+    public EntityTypeContainer<? extends Mob> getContainer() {
         return this.container;
     }
 
@@ -213,10 +212,10 @@ public class HeadType {
     }
 
     public void drop(Mob entity, int chance, IVariant variant) {
-        if (variant != null && !entity.level().isClientSide && !entity.isBaby()) {
+        if (variant != null && entity.level() instanceof ServerLevel serverLevel && !entity.isBaby()) {
             if (entity.getRandom().nextInt(chance) == 0) {
                 ItemStack stack = new ItemStack(this.getItemForVariant(variant).get());
-                entity.spawnAtLocation(stack, 0.5F);
+                entity.spawnAtLocation(serverLevel, stack, 0.5F);
             }
         }
     }
@@ -250,7 +249,8 @@ public class HeadType {
         private final String name;
         private final B initial;
         private PlacementType placement;
-        private Supplier<Function<String, Function<ModelPart, EntityModel<? extends Entity>>>> modelSupplier;
+        // TODO(T3): client model hook, port to 26.1.2 render states (was Supplier<Function<String, Function<ModelPart, EntityModel<? extends Entity>>>>)
+        private Supplier<Function<String, Function<Object, Object>>> modelSupplier;
         private Function<String, String> modelLocation;
         private HeadIDMapping idMapping;
         private Function<IVariant, String> customMapper;
@@ -304,7 +304,8 @@ public class HeadType {
             return this;
         }
 
-        public Builder<T, C, B> setModel(Supplier<Function<ModelPart, EntityModel<? extends Entity>>> modelSupplier, String modelLocation) {
+        // TODO(T3): client model hook, port to 26.1.2 render states (was Supplier<Function<ModelPart, EntityModel<? extends Entity>>>)
+        public Builder<T, C, B> setModel(Supplier<Function<Object, Object>> modelSupplier, String modelLocation) {
             if (SafePlatform.isClientEnv()) {
                 this.modelSupplier = () -> s -> t -> modelSupplier.get().apply(t);
             }
@@ -312,7 +313,8 @@ public class HeadType {
             return this;
         }
 
-        public Builder<T, C, B> setModelMapped(Supplier<Function<String, Function<ModelPart, EntityModel<? extends Entity>>>> modelSupplier, Function<String, String> modelLocation) {
+        // TODO(T3): client model hook, port to 26.1.2 render states (was Supplier<Function<String, Function<ModelPart, EntityModel<? extends Entity>>>>)
+        public Builder<T, C, B> setModelMapped(Supplier<Function<String, Function<Object, Object>>> modelSupplier, Function<String, String> modelLocation) {
             if (SafePlatform.isClientEnv()) {
                 this.modelSupplier = modelSupplier;
             }

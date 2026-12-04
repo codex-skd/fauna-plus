@@ -23,6 +23,8 @@ sourceSets.main.resources {
 // T0 skeleton: only the empty main class compiles; later tasks widen this include as each package is ported to 26.1.2.
 sourceSets.main.java {
     include 'com/skd/faunaplus/FaunaPlus.java'
+    include 'com/skd/faunaplus/imdlib/**'
+    exclude 'com/skd/faunaplus/imdlib/client/**'
 }
 
 repositories {
@@ -122,6 +124,7 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xmaxerrs' << '2000'
 }
 
 tasks.withType(Jar).configureEach {

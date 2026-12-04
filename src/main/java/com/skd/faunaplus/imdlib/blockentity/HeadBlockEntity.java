@@ -1,26 +1,30 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.blockentity;
 
+import com.google.common.base.Suppliers;
 import com.skd.faunaplus.imdlib.block.AnimalSkullBlock;
-import com.skd.faunaplus.imdlib.client.render.RenderGenericHead;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.imdlib.util.HeadType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.LazyLoadedValue;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.function.Supplier;
+
 public class HeadBlockEntity extends BlockEntity {
 
-    public static final LazyLoadedValue<BlockEntityType<HeadBlockEntity>> HEAD_TYPE = new LazyLoadedValue(() -> BlockEntityType.Builder.of(HeadBlockEntity::new, HeadType.getAllBlocks()).build(null));
+    // TODO(T3): client model hook, port to 26.1.2 render states (BlockEntityType.Builder was removed in 26.1.2)
+    public static final Supplier<BlockEntityType<HeadBlockEntity>> HEAD_TYPE = Suppliers.memoize(() -> new BlockEntityType<>(HeadBlockEntity::new, new HashSet<>(Arrays.asList(HeadType.getAllBlocks()))));
     private HeadType cachedType = null;
     private IVariant cachedVariant = null;
 
@@ -48,7 +52,7 @@ public class HeadBlockEntity extends BlockEntity {
         return cachedType;
     }
 
-    public ResourceLocation getTexture() {
+    public Identifier getTexture() {
         return this.getHeadVariant().getTexture(null);
     }
 

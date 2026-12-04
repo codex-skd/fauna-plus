@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity;
 
@@ -20,8 +20,8 @@ import com.skd.faunaplus.imdlib.util.config.CommonConfigAPI;
 import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
 import com.skd.faunaplus.imdlib.util.registry.Registrar;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.LazyLoadedValue;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,6 +38,8 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+
+import com.google.common.base.Suppliers;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -84,24 +86,24 @@ public class EntityRegistrarHandler {
         for (EntityTypeContainer<?> container : ENTITIES.values()) {
             if (container instanceof EntityTypeContainerContainable<?, ?>) {
                 EntityTypeContainerContainable<?, ?> c = (EntityTypeContainerContainable<?, ?>) container;
-                ResourceLocation containerKey = ResourceLocation.fromNamespaceAndPath(modid, c.getContainerItemName());
+                Identifier containerKey = Identifier.fromNamespaceAndPath(modid, c.getContainerItemName());
                 if (!items.contains(containerKey)) {
                     items.register(containerKey, c::getContainerItem);
                 }
-                ResourceLocation emptyContainerKey = ResourceLocation.fromNamespaceAndPath(modid, c.getEmptyContainerItemName());
+                Identifier emptyContainerKey = Identifier.fromNamespaceAndPath(modid, c.getEmptyContainerItemName());
                 if (!emptyContainerKey.getPath().isEmpty() && !items.contains(emptyContainerKey)) {
                     items.register(emptyContainerKey, c::getEmptyContainerItem);
                 }
             }
             if (container.hasEgg()) {
-                container.egg = items.register(ResourceLocation.fromNamespaceAndPath(container.getModId(), container.getEntityName().toLowerCase() + "_spawn_egg"), () -> new ModSpawnEggItem(container));
+                container.egg = items.register(Identifier.fromNamespaceAndPath(container.getModId(), container.getEntityName().toLowerCase() + "_spawn_egg"), () -> new ModSpawnEggItem(container));
             }
         }
         Registrar<BlockEntityType<?>> blockEntities = IMDLib.getRegistry(Registries.BLOCK_ENTITY_TYPE);
-        blockEntities.register(ResourceLocation.fromNamespaceAndPath(modid, "head"), HeadBlockEntity.HEAD_TYPE::get);
+        blockEntities.register(Identifier.fromNamespaceAndPath(modid, "head"), HeadBlockEntity.HEAD_TYPE::get);
         Registrar<EntityType<?>> entityTypes = IMDLib.getRegistry(Registries.ENTITY_TYPE);
         for (EntityTypeContainer<?> container : ENTITIES.values()) {
-            ResourceLocation rl = ResourceLocation.fromNamespaceAndPath(modid, container.getEntityName());
+            Identifier rl = Identifier.fromNamespaceAndPath(modid, container.getEntityName());
             entityTypes.register(rl, container::getEntityType);
             container.registerPlacement();
         }
@@ -164,7 +166,7 @@ public class EntityRegistrarHandler {
 
     public <T extends Mob, C extends EntityTypeContainer<T>> C add(IEntityBuilder<T, C, ?> builder) {
         C c = builder.build();
-        c.entityType = new LazyLoadedValue<>(() -> this.createEntityType(c));
+        c.entityType = Suppliers.memoize(() -> this.createEntityType(c));
         c.onTypeAdded();
         ENTITIES.put(c.getEntityName(), c);
         ALL_CONTAINERS.add(c);
@@ -176,6 +178,7 @@ public class EntityRegistrarHandler {
     }
 
     public <T extends Entity> EntityType<T> createEntityType(EntityType.EntityFactory<T> factory, String entityNameIn, MobCategory classification, int trackingRange, int updateInterval, boolean velUpdates, float width, float height) {
-        return EntityType.Builder.of(factory, classification).clientTrackingRange(trackingRange).updateInterval(updateInterval).sized(width, height).build(modid + ":" + entityNameIn.toLowerCase());
+        // NOTE(port): EntityType.Builder#build now requires the entity's registry ResourceKey instead of a String id.
+        return EntityType.Builder.of(factory, classification).clientTrackingRange(trackingRange).updateInterval(updateInterval).sized(width, height).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(modid, entityNameIn.toLowerCase())));
     }
 }
