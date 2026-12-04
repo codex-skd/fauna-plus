@@ -15,13 +15,13 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/FaunaPlus.java": {
-    "mtime": 1795914645.2383714,
-    "ast_hash": "4097fbff164e5491a2602ce39942033e",
+    "mtime": 1796298187.889474,
+    "ast_hash": "7b0e84d7aa47d8906f77d43822c08ca9",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/FaunaPlusClient.java": {
-    "mtime": 1796213603.3713088,
-    "ast_hash": "d05b0bb31f1524c9caec3b33a4631e7d",
+    "mtime": 1796251280.2749436,
+    "ast_hash": "8feae4d6513a7a6f3168fcf87a64f522",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAP.java": {
@@ -70,23 +70,23 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityBearNeutral.java": {
-    "mtime": 1795706642.0931373,
-    "ast_hash": "1f9fa99fdfc5715e093c9980b4f0791c",
+    "mtime": 1796291764.599503,
+    "ast_hash": "63def3e1b092e605a4dcf983fb54dc2e",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityDeer.java": {
-    "mtime": 1795705270.9877377,
-    "ast_hash": "96b9dc8ecb08e46f48669cb61d7884a9",
+    "mtime": 1796244269.8544002,
+    "ast_hash": "ee435d225ff3bb7b5a4ca27942888b68",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityMoose.java": {
-    "mtime": 1795706247.3316505,
-    "ast_hash": "c2fd9cbe3485d4bda54b0a7fd190986f",
+    "mtime": 1796244269.9600446,
+    "ast_hash": "eb92403c7d21eb4d2047e03356d30c0d",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityPheasant.java": {
-    "mtime": 1795645854.0249705,
-    "ast_hash": "7f9d63cfedcaf69a10737bc76f379fa8",
+    "mtime": 1796233092.809847,
+    "ast_hash": "eaa4e552f6aff444abb631bbc08811ac",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntitySquirrel.java": {
@@ -185,8 +185,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/imdlib/client/render/RenderGenericHead.java": {
-    "mtime": 1795642853.0993457,
-    "ast_hash": "4b6b0624f9ed4c85fecfe3130a44f634",
+    "mtime": 1796239244.2208042,
+    "ast_hash": "c2f43e7f483bbb5cf7e65f06961ae944",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/imdlib/client/util/ModelReplacementHandler.java": {
@@ -290,8 +290,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/imdlib/item/ItemBlockHeadType.java": {
-    "mtime": 1795642858.4950123,
-    "ast_hash": "c47673f339b6b68fba0df5c873bed36d",
+    "mtime": 1796239233.1808968,
+    "ast_hash": "48a6a65d8c404c89adfe8ed29917cefd",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/imdlib/item/ItemBlockSkull.java": {
@@ -375,18 +375,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/init/ModEntities.java": {
-    "mtime": 1796213600.0841944,
-    "ast_hash": "6098082a9472330e8ced3dc4b6236ac2",
+    "mtime": 1796291689.8781266,
+    "ast_hash": "836ed6c6cebcbde3e312e68e12bcfb1e",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1796213614.6582644,
-    "ast_hash": "5db92b8c9bb8334349203d7e581e9145",
+    "mtime": 1796251330.7502892,
+    "ast_hash": "145da5c602e2b987412b95a87bca8cb2",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1796213615.6033616,
-    "ast_hash": "39d4dd5bc9ef0893721386052aa3f4de",
+    "mtime": 1796251335.614647,
+    "ast_hash": "628f420a94d0152dc5e8586f4ff2f40e",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -435,8 +435,8 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795743725.7866852,
-    "ast_hash": "d2ae3adf0ace3e9601ee0dc922d62e55",
+    "mtime": 1796332306.5557592,
+    "ast_hash": "3c79ea8bdaecbec3a7a8f95908ae8e15",
     "semantic_hash": ""
   },
   "HANDOFF_e2a48b21.md": {
@@ -445,8 +445,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795770742.3953686,
-    "ast_hash": "4712d2d4c4619c31732c4172c9e7ee03",
+    "mtime": 1796332291.73764,
+    "ast_hash": "29fd3d6e4db66bd66d8b56a28da94cfc",
     "semantic_hash": ""
   },
   "docs/ANALISIS_BETTER_ANIMALS_PLUS.md": {
@@ -455,13 +455,13 @@
     "semantic_hash": ""
   },
   "docs/PLAN_PORT_FAUNA_PLUS.md": {
-    "mtime": 1796222036.602093,
-    "ast_hash": "41e219dbc058adfcac8a2e5a6d1e0360",
+    "mtime": 1796325615.928545,
+    "ast_hash": "da77305a268ade48f8a1905c6c3a9fdb",
     "semantic_hash": ""
   },
   "docs/THIRD_PARTY_NOTICES.md": {
-    "mtime": 1795035333.787722,
-    "ast_hash": "edf5b37ae1efeaec8c4c41c73831532d",
+    "mtime": 1796256727.5763068,
+    "ast_hash": "a07a2535947700da010aca2ac1992bbd",
     "semantic_hash": ""
   },
   "docs/WORKFLOW_FAUNA_PLUS_1-21-1.md": {
@@ -610,8 +610,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/projectile/EntityBadgerDirt.java": {
-    "mtime": 1795781218.2966866,
-    "ast_hash": "208d306a645067fa7e22cc0062024e7c",
+    "mtime": 1796296027.6756096,
+    "ast_hash": "5106ea9dc7946eb00cadd2f657ee2319",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/client/renderer/layers/LayerEyes.java": {
@@ -640,18 +640,18 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityBear.java": {
-    "mtime": 1795813540.396466,
-    "ast_hash": "aaeabd19da5d270c87ae7eff0da62f9a",
+    "mtime": 1796296009.146804,
+    "ast_hash": "eb1ce53ffc531d4ec267a9e8cd357619",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityBoar.java": {
-    "mtime": 1795813420.707296,
-    "ast_hash": "23a8e190e82278191a15ebcea036c54f",
+    "mtime": 1796291689.871087,
+    "ast_hash": "55351b261fcb7d690c600e48155947fe",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityGazelle.java": {
-    "mtime": 1795813540.396466,
-    "ast_hash": "585dde119eba64c6f5bb9791ba5faf75",
+    "mtime": 1796291689.8756137,
+    "ast_hash": "40fcdcf5de523fddf5907f5c5428f704",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/ai/FollowParentGoalButNotStupid.java": {
@@ -735,8 +735,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityReindeer.java": {
-    "mtime": 1795830578.692631,
-    "ast_hash": "1415f1b5f67e833643cbd8e948bb7e0a",
+    "mtime": 1796296025.9404645,
+    "ast_hash": "af7bf45b80a78393f66b26ed70562771",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/reindeer_spawn_egg.json": {
@@ -800,13 +800,13 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityCoyote.java": {
-    "mtime": 1795883433.5434425,
-    "ast_hash": "dd308d0895349d8de282ebcf1df19ba2",
+    "mtime": 1796291689.8736022,
+    "ast_hash": "394dc53163c82b6379a71b14ca51bd41",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityFeralWolf.java": {
-    "mtime": 1795883433.5640059,
-    "ast_hash": "62565caafc6347a29d2e3839dbfa810a",
+    "mtime": 1796291765.1483977,
+    "ast_hash": "f8e61952580a0262737b7a789cb24bbe",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/ai/HungerNonTamedTargetGoal.java": {
@@ -1020,13 +1020,13 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityGoose.java": {
-    "mtime": 1795882104.9204826,
-    "ast_hash": "528fe0a833de7ee04ef6af6a932ff55d",
+    "mtime": 1796256709.966225,
+    "ast_hash": "1cf6463c9f2659b63aae1ba796e3c294",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityTurkey.java": {
-    "mtime": 1795881893.687502,
-    "ast_hash": "95c8f6f4a89c6c6a97a77559ef90f8d0",
+    "mtime": 1796233096.249667,
+    "ast_hash": "557aa212e6eddab1f299050cd4d26bfc",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/ai/WaterfowlNavigator.java": {
@@ -1235,8 +1235,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityHorseshoeCrab.java": {
-    "mtime": 1795914490.9604545,
-    "ast_hash": "3e68676041922d8f10e6f4915a86a09d",
+    "mtime": 1796230020.4493237,
+    "ast_hash": "8afcc43cc03e16edff44431f6919c083",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityCrabLikeBase.java": {
@@ -2105,8 +2105,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntitySharkBase.java": {
-    "mtime": 1796089161.0978234,
-    "ast_hash": "8e6a7f46f83b0e1cc1f12d6aa9dac4e9",
+    "mtime": 1796296024.0327282,
+    "ast_hash": "0e2a5cea7187ecd80a27e178b8c7248c",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/util/OceanBiomeHelper.java": {
@@ -2320,8 +2320,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityBAPSquid.java": {
-    "mtime": 1796131484.5795474,
-    "ast_hash": "a514405764f8f602185988e9919d08f6",
+    "mtime": 1796296022.8710978,
+    "ast_hash": "aefb646bbd1db150af21125cd48322ed",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/octopus_spawn_egg.json": {
@@ -2375,8 +2375,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityWalrus.java": {
-    "mtime": 1796213770.7210786,
-    "ast_hash": "6832fab862361834ce2d2a3060216f0f",
+    "mtime": 1796296039.978312,
+    "ast_hash": "e6e6b1ecdf5e9c971b69e49a70afcd1c",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/walrus_spawn_egg.json": {
@@ -2392,6 +2392,2146 @@
   "src/main/resources/assets/fauna_plus/textures/entity/walrus.png": {
     "mtime": 1796213307.0380478,
     "ast_hash": "fb70597188c947e744f1ca17ca817f72",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/advancement/CustomTrigger.java": {
+    "mtime": 1796295990.219821,
+    "ast_hash": "1a9484eaf0cd16e3a976f94b8422533c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/block/BlockTrillium.java": {
+    "mtime": 1796248706.5643196,
+    "ast_hash": "f5d3abb50a5bcfb9a6795123d55ffe0b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/block/BlockTurkey.java": {
+    "mtime": 1796248325.4320097,
+    "ast_hash": "da70eb8afaa59874dc6674bd1c8b0cf5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/block/BlockTurkeyRaw.java": {
+    "mtime": 1796248315.4843488,
+    "ast_hash": "c37e6d7df2c5847ca35b5b6ad09aa007",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/blockentity/BlockEntityTrillium.java": {
+    "mtime": 1796248335.207462,
+    "ast_hash": "aef4d5fc11115b5173814aca47399127",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/ArmorClientExtensions.java": {
+    "mtime": 1796251370.422061,
+    "ast_hash": "d7c156bbbf21ee78afe21acc20b97665",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/abstracts/ModelBAPHead.java": {
+    "mtime": 1796238779.271098,
+    "ast_hash": "347608221bf6de798e018c1d61fd330d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/armor/ModelBearCape.java": {
+    "mtime": 1796251243.4151995,
+    "ast_hash": "9ac8a6f756735c3d1dbe5e1f1dfca05b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/armor/ModelWolfCape.java": {
+    "mtime": 1796251209.1599822,
+    "ast_hash": "970e5c96e39f256437dd2f97afd0774a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/ModelTrillium.java": {
+    "mtime": 1796248378.9689622,
+    "ast_hash": "bc798585f196b9e2fdf9ca8856b067ee",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/ModelTrilliumMulti.java": {
+    "mtime": 1796248445.4753382,
+    "ast_hash": "c702eeb9737d2fdb8c2e3d52e41a25a8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/ModelTrilliumMulti2.java": {
+    "mtime": 1796248545.0765648,
+    "ast_hash": "038c1e7dbe732157e98c9bbd668bda63",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/head/ModelBlackBearHead.java": {
+    "mtime": 1796244211.7616513,
+    "ast_hash": "45f048f125732e1ea1b0cc4c256ff89e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/head/ModelBoarHead.java": {
+    "mtime": 1796239177.3994544,
+    "ast_hash": "070bc3041673cfd72c4f6f25f21ee3f4",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/head/ModelBrownBearHead.java": {
+    "mtime": 1796244211.7886946,
+    "ast_hash": "b266a6e2f42c8de05d77c8cd5770dddb",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/head/ModelCoyoteHead.java": {
+    "mtime": 1796244211.8150644,
+    "ast_hash": "ffcbb22038dd718ce1ddd6b18be100a3",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/head/ModelDeerHead.java": {
+    "mtime": 1796244211.843137,
+    "ast_hash": "581a9c2df8af5110b7a8d6c3f8021584",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/head/ModelFeralWolfHead.java": {
+    "mtime": 1796244211.8712623,
+    "ast_hash": "b2af4443f8dcc42ba83e48c2f407c3b4",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/head/ModelGazelleHead.java": {
+    "mtime": 1796244211.8993576,
+    "ast_hash": "b8f8dc7d9e77fb0b716b5b372f560849",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/head/ModelMooseHead.java": {
+    "mtime": 1796244211.9268098,
+    "ast_hash": "913bc3ec2b1983281d5b954b99890eb2",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/model/block/head/ModelReindeerHead.java": {
+    "mtime": 1796244211.95394,
+    "ast_hash": "3bed70d510c720cb80377b9550c96574",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/client/renderer/blockentity/RenderBlockTrillium.java": {
+    "mtime": 1796248560.220369,
+    "ast_hash": "bd7b66c77a0fc959c12bd5d63c434275",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/projectile/EntityGoldenGooseEgg.java": {
+    "mtime": 1796233144.1467385,
+    "ast_hash": "4f1a4246ec8b2f870941e3d23c16bd89",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/projectile/EntityGooseEgg.java": {
+    "mtime": 1796233144.1354282,
+    "ast_hash": "3cffd812e0a5a7bf1c91c719529fd107",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/projectile/EntityModEgg.java": {
+    "mtime": 1796233006.435044,
+    "ast_hash": "0f481c7d06388d21dfe3b5abda9c8f20",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/projectile/EntityPheasantEgg.java": {
+    "mtime": 1796233144.1138327,
+    "ast_hash": "b55eb38954b8df2edbf4633718298734",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/entity/projectile/EntityTurkeyEgg.java": {
+    "mtime": 1796233144.1258764,
+    "ast_hash": "9b999116505eb07a2d5617370b552e92",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/event/AdvancementEvents.java": {
+    "mtime": 1796298187.604599,
+    "ast_hash": "ed22fec3f1e64520df051bcb256bf179",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/init/ModArmorMaterials.java": {
+    "mtime": 1796251162.7256835,
+    "ast_hash": "452614656a41b3798c1ce6e736ee5d0c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/init/ModAttachments.java": {
+    "mtime": 1796298187.4955468,
+    "ast_hash": "c472ac12f27744322d9a6eba429b868a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/init/ModBlockEntities.java": {
+    "mtime": 1796248278.565407,
+    "ast_hash": "2c194d70bf6372c4099d449d744ab4cf",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/init/ModBlocks.java": {
+    "mtime": 1796248678.83868,
+    "ast_hash": "d471976e5642c86bd9a0b8cef3dbb3f5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/init/ModItems.java": {
+    "mtime": 1796251298.6980133,
+    "ast_hash": "069e93d27ce7af3d9a6c26c28cd2388f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/init/ModSounds.java": {
+    "mtime": 1796256698.9278786,
+    "ast_hash": "93f42782f9326241a863f82c3d11fb42",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/init/ModTriggers.java": {
+    "mtime": 1796296064.3960776,
+    "ast_hash": "a3a8d5127de72972ce7054064c08e7d0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/item/ItemBetterFood.java": {
+    "mtime": 1796229345.6267276,
+    "ast_hash": "d9ad07e5479850b171c48855205385cc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/item/ItemCape.java": {
+    "mtime": 1796251147.7721336,
+    "ast_hash": "49b25b7ec86e6504db352aa2661d8fd8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/item/ItemHorseshoeCrabBlood.java": {
+    "mtime": 1796229387.7927096,
+    "ast_hash": "dd79bcb0dc712b97d422dc57cd49ac65",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/skd/faunaplus/item/ItemThrowableCustomEgg.java": {
+    "mtime": 1796233031.9717784,
+    "ast_hash": "9a9923b556af37fa82b5f4ee5385cdc3",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/blackbearhead_black.json": {
+    "mtime": 1796241688.5961497,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/blackbearhead_kermode.json": {
+    "mtime": 1796241688.6151788,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/boarhead_dark_brown.json": {
+    "mtime": 1796239204.3469026,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/boarhead_gray.json": {
+    "mtime": 1796239204.136935,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/boarhead_light_brown.json": {
+    "mtime": 1796239204.2418487,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/brownbearhead_1.json": {
+    "mtime": 1796241688.6322124,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/coyotehead_1.json": {
+    "mtime": 1796241688.6507769,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/deerhead_1.json": {
+    "mtime": 1796241688.6678007,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/deerhead_2.json": {
+    "mtime": 1796241688.6845558,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/deerhead_3.json": {
+    "mtime": 1796241688.7018719,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/deerhead_4.json": {
+    "mtime": 1796241688.7178588,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/feralwolfhead_arctic.json": {
+    "mtime": 1796241688.7365003,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/feralwolfhead_black.json": {
+    "mtime": 1796241688.7532039,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/feralwolfhead_brown.json": {
+    "mtime": 1796241688.770354,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/feralwolfhead_red.json": {
+    "mtime": 1796241688.785919,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/feralwolfhead_snowy.json": {
+    "mtime": 1796241688.8019378,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/feralwolfhead_timber.json": {
+    "mtime": 1796241688.8181193,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/gazellehead_blackbuck_dark.json": {
+    "mtime": 1796241688.8357143,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/gazellehead_blackbuck_light.json": {
+    "mtime": 1796241688.8517482,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/gazellehead_chinkara.json": {
+    "mtime": 1796241688.8684752,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/gazellehead_erlanger.json": {
+    "mtime": 1796241688.8840501,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/gazellehead_springbok.json": {
+    "mtime": 1796241688.9030287,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/moosehead_1.json": {
+    "mtime": 1796241688.9197505,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/moosehead_2.json": {
+    "mtime": 1796241688.9366934,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/moosehead_3.json": {
+    "mtime": 1796241688.9539285,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/moosehead_4.json": {
+    "mtime": 1796241688.971003,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/reindeerhead_1.json": {
+    "mtime": 1796241688.9877167,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/reindeerhead_2.json": {
+    "mtime": 1796241689.0068784,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/reindeerhead_3.json": {
+    "mtime": 1796241689.0250728,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/reindeerhead_4.json": {
+    "mtime": 1796241689.0495336,
+    "ast_hash": "e9363bf7560c27158ec84bbeacee5cf1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/trillium.json": {
+    "mtime": 1796246920.4128234,
+    "ast_hash": "6546803d9e8473631e9a38f3e085906c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/turkey_cooked.json": {
+    "mtime": 1796246920.426066,
+    "ast_hash": "d77da6f53aef5e77db9aa919b25dab06",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/blockstates/turkey_raw.json": {
+    "mtime": 1796246920.4150405,
+    "ast_hash": "ca86ab257ee1684e3a869e9c88948570",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_1_cooked.json": {
+    "mtime": 1796246920.4446874,
+    "ast_hash": "f1012d1c0b747ec11f1ff8f0ca773746",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_1_raw.json": {
+    "mtime": 1796246920.4527042,
+    "ast_hash": "d5bf0e24aefa90e6560894121e0544ea",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_2_cooked.json": {
+    "mtime": 1796246920.4612186,
+    "ast_hash": "83e7478cd80bac776f0284b2afa924fd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_2_raw.json": {
+    "mtime": 1796246920.470777,
+    "ast_hash": "f7bcd4747b2ad2f52b570a361392a46b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_3_cooked.json": {
+    "mtime": 1796246920.4772894,
+    "ast_hash": "575d77a243c675ea9784676f65e8a95f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_3_raw.json": {
+    "mtime": 1796246920.486204,
+    "ast_hash": "208942d8d1a5aa9bbfe2ac70699320ae",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_4_cooked.json": {
+    "mtime": 1796246920.4934678,
+    "ast_hash": "380d1a810eb9e51fb77d246f16e8842d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_4_raw.json": {
+    "mtime": 1796246920.505588,
+    "ast_hash": "ccccfbc27b0c65ba07589ff99563d49c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_5_cooked.json": {
+    "mtime": 1796246920.5162404,
+    "ast_hash": "dd035d2e1187049af439a28c67cdfbc2",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_5_raw.json": {
+    "mtime": 1796246920.5267732,
+    "ast_hash": "f6db04cd355df3df32989dca76d2fed3",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_6_cooked.json": {
+    "mtime": 1796246920.5356474,
+    "ast_hash": "78bff313ca3cedc51983bc570c596a18",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_6_raw.json": {
+    "mtime": 1796246920.5450175,
+    "ast_hash": "e1920c5c4cdfc3f9518778fed242e503",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_7_cooked.json": {
+    "mtime": 1796246920.5575652,
+    "ast_hash": "da762f5fe497487b606698bfaee0bee9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_eaten_7_raw.json": {
+    "mtime": 1796246920.5706336,
+    "ast_hash": "a055007f2de568f41e69f309c198094e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_whole_cooked.json": {
+    "mtime": 1796246920.5791516,
+    "ast_hash": "df154a8ad5b3660c12833a33e695986c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/block/turkey_whole_raw.json": {
+    "mtime": 1796246920.580161,
+    "ast_hash": "01495d2ea2df11b23f1d960a70b295fa",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/advancement_icon_badger.json": {
+    "mtime": 1796249765.673936,
+    "ast_hash": "fc4f54ea7cbbb5393f86063d6c6b4548",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/advancement_icon_jellyfish.json": {
+    "mtime": 1796249765.6749363,
+    "ast_hash": "e89007a38f9eacb026d71b47ac54445b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/advancement_icon_jellyfish_cross.json": {
+    "mtime": 1796249765.677939,
+    "ast_hash": "908e8cc10a2ae2b2758454422b64377b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/advancement_icon_lamprey.json": {
+    "mtime": 1796249765.6789353,
+    "ast_hash": "a5a4fa9abe35bc9a7cdc8f22be1336db",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/advancement_icon_octopus.json": {
+    "mtime": 1796249765.6910326,
+    "ast_hash": "b6700999fad00ab7e3d73f251b6e556d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/advancement_icon_shark.json": {
+    "mtime": 1796249765.697575,
+    "ast_hash": "af0313a0cf0baa1faa51af622e6e6913",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/advancement_icon_squirrel.json": {
+    "mtime": 1796249765.7031975,
+    "ast_hash": "e97c090888300a78c8f566aa5188d9cf",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/advancement_icon_succening.json": {
+    "mtime": 1796249765.710264,
+    "ast_hash": "d837bfb391823ee0316abd4fdd39cdfc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/antler.json": {
+    "mtime": 1796228937.9829836,
+    "ast_hash": "051d97b8aef2beb16bdf77d1be066618",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/bear_cape_black.json": {
+    "mtime": 1796249765.653208,
+    "ast_hash": "5f2b26bbfcb93b752d5eaed0750b05a5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/bear_cape_brown.json": {
+    "mtime": 1796249765.6562135,
+    "ast_hash": "63f89924cc75df8a756f129c22cc0fb2",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/bear_cape_kermode.json": {
+    "mtime": 1796249765.6592164,
+    "ast_hash": "1ba69930510b5b32fc8692cc8360d2ff",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/bear_skin_black.json": {
+    "mtime": 1796249765.6602142,
+    "ast_hash": "ea7312d824da6dd904e8997951299856",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/bear_skin_brown.json": {
+    "mtime": 1796249765.6622162,
+    "ast_hash": "0e9521c013ad6b9fc56cfd15911f491c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/bear_skin_kermode.json": {
+    "mtime": 1796249765.6642354,
+    "ast_hash": "a0ec988ff239ec5b63da4406b5d0f08e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/blackbearhead_black.json": {
+    "mtime": 1796241688.612175,
+    "ast_hash": "086fbf4e7a5c3e1e4e3b95e8d1d67189",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/blackbearhead_kermode.json": {
+    "mtime": 1796241688.6297095,
+    "ast_hash": "606a4033095991eceb620361fd565310",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/blubber.json": {
+    "mtime": 1796228937.9839895,
+    "ast_hash": "6a75f47b3e5a89be517a18382a2b8f73",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/boarhead_dark_brown.json": {
+    "mtime": 1796239204.3564634,
+    "ast_hash": "c678e8116c1dd336c3f44bf6b9ed0bfe",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/boarhead_gray.json": {
+    "mtime": 1796239204.3539517,
+    "ast_hash": "82858017b868f08cbdf8ab0c88b37f0a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/boarhead_light_brown.json": {
+    "mtime": 1796239204.3554573,
+    "ast_hash": "c7841dce5a70be6b7e82250db24476f1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/brownbearhead_1.json": {
+    "mtime": 1796241688.6482744,
+    "ast_hash": "354f0c609f8df8811ec281e9740ca836",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/calamari_cooked.json": {
+    "mtime": 1796228938.011149,
+    "ast_hash": "42dc58496a3cb4ffe5fbf42966ca0856",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/calamari_raw.json": {
+    "mtime": 1796228938.0086374,
+    "ast_hash": "8043379865eab85fff16b833a73cda8d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/coyotehead_1.json": {
+    "mtime": 1796241688.6652904,
+    "ast_hash": "a1ef44136f820f691d0c3617c0b4a081",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/crab_meat_cooked.json": {
+    "mtime": 1796228937.9920244,
+    "ast_hash": "7db536089b2a968778fc3799da5f6818",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/crab_meat_raw.json": {
+    "mtime": 1796228937.990011,
+    "ast_hash": "e0fa8394983fde8dd01feffe9aafd17b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/crayfish_blue.json": {
+    "mtime": 1796228937.9985564,
+    "ast_hash": "1d0fd6ff7d0979b99cb438b1d07d77cd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/crayfish_cooked.json": {
+    "mtime": 1796228937.9980512,
+    "ast_hash": "e48ec26b85e1c4c6c54efc323541a8ad",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/crayfish_raw.json": {
+    "mtime": 1796228937.9940312,
+    "ast_hash": "c281039756b6776e938323beb5323c0d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/deerhead_1.json": {
+    "mtime": 1796241688.6818118,
+    "ast_hash": "5d462d853b7ef096d6dd9c648980f35c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/deerhead_2.json": {
+    "mtime": 1796241688.698738,
+    "ast_hash": "02c93c91514cef2545127a53e5e2bbd8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/deerhead_3.json": {
+    "mtime": 1796241688.7148583,
+    "ast_hash": "07d69fe87a7b358cf9567ca08fdcb0ec",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/deerhead_4.json": {
+    "mtime": 1796241688.7329946,
+    "ast_hash": "8c590b52a1f5997c97271a3cf768927a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/eel_meat_cooked.json": {
+    "mtime": 1796228938.0066295,
+    "ast_hash": "6d461abbb317a6d9aac26a79d0f01488",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/eel_meat_raw.json": {
+    "mtime": 1796228938.0051236,
+    "ast_hash": "c6b10b45d538776c16c6a3e5cb92ab97",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/feralwolfhead_arctic.json": {
+    "mtime": 1796241688.749174,
+    "ast_hash": "bd28577262a95deefa2f1981c4d9959e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/feralwolfhead_black.json": {
+    "mtime": 1796241688.7673528,
+    "ast_hash": "a962f8437d61341017af83cfa21467b5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/feralwolfhead_brown.json": {
+    "mtime": 1796241688.7828927,
+    "ast_hash": "86327cf240033192800d79c90ce0b155",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/feralwolfhead_red.json": {
+    "mtime": 1796241688.7999344,
+    "ast_hash": "b3b7bfbde5f88cc8d2c5de45bfdfe990",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/feralwolfhead_snowy.json": {
+    "mtime": 1796241688.8151193,
+    "ast_hash": "eca959829d39ea5cde8f7ab657bc940b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/feralwolfhead_timber.json": {
+    "mtime": 1796241688.8327146,
+    "ast_hash": "25730598066c511e9ea285648f7ebf68",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/fried_egg.json": {
+    "mtime": 1796228938.007635,
+    "ast_hash": "d35aeda31e9a2bc3601841a398c06979",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/gazellehead_blackbuck_dark.json": {
+    "mtime": 1796241688.8492322,
+    "ast_hash": "b518a59d8b469400448061366085d14e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/gazellehead_blackbuck_light.json": {
+    "mtime": 1796241688.8664744,
+    "ast_hash": "f520b7e8b3444b981820caee85ca71ea",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/gazellehead_chinkara.json": {
+    "mtime": 1796241688.8810396,
+    "ast_hash": "24525227427570460ec929151c3cf4c4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/gazellehead_erlanger.json": {
+    "mtime": 1796241688.8995154,
+    "ast_hash": "ec0faec4e7f5fb3e5732a23464535435",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/gazellehead_springbok.json": {
+    "mtime": 1796241688.9167473,
+    "ast_hash": "7cbfe84ec04324e4c42c3e4103159177",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/golden_goose_egg.json": {
+    "mtime": 1796231759.1039567,
+    "ast_hash": "ff45ba9280629b9353f849fabe8021dd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/goose_egg.json": {
+    "mtime": 1796231759.0974357,
+    "ast_hash": "c15998214b7c1d6c177d15105216ff66",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/horseshoe_crab_blood.json": {
+    "mtime": 1796228938.0131571,
+    "ast_hash": "c07c6d95970fcbab47de453409598c69",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/moosehead_1.json": {
+    "mtime": 1796241688.9331908,
+    "ast_hash": "5fd2eb5ba9307e4a71f9937bf62a6cd6",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/moosehead_2.json": {
+    "mtime": 1796241688.950919,
+    "ast_hash": "b241f910dce78312e459ecc7d9b1fdde",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/moosehead_3.json": {
+    "mtime": 1796241688.968,
+    "ast_hash": "ad2f8a1ff74074aa8c1af9ffdaa429d6",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/moosehead_4.json": {
+    "mtime": 1796241688.9845893,
+    "ast_hash": "da8b94927a2d74098f5b5bbc957177ad",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/pheasant_egg.json": {
+    "mtime": 1796231759.0802653,
+    "ast_hash": "81e43ac85527692b75382ac2c57c9ecd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/pheasantcooked.json": {
+    "mtime": 1796228937.9885044,
+    "ast_hash": "82e399f345e9817dd3c63d12320085ce",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/pheasantraw.json": {
+    "mtime": 1796228937.9859903,
+    "ast_hash": "db3036f42b24d691197306c36b95db9c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/quetzal_feather.json": {
+    "mtime": 1796228938.0151565,
+    "ast_hash": "cf4b5bb91bcf9c10227ac8ccac977dda",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/reindeerhead_1.json": {
+    "mtime": 1796241689.002358,
+    "ast_hash": "7e6fa196e467d6bd684fa1cfdc525285",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/reindeerhead_2.json": {
+    "mtime": 1796241689.0208886,
+    "ast_hash": "262587557958ddb6f09625115e2bc935",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/reindeerhead_3.json": {
+    "mtime": 1796241689.0430164,
+    "ast_hash": "7e6fa196e467d6bd684fa1cfdc525285",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/reindeerhead_4.json": {
+    "mtime": 1796241689.0661023,
+    "ast_hash": "262587557958ddb6f09625115e2bc935",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/trillium.json": {
+    "mtime": 1796246920.4128234,
+    "ast_hash": "d3f5fdd72000c72aedf8a2cb3f09d469",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/turkey_cooked.json": {
+    "mtime": 1796246920.4326522,
+    "ast_hash": "49366521dba007b59888a6464bc74eba",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/turkey_egg.json": {
+    "mtime": 1796231759.0903008,
+    "ast_hash": "60bacb718c78ed20755f4b3bc3774255",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/turkey_leg_cooked.json": {
+    "mtime": 1796228938.0031178,
+    "ast_hash": "c0b8bed61e43f62181b9a47901155734",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/turkey_leg_raw.json": {
+    "mtime": 1796228938.0011065,
+    "ast_hash": "613c8a77060336a598cf8f1e3341ab1b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/turkey_raw.json": {
+    "mtime": 1796246920.42406,
+    "ast_hash": "73033e3684dc0cf904e5162f01a85afc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/venisoncooked.json": {
+    "mtime": 1796228937.9809778,
+    "ast_hash": "bebdd16eb135133d669b17b753713959",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/venisonraw.json": {
+    "mtime": 1796228937.9779704,
+    "ast_hash": "de002b4236c36e0c0d9957b2102c7899",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_cape_arctic.json": {
+    "mtime": 1796249765.6381128,
+    "ast_hash": "676931cd4d4bcd95ca0af1191243f5fd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_cape_black.json": {
+    "mtime": 1796249765.6381128,
+    "ast_hash": "f54feee558a5c8dac6d6e39cb0b554d1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_cape_brown.json": {
+    "mtime": 1796249765.640059,
+    "ast_hash": "98ab05f6d14117abe4dfdf220bdd36cc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_cape_classic.json": {
+    "mtime": 1796249765.643119,
+    "ast_hash": "7a4974c0e14be20001c19239458c85fc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_cape_red.json": {
+    "mtime": 1796249765.6451318,
+    "ast_hash": "cd688dc1a7cf09b924bf8dd9443655a5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_cape_timber.json": {
+    "mtime": 1796249765.6481357,
+    "ast_hash": "5c01e6fd2eb3556b1e16ed1c64ce71e0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_pelt_arctic.json": {
+    "mtime": 1796249765.666243,
+    "ast_hash": "d98d8fe6adfc57f6c12e94197cc1bf70",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_pelt_black.json": {
+    "mtime": 1796249765.6672437,
+    "ast_hash": "6733cebc4a3714345be8156101890f97",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_pelt_brown.json": {
+    "mtime": 1796249765.6682432,
+    "ast_hash": "9835826b9d198939b8790632a45d78b0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_pelt_red.json": {
+    "mtime": 1796249765.669243,
+    "ast_hash": "db64480fdbc0180a94c65c94dfac8770",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_pelt_snowy.json": {
+    "mtime": 1796249765.670751,
+    "ast_hash": "8cbf34c9762c3eabc3ad9c374349becc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/models/item/wolf_pelt_timber.json": {
+    "mtime": 1796249765.6717577,
+    "ast_hash": "5f8d1d2f0da4dd6bf6d7263a473eb7c1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/sounds.json": {
+    "mtime": 1796256694.1420584,
+    "ast_hash": "4c47627ab45bf3dc9b56edf0e0d2b06e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/animal_head_all.json": {
+    "mtime": 1796296673.117318,
+    "ast_hash": "cf56a404bb221800bcdfea16808e50cd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/animal_head_first.json": {
+    "mtime": 1796296673.1188233,
+    "ast_hash": "334fb39e18f8ba5a42f1e8f7593a21d0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/animal_head_variants.json": {
+    "mtime": 1796296673.1218348,
+    "ast_hash": "c13778b46b25386fe6d7e90e17491a05",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/bad_fox.json": {
+    "mtime": 1796296673.122845,
+    "ast_hash": "54be07875109de703e4576ea38070949",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/badger_attack.json": {
+    "mtime": 1796296673.1253543,
+    "ast_hash": "7c391b6a7e014525895e2367fcc2aec4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/bear_killed_player.json": {
+    "mtime": 1796296673.1324198,
+    "ast_hash": "0a7e45a4ec30002a85d03c6acf021ceb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/bear_punch.json": {
+    "mtime": 1796296673.13392,
+    "ast_hash": "d9301b53d1ee6f8677f989161195f4e5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/bear_punch_death.json": {
+    "mtime": 1796296673.13392,
+    "ast_hash": "cf709e68f63643185a5f4425051061db",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/big_squid_target_player.json": {
+    "mtime": 1796296673.1354263,
+    "ast_hash": "532c3892c1738780d76c9e1050264b2a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/boar_killed_player.json": {
+    "mtime": 1796296673.1399422,
+    "ast_hash": "7bc68810f3069bf4022b11f8771948b4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/collect_bug.json": {
+    "mtime": 1796296673.1414857,
+    "ast_hash": "896c29e528767eef7eadc3a97f52ce4b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/crab_dance.json": {
+    "mtime": 1796296673.14554,
+    "ast_hash": "7a7ed18c42a758e3896231d979535ab4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/jellyfish_killed.json": {
+    "mtime": 1796296673.1465466,
+    "ast_hash": "33d8ef585edd05e7dad183db5f5e1ea0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/jellyfish_sting.json": {
+    "mtime": 1796296673.1485498,
+    "ast_hash": "e60695ffb9d1862e04972d6b4dee0033",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/lamprey_succ.json": {
+    "mtime": 1796296673.1500554,
+    "ast_hash": "b5bdbc7f101d4c17f25e59a40496c745",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/octopus_save_player.json": {
+    "mtime": 1796296673.1510658,
+    "ast_hash": "913658722c6fdffe59d955801ab09616",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/ride_reindeer.json": {
+    "mtime": 1796296673.1520653,
+    "ast_hash": "9fcc50688718d37820f67b3885df041b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/root.json": {
+    "mtime": 1796296673.1520653,
+    "ast_hash": "b84f7b2c822e0fb1ced6f399737ddab8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/shark_target_player.json": {
+    "mtime": 1796296673.1535757,
+    "ast_hash": "56d796329da2a79cdfe3931c4b9a71eb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/squirrel_kill_100.json": {
+    "mtime": 1796296673.156087,
+    "ast_hash": "5ecd2f777f2e3a91a893e90e68d1e0cf",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/tame_feral_wolf.json": {
+    "mtime": 1796296673.1570873,
+    "ast_hash": "1b3f6cb2912188e4b94bbb558a2d9456",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/tame_lammergeier.json": {
+    "mtime": 1796296673.1580873,
+    "ast_hash": "5c2d34f980030b66dc4451821cfa1860",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/ultimate_succening.json": {
+    "mtime": 1796296771.1111507,
+    "ast_hash": "9f36a7e8d3155c76b45e223dd0015f11",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/advancement/walrus_easter_egg.json": {
+    "mtime": 1796296673.1621046,
+    "ast_hash": "c3273c2332981adda26d578d57edd55c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/blackbearhead_black.json": {
+    "mtime": 1796241688.603655,
+    "ast_hash": "cec8ee40f983977e99303329ac6ba34d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/blackbearhead_kermode.json": {
+    "mtime": 1796241688.6206849,
+    "ast_hash": "57770ba0a3482ecdd882f8bf2f605da9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/boarhead_dark_brown.json": {
+    "mtime": 1796239204.3574662,
+    "ast_hash": "6f370992e06736c91b8af1b15c2c7cdf",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/boarhead_gray.json": {
+    "mtime": 1796239204.3554573,
+    "ast_hash": "f65b1f0f133fb3a52a3e51d36e14e196",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/boarhead_light_brown.json": {
+    "mtime": 1796239204.3554573,
+    "ast_hash": "2997ff11b2708d64c60ce7acf2e95f0f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/brownbearhead_1.json": {
+    "mtime": 1796241688.6417525,
+    "ast_hash": "b2c48e7ae31a30a076a3cdf1559e4a33",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/coyotehead_1.json": {
+    "mtime": 1796241688.658787,
+    "ast_hash": "f53cc0e7b29f0fe9a1a8a280640d050f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/deerhead_1.json": {
+    "mtime": 1796241688.677304,
+    "ast_hash": "da24cbeff1f1974055946bee19539f48",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/deerhead_2.json": {
+    "mtime": 1796241688.6941087,
+    "ast_hash": "3c8e3955e58cc05d0b73d926ede600a3",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/deerhead_3.json": {
+    "mtime": 1796241688.7083457,
+    "ast_hash": "2fbcbbb54e21b4dd7a3edeef238138ac",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/deerhead_4.json": {
+    "mtime": 1796241688.7264724,
+    "ast_hash": "61f85696fcd41a63c5f23a7a9273b545",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/feralwolfhead_arctic.json": {
+    "mtime": 1796241688.7451053,
+    "ast_hash": "1c50cd669ef84ed2578ce3b318563317",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/feralwolfhead_black.json": {
+    "mtime": 1796241688.761845,
+    "ast_hash": "3f2908d9c1e4b54a455ace94a25d5d05",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/feralwolfhead_brown.json": {
+    "mtime": 1796241688.7778747,
+    "ast_hash": "dd1d4b51eca5c12ea4b290acf27e953b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/feralwolfhead_red.json": {
+    "mtime": 1796241688.7933674,
+    "ast_hash": "9448eb2a2e1d33b778b07227196e5d61",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/feralwolfhead_snowy.json": {
+    "mtime": 1796241688.8095784,
+    "ast_hash": "77bcb9b2589564ebc026ca14291b4baa",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/feralwolfhead_timber.json": {
+    "mtime": 1796241688.826684,
+    "ast_hash": "14e37225c43b0d7d572db45bb8f26f53",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/gazellehead_blackbuck_dark.json": {
+    "mtime": 1796241688.8437257,
+    "ast_hash": "7e1cf52869110eb76fe6aa87c77b817a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/gazellehead_blackbuck_light.json": {
+    "mtime": 1796241688.85997,
+    "ast_hash": "c93e9907a5c1af52486a9cfed2288326",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/gazellehead_chinkara.json": {
+    "mtime": 1796241688.8760326,
+    "ast_hash": "ef11ce80e0fbaab7d86626d292834ff5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/gazellehead_erlanger.json": {
+    "mtime": 1796241688.8940127,
+    "ast_hash": "ad64bb3a1a0eb8553522518d32d6b9f6",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/gazellehead_springbok.json": {
+    "mtime": 1796241688.9106877,
+    "ast_hash": "822a424f6fd483f052310f81aaa2f59d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/moosehead_1.json": {
+    "mtime": 1796241688.9276812,
+    "ast_hash": "2609f01af8857e3311df59b019ec455e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/moosehead_2.json": {
+    "mtime": 1796241688.9449065,
+    "ast_hash": "037dc8668d6c1af63e48f28d90b4fda4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/moosehead_3.json": {
+    "mtime": 1796241688.9624915,
+    "ast_hash": "f4f283180e4cd520f0abd11d9dbedddc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/moosehead_4.json": {
+    "mtime": 1796241688.9780214,
+    "ast_hash": "f40e05f4a45779da2b458f80df831985",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/reindeerhead_1.json": {
+    "mtime": 1796241688.9958556,
+    "ast_hash": "3584f29e37595e6f542832dc8e79de54",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/reindeerhead_2.json": {
+    "mtime": 1796241689.0143802,
+    "ast_hash": "b2b5eb7aaf4154bfa041c9682324d400",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/reindeerhead_3.json": {
+    "mtime": 1796241689.0349314,
+    "ast_hash": "9308cf0024871d935646715690086f37",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/reindeerhead_4.json": {
+    "mtime": 1796241689.0635989,
+    "ast_hash": "a2008b703cdede28de000fb6bd27fe3b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/trillium.json": {
+    "mtime": 1796246920.4140408,
+    "ast_hash": "b294d1061480001632acea259c4c69a4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/turkey_cooked.json": {
+    "mtime": 1796246920.433658,
+    "ast_hash": "96c1182ddf209797ceaa0365abdb76b9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/blocks/turkey_raw.json": {
+    "mtime": 1796246920.4250627,
+    "ast_hash": "409777add4791d89b47a057d76821b7b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/barracuda.json": {
+    "mtime": 1796291378.9207067,
+    "ast_hash": "35a9f201533021303f051fbf19735896",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/bear_black.json": {
+    "mtime": 1796291378.932825,
+    "ast_hash": "16b41997361fb83542d1e6e747a2cf17",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/bear_brown.json": {
+    "mtime": 1796291378.9343357,
+    "ast_hash": "99c17bd7678363c213692c7e756415f5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/bear_kermode.json": {
+    "mtime": 1796291378.9469938,
+    "ast_hash": "064eed1af8f5460db574b863ac2486e3",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/crab.json": {
+    "mtime": 1796291378.959171,
+    "ast_hash": "5735bc84b692c8bfa45043125243665e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/deer.json": {
+    "mtime": 1796291378.9631732,
+    "ast_hash": "4a7fc413a055f70dd89e38956407933c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/eel_freshwater.json": {
+    "mtime": 1796291378.9732342,
+    "ast_hash": "6f8406d35861b4979e905844194f191d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/eel_saltwater.json": {
+    "mtime": 1796291378.976753,
+    "ast_hash": "6f8406d35861b4979e905844194f191d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/feralwolf_arctic.json": {
+    "mtime": 1796291378.9883223,
+    "ast_hash": "b1ccc1e73b7945d6e3db8179885051f2",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/feralwolf_black.json": {
+    "mtime": 1796291379.0004432,
+    "ast_hash": "1485492d93cc75ab095f1b79f59b7833",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/feralwolf_brown.json": {
+    "mtime": 1796291379.0014405,
+    "ast_hash": "d29954e29bf861bccaeb795693dd3e83",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/feralwolf_red.json": {
+    "mtime": 1796291379.0129998,
+    "ast_hash": "b25e28ba84f540c0d493ba9be378fec9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/feralwolf_snowy.json": {
+    "mtime": 1796291379.0255907,
+    "ast_hash": "e981b5e4c1ba0f4420a2ca5444c94706",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/feralwolf_timber.json": {
+    "mtime": 1796291379.0387728,
+    "ast_hash": "e4332499a3c37ebff72e60e52d822924",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/flying_fish.json": {
+    "mtime": 1796291379.042774,
+    "ast_hash": "35a9f201533021303f051fbf19735896",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/gazelle.json": {
+    "mtime": 1796291379.058815,
+    "ast_hash": "1780e14aa36e84def008f34c00cb4dc6",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/goose.json": {
+    "mtime": 1796291379.0724173,
+    "ast_hash": "6e9d0dc85f682ae7980c6200163d6691",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/lammergeier.json": {
+    "mtime": 1796291379.0884879,
+    "ast_hash": "84d10628aa17a59af6ea94190ced7eeb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/lamprey.json": {
+    "mtime": 1796291379.0934954,
+    "ast_hash": "6f8406d35861b4979e905844194f191d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/moose.json": {
+    "mtime": 1796291379.112255,
+    "ast_hash": "b9757fcde7adce3d680dd23cbac1574c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/nautilus.json": {
+    "mtime": 1796291379.1318521,
+    "ast_hash": "59461b5c2a2a2c9f99450206f2bc30af",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/octopus.json": {
+    "mtime": 1796291379.1479187,
+    "ast_hash": "beb01d623133f4ead5a6662f43deaf9e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/pheasant.json": {
+    "mtime": 1796291379.1654532,
+    "ast_hash": "104d62d598a978fa957f61463b046cfd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/reindeer.json": {
+    "mtime": 1796291379.1819541,
+    "ast_hash": "c6079809e0041b7fa30085dc8d8514ff",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/shark.json": {
+    "mtime": 1796291379.1844594,
+    "ast_hash": "2bf600f67b26a6dbd1b9d2d5bd329731",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/songbird.json": {
+    "mtime": 1796291379.1983087,
+    "ast_hash": "6e9d0dc85f682ae7980c6200163d6691",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/squid_colossal.json": {
+    "mtime": 1796291379.2144215,
+    "ast_hash": "b9bbee80d0c05fc67af662dd39865a22",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/squid_giant.json": {
+    "mtime": 1796291379.217566,
+    "ast_hash": "b9bbee80d0c05fc67af662dd39865a22",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/turkey.json": {
+    "mtime": 1796291379.2321472,
+    "ast_hash": "3fe5f6347df96fd6cd91df50b1a8cf97",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/walrus.json": {
+    "mtime": 1796291379.248237,
+    "ast_hash": "c3b412efc326b07e66e9371ec0a21e4a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/loot_table/entities/whale.json": {
+    "mtime": 1796291379.2563004,
+    "ast_hash": "7cf9e36e3231788de6583870cf941bbd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/neoforge/biome_modifier/trillium.json": {
+    "mtime": 1796246931.6404989,
+    "ast_hash": "3af06c3cdd5afa11a495698d2ce6a0fc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/neoforge/biome_modifier/trillium_dense.json": {
+    "mtime": 1796246931.827401,
+    "ast_hash": "efa449e0252a59c36eae5246d53c7940",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/antler_bonemeal.json": {
+    "mtime": 1796294051.413486,
+    "ast_hash": "bb1018096118ee39a8ed1699e320425e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/bear_cape_black.json": {
+    "mtime": 1796294051.417002,
+    "ast_hash": "4dc5c6f89593450b8e1c10efe9e1fd39",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/bear_cape_brown.json": {
+    "mtime": 1796294051.4185057,
+    "ast_hash": "ba13806d2500f3091f234d6e6cccb251",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/bear_cape_kermode.json": {
+    "mtime": 1796294051.4200108,
+    "ast_hash": "b9dae4302a2a40cb38ef7999cf4ad16e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/bear_skin_black_wool.json": {
+    "mtime": 1796294051.4212525,
+    "ast_hash": "8c46efbc123262c7fd9346f25cfc23fa",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/bear_skin_brown_wool.json": {
+    "mtime": 1796294051.4222603,
+    "ast_hash": "4e7a2feadcf173b930741ab06b4e73a8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/bear_skin_kermode_wool.json": {
+    "mtime": 1796294051.4232683,
+    "ast_hash": "c54a1c2a816336db7cea9d99e8c6ae49",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/blubber_torch.json": {
+    "mtime": 1796294051.424775,
+    "ast_hash": "78fe4fd7217fc2cc1b60dea0c175f383",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/calamari_campfire.json": {
+    "mtime": 1796294051.4408846,
+    "ast_hash": "157ee97a13624dbb11b716cc3f2967ca",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/crab_campfire.json": {
+    "mtime": 1796294051.441881,
+    "ast_hash": "fb903e6ef5298eb102385a43cda0bb13",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/crayfish_blue_campfire.json": {
+    "mtime": 1796294051.441881,
+    "ast_hash": "830496d7c63a54742e6464f565414bec",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/crayfish_campfire.json": {
+    "mtime": 1796294051.4433682,
+    "ast_hash": "d254a53b6df7c59194fd96305754a071",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/eel_campfire.json": {
+    "mtime": 1796294051.444875,
+    "ast_hash": "9bf817efe6edc90207bfbdd2261e6975",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/fried_egg.json": {
+    "mtime": 1796294051.4458818,
+    "ast_hash": "a084645d15295b3878e9abbf9df33fb6",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/pheasant_campfire.json": {
+    "mtime": 1796294051.4478846,
+    "ast_hash": "c0f9af2573809e321a40923c3a1e09b0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/turkey_campfire.json": {
+    "mtime": 1796294051.4478846,
+    "ast_hash": "0a2a311ee38148a457f59bb0d76e69d5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/turkey_leg_campfire.json": {
+    "mtime": 1796294051.4508903,
+    "ast_hash": "877ea68764ce8bba3be9dca20a0af7fd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/campfire/venison_campfire.json": {
+    "mtime": 1796294051.4528978,
+    "ast_hash": "200a08d633d57f02c577a186a1dd4466",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/cook_calamari.json": {
+    "mtime": 1796294051.4528978,
+    "ast_hash": "c6eeec455777b685bee6f487fd7673e7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/cook_crab.json": {
+    "mtime": 1796294051.4544039,
+    "ast_hash": "12a2351787fdf55a9ca105d68a524526",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/cook_crayfish.json": {
+    "mtime": 1796294051.4549382,
+    "ast_hash": "3aa53535d448fe0090d183b141e40952",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/cook_crayfish_blue.json": {
+    "mtime": 1796294051.455945,
+    "ast_hash": "9cb10ab30eafb649a7a008548580aa84",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/cook_eel.json": {
+    "mtime": 1796294051.4569483,
+    "ast_hash": "21c793d00361049a4acf18e3ba68d8e9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/cook_pheasant.json": {
+    "mtime": 1796294051.457944,
+    "ast_hash": "5c7880dd6fbc2e8a32fa05956f1c94ec",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/cook_turkey_block.json": {
+    "mtime": 1796294051.457944,
+    "ast_hash": "217d06c8daac3f190bdcac33a527cdc6",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/cook_turkey_leg.json": {
+    "mtime": 1796294051.4599464,
+    "ast_hash": "2a5574e9342b61694f108694bc847160",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/cook_venison.json": {
+    "mtime": 1796294051.4609523,
+    "ast_hash": "7ce2f928a28dcb85d42ed53b94e73028",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/fried_egg.json": {
+    "mtime": 1796294051.4609523,
+    "ast_hash": "22b9def85b5ae3fe1d29d0a08fa1cf8f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/furnace/golden_goose_egg.json": {
+    "mtime": 1796294051.461952,
+    "ast_hash": "b68dc59bb57f584a6c84d35f1184ef3b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/pelts_to_leather.json": {
+    "mtime": 1796294051.424775,
+    "ast_hash": "d1efce3ea3da612c269df116a9b47266",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/calamari.json": {
+    "mtime": 1796294051.462955,
+    "ast_hash": "270dbbb31a7961e4aac6add3d1ad0b71",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/crab.json": {
+    "mtime": 1796294051.4644651,
+    "ast_hash": "3c88638d0f4cd0c14e1cb15f04af0547",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/crayfish_blue_smoker.json": {
+    "mtime": 1796294051.4649684,
+    "ast_hash": "1ed1fdb09311bd8197ed19001839ad35",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/crayfish_smoker.json": {
+    "mtime": 1796294051.4659743,
+    "ast_hash": "2ef8327132272d6162472fdd1c7db160",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/eel.json": {
+    "mtime": 1796294051.4669743,
+    "ast_hash": "64cd3e2e7eb17b001d523774bf755244",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/fried_egg.json": {
+    "mtime": 1796294051.4699745,
+    "ast_hash": "5250c1a93f0efa0bda3bb9a040b9d14d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/pheasant.json": {
+    "mtime": 1796294051.4709797,
+    "ast_hash": "84a7ad36e346da074a46a2a99fe70365",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/turkey_leg_smoker.json": {
+    "mtime": 1796294051.472989,
+    "ast_hash": "9291c7c4d41ef79129da3bd46913040b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/turkey_smoker.json": {
+    "mtime": 1796294051.472989,
+    "ast_hash": "fb684de452352977d61e7b04c46299e1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/smoking/venison.json": {
+    "mtime": 1796294051.4744933,
+    "ast_hash": "b707a941c416628a82597e2ee20ebcfa",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_cape_arctic.json": {
+    "mtime": 1796294051.4267817,
+    "ast_hash": "d8a28de938937f4b949eb4eae92e7ef8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_cape_black.json": {
+    "mtime": 1796294051.4267817,
+    "ast_hash": "9ca76f5a011bd3691bcb98a547d899c7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_cape_brown.json": {
+    "mtime": 1796294051.4277823,
+    "ast_hash": "99c1a0be344e50f764cad6fae0627034",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_cape_classic.json": {
+    "mtime": 1796294051.4297838,
+    "ast_hash": "0197aa3df8a9b5171fadec065e243a3c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_cape_red.json": {
+    "mtime": 1796294051.4307983,
+    "ast_hash": "13b68cd47fbdbcce7482597780da700a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_cape_timber.json": {
+    "mtime": 1796294051.4318035,
+    "ast_hash": "491ee4b53f2644b84f08a1495c9990e4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_pelt_arctic_wool.json": {
+    "mtime": 1796294051.4318035,
+    "ast_hash": "cf4c0d1d2f95a8280accd4ce4cdc0624",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_pelt_black_wool.json": {
+    "mtime": 1796294051.4328046,
+    "ast_hash": "3d026da7eb5d8be69c22b336d9e29dba",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_pelt_brown_wool.json": {
+    "mtime": 1796294051.4343138,
+    "ast_hash": "e4dd0f6ae68b4521670de5100a97a46e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_pelt_red_wool.json": {
+    "mtime": 1796294051.4348629,
+    "ast_hash": "dcbd874feb17b31adade7da388d07992",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_pelt_snowy_wool.json": {
+    "mtime": 1796294051.4368737,
+    "ast_hash": "2bad84d80e99480c11cf854c90f768ae",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/recipe/wolf_pelt_timber_wool.json": {
+    "mtime": 1796294051.4378743,
+    "ast_hash": "fb02a0713d6c9e79589e62e289a05e27",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/tags/item/eggs_common.json": {
+    "mtime": 1796294051.4760087,
+    "ast_hash": "fa8bbc1cc91c04b6b121636cb859dae7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/tags/item/pelts.json": {
+    "mtime": 1796294051.4749982,
+    "ast_hash": "5e3709d1b37e06f88c834540d737d176",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/worldgen/configured_feature/trillium.json": {
+    "mtime": 1796246920.6024916,
+    "ast_hash": "5bfeef1f925f9bc85e281c9955e6a184",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/worldgen/placed_feature/trillium.json": {
+    "mtime": 1796246920.6035025,
+    "ast_hash": "c53ee5e74a55450866d617009093a605",
+    "semantic_hash": ""
+  },
+  "src/main/resources/data/fauna_plus/worldgen/placed_feature/trillium_dense.json": {
+    "mtime": 1796246920.6044998,
+    "ast_hash": "2942d0190461d5efca88354574abaffd",
+    "semantic_hash": ""
+  },
+  "docs/curseforge/project_description.md": {
+    "mtime": 1796332326.7787397,
+    "ast_hash": "3beced772f8cd4e74f44c3c3cffefbe2",
+    "semantic_hash": ""
+  },
+  "docs/curseforge/versions/0.0.0-beta.1.md": {
+    "mtime": 1796332336.9746985,
+    "ast_hash": "5d843dafb794ace620176ecbd2af6c97",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/block/turkey_block_slice_1_cooked.png": {
+    "mtime": 1796246920.5826735,
+    "ast_hash": "5422c1e00ebc2359638a337d0def3540",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/block/turkey_block_slice_1_raw.png": {
+    "mtime": 1796246920.583679,
+    "ast_hash": "090e984332d67f8566d3e420bb009f9e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/block/turkey_block_slice_2_cooked.png": {
+    "mtime": 1796246920.5846822,
+    "ast_hash": "fb875736f0f30dac48f887c678895c4d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/block/turkey_block_slice_2_raw.png": {
+    "mtime": 1796246920.5871997,
+    "ast_hash": "1034359f353718eacb78c79218fc1e6e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/block/turkey_block_slice_3_cooked.png": {
+    "mtime": 1796246920.588706,
+    "ast_hash": "02649be17a558be2b08f9791b3355a19",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/block/turkey_block_slice_3_raw.png": {
+    "mtime": 1796246920.589715,
+    "ast_hash": "f66a83afb3e4ce1faea37191662f18ff",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/block/turkey_block_whole_cooked.png": {
+    "mtime": 1796246920.591714,
+    "ast_hash": "244433c9b097dc5e9b367b57df4e86e3",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/block/turkey_block_whole_raw.png": {
+    "mtime": 1796246920.5927205,
+    "ast_hash": "1e55a432f0e55ebca7338c37c6a572d5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/flora/trillium_base.png": {
+    "mtime": 1796246920.5943003,
+    "ast_hash": "0aaa93e617bf7540683a5c92b23edd11",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/flora/trillium_purple.png": {
+    "mtime": 1796246920.5963056,
+    "ast_hash": "25cc912cc742160aa5fabd2228d74f99",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/entity/flora/trillium_yellow.png": {
+    "mtime": 1796246920.597811,
+    "ast_hash": "15b2bba4c99e40d7072316e3f830c4ac",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/advancement_icon_badger.png": {
+    "mtime": 1796249765.673936,
+    "ast_hash": "9ad2389975df7545f72c7173c8362f3b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/advancement_icon_jellyfish.png": {
+    "mtime": 1796249765.676939,
+    "ast_hash": "10088fe2fb3de937be9bb9cbaa8d1ff8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/advancement_icon_jellyfish_cross.png": {
+    "mtime": 1796249765.6789353,
+    "ast_hash": "e0556b7c11eb2fbcd903e22e9c2574f9",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/advancement_icon_lamprey.png": {
+    "mtime": 1796249765.6799364,
+    "ast_hash": "eb27264d5496dc199417ead421c09fc8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/advancement_icon_octopus.png": {
+    "mtime": 1796249765.6930523,
+    "ast_hash": "5b5e07c1a796f15527c64f21483df0d7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/advancement_icon_shark.png": {
+    "mtime": 1796249765.6990824,
+    "ast_hash": "4391f17e5a49d6e95f19b2b6dc6e127e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/advancement_icon_squirrel.png": {
+    "mtime": 1796249765.7087572,
+    "ast_hash": "d20e6ab1c07bb5c65b42ef266590e30b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/advancement_icon_succening.png": {
+    "mtime": 1796249765.710264,
+    "ast_hash": "881c8d5fbaa1924903d1c6ad8618d520",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/antler.png": {
+    "mtime": 1796228937.9839895,
+    "ast_hash": "d40110b178d1cbab389cdc0e55463a44",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bear_cape_black.png": {
+    "mtime": 1796249765.6552136,
+    "ast_hash": "6852351c2452fb67951673a2649df3fc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bear_cape_brown.png": {
+    "mtime": 1796249765.6572158,
+    "ast_hash": "707c6f47e45787ea7b25834c9450f96d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bear_cape_kermode.png": {
+    "mtime": 1796249765.6592164,
+    "ast_hash": "c0757b66db0a8b284744084899cd1f62",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bear_skin_black.png": {
+    "mtime": 1796249765.6612165,
+    "ast_hash": "f2e1be44856568a68f3842f19bd39aa5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bear_skin_brown.png": {
+    "mtime": 1796249765.6632288,
+    "ast_hash": "2abe64db1d22e6cb77a55aa58a795a71",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/bear_skin_kermode.png": {
+    "mtime": 1796249765.665243,
+    "ast_hash": "c5096c7c1d6c94201e48bdca1a3bd70c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/blubber.png": {
+    "mtime": 1796228937.9849885,
+    "ast_hash": "8fdaa8a3edcb7f9803154ce0485f859f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/boarhead_dark_brown.png": {
+    "mtime": 1796238816.2535062,
+    "ast_hash": "f779c3b8ca57d0bfe1fff2565ee6b754",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/boarhead_gray.png": {
+    "mtime": 1796238816.223836,
+    "ast_hash": "991fb14f2ebc561be7111ddbfdc3cecb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/boarhead_light_brown.png": {
+    "mtime": 1796238816.239464,
+    "ast_hash": "4ac7979b4f2dd3822652f83ccf28b5be",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/calamari_cooked.png": {
+    "mtime": 1796228938.0121574,
+    "ast_hash": "c5e3cadf7ffaaa8cd05754eddd53a11e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/calamari_raw.png": {
+    "mtime": 1796228938.010143,
+    "ast_hash": "524fb380f29d64b49c3db0bf2eae8ca8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/coyotehead_1.png": {
+    "mtime": 1796241688.6662903,
+    "ast_hash": "888702f19753e5a36bb5edd32f72bea8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/crab_meat_cooked.png": {
+    "mtime": 1796228937.993024,
+    "ast_hash": "522e5df1a82398a2bd5a4fed1cd063d5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/crab_meat_raw.png": {
+    "mtime": 1796228937.9910157,
+    "ast_hash": "739f1f9e923b773167fca1388e7869d8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/crayfish.png": {
+    "mtime": 1796228937.9965374,
+    "ast_hash": "6ff6bcbcaf57cfac303789a5dabffb03",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/crayfish_blue.png": {
+    "mtime": 1796228938.0000865,
+    "ast_hash": "2128dc6e318448fc32fea9427c19c165",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/crayfish_cooked.png": {
+    "mtime": 1796228937.9985564,
+    "ast_hash": "587a244a36ee4f3c5367ff2b33c74d64",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/eel_meat_cooked.png": {
+    "mtime": 1796228938.0066295,
+    "ast_hash": "86f890c0eaf29f23aa1ec48cec26faba",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/eel_meat_raw.png": {
+    "mtime": 1796228938.0051236,
+    "ast_hash": "136d19aceda3c39ca39befdf7c75910d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/feralwolfhead_arctic.png": {
+    "mtime": 1796241688.7506762,
+    "ast_hash": "73d81e3e63b83d704da2ffe90d31b44f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/feralwolfhead_black.png": {
+    "mtime": 1796241688.7683527,
+    "ast_hash": "4cb9c5bfefad3b547d8c4491712caf14",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/feralwolfhead_brown.png": {
+    "mtime": 1796241688.7843952,
+    "ast_hash": "32920bf7509bb6b660521f8a8a00e7e0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/feralwolfhead_red.png": {
+    "mtime": 1796241688.7999344,
+    "ast_hash": "ac03f4b27d85fac560c0aedffe581390",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/feralwolfhead_snowy.png": {
+    "mtime": 1796241688.8161192,
+    "ast_hash": "0773224d99543c19e39659fc1088708b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/feralwolfhead_timber.png": {
+    "mtime": 1796241688.8337152,
+    "ast_hash": "e13b3d81122a817978c45ef573314d3a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/fried_egg.png": {
+    "mtime": 1796228938.0086374,
+    "ast_hash": "23a580e35587b5ec287ac6d6a59347c2",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/gazellehead_blackbuck_dark.png": {
+    "mtime": 1796241688.8492322,
+    "ast_hash": "6b53378bc7497a61b11825e7cabb64da",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/gazellehead_blackbuck_light.png": {
+    "mtime": 1796241688.8664744,
+    "ast_hash": "864136f38a4b619ed8cb8fbe8545418c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/gazellehead_chinkara.png": {
+    "mtime": 1796241688.8825428,
+    "ast_hash": "2acda2a8f10eda55d4dda77e7c2b652f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/gazellehead_erlanger.png": {
+    "mtime": 1796241688.9010172,
+    "ast_hash": "e6f563e8e848005075c54df0eb4b5d9f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/gazellehead_springbok.png": {
+    "mtime": 1796241688.917751,
+    "ast_hash": "33ced144762dcba1ef13d4d2ff4d8d1a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/golden_goose_egg.png": {
+    "mtime": 1796231759.1049562,
+    "ast_hash": "a219986331f15ad9da1cc0a5088050b1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/goose_egg.png": {
+    "mtime": 1796231759.098441,
+    "ast_hash": "888bf155cf541041b6bfa70aac5fef5e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_bear_black.png": {
+    "mtime": 1796241688.61318,
+    "ast_hash": "3e176c9b6ca4136a442b6b6cf0cc6035",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_bear_brown.png": {
+    "mtime": 1796241688.6492715,
+    "ast_hash": "78131400c9b5c6aceb13e8a79ee167ab",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_bear_kermode.png": {
+    "mtime": 1796241688.6307094,
+    "ast_hash": "b1ffaa29aba7928ae2559be3bc9738fb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_deer_1.png": {
+    "mtime": 1796241688.6830516,
+    "ast_hash": "baf80dd79b61007b49dac615b3fe82cd",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_deer_2.png": {
+    "mtime": 1796241688.6997373,
+    "ast_hash": "136725454637b6f44756254963d9d5e5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_deer_3.png": {
+    "mtime": 1796241688.715858,
+    "ast_hash": "45f8102778823dba9818acca7a9d6026",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_deer_4.png": {
+    "mtime": 1796241688.7339942,
+    "ast_hash": "93bab679c3a9ad9883b2056d1c22ff70",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_moose_1.png": {
+    "mtime": 1796241688.93419,
+    "ast_hash": "e23e0385911cd26d72ec84a0bc5653a8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_moose_2.png": {
+    "mtime": 1796241688.9519217,
+    "ast_hash": "ce457a558da4761681a3d2f89c071370",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_moose_3.png": {
+    "mtime": 1796241688.969,
+    "ast_hash": "33b7b78f2aa990efba529fbbc44b1d80",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/head_moose_4.png": {
+    "mtime": 1796241688.9855895,
+    "ast_hash": "3a002b9698622bdf6e05ce76ae3c630e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/horseshoe_crab_blood.png": {
+    "mtime": 1796228938.0141566,
+    "ast_hash": "f95b28ef25f1bfff6ea6ab972b36e6e2",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/pheasant_cooked.png": {
+    "mtime": 1796228937.9885044,
+    "ast_hash": "5522168d813804557e535c1008aecf5e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/pheasant_egg.png": {
+    "mtime": 1796231759.082279,
+    "ast_hash": "69f2f7546e8dcd6772d7aa71a3bf4b1e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/pheasant_raw.png": {
+    "mtime": 1796228937.9874966,
+    "ast_hash": "c7fb285c4d294d657f400218bd953be7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/quetzal_feather.png": {
+    "mtime": 1796228938.0151565,
+    "ast_hash": "955482d4e069c21cdd7598c705ee4366",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/reindeerhead.png": {
+    "mtime": 1796241689.0445237,
+    "ast_hash": "5c1ec56794e9f85db5764ed5415d35ae",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/reindeerhead_white.png": {
+    "mtime": 1796241689.0671034,
+    "ast_hash": "a231a94390a6ad846100686ea0e4619b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/trillium.png": {
+    "mtime": 1796246920.599339,
+    "ast_hash": "cc50894bd074da260fb224ff4480bebc",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/trillium2.png": {
+    "mtime": 1796246920.6004746,
+    "ast_hash": "84b607c3c756aa1dd4836a076c4b8189",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/turkey_egg.png": {
+    "mtime": 1796231759.0913064,
+    "ast_hash": "b74a21d270d4b7e3b24938aca8462169",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/turkey_leg_cooked.png": {
+    "mtime": 1796228938.0041227,
+    "ast_hash": "1095c20a799e533bb9bce0a912cf0b5e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/turkey_leg_raw.png": {
+    "mtime": 1796228938.002112,
+    "ast_hash": "a61cb75d6e4a940123c23ff7a09c5e41",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/venison_cooked.png": {
+    "mtime": 1796228937.9819832,
+    "ast_hash": "d76a6eccfef6ff570863878bef129e94",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/venison_raw.png": {
+    "mtime": 1796228937.979974,
+    "ast_hash": "71dfca97e8558ddac29e2428e12b10ad",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_cape_arctic.png": {
+    "mtime": 1796249765.6381128,
+    "ast_hash": "299948cd6920c04db0d03359f4c94a67",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_cape_black.png": {
+    "mtime": 1796249765.640059,
+    "ast_hash": "3f00052c60a08c04ac16bcb93eaf94ee",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_cape_brown.png": {
+    "mtime": 1796249765.6410644,
+    "ast_hash": "f2213f29ad88fc6a7b07eb684e015495",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_cape_classic.png": {
+    "mtime": 1796249765.6441267,
+    "ast_hash": "2bf5110d6f4b99807c8df90b56ce94f5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_cape_red.png": {
+    "mtime": 1796249765.6451318,
+    "ast_hash": "cb8c66b45dd6d73a97e005b2136bfa2f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_cape_timber.png": {
+    "mtime": 1796249765.6491344,
+    "ast_hash": "f7d8bac32e2bfe250588d6af2f342075",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_pelt_arctic.png": {
+    "mtime": 1796249765.666243,
+    "ast_hash": "eb2a1d7712588c7255ee8385c5a9da2a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_pelt_black.png": {
+    "mtime": 1796249765.6672437,
+    "ast_hash": "522f6b2d71d8732a383eaf7446cfc89c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_pelt_brown.png": {
+    "mtime": 1796249765.6682432,
+    "ast_hash": "e1f94bfb5df7ed06fb6145ea81fcba8d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_pelt_red.png": {
+    "mtime": 1796249765.6702435,
+    "ast_hash": "2fba81892591fa160721297a1a5bb536",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_pelt_snowy.png": {
+    "mtime": 1796249765.6717577,
+    "ast_hash": "6c352540b3c445e52d2a96d312daf42b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/item/wolf_pelt_timber.png": {
+    "mtime": 1796249765.6727657,
+    "ast_hash": "c2e0c7a46dfed42db326dfdb7d1e0e98",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/models/armor/bear_cape_black_layer_1.png": {
+    "mtime": 1796249765.7349553,
+    "ast_hash": "88a75b3fbd286078d7690abfb42b1425",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/models/armor/bear_cape_brown_layer_1.png": {
+    "mtime": 1796249765.7369616,
+    "ast_hash": "96c8475b530ca0ec763ccc458d3d6f45",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/models/armor/bear_cape_kermode_layer_1.png": {
+    "mtime": 1796249765.7394743,
+    "ast_hash": "fb7fcaca89bea095ecba2ed4e2f9c4d8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/models/armor/wolf_cape_arctic_layer_1.png": {
+    "mtime": 1796249765.7551582,
+    "ast_hash": "a968fc02156206865c43e9963975f4ce",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/models/armor/wolf_cape_black_layer_1.png": {
+    "mtime": 1796249765.7571568,
+    "ast_hash": "b90c57241cea029db7ab65a6881ba788",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/models/armor/wolf_cape_brown_layer_1.png": {
+    "mtime": 1796249765.7596617,
+    "ast_hash": "6c266176df43682fc83db1eddaf511ef",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/models/armor/wolf_cape_classic_layer_1.png": {
+    "mtime": 1796249765.762176,
+    "ast_hash": "58eca5218a3c9849998fb9786801774b",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/models/armor/wolf_cape_red_layer_1.png": {
+    "mtime": 1796249765.7652068,
+    "ast_hash": "bde87e6c7af3747f59160f899cf5ab95",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/textures/models/armor/wolf_cape_timber_layer_1.png": {
+    "mtime": 1796249765.7687092,
+    "ast_hash": "3a41b281f91253eca595e525f6811685",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/sounds/goose_ambient1.ogg": {
+    "mtime": 1796256650.0259717,
+    "ast_hash": "d66e7f4de447a270a80f4606e2d18ef5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/sounds/goose_ambient2.ogg": {
+    "mtime": 1796256650.0359912,
+    "ast_hash": "5949975565c87b697ac414dcf130b1d6",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/sounds/goose_ambient3.ogg": {
+    "mtime": 1796256650.0429962,
+    "ast_hash": "9fa775634ac3a8d0081026289c7dbe97",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/sounds/goose_death.ogg": {
+    "mtime": 1796256650.0525901,
+    "ast_hash": "1a25a0a18f3c49f388ff2f2709e84900",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/sounds/goose_hurt1.ogg": {
+    "mtime": 1796256650.0611084,
+    "ast_hash": "a8f04556fb667384dcccedf460dfa194",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/sounds/goose_hurt2.ogg": {
+    "mtime": 1796256650.0706718,
+    "ast_hash": "11cc10c964312324306ced1d7d99e4b5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/sounds/walrus_tune.ogg": {
+    "mtime": 1796256650.081125,
+    "ast_hash": "1b2c88b0762c2d50803bc61c44743d6a",
     "semantic_hash": ""
   }
 }
