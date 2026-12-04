@@ -8,10 +8,10 @@ import net.minecraft.world.food.FoodProperties;
 
 public class ItemBetterFood extends Item {
 
-    public ItemBetterFood(int nutrition, float saturationModifier, int eatTicks, boolean isMeat) {
+    public ItemBetterFood(Item.Properties properties, int nutrition, float saturationModifier, int eatTicks, boolean isMeat) {
         // isMeat has no equivalent in FoodProperties, kept for API parity but unused.
         // Eat duration is carried by the consumable data component instead of a getUseDuration override.
-        super(new Item.Properties().food(
+        super(properties.food(
                 new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturationModifier).build(),
                 defaultFood(eatTicks)
         ));

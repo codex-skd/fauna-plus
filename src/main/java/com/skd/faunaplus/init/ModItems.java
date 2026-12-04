@@ -23,29 +23,29 @@ public class ModItems {
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FaunaPlus.MODID);
 
-    public static final DeferredItem<Item> VENISON_RAW = ITEMS.registerItem("venisonraw", p -> new ItemBetterFood(4, 0F, 32, true));
-    public static final DeferredItem<Item> VENISON_COOKED = ITEMS.registerItem("venisoncooked", p -> new ItemBetterFood(8, 1.2F, 32, true));
+    public static final DeferredItem<Item> VENISON_RAW = ITEMS.registerItem("venisonraw", p -> new ItemBetterFood(p, 4, 0F, 32, true));
+    public static final DeferredItem<Item> VENISON_COOKED = ITEMS.registerItem("venisoncooked", p -> new ItemBetterFood(p, 8, 1.2F, 32, true));
     public static final DeferredItem<Item> ANTLER = ITEMS.registerItem("antler", Item::new);
-    public static final DeferredItem<Item> BLUBBER = ITEMS.registerItem("blubber", p -> new ItemBetterFood(1, 2.0F, 32, false) {
+    public static final DeferredItem<Item> BLUBBER = ITEMS.registerItem("blubber", p -> new ItemBetterFood(p, 1, 2.0F, 32, false) {
         @Override
         public int getBurnTime(ItemStack stack, RecipeType<?> recipeType, FuelValues fuelValues) {
             return 800;
         }
     });
-    public static final DeferredItem<Item> PHEASANT_RAW = ITEMS.registerItem("pheasantraw", p -> new ItemBetterFood(3, 0F, 32, true));
-    public static final DeferredItem<Item> PHEASANT_COOKED = ITEMS.registerItem("pheasantcooked", p -> new ItemBetterFood(7, 1.2F, 32, true));
-    public static final DeferredItem<Item> CRAB_MEAT_RAW = ITEMS.registerItem("crab_meat_raw", p -> new ItemBetterFood(2, 1F, 16, true));
-    public static final DeferredItem<Item> CRAB_MEAT_COOKED = ITEMS.registerItem("crab_meat_cooked", p -> new ItemBetterFood(5, 1.2F, 16, true));
-    public static final DeferredItem<Item> CRAYFISH_RAW = ITEMS.registerItem("crayfish_raw", p -> new ItemBetterFood(1, 1F, 16, true));
-    public static final DeferredItem<Item> CRAYFISH_COOKED = ITEMS.registerItem("crayfish_cooked", p -> new ItemBetterFood(3, 1.2F, 16, true));
-    public static final DeferredItem<Item> CRAYFISH_BLUE = ITEMS.registerItem("crayfish_blue", p -> new ItemBetterFood(1, 1F, 16, true));
-    public static final DeferredItem<Item> TURKEY_LEG_RAW = ITEMS.registerItem("turkey_leg_raw", p -> new ItemBetterFood(2, 0F, 16, true));
-    public static final DeferredItem<Item> TURKEY_LEG_COOKED = ITEMS.registerItem("turkey_leg_cooked", p -> new ItemBetterFood(4, 1.2F, 16, true));
-    public static final DeferredItem<Item> EEL_MEAT_RAW = ITEMS.registerItem("eel_meat_raw", p -> new ItemBetterFood(1, 0F, 32, true));
-    public static final DeferredItem<Item> EEL_MEAT_COOKED = ITEMS.registerItem("eel_meat_cooked", p -> new ItemBetterFood(4, 0.7F, 32, true));
-    public static final DeferredItem<Item> FRIED_EGG = ITEMS.registerItem("fried_egg", p -> new ItemBetterFood(5, 1.5F, 16, true));
-    public static final DeferredItem<Item> CALAMARI_RAW = ITEMS.registerItem("calamari_raw", p -> new ItemBetterFood(2, 0.25F, 32, true));
-    public static final DeferredItem<Item> CALAMARI_COOKED = ITEMS.registerItem("calamari_cooked", p -> new ItemBetterFood(7, 0.65F, 32, true));
+    public static final DeferredItem<Item> PHEASANT_RAW = ITEMS.registerItem("pheasantraw", p -> new ItemBetterFood(p, 3, 0F, 32, true));
+    public static final DeferredItem<Item> PHEASANT_COOKED = ITEMS.registerItem("pheasantcooked", p -> new ItemBetterFood(p, 7, 1.2F, 32, true));
+    public static final DeferredItem<Item> CRAB_MEAT_RAW = ITEMS.registerItem("crab_meat_raw", p -> new ItemBetterFood(p, 2, 1F, 16, true));
+    public static final DeferredItem<Item> CRAB_MEAT_COOKED = ITEMS.registerItem("crab_meat_cooked", p -> new ItemBetterFood(p, 5, 1.2F, 16, true));
+    public static final DeferredItem<Item> CRAYFISH_RAW = ITEMS.registerItem("crayfish_raw", p -> new ItemBetterFood(p, 1, 1F, 16, true));
+    public static final DeferredItem<Item> CRAYFISH_COOKED = ITEMS.registerItem("crayfish_cooked", p -> new ItemBetterFood(p, 3, 1.2F, 16, true));
+    public static final DeferredItem<Item> CRAYFISH_BLUE = ITEMS.registerItem("crayfish_blue", p -> new ItemBetterFood(p, 1, 1F, 16, true));
+    public static final DeferredItem<Item> TURKEY_LEG_RAW = ITEMS.registerItem("turkey_leg_raw", p -> new ItemBetterFood(p, 2, 0F, 16, true));
+    public static final DeferredItem<Item> TURKEY_LEG_COOKED = ITEMS.registerItem("turkey_leg_cooked", p -> new ItemBetterFood(p, 4, 1.2F, 16, true));
+    public static final DeferredItem<Item> EEL_MEAT_RAW = ITEMS.registerItem("eel_meat_raw", p -> new ItemBetterFood(p, 1, 0F, 32, true));
+    public static final DeferredItem<Item> EEL_MEAT_COOKED = ITEMS.registerItem("eel_meat_cooked", p -> new ItemBetterFood(p, 4, 0.7F, 32, true));
+    public static final DeferredItem<Item> FRIED_EGG = ITEMS.registerItem("fried_egg", p -> new ItemBetterFood(p, 5, 1.5F, 16, true));
+    public static final DeferredItem<Item> CALAMARI_RAW = ITEMS.registerItem("calamari_raw", p -> new ItemBetterFood(p, 2, 0.25F, 32, true));
+    public static final DeferredItem<Item> CALAMARI_COOKED = ITEMS.registerItem("calamari_cooked", p -> new ItemBetterFood(p, 7, 0.65F, 32, true));
     public static final DeferredItem<Item> HORSESHOE_CRAB_BLOOD = ITEMS.registerItem("horseshoe_crab_blood", p -> new ItemHorseshoeCrabBlood(p.stacksTo(1).craftRemainder(Items.GLASS_BOTTLE)));
     public static final DeferredItem<Item> QUETZAL_FEATHER = ITEMS.registerItem("quetzal_feather", Item::new);
     // TODO(T2): needs ModEntities projectiles
