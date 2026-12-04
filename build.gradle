@@ -15,7 +15,14 @@ group = mod_group_id
 sourceSets.main.resources {
     srcDir('src/generated/resources')
     exclude("**/*.bbmodel")
-    exclude("src/generated/**/.cache")
+    exclude(".cache")
+    exclude("**/.cache/**")
+    exclude("templates/**")
+}
+
+// T0 skeleton: only the empty main class compiles; later tasks widen this include as each package is ported to 26.1.2.
+sourceSets.main.java {
+    include 'com/skd/faunaplus/FaunaPlus.java'
 }
 
 repositories {
@@ -28,7 +35,12 @@ base {
     archivesName = "${mod_id}-${minecraft_version}-neoforge-${neo_version}"
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+// Mojang ships Java 25 to end users in 26.1.2, so mods target Java 25.
+java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+
+java {
+    withSourcesJar()
+}
 
 neoForge {
     version = project.neo_version
@@ -46,14 +58,11 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
-        gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
         data {
-            clientData()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            serverData()
+            programArguments.addAll '--mod', project.mod_id, '--all',
+                    '--output', file('src/generated/resources').getAbsolutePath(),
+                    '--existing', file('src/main/resources').getAbsolutePath()
         }
 
         configureEach {
@@ -86,6 +95,9 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            issue_tracker          : issue_tracker,
     ]
     inputs.properties replaceProperties
     expand replaceProperties
@@ -110,6 +122,20 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+tasks.withType(Jar).configureEach {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : project.version,
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+        ])
+    }
 }
 
 idea {
