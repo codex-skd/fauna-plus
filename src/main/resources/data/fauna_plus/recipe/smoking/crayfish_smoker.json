@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smoking",
-  "ingredient": {
-    "item": "fauna_plus:crayfish_raw"
-  },
+  "ingredient": "fauna_plus:crayfish_raw",
   "result": {
     "id": "fauna_plus:crayfish_cooked"
   },

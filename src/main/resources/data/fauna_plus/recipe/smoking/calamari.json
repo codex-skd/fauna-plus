@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smoking",
-  "ingredient": {
-    "item": "fauna_plus:calamari_raw"
-  },
+  "ingredient": "fauna_plus:calamari_raw",
   "result": {
     "id": "fauna_plus:calamari_cooked"
   },

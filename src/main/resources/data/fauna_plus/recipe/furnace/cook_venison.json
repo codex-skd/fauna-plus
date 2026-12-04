@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "fauna_plus:venisonraw"
-  },
+  "ingredient": "fauna_plus:venisonraw",
   "result": {
     "id": "fauna_plus:venisoncooked"
   },

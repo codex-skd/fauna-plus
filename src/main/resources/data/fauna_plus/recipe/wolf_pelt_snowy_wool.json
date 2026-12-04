@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "fauna_plus:wolf_pelt_snowy"
-    }
+    "fauna_plus:wolf_pelt_snowy"
   ],
   "result": {
     "id": "minecraft:white_wool",

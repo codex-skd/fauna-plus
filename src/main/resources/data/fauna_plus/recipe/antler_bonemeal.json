@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "fauna_plus:antler"
-    }
+    "fauna_plus:antler"
   ],
   "result": {
     "id": "minecraft:bone_meal",

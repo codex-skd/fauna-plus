@@ -15,8 +15,8 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 
 import java.util.Map;
 
-// TODO(T3): resources - each material needs an equipment asset json (data/<ns>/equipment_asset/<id>.json)
-// and an item repair tag json (data/fauna_plus/tags/item/repairs_cape_<id>.json).
+// Resources: equipment asset in assets/fauna_plus/equipment/<id>.json and repair tag in
+// data/fauna_plus/tags/item/repairs_cape_<id>.json (added in T1b-2).
 public class ModArmorMaterials {
 
     private static final Map<ArmorType, Integer> CAPE_DEFENSE = Map.of(

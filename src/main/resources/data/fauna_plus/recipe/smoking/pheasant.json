@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smoking",
-  "ingredient": {
-    "item": "fauna_plus:pheasantraw"
-  },
+  "ingredient": "fauna_plus:pheasantraw",
   "result": {
     "id": "fauna_plus:pheasantcooked"
   },

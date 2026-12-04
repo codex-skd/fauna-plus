@@ -5,12 +5,8 @@
     "s"
   ],
   "key": {
-    "s": {
-      "item": "minecraft:stick"
-    },
-    "b": {
-      "item": "fauna_plus:blubber"
-    }
+    "s": "minecraft:stick",
+    "b": "fauna_plus:blubber"
   },
   "result": {
     "id": "minecraft:torch",

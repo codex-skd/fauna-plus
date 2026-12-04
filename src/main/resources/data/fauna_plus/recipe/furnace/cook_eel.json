@@ -1,8 +1,6 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "item": "fauna_plus:eel_meat_raw"
-  },
+  "ingredient": "fauna_plus:eel_meat_raw",
   "result": {
     "id": "fauna_plus:eel_meat_cooked"
   },

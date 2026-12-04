@@ -6,9 +6,7 @@
     " c "
   ],
   "key": {
-    "c": {
-      "item": "fauna_plus:wolf_pelt_black"
-    }
+    "c": "fauna_plus:wolf_pelt_black"
   },
   "result": {
     "id": "fauna_plus:wolf_cape_black",
