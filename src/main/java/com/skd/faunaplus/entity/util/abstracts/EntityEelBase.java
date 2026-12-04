@@ -1,10 +1,12 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import com.skd.faunaplus.entity.ai.PeacefulNearestAttackableTargetGoal;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -49,7 +51,7 @@ public abstract class EntityEelBase extends EntityWaterMobPathingWithTypesBucket
         this.goalSelector.addGoal(2, new MoveToFoodItemsGoal());
         //this.goalSelector.addGoal(2, new LookRandomlyGoal(this));
         this.goalSelector.addGoal(3, new RandomSwimmingGoal(this, 0.25D, 1));
-        this.targetSelector.addGoal(1, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 0, true, true, EntityEelBase::isHoldingFood));
+        this.targetSelector.addGoal(1, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 0, true, true, (entity, level) -> isHoldingFood(entity)));
     }
 
     protected boolean shouldCheckTarget() {
@@ -72,7 +74,7 @@ public abstract class EntityEelBase extends EntityWaterMobPathingWithTypesBucket
             collideWithItemTicks++;
             if (collideWithItemTicks > 35) {
                 if (this.getRandom().nextFloat() < 0.1F) {
-                    this.playSound(SoundEvents.GENERIC_EAT, 1.0F, 1.0F);
+                    this.playSound(SoundEvents.GENERIC_EAT.value(), 1.0F, 1.0F);
                     this.level().broadcastEntityEvent(this, (byte) 45); // calls handleStatusUpdate((byte) 45);
                 }
                 if (collideWithItemTicks > 40 && this.getRandom().nextInt(20) == 0) {
@@ -104,7 +106,7 @@ public abstract class EntityEelBase extends EntityWaterMobPathingWithTypesBucket
                 if (!stack.isEmpty()) {
                     for (int i = 0; i < 8; ++i) {
                         Vec3 vec3d = (new Vec3(((double) this.random.nextFloat() - 0.5D) * 0.1D, Math.random() * 0.1D + 0.1D, 0.0D)).xRot(-this.getXRot() * ((float) Math.PI / 180F)).yRot(-this.getYRot() * ((float) Math.PI / 180F));
-                        this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, stack), this.getX() + this.getLookAngle().x / 2.0D, this.getY(), this.getZ() + this.getLookAngle().z / 2.0D, vec3d.x, vec3d.y + 0.05D, vec3d.z);
+                        this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(stack)), this.getX() + this.getLookAngle().x / 2.0D, this.getY(), this.getZ() + this.getLookAngle().z / 2.0D, vec3d.x, vec3d.y + 0.05D, vec3d.z);
                     }
                 }
             }
@@ -114,8 +116,8 @@ public abstract class EntityEelBase extends EntityWaterMobPathingWithTypesBucket
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
-        return entityIn.hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
+        return entityIn.hurtServer(level, this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
     }
 
     protected static boolean isHoldingFood(LivingEntity entity) {

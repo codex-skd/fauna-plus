@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,7 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -58,7 +58,7 @@ public abstract class EntityBAPCephalopod extends EntityWaterMobPathing {
         this.lastTentacleAngle = this.tentacleAngle;
         this.squidRotation += this.rotationVelocity;
         if((double) this.squidRotation > (Math.PI * 2D)) {
-            if(this.level().isClientSide) {
+            if(this.level().isClientSide()) {
                 this.squidRotation = ((float) Math.PI * 2F);
             } else {
                 this.squidRotation = (float) ((double) this.squidRotation - (Math.PI * 2D));
@@ -68,7 +68,7 @@ public abstract class EntityBAPCephalopod extends EntityWaterMobPathing {
                 this.level().broadcastEntityEvent(this, (byte) 19);
             }
         }
-        if(this.isInWaterOrBubble()) {
+        if(this.isInWater()) {
             if(this.squidRotation < (float) Math.PI) {
                 float f = this.squidRotation / (float) Math.PI;
                 this.tentacleAngle = Mth.sin(f * f * (float) Math.PI) * (float) Math.PI * 0.25F;
@@ -83,7 +83,7 @@ public abstract class EntityBAPCephalopod extends EntityWaterMobPathing {
                 this.randomMotionSpeed *= 0.9F;
                 this.rotateSpeed *= 0.99F;
             }
-            if(!this.level().isClientSide && this.getNavigation().isDone()) {
+            if(!this.level().isClientSide() && this.getNavigation().isDone()) {
                 this.setDeltaMovement(this.randomMotionVecX * this.randomMotionSpeed, this.randomMotionVecY * this.randomMotionSpeed, this.randomMotionVecZ * this.randomMotionSpeed);
             }
             Vec3 vec3d = this.getDeltaMovement();
@@ -94,7 +94,7 @@ public abstract class EntityBAPCephalopod extends EntityWaterMobPathing {
             this.squidPitch += (-((float) Mth.atan2(f1, vec3d.y)) * (180F / (float) Math.PI) - this.squidPitch) * 0.1F;
         } else {
             this.tentacleAngle = Mth.abs(Mth.sin(this.squidRotation)) * (float) Math.PI * 0.25F;
-            if(!this.level().isClientSide) {
+            if(!this.level().isClientSide()) {
                 double d0 = this.getDeltaMovement().y;
                 if(this.hasEffect(MobEffects.LEVITATION)) {
                     d0 = 0.05D * (double) (this.getEffect(MobEffects.LEVITATION).getAmplifier() + 1);
@@ -117,8 +117,8 @@ public abstract class EntityBAPCephalopod extends EntityWaterMobPathing {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if(super.hurt(source, amount)) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if(super.hurtServer(level, source, amount)) {
             this.squirtInk();
             return true;
         }

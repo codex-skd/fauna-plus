@@ -1,12 +1,11 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.ai;
 
 import com.skd.faunaplus.entity.util.IHaveHunger;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-
-import java.util.function.Predicate;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 
 public class HungerNearestAttackableTargetGoal<T extends LivingEntity, O extends Mob & IHaveHunger> extends NearestAttackableTargetGoal<T> {
 
@@ -20,7 +19,7 @@ public class HungerNearestAttackableTargetGoal<T extends LivingEntity, O extends
         this(goalOwnerIn, targetClassIn, 10, checkSight, nearbyOnlyIn, null);
     }
 
-    public HungerNearestAttackableTargetGoal(O goalOwnerIn, Class<T> targetClassIn, int targetChanceIn, boolean checkSight, boolean nearbyOnlyIn, Predicate<LivingEntity> targetPredicate) {
+    public HungerNearestAttackableTargetGoal(O goalOwnerIn, Class<T> targetClassIn, int targetChanceIn, boolean checkSight, boolean nearbyOnlyIn, TargetingConditions.Selector targetPredicate) {
         super(goalOwnerIn, targetClassIn, targetChanceIn, checkSight, nearbyOnlyIn, targetPredicate);
         this.hunger = goalOwnerIn;
     }

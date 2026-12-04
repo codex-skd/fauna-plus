@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
 import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
@@ -6,7 +6,7 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.interfaces.IContainerEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,7 +29,7 @@ public abstract class EntityTameableBetterAnimalsPlus extends TamableAnimal impl
     @Override
     public void tick() {
         super.tick();
-        if(!this.level().isClientSide && this.isInSittingPose() != this.isOrderedToSit()) {
+        if(!this.level().isClientSide() && this.isInSittingPose() != this.isOrderedToSit()) {
             this.setInSittingPose(this.isOrderedToSit());
         }
     }
@@ -44,7 +44,7 @@ public abstract class EntityTameableBetterAnimalsPlus extends TamableAnimal impl
             String id = BuiltInRegistries.ITEM.getKey(item).toString();
             for(String itemsId : items) {
                 if(itemsId.startsWith("#")) {
-                    if(item.builtInRegistryHolder().is(TagKey.create(Registries.ITEM, ResourceLocation.parse(itemsId.substring(1))))) {
+                    if(item.builtInRegistryHolder().is(TagKey.create(Registries.ITEM, Identifier.parse(itemsId.substring(1))))) {
                         return true;
                     }
                 } else if(id.equals(itemsId)) {

@@ -1,7 +1,8 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util;
 
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.entity.Mob;
 
 public interface IHaveHunger<T extends Mob> {
@@ -12,12 +13,12 @@ public interface IHaveHunger<T extends Mob> {
 
     void setHunger(int hunger);
 
-    default void writeHunger(CompoundTag nbt) {
+    default void writeHunger(ValueOutput nbt) {
         nbt.putInt("Hunger", getHunger());
     }
 
-    default void readHunger(CompoundTag nbt) {
-        setHunger(nbt.getInt("Hunger"));
+    default void readHunger(ValueInput nbt) {
+        setHunger(nbt.getIntOr("Hunger", 0));
     }
 
     default int getHungerThreshold() {

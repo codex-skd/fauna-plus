@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.ai;
 
 import net.minecraft.core.BlockPos;
@@ -7,7 +7,6 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -51,11 +50,11 @@ public class EntityAIEatBerries extends MoveToBlockGoal {
     }
 
     protected void eatBerry() {
-        if(this.mob.level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+        if(net.neoforged.neoforge.event.EventHooks.canEntityGrief(getServerLevel(this.mob.level()), this.mob)) {
             BlockState blockstate = this.mob.level().getBlockState(this.blockPos);
             if(blockstate.getBlock() == Blocks.SWEET_BERRY_BUSH) {
                 int i = blockstate.getValue(SweetBerryBushBlock.AGE);
-                int j = 1 + this.mob.level().random.nextInt(2) + (i == 3 ? 1 : 0);
+                int j = 1 + this.mob.getRandom().nextInt(2) + (i == 3 ? 1 : 0);
                 if(j > 0) {
                     Block.popResource(this.mob.level(), this.blockPos, new ItemStack(Items.SWEET_BERRIES, j));
                 }

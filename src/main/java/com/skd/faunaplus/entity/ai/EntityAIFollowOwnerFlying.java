@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.ai;
 
 import com.skd.faunaplus.entity.EntityLammergeier;
@@ -88,9 +88,9 @@ public class EntityAIFollowOwnerFlying extends Goal {
             if (--this.timeToRecalcPath <= 0) {
                 this.timeToRecalcPath = 10;
                 this.tameable.getMoveControl().setWantedPosition(this.owner.getX(), this.owner.getY() + 2, this.owner.getZ(), this.followSpeed);
-                if (tameable.distanceTo(this.owner) > 100 || this.tameable.getCommandSenderWorld() != this.owner.getCommandSenderWorld()) {
+                if (tameable.distanceTo(this.owner) > 100 || this.tameable.level() != this.owner.level()) {
                     if (!this.tameable.isLeashed() && this.tameable.getVehicle() == null) {
-                        if (this.tameable.distanceToSqr(this.owner) >= 144.0D || this.tameable.getCommandSenderWorld() != this.owner.getCommandSenderWorld()) {
+                        if (this.tameable.distanceToSqr(this.owner) >= 144.0D || this.tameable.level() != this.owner.level()) {
                             int i = Mth.floor(this.owner.getX()) - 2;
                             int j = Mth.floor(this.owner.getZ()) - 2;
                             int k = Mth.floor(this.owner.getBoundingBox().minY);
@@ -98,7 +98,7 @@ public class EntityAIFollowOwnerFlying extends Goal {
                             for (int l = 0; l <= 4; ++l) {
                                 for (int i1 = 0; i1 <= 4; ++i1) {
                                     if ((l < 1 || i1 < 1 || l > 3 || i1 > 3) && this.isTeleportFriendlyBlock(i, j, k, l, i1)) {
-                                        this.tameable.moveTo(i + l + 0.5F, k, j + i1 + 0.5F, this.tameable.getYRot(), this.tameable.getXRot());
+                                        this.tameable.snapTo(i + l + 0.5F, k, j + i1 + 0.5F, this.tameable.getYRot(), this.tameable.getXRot());
                                         this.petPathfinder.stop();
                                         return;
                                     }

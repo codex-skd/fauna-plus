@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
 import com.skd.faunaplus.entity.ai.PeacefulNearestAttackableTargetGoal;
@@ -45,7 +45,7 @@ public abstract class EntityCrocidilian extends EntityAnimalWithTypes implements
                 return !EntityCrocidilian.this.isPeaceful() && super.canUse();
             }
         });
-        this.targetSelector.addGoal(1, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 15, false, false, e -> !e.isPassenger()));
+        this.targetSelector.addGoal(1, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 15, false, false, (e, level) -> !e.isPassenger()));
     }
 
     public boolean isPeaceful() {

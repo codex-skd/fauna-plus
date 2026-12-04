@@ -1,12 +1,14 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public abstract class EntityWaterMobPathingWithTypesAirBreathing extends EntityWaterMobPathingWithTypes {
 
@@ -19,7 +21,7 @@ public abstract class EntityWaterMobPathingWithTypesAirBreathing extends EntityW
     // Breathing underwater is tag-driven in 1.21.1 (canBreatheUnderwater is final).
 
     @Override
-    protected void handleAirSupply(int airSupply) {
+    protected void handleAirSupply(ServerLevel level, int preTickAirSupply) {
     }
 
     public int getMoistness() {
@@ -37,15 +39,15 @@ public abstract class EntityWaterMobPathingWithTypesAirBreathing extends EntityW
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putInt("Moistness", this.getMoistness());
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("Moistness", this.getMoistness());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.setMoistness(compound.getInt("Moistness"));
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.setMoistness(input.getIntOr("Moistness", 0));
     }
 
     @Override
@@ -62,7 +64,7 @@ public abstract class EntityWaterMobPathingWithTypesAirBreathing extends EntityW
     public void tick() {
         super.tick();
         if (!this.isNoAi()) {
-            if (this.isInWaterRainOrBubble()) {
+            if (this.isInWaterOrRain()) {
                 this.setMoistness(2400);
             } else {
                 this.setMoistness(this.getMoistness() - 1);

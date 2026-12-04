@@ -1,10 +1,9 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.ai;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -74,14 +73,14 @@ public class EntityAIEatGrassCustom extends Goal {
         if(this.eatingGrassTimer == 4) {
             BlockPos blockpos = this.getPosition.apply(eater);
             if(IS_GRASS.test(this.world.getBlockState(blockpos))) {
-                if(this.world.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+                if(net.neoforged.neoforge.event.EventHooks.canEntityGrief(getServerLevel(this.world), this.eater)) {
                     this.world.destroyBlock(blockpos, false);
                 }
                 this.eater.ate();
             } else {
                 BlockPos blockpos1 = blockpos.below();
                 if(this.world.getBlockState(blockpos1).getBlock() == Blocks.GRASS_BLOCK) {
-                    if(this.world.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+                    if(net.neoforged.neoforge.event.EventHooks.canEntityGrief(getServerLevel(this.world), this.eater)) {
                         this.world.levelEvent(2001, blockpos1, Block.getId(Blocks.GRASS_BLOCK.defaultBlockState()));
                         this.world.setBlock(blockpos1, Blocks.DIRT.defaultBlockState(), 2);
                     }

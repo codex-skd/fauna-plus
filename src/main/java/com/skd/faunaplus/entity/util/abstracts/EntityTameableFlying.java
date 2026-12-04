@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
 import net.minecraft.core.BlockPos;
@@ -29,12 +29,15 @@ public abstract class EntityTameableFlying extends EntityTameableBetterAnimalsPl
             BlockPos blockPos = this.getBlockPosBelowThatAffectsMyMovement();
             float fric = this.level().getBlockState(blockPos).getBlock().getFriction();
             float groundFric = this.onGround() ? fric * 0.91F : 0.91F;
-            Vec3 newVec = this.handleRelativeFrictionAndCalculateMovement(vec3, fric);
+            // NOTE(port): 26.1.2 made LivingEntity#handleRelativeFrictionAndCalculateMovement private (and this.onClimbable() is always false here), so its logic is inlined.
+            this.moveRelative(this.onGround() ? this.getSpeed() * (0.21600002F / (fric * fric * fric)) : this.getFlyingSpeed(), vec3);
+            this.move(MoverType.SELF, this.getDeltaMovement());
+            Vec3 newVec = this.getDeltaMovement();
             double yMov = newVec.y;
             if (this.hasEffect(MobEffects.LEVITATION)) {
                 yMov += (0.05D * (double) (this.getEffect(MobEffects.LEVITATION).getAmplifier() + 1) - newVec.y) * 0.2D;
                 this.fallDistance = 0.0F;
-            } else if (this.level().isClientSide && !this.level().hasChunkAt(blockPos)) {
+            } else if (this.level().isClientSide() && !this.level().hasChunkAt(blockPos)) {
                 if (this.getY() > 0.0D) {
                     yMov = -0.1D;
                 } else {

@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.projectile;
 
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -31,11 +31,11 @@ public class EntityTarantulaHair extends ThrowableProjectile {
         if(result instanceof EntityHitResult) {
             EntityHitResult rayR = (EntityHitResult) result;
             rayR.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), 8);
-            if(!this.level().isClientSide) {
+            if(!this.level().isClientSide()) {
                 if(rayR.getEntity() instanceof Player) {
                     Player player = (Player) rayR.getEntity();
                     int blindnessTicks = 0;
-                    switch (player.getCommandSenderWorld().getDifficulty()) {
+                    switch (player.level().getDifficulty()) {
                         case EASY:
                             blindnessTicks = 40;
                             break;
@@ -51,7 +51,7 @@ public class EntityTarantulaHair extends ThrowableProjectile {
             }
         }
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.level().broadcastEntityEvent(this, (byte) 3);
             this.discard();
         }

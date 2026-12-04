@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.util;
 
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
@@ -19,22 +19,22 @@ public class OceanBiomeHelper {
 
     public static boolean isDeepOcean(ResourceKey<Biome> biome) {
         Set<BiomeTypes.Type> types = BiomeTypes.getTypes(biome);
-        return types.contains(BiomeTypes.OCEAN) && (biome == Biomes.DEEP_FROZEN_OCEAN || biome == Biomes.DEEP_COLD_OCEAN || biome == Biomes.DEEP_LUKEWARM_OCEAN || biome == Biomes.DEEP_OCEAN || biome.location().getPath().contains("deep"));
+        return types.contains(BiomeTypes.OCEAN) && (biome == Biomes.DEEP_FROZEN_OCEAN || biome == Biomes.DEEP_COLD_OCEAN || biome == Biomes.DEEP_LUKEWARM_OCEAN || biome == Biomes.DEEP_OCEAN || biome.identifier().getPath().contains("deep"));
     }
 
     public static boolean isFrozenOcean(ResourceKey<Biome> biome) {
         Set<BiomeTypes.Type> types = BiomeTypes.getTypes(biome);
-        return types.contains(BiomeTypes.OCEAN) && (biome == Biomes.DEEP_FROZEN_OCEAN || biome == Biomes.FROZEN_OCEAN || biome.location().getPath().contains("frozen"));
+        return types.contains(BiomeTypes.OCEAN) && (biome == Biomes.DEEP_FROZEN_OCEAN || biome == Biomes.FROZEN_OCEAN || biome.identifier().getPath().contains("frozen"));
     }
 
     public static boolean isWarmOcean(ResourceKey<Biome> biome) {
         Set<BiomeTypes.Type> types = BiomeTypes.getTypes(biome);
-        return types.contains(BiomeTypes.OCEAN) && (biome == Biomes.WARM_OCEAN || (biome.location().getPath().contains("warm") && !biome.location().getPath().contains("lukewarm")));
+        return types.contains(BiomeTypes.OCEAN) && (biome == Biomes.WARM_OCEAN || (biome.identifier().getPath().contains("warm") && !biome.identifier().getPath().contains("lukewarm")));
     }
 
     public static boolean isLukewarmOcean(ResourceKey<Biome> biome) {
         Set<BiomeTypes.Type> types = BiomeTypes.getTypes(biome);
-        return types.contains(BiomeTypes.OCEAN) && (biome == Biomes.DEEP_LUKEWARM_OCEAN || biome == Biomes.LUKEWARM_OCEAN || biome.location().getPath().contains("lukewarm"));
+        return types.contains(BiomeTypes.OCEAN) && (biome == Biomes.DEEP_LUKEWARM_OCEAN || biome == Biomes.LUKEWARM_OCEAN || biome.identifier().getPath().contains("lukewarm"));
     }
 
     public static ResourceKey<Biome>[] subtropicalOcean() {

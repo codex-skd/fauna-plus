@@ -1,10 +1,11 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.projectile;
 
 import com.skd.faunaplus.entity.EntityGoose;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -31,9 +32,9 @@ public class EntityGoldenGooseEgg extends EntityModEgg {
 
     @Override
     protected Entity createEntity() {
-        EntityGoose goose = ModEntities.GOOSE.getEntityType().create(this.level());
+        EntityGoose goose = ModEntities.GOOSE.getEntityType().create(this.level(), EntitySpawnReason.TRIGGERED);
         goose.setAge(-24000);
-        goose.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
+        goose.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
         goose.setType("1");
         return goose;
     }

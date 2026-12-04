@@ -1,10 +1,11 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.projectile;
 
 import com.skd.faunaplus.entity.EntityTurkey;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -31,9 +32,9 @@ public class EntityTurkeyEgg extends EntityModEgg {
 
     @Override
     protected Entity createEntity() {
-        EntityTurkey entity = ModEntities.TURKEY.getEntityType().create(this.level());
+        EntityTurkey entity = ModEntities.TURKEY.getEntityType().create(this.level(), EntitySpawnReason.TRIGGERED);
         entity.setAge(-24000);
-        entity.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
+        entity.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
         entity.setType(entity.getRandomType());
         return entity;
     }

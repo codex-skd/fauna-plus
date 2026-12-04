@@ -1,7 +1,8 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
 import com.skd.faunaplus.entity.ai.EntityAIEatGrassCustom;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.Level;
@@ -33,7 +34,7 @@ public abstract class EntityAnimalEatsGrassWithTypes extends EntityAnimalWithTyp
 	@Override
 	public void aiStep() {
 		super.aiStep();
-		if (this.level().isClientSide) {
+		if (this.level().isClientSide()) {
 			this.eatTimer = Math.max(0, this.eatTimer - 1);
 		}
 	}
@@ -45,11 +46,11 @@ public abstract class EntityAnimalEatsGrassWithTypes extends EntityAnimalWithTyp
 	}
 
 	@Override
-	public void customServerAiStep() {
+	public void customServerAiStep(ServerLevel level) {
 		if (this.eatTask != null) {
 			this.eatTimer = this.eatTask.getEatingGrassTimer();
 		}
-		super.customServerAiStep();
+		super.customServerAiStep(level);
 	}
 
 	@Override

@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.ai;
 
 import net.minecraft.world.entity.EntitySelector;
@@ -60,7 +60,7 @@ public class EfficientMoveTowardsTargetGoal extends Goal {
             return false;
         } else if (!this.longMemory) {
             return !this.attacker.getNavigation().isDone();
-        } else if (!this.attacker.isWithinRestriction(livingentity.blockPosition())) {
+        } else if (!this.attacker.isWithinHome(livingentity.blockPosition())) {
             return false;
         } else {
             return !(livingentity instanceof Player) || !livingentity.isSpectator() && !((Player) livingentity).isCreative();

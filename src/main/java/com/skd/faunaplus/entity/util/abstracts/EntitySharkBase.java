@@ -1,23 +1,24 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
 import com.skd.faunaplus.entity.util.IHaveHunger;
 import com.skd.faunaplus.entity.util.IPeacefulAware;
 import com.skd.faunaplus.init.ModTriggers;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public abstract class EntitySharkBase extends EntityWaterMobPathingWithSelectiveTypes implements Enemy, IHaveHunger<EntityWaterMobPathing>, IPeacefulAware {
 
@@ -32,11 +33,11 @@ public abstract class EntitySharkBase extends EntityWaterMobPathingWithSelective
         if(this.hasPassenger(passenger)) {
             BlockPos pos = this.blockPosition().relative(this.getDirection()).subtract(this.blockPosition());
             pos = pos.offset(pos.getX(), 0, pos.getZ());
-            passenger.setPos(this.getX() + this.getDeltaMovement().x() + pos.getX(), this.getY() - (this.getBbHeight() / 2) + this.getDeltaMovement().y(), this.getZ() + this.getDeltaMovement().z() + pos.getZ());
+            passenger.setPos(this.getX() + this.getDeltaMovement().x + pos.getX(), this.getY() - (this.getBbHeight() / 2) + this.getDeltaMovement().y, this.getZ() + this.getDeltaMovement().z + pos.getZ());
             if (passenger instanceof LivingEntity && (this.getTarget() == null || this.getTarget() != passenger)) {
                 this.setTarget((LivingEntity) passenger);
             }
-            if (this.level().isClientSide) {
+            if (this.level().isClientSide()) {
                 this.onPassengerTurned(passenger);
             }
         }
@@ -80,20 +81,20 @@ public abstract class EntitySharkBase extends EntityWaterMobPathingWithSelective
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         this.setInitialHunger();
         return super.finalizeSpawn(world, difficulty, reason, livingdata);
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        this.writeHunger(compound);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        this.writeHunger(output);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.readHunger(compound);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.readHunger(input);
     }
 }

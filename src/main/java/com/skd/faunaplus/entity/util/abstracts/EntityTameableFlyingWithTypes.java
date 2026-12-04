@@ -1,8 +1,7 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -15,6 +14,8 @@ import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public abstract class EntityTameableFlyingWithTypes extends EntityTameableWithTypes {
 
@@ -37,7 +38,7 @@ public abstract class EntityTameableFlyingWithTypes extends EntityTameableWithTy
         FlyingPathNavigation nav = new FlyingPathNavigation(this, worldIn);
         nav.setCanOpenDoors(false);
         nav.setCanFloat(false);
-        nav.setCanPassDoors(true);
+        nav.getNodeEvaluator().setCanPassDoors(true);
         this.flyNav = nav;
         return nav;
     }
@@ -68,9 +69,9 @@ public abstract class EntityTameableFlyingWithTypes extends EntityTameableWithTy
     }
 
     @Override
-    public boolean causeFallDamage(float f, float g, DamageSource damageSource) {
+    public boolean causeFallDamage(double fallDistance, float damageModifier, DamageSource damageSource) {
         if(!this.getFlying()) {
-            return super.causeFallDamage(f, g, damageSource);
+            return super.causeFallDamage(fallDistance, damageModifier, damageSource);
         }
         return false;
     }
@@ -101,15 +102,15 @@ public abstract class EntityTameableFlyingWithTypes extends EntityTameableWithTy
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putBoolean("IsFlying", this.entityData.get(FLYING));
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putBoolean("IsFlying", this.entityData.get(FLYING));
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.entityData.set(FLYING, compound.getBoolean("IsFlying"));
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.entityData.set(FLYING, input.getBooleanOr("IsFlying", false));
     }
 
     @Override

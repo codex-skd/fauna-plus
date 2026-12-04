@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.projectile;
 
 import com.skd.faunaplus.init.ModTriggers;
@@ -37,7 +37,7 @@ public class EntityBadgerDirt extends ThrowableProjectile {
     @Override
     public void baseTick() {
         super.baseTick();
-        if(stateId != -1 && !this.level().isClientSide) {
+        if(stateId != -1 && !this.level().isClientSide()) {
             ServerLevel worldS = (ServerLevel) this.level();
             for(int i = 0; i < 100; i++) {
                 worldS.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Block.stateById(stateId)), this.getX() + Math.random(), this.getY() + Math.random(), this.getZ() + Math.random(), 1, 0D, 0D, 0D, 0D);
@@ -53,11 +53,11 @@ public class EntityBadgerDirt extends ThrowableProjectile {
         if(result instanceof EntityHitResult) {
             EntityHitResult rayR = (EntityHitResult) result;
             rayR.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), 2);
-            if(!this.level().isClientSide && Math.random() >= 0.5) {
+            if(!this.level().isClientSide() && Math.random() >= 0.5) {
                 if(rayR.getEntity() instanceof Player) {
                     Player player = (Player) rayR.getEntity();
                     int blindnessTicks = 0;
-                    switch (player.getCommandSenderWorld().getDifficulty()) {
+                    switch (player.level().getDifficulty()) {
                         case EASY:
                             blindnessTicks = 10;
                             break;
@@ -74,7 +74,7 @@ public class EntityBadgerDirt extends ThrowableProjectile {
             ModTriggers.fire(rayR.getEntity(), "badgerdirt_impact");
         }
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.level().broadcastEntityEvent(this, (byte) 3);
             this.discard();
         }

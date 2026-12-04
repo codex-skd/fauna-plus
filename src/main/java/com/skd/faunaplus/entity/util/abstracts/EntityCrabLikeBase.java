@@ -1,16 +1,17 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity.util.abstracts;
 
 import com.skd.faunaplus.imdlib.entity.interfaces.IContainable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -43,7 +44,7 @@ public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implement
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
         if(snipTime == 0) {
             snipTime = 20;
         }
@@ -52,7 +53,7 @@ public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implement
         if(entityIn instanceof LivingEntity) {
             ((LivingEntity) entityIn).knockback(0.1F, pos.x - targetPos.x, pos.z - targetPos.z);
         }
-        return super.doHurtTarget(entityIn);
+        return super.doHurtTarget(level, entityIn);
     }
 
     @Override
@@ -70,7 +71,7 @@ public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implement
     // Breathing underwater: entity type tag minecraft:can_breathe_under_water (canBreatheUnderwater is tag-driven in 1.21.1)
 
     @Override
-    public boolean checkSpawnRules(LevelAccessor p_213380_1_, MobSpawnType p_213380_2_) {
+    public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason spawnReason) {
         return true;
     }
 
@@ -80,8 +81,8 @@ public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implement
     }
 
     @Override
-    protected int getBaseExperienceReward() {
-        return 1 + this.level().random.nextInt(3);
+    protected int getBaseExperienceReward(ServerLevel level) {
+        return 1 + level.getRandom().nextInt(3);
     }
 
     @Override
@@ -99,7 +100,7 @@ public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implement
         return false;
     }
 
-    public static <T extends EntityCrabLikeBase> boolean canCrabSpawn(EntityType<T> type, ServerLevelAccessor world, MobSpawnType reason, BlockPos pos, RandomSource rand) {
+    public static <T extends EntityCrabLikeBase> boolean canCrabSpawn(EntityType<T> type, ServerLevelAccessor world, EntitySpawnReason reason, BlockPos pos, RandomSource rand) {
         return (world.getBlockState(pos).isPathfindable(PathComputationType.WATER) || world.getBlockState(pos).isPathfindable(PathComputationType.LAND)) && !world.getBlockState(pos.below()).isPathfindable(PathComputationType.LAND) && !world.getBlockState(pos.below()).isPathfindable(PathComputationType.WATER);
     }
 }
