@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.blockentity;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -9,18 +9,20 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class BlockEntityTrillium extends BlockEntity {
 
-    public static final ResourceLocation TEXTURE_BASE = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/flora/trillium_base.png");
-    public static final ResourceLocation TEXTURE_YELLOW = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/flora/trillium_yellow.png");
-    public static final ResourceLocation TEXTURE_PURPLE = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/flora/trillium_purple.png");
+    public static final Identifier TEXTURE_BASE = Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/flora/trillium_base.png");
+    public static final Identifier TEXTURE_YELLOW = Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/flora/trillium_yellow.png");
+    public static final Identifier TEXTURE_PURPLE = Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/flora/trillium_purple.png");
 
     private static final String keyType = "trilliumType";
     private static final String keyModel = "trilliumModel";
@@ -33,7 +35,7 @@ public class BlockEntityTrillium extends BlockEntity {
         this.setModelNum(RandomSource.create().nextInt(3));
     }
 
-    public ResourceLocation getTexture() {
+    public Identifier getTexture() {
         return this.typeNum == 0 ? TEXTURE_YELLOW : TEXTURE_PURPLE;
     }
 
@@ -47,25 +49,25 @@ public class BlockEntityTrillium extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
-        if (compound.contains(keyType)) {
-            this.typeNum = compound.getInt(keyType);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        if (input.getInt(keyType).isPresent()) {
+            this.typeNum = input.getIntOr(keyType, 0);
         } else {
             this.setType(RandomSource.create().nextInt(5)); // 1/5 chance
         }
-        if (compound.contains(keyModel)) {
-            this.modelNum = compound.getInt(keyModel);
+        if (input.getInt(keyModel).isPresent()) {
+            this.modelNum = input.getIntOr(keyModel, 0);
         } else {
             this.setModelNum(RandomSource.create().nextInt(3));
         }
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compoundTag, HolderLookup.Provider registries) {
-        super.saveAdditional(compoundTag, registries);
-        compoundTag.putInt(keyType, this.typeNum);
-        compoundTag.putInt(keyModel, this.modelNum);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt(keyType, this.typeNum);
+        output.putInt(keyModel, this.modelNum);
     }
 
     public float getRotation() {
@@ -102,9 +104,7 @@ public class BlockEntityTrillium extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag nbt = super.getUpdateTag(registries);
-        saveAdditional(nbt, registries);
-        return nbt;
+        return this.saveWithoutMetadata(registries);
     }
 
     @Override

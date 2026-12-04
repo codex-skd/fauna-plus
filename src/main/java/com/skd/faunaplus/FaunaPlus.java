@@ -1,11 +1,25 @@
-// T0 skeleton. The original 1.21.1 registration code is in git history (commit cfdad13)
-// and in the sibling 1.21.1 checkout; it is ported back tanda by tanda.
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus;
 
 import com.mojang.logging.LogUtils;
+import com.skd.faunaplus.imdlib.IMDLib;
+import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
+import com.skd.faunaplus.init.ModArmorMaterials;
+import com.skd.faunaplus.init.ModAttachments;
+import com.skd.faunaplus.init.ModBlockEntities;
+import com.skd.faunaplus.init.ModBlocks;
+import com.skd.faunaplus.init.ModItems;
+import com.skd.faunaplus.init.ModTriggers;
+import com.skd.faunaplus.init.ModSounds;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
 @Mod(FaunaPlus.MODID)
@@ -13,7 +27,70 @@ public class FaunaPlus {
     public static final String MODID = "fauna_plus";
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    private static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + MODID + ".main"))
+            .icon(() -> new ItemStack(ModItems.ANTLER.get()))
+            .displayItems((params, output) -> {
+                // TODO(T2): spawn egg items from ModEntities are added back here
+                output.accept(ModItems.VENISON_RAW.get());
+                output.accept(ModItems.VENISON_COOKED.get());
+                output.accept(ModItems.ANTLER.get());
+                output.accept(ModItems.BLUBBER.get());
+                output.accept(ModItems.PHEASANT_RAW.get());
+                output.accept(ModItems.PHEASANT_COOKED.get());
+                output.accept(ModItems.CRAB_MEAT_RAW.get());
+                output.accept(ModItems.CRAB_MEAT_COOKED.get());
+                output.accept(ModItems.CRAYFISH_RAW.get());
+                output.accept(ModItems.CRAYFISH_COOKED.get());
+                output.accept(ModItems.CRAYFISH_BLUE.get());
+                output.accept(ModItems.TURKEY_LEG_RAW.get());
+                output.accept(ModItems.TURKEY_LEG_COOKED.get());
+                output.accept(ModItems.EEL_MEAT_RAW.get());
+                output.accept(ModItems.EEL_MEAT_COOKED.get());
+                output.accept(ModItems.FRIED_EGG.get());
+                output.accept(ModItems.CALAMARI_RAW.get());
+                output.accept(ModItems.CALAMARI_COOKED.get());
+                output.accept(ModItems.HORSESHOE_CRAB_BLOOD.get());
+                output.accept(ModItems.WOLF_PELT_SNOWY.get());
+                output.accept(ModItems.WOLF_PELT_TIMBER.get());
+                output.accept(ModItems.WOLF_PELT_BLACK.get());
+                output.accept(ModItems.WOLF_PELT_ARCTIC.get());
+                output.accept(ModItems.WOLF_PELT_BROWN.get());
+                output.accept(ModItems.WOLF_PELT_RED.get());
+                output.accept(ModItems.BEAR_SKIN_BROWN.get());
+                output.accept(ModItems.BEAR_SKIN_BLACK.get());
+                output.accept(ModItems.BEAR_SKIN_KERMODE.get());
+                output.accept(ModItems.WOLF_CAPE_CLASSIC.get());
+                output.accept(ModItems.WOLF_CAPE_TIMBER.get());
+                output.accept(ModItems.WOLF_CAPE_BLACK.get());
+                output.accept(ModItems.WOLF_CAPE_ARCTIC.get());
+                output.accept(ModItems.WOLF_CAPE_BROWN.get());
+                output.accept(ModItems.WOLF_CAPE_RED.get());
+                output.accept(ModItems.BEAR_CAPE_BROWN.get());
+                output.accept(ModItems.BEAR_CAPE_BLACK.get());
+                output.accept(ModItems.BEAR_CAPE_KERMODE.get());
+                output.accept(ModItems.QUETZAL_FEATHER.get());
+                // TODO(T2): throwable egg items (PHEASANT_EGG, TURKEY_EGG, GOOSE_EGG, GOLDEN_GOOSE_EGG) are added back here
+                output.accept(ModItems.TRILLIUM.get());
+                output.accept(ModItems.TURKEY_RAW_BLOCK.get());
+                output.accept(ModItems.TURKEY_COOKED_BLOCK.get());
+            })
+            .build());
+    public static final CreativeTabRegistry.TabSupplier TAB_SUPPLIER = () -> TAB.get();
+
     public FaunaPlus(IEventBus modBus, ModContainer container) {
-        LOGGER.info("Fauna Plus loading (26.1.2 skeleton)");
+        IMDLib.setRegistry(MODID);
+        // TODO(T2): ModEntities.init() (entity registration) is ported back in T2
+        ModBlocks.init(modBus);
+        ModBlockEntities.init(modBus);
+        ModSounds.init(modBus);
+        ModItems.init(modBus);
+        ModTriggers.init(modBus);
+        ModAttachments.init(modBus);
+        TABS.register(modBus);
+        // TODO(T2): ModNetwork.init(modBus) (network channel registration) is ported back in T2
+        // TODO(T3): FaunaPlusClient.init(modBus) on Dist.CLIENT is ported back in T3
+        LOGGER.info("Fauna Plus loading");
     }
 }

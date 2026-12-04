@@ -1,3 +1,4 @@
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.init;
 
 import com.mojang.serialization.Codec;
@@ -14,7 +15,7 @@ public class ModAttachments {
 
     /** Squirrels killed by a player, cycles 1..100 for the squirrel_kill_100 advancement. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> SQUIRREL_KILLS = ATTACHMENTS.register("squirrel_kills",
-            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).copyOnDeath().build());
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("squirrel_kills")).copyOnDeath().build());
 
     public static void init(IEventBus bus) {
         ATTACHMENTS.register(bus);

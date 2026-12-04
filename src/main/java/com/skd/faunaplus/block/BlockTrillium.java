@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.block;
 
 import com.mojang.serialization.MapCodec;
@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -28,27 +29,28 @@ public class BlockTrillium extends BushBlock implements EntityBlock {
 
     private static final VoxelShape SHAPE = Shapes.box(0.15F, 0.0F, 0.15F, 0.85F, 0.9F, 0.85F);
 
-    public static final MapCodec<BlockTrillium> CODEC = simpleCodec(p -> new BlockTrillium());
+    public static final MapCodec<BlockTrillium> CODEC = simpleCodec(BlockTrillium::new);
 
-    public BlockTrillium() {
-        super(Properties.of().mapColor(MapColor.PLANT).instabreak().sound(SoundType.GRASS).noCollission().pushReaction(PushReaction.DESTROY));
+    public BlockTrillium(Properties properties) {
+        super(properties.mapColor(MapColor.PLANT).instabreak().sound(SoundType.GRASS).noCollision().pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
     }
 
     @Override
-    protected MapCodec<? extends BushBlock> codec() {
-        return CODEC;
+    @SuppressWarnings("unchecked")
+    public MapCodec<BushBlock> codec() {
+        return (MapCodec<BushBlock>) (MapCodec<?>) CODEC;
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext ctx) {
+    protected VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext ctx) {
         return SHAPE;
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos neighbor, boolean bl) {
-        super.neighborChanged(state, level, pos, block, neighbor, bl);
-        if (!level.getBlockState(neighbor).isFaceSturdy(level, neighbor, Direction.UP) && pos.below().equals(neighbor)) {
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
+        if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) {
             level.destroyBlock(pos, true);
         }
     }
@@ -60,7 +62,7 @@ public class BlockTrillium extends BushBlock implements EntityBlock {
 
     @Override
     public void onPlace(BlockState state1, Level world, BlockPos pos, BlockState state2, boolean unknown) {
-        if (!world.getBlockState(pos.below()).isFaceSturdy(world, pos, Direction.UP)) {
+        if (!world.getBlockState(pos.below()).isFaceSturdy(world, pos.below(), Direction.UP)) {
             world.destroyBlock(pos, true);
         }
     }
@@ -72,7 +74,9 @@ public class BlockTrillium extends BushBlock implements EntityBlock {
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        // 26.1.2: RenderShape.ENTITYBLOCK_ANIMATED was removed; INVISIBLE gives the same
+        // behaviour (no baked model, rendering handled by the block entity renderer).
+        return RenderShape.INVISIBLE;
     }
 
     @Nullable
