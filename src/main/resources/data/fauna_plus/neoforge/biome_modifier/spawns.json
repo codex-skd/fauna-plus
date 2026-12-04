@@ -1,3 +1,8 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:never"
+    }
+  ],
   "type": "fauna_plus:spawns"
 }

@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
-    "fauna_plus:butterfly",
-    "fauna_plus:dragonfly",
-    "fauna_plus:tarantula"
+    {
+      "id": "fauna_plus:butterfly",
+      "required": false
+    },
+    {
+      "id": "fauna_plus:dragonfly",
+      "required": false
+    },
+    {
+      "id": "fauna_plus:tarantula",
+      "required": false
+    }
   ]
 }
