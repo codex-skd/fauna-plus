@@ -58,6 +58,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Calendar;
 
 public class EntityReindeer extends Animal implements PlayerRideableJumping, IVariantTypes<EntityReindeer> {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityReindeer.class, EntityDataSerializers.STRING);
+
 
     protected static final TargetingConditions.Selector IS_REINDEER_BREEDING = (entity, level) -> entity instanceof EntityReindeer && ((EntityReindeer) entity).isBreeding();
     private static final TargetingConditions PARENT_TARGETING = TargetingConditions.forNonCombat().range(16.0D).ignoreLineOfSight().selector(IS_REINDEER_BREEDING);

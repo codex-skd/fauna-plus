@@ -1,6 +1,9 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalWithTypes;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
@@ -24,6 +27,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.pathfinder.PathType;
 
 public class EntityCrayfish extends EntityAnimalWithTypes {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityCrayfish.class, EntityDataSerializers.STRING);
+
 
     public EntityCrayfish(EntityType<? extends EntityCrayfish> entityType, Level worldIn) {
         super(entityType, worldIn);

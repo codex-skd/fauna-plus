@@ -56,6 +56,8 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements FlyingAnimal {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntitySongbird.class, EntityDataSerializers.STRING);
+
 
     protected static final EntityDataAccessor<Boolean> LANDED = SynchedEntityData.defineId(EntitySongbird.class, EntityDataSerializers.BOOLEAN);
     protected static final Set<Item> SEEDS = Sets.newHashSet(Items.WHEAT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.BEETROOT_SEEDS);

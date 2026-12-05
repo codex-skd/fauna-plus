@@ -1,6 +1,9 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalWithSelectiveTypes;
@@ -40,6 +43,8 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class EntityBadger extends EntityAnimalWithSelectiveTypes implements Enemy {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityBadger.class, EntityDataSerializers.STRING);
+
 
     private static final String[] SAVANNA_TYPES = new String[] { "honey" };
     private static final String[] FOREST_TYPES = new String[] { "european" };

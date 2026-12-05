@@ -1,6 +1,8 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import com.skd.faunaplus.entity.util.abstracts.EntityWaterMobPathing;
 import com.skd.faunaplus.entity.util.abstracts.EntityWaterMobPathingWithTypesAirBreathing;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
@@ -42,6 +44,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Set;
 
 public class EntityWhale extends EntityWaterMobPathingWithTypesAirBreathing implements ISelectiveVariantTypes<EntityWaterMobPathing> {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityWhale.class, EntityDataSerializers.STRING);
+
 
     private static final String[] COLD_TYPES = new String[] { "bottlenose", "pilot", "right", "blue" };
     private static final String[] FROZEN_TYPES = new String[] { "narwhal", "beluga" };

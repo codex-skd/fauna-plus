@@ -82,6 +82,8 @@ import net.neoforged.neoforge.event.EventHooks;
 import java.util.Set;
 
 public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements IHaveHunger<EntityTameableBetterAnimalsPlus> {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityFeralWolf.class, EntityDataSerializers.STRING);
+
 
     public static final TagKey<Item> FERAL_WOLF_TAME_ARMOR = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "feral_wolf_tame_armor"));
     public static final double TAMED_HEALTH = 30D;

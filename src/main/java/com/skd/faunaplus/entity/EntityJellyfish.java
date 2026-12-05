@@ -40,6 +40,9 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityJellyfish.class, EntityDataSerializers.STRING);
+    public static final EntityDataAccessor<Boolean> FROM_CONTAINER_DATA_KEY = SynchedEntityData.defineId(EntityJellyfish.class, EntityDataSerializers.BOOLEAN);
+
 
     protected static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(EntityJellyfish.class, EntityDataSerializers.FLOAT);
     protected int attackCooldown = 0;

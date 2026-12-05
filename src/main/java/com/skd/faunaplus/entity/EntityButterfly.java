@@ -59,6 +59,9 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityButterfly.class, EntityDataSerializers.STRING);
+    public static final EntityDataAccessor<Boolean> FROM_CONTAINER_DATA_KEY = SynchedEntityData.defineId(EntityButterfly.class, EntityDataSerializers.BOOLEAN);
+
 
     public static final TagKey<Block> BUTTERFLY_GROWABLES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "butterfly_growables"));
     private static final EntityDataAccessor<Boolean> HAS_NECTAR = SynchedEntityData.defineId(EntityButterfly.class, EntityDataSerializers.BOOLEAN);

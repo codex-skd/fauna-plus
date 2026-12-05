@@ -1,6 +1,9 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.ai.EntityAIEatBerries;
 import com.skd.faunaplus.entity.ai.HungerNearestAttackableTargetGoal;
@@ -50,6 +53,8 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements IHaveHunger<EntityBearNeutral> {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityBearNeutral.class, EntityDataSerializers.STRING);
+
 
     private int hunger;
     private int warningSoundTicks;

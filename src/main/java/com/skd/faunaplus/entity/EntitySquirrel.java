@@ -44,6 +44,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.Set;
 
 public class EntitySquirrel extends EntityAnimalWithSelectiveTypes {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntitySquirrel.class, EntityDataSerializers.STRING);
+
 
     protected static final EntityDataAccessor<Byte> CLIMBING = SynchedEntityData.defineId(EntitySquirrel.class, EntityDataSerializers.BYTE);
     private static final String[] ALL_TYPES = new String[] { "gray", "red", "albino" };

@@ -1,6 +1,9 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalEatsGrassWithTypes;
@@ -38,6 +41,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.Calendar;
 
 public class EntityDeer extends EntityAnimalEatsGrassWithTypes {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityDeer.class, EntityDataSerializers.STRING);
+
 
     public EntityDeer(EntityType<? extends EntityDeer> entityType, Level worldIn) {
         super(entityType, worldIn, 6);

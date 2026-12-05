@@ -1,6 +1,9 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.ai.HungerNearestAttackableTargetGoal;
@@ -37,6 +40,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import java.util.function.Predicate;
 
 public class EntityPiranha extends EntityWaterMobPathingBucketable implements IHaveHunger<EntityWaterMobPathing> {
+    public static final EntityDataAccessor<Boolean> FROM_CONTAINER_DATA_KEY = SynchedEntityData.defineId(EntityPiranha.class, EntityDataSerializers.BOOLEAN);
+
 
     public final DamageSource PIRANHA_DAMAGE = new DamageSource(this.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "piranha"))), this);
     private int hunger;

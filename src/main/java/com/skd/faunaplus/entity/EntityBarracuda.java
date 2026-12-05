@@ -1,6 +1,9 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.skd.faunaplus.entity.ai.HungerNearestAttackableTargetGoal;
 import com.skd.faunaplus.entity.ai.PeacefulNearestAttackableTargetGoal;
 import com.skd.faunaplus.entity.util.IHaveHunger;
@@ -45,6 +48,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import java.util.EnumSet;
 
 public class EntityBarracuda extends EntityWaterMobPathingBucketable implements IHaveHunger<EntityWaterMobPathing> {
+    public static final EntityDataAccessor<Boolean> FROM_CONTAINER_DATA_KEY = SynchedEntityData.defineId(EntityBarracuda.class, EntityDataSerializers.BOOLEAN);
+
 
     private int hunger = 0;
 

@@ -38,6 +38,9 @@ import java.util.List;
 import java.util.function.Predicate;
 
 public class EntityDragonfly extends EntityAnimalWithTypesAndSizeContainable {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityDragonfly.class, EntityDataSerializers.STRING);
+    public static final EntityDataAccessor<Boolean> FROM_CONTAINER_DATA_KEY = SynchedEntityData.defineId(EntityDragonfly.class, EntityDataSerializers.BOOLEAN);
+
 
     private static final EntityDataAccessor<Integer> LANDED = SynchedEntityData.defineId(EntityDragonfly.class, EntityDataSerializers.INT);
     private static final TargetingConditions playerPredicate = TargetingConditions.forNonCombat().range(4.0D).ignoreLineOfSight();

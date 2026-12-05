@@ -50,6 +50,8 @@ import net.neoforged.neoforge.event.EventHooks;
 import java.util.EnumSet;
 
 public class EntityLammergeier extends EntityTameableFlyingWithTypes implements IVariantTypes<EntityTameableBetterAnimalsPlus> {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityLammergeier.class, EntityDataSerializers.STRING);
+
 
     protected static final EntityDataAccessor<Float> DATA_HEALTH_ID = SynchedEntityData.defineId(EntityLammergeier.class, EntityDataSerializers.FLOAT);
 

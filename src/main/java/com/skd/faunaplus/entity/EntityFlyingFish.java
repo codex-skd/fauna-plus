@@ -1,6 +1,9 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.skd.faunaplus.entity.util.abstracts.EntityWaterMobPathingWithTypesBucketable;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
@@ -25,6 +28,9 @@ import net.minecraft.world.phys.Vec3;
 import java.util.EnumSet;
 
 public class EntityFlyingFish extends EntityWaterMobPathingWithTypesBucketable {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityFlyingFish.class, EntityDataSerializers.STRING);
+    public static final EntityDataAccessor<Boolean> FROM_CONTAINER_DATA_KEY = SynchedEntityData.defineId(EntityFlyingFish.class, EntityDataSerializers.BOOLEAN);
+
 
     public EntityFlyingFish(EntityType<? extends EntityFlyingFish> entityType, Level worldIn) {
         super(entityType, worldIn);

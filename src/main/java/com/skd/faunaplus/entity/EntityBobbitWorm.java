@@ -44,6 +44,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class EntityBobbitWorm extends EntityAnimalWithTypes {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityBobbitWorm.class, EntityDataSerializers.STRING);
+
 
     public static final TagKey<Block> BOBBIT_BURROWABLE = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bobbit_burrowable"));
     protected static final EntityDataAccessor<Integer> ATTACK_STATE = SynchedEntityData.defineId(EntityBobbitWorm.class, EntityDataSerializers.INT);

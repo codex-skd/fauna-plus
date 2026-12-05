@@ -1,6 +1,9 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.skd.faunaplus.entity.ai.EntityAIEatBerries;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalWithSelectiveTypes;
@@ -60,6 +63,8 @@ import net.neoforged.neoforge.event.EventHooks;
 import java.util.Set;
 
 public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityBoar.class, EntityDataSerializers.STRING);
+
 
     private static final String[] SNOWY_CONIFEROUS_TYPES = new String[] { "dark_brown", "gray" };
     private static final String[] ALL_BOAR_TYPES = new String[] { "dark_brown", "light_brown", "gray" };

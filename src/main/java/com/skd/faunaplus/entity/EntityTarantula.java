@@ -1,6 +1,8 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.skd.faunaplus.entity.projectile.EntityTarantulaHair;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.interfaces.ISelectiveVariantTypes;
@@ -37,6 +39,8 @@ import java.util.EnumSet;
 import java.util.Set;
 
 public class EntityTarantula extends Spider implements RangedAttackMob, ISelectiveVariantTypes<EntityTarantula> {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityTarantula.class, EntityDataSerializers.STRING);
+
 
     private static final String[] JUNGLE_TYPES = new String[] { "jungle_1", "jungle_2", "jungle_3" };
     private static final String[] SANDY_TYPES = new String[] { "desert_1", "desert_2", "desert_3" };

@@ -1,6 +1,8 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import com.skd.faunaplus.entity.ai.EfficientMoveTowardsTargetGoal;
 import com.skd.faunaplus.entity.ai.HungerNearestAttackableTargetGoal;
 import com.skd.faunaplus.entity.ai.PeacefulNearestAttackableTargetGoal;
@@ -43,6 +45,8 @@ import java.util.Optional;
 import java.util.Set;
 
 public class EntityShark extends EntitySharkBase implements IPeacefulAware {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityShark.class, EntityDataSerializers.STRING);
+
 
     private float lastAttack = 0;
     private float lastGrab = 0;

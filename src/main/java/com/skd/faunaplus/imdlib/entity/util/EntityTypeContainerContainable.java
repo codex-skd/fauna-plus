@@ -45,8 +45,7 @@ public class EntityTypeContainerContainable<T extends Mob & IContainable, I exte
 
     public EntityDataAccessor<Boolean> getFromContainerDataKey() {
         if (this.fromContainerDataKey == null) {
-            initSuperclasses(this.getEntityClass());
-            this.fromContainerDataKey = SynchedEntityData.defineId(this.getEntityClass(), EntityDataSerializers.BOOLEAN);
+            this.fromContainerDataKey = readStaticKey(this.getEntityClass(), "FROM_CONTAINER_DATA_KEY");
         }
         return this.fromContainerDataKey;
     }

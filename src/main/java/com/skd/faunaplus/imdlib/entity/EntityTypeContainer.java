@@ -260,10 +260,21 @@ public class EntityTypeContainer<T extends Mob> {
 
     public EntityDataAccessor<String> getVariantDataKey() {
         if (this.variantDataKey == null) {
-            initSuperclasses(this.getEntityClass());
-            this.variantDataKey = SynchedEntityData.defineId(this.getEntityClass(), EntityDataSerializers.STRING);
+            // NeoForge 26.1.2 requires SynchedEntityData.defineId to be called from the entity class itself,
+            // so each variant entity declares a static VARIANT_DATA_KEY that is read here.
+            this.variantDataKey = readStaticKey(this.getEntityClass(), "VARIANT_DATA_KEY");
         }
         return this.variantDataKey;
+    }
+
+    @SuppressWarnings("unchecked")
+    protected static <D> EntityDataAccessor<D> readStaticKey(Class<?> entityClass, String fieldName) {
+        try {
+            java.lang.reflect.Field field = entityClass.getDeclaredField(fieldName);
+            return (EntityDataAccessor<D>) field.get(null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Entity class " + entityClass.getName() + " must declare a public static " + fieldName + " (EntityDataAccessor) defined with SynchedEntityData.defineId", e);
+        }
     }
 
     /**

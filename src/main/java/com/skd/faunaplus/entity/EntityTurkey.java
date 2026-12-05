@@ -42,6 +42,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 
 public class EntityTurkey extends EntityAnimalWithTypes {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityTurkey.class, EntityDataSerializers.STRING);
+
 
     private static final SoundEvent CHICKEN_HURT_SOUND = SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("entity.chicken.hurt"));
     private static final SoundEvent CHICKEN_DEATH_SOUND = SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("entity.chicken.death"));

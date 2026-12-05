@@ -1,6 +1,9 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.google.common.collect.Lists;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalEatsGrassWithTypes;
@@ -57,6 +60,8 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityGazelle.class, EntityDataSerializers.STRING);
+
 
     public EntityGazelle(EntityType<? extends EntityGazelle> entityType, Level level) {
         super(entityType, level, 6);

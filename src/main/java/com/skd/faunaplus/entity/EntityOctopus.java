@@ -1,6 +1,8 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import com.skd.faunaplus.entity.ai.HungerNearestAttackableTargetGoal;
 import com.skd.faunaplus.entity.ai.HybridMoveController;
 import com.skd.faunaplus.entity.ai.HybridPathNavigator;
@@ -52,6 +54,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import java.util.UUID;
 
 public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<EntityWaterMobPathing>, IHaveHunger<EntityWaterMobPathing> {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityOctopus.class, EntityDataSerializers.STRING);
+
 
     public UUID friend = null;
     private int hunger = 0;

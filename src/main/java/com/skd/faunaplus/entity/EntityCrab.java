@@ -25,6 +25,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 public class EntityCrab extends EntityCrabLikeBase {
+    public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntityCrab.class, EntityDataSerializers.STRING);
+    public static final EntityDataAccessor<Boolean> FROM_CONTAINER_DATA_KEY = SynchedEntityData.defineId(EntityCrab.class, EntityDataSerializers.BOOLEAN);
+
 
     protected static final EntityDataAccessor<Integer> CRAB_RAVE = SynchedEntityData.defineId(EntityCrab.class, EntityDataSerializers.INT);
     private int raveTicks = 0;
