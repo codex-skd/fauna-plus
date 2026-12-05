@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -17,13 +17,13 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
@@ -48,6 +48,8 @@ import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -58,7 +60,7 @@ import java.util.function.Predicate;
 
 public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
 
-    public static final TagKey<Block> BUTTERFLY_GROWABLES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "butterfly_growables"));
+    public static final TagKey<Block> BUTTERFLY_GROWABLES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "butterfly_growables"));
     private static final EntityDataAccessor<Boolean> HAS_NECTAR = SynchedEntityData.defineId(EntityButterfly.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> LANDED = SynchedEntityData.defineId(EntityButterfly.class, EntityDataSerializers.INT);
     private static final TargetingConditions playerPredicate = TargetingConditions.forNonCombat().range(4.0D).ignoreLineOfSight();
@@ -78,8 +80,8 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
-        return super.isInvulnerableTo(source) || source.is(DamageTypes.SWEET_BERRY_BUSH);
+    public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+        return super.isInvulnerableTo(level, source) || source.is(DamageTypes.SWEET_BERRY_BUSH);
     }
 
     @Override
@@ -153,7 +155,7 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     private static void addParticle(Level worldIn, double xStart, double xEnd, double zStart, double zEnd, double posY, ParticleOptions particleData) {
-        worldIn.addParticle(particleData, Mth.lerp(worldIn.random.nextDouble(), xStart, xEnd), posY, Mth.lerp(worldIn.random.nextDouble(), zStart, zEnd), 0.0D, 0.0D, 0.0D);
+        worldIn.addParticle(particleData, Mth.lerp(worldIn.getRandom().nextDouble(), xStart, xEnd), posY, Mth.lerp(worldIn.getRandom().nextDouble(), zStart, zEnd), 0.0D, 0.0D, 0.0D);
     }
 
     public boolean isRainingAt(BlockPos position) {
@@ -164,19 +166,19 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
         } else if (!this.level().isLoaded(position) || !this.level().canSeeSkyFromBelowWater(position)) {
             return false;
         } else {
-            return this.level().getBiome(position).value().getPrecipitationAt(position) == Biome.Precipitation.RAIN;
+            return this.level().getBiome(position).value().getPrecipitationAt(position, this.level().getSeaLevel()) == Biome.Precipitation.RAIN;
         }
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
         BlockPos blockpos = this.blockPosition();
         if (this.isLanded()) {
             Direction direction = Direction.from3DDataValue(this.getLandedInteger());
             BlockPos offset = blockpos.relative(direction);
             if (this.level().getBlockState(offset).isFaceSturdy(this.level(), offset, direction.getOpposite(), SupportType.CENTER)) {
-                if (this.level().getNearestPlayer(playerPredicate, this) != null || this.getRandom().nextInt(500) == 0) {
+                if (level.getNearestPlayer(playerPredicate, this) != null || this.getRandom().nextInt(500) == 0) {
                     this.setNotLanded();
                 }
             } else {
@@ -205,12 +207,12 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
                 });
             }
             if (this.getRandom().nextFloat() < 0.0025F && rainTicks > 100) {
-                this.hurt(this.damageSources().drown(), 1F);
+                this.hurtServer(level, this.damageSources().drown(), 1F);
             }
         } else {
             rainTicks = 0;
             if (this.targetPosition == null || this.random.nextInt(30) == 0 || (this.targetPosition.closerThan(this.blockPosition(), 1.0D) && !isFlowers(this.targetPosition) && !isGrowable(this.targetPosition))) {
-                if (this.level().isRaining() && this.level().getBiome(this.blockPosition()).value().getPrecipitationAt(this.blockPosition()) == Biome.Precipitation.RAIN) {
+                if (this.level().isRaining() && this.level().getBiome(this.blockPosition()).value().getPrecipitationAt(this.blockPosition(), this.level().getSeaLevel()) == Biome.Precipitation.RAIN) {
                     // attempt to land
                     boolean found = false;
                     for (Direction direction : Direction.values()) {
@@ -248,7 +250,7 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
                         this.setNotLanded();
                     } else {
                         boolean found = false;
-                        if (this.level().getNearestPlayer(playerPredicate, this) == null && (!this.hasNectar() || ranGrowable)) {
+                        if (level.getNearestPlayer(playerPredicate, this) == null && (!this.hasNectar() || ranGrowable)) {
                             for (Direction direction : Direction.values()) {
                                 if (direction != Direction.UP) {
                                     BlockPos offset = blockpos.relative(direction);
@@ -413,12 +415,12 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     @Override
-    protected MovementEmission getMovementEmission() {
-        return MovementEmission.NONE;
+    protected Entity.MovementEmission getMovementEmission() {
+        return Entity.MovementEmission.NONE;
     }
 
     @Override
-    public boolean causeFallDamage(float f, float g, DamageSource damageSource) {
+    public boolean causeFallDamage(double f, float g, DamageSource damageSource) {
         return false;
     }
 
@@ -432,27 +434,27 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (this.isInvulnerableTo(level, source)) {
             return false;
         } else {
-            if (!this.level().isClientSide && this.isLanded()) {
+            if (this.isLanded()) {
                 this.setNotLanded();
             }
-            return super.hurt(source, amount);
+            return super.hurtServer(level, source, amount);
         }
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    protected void readAdditionalSaveData(ValueInput compound) {
         super.readAdditionalSaveData(compound);
-        this.entityData.set(LANDED, compound.getInt("Landed"));
-        this.entityData.set(HAS_NECTAR, compound.getBoolean("HasNectar"));
-        this.ticksUntilNextGrow = compound.getInt("TimeUntilNextGrow");
+        this.entityData.set(LANDED, compound.getIntOr("Landed", 1));
+        this.entityData.set(HAS_NECTAR, compound.getBooleanOr("HasNectar", false));
+        this.ticksUntilNextGrow = compound.getIntOr("TimeUntilNextGrow", 0);
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    protected void addAdditionalSaveData(ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("Landed", this.entityData.get(LANDED));
         compound.putBoolean("HasNectar", this.entityData.get(HAS_NECTAR));
@@ -502,18 +504,18 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
     public void readFromContainerTag(CompoundTag tag) {
         super.readFromContainerTag(tag);
         if (tag.contains("SizeTag")) {
-            this.setSize(tag.getFloat("SizeTag"));
-            this.setHasNectar(tag.getBoolean("HasNectar"));
+            this.setSize(tag.getFloatOr("SizeTag", 1F));
+            this.setHasNectar(tag.getBooleanOr("HasNectar", false));
         }
     }
 
     public static void bottleTooltip(EntityTypeContainerContainable<? extends Mob, ?> container, ItemStack stack, Level worldIn, List<Component> tooltip) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.isEmpty()) {
-            if (tag.contains("SizeTag", Tag.TAG_FLOAT)) {
-                tooltip.add(Component.literal("Size: " + tag.getFloat("SizeTag")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
+            if (tag.getFloat("SizeTag").isPresent()) {
+                tooltip.add(Component.literal("Size: " + tag.getFloatOr("SizeTag", 0F)).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
             }
-            if (tag.contains("HasNectar") && tag.getBoolean("HasNectar")) {
+            if (tag.contains("HasNectar") && tag.getBooleanOr("HasNectar", false)) {
                 tooltip.add(Component.translatable("tooltip.fauna_plus.nectar").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.YELLOW));
             }
         }

@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalWithTypes;
@@ -11,11 +11,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -29,6 +29,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -53,8 +55,8 @@ public class EntityDragonfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
-        return super.isInvulnerableTo(source) || source.is(DamageTypes.SWEET_BERRY_BUSH);
+    public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+        return super.isInvulnerableTo(level, source) || source.is(DamageTypes.SWEET_BERRY_BUSH);
     }
 
     @Override
@@ -122,19 +124,19 @@ public class EntityDragonfly extends EntityAnimalWithTypesAndSizeContainable {
         } else if (!this.level().isLoaded(position) || !this.level().canSeeSkyFromBelowWater(position)) {
             return false;
         } else {
-            return this.level().getBiome(position).value().getPrecipitationAt(position) == Biome.Precipitation.RAIN;
+            return this.level().getBiome(position).value().getPrecipitationAt(position, this.level().getSeaLevel()) == Biome.Precipitation.RAIN;
         }
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
         BlockPos blockpos = this.blockPosition();
         if (this.isLanded()) {
             Direction direction = Direction.from3DDataValue(this.getLandedInteger());
             BlockPos offset = blockpos.relative(direction);
             if (this.level().getBlockState(offset).isFaceSturdy(this.level(), offset, direction.getOpposite(), SupportType.CENTER)) {
-                if (this.level().getNearestPlayer(playerPredicate, this) != null || this.getRandom().nextInt(500) == 0) {
+                if (level.getNearestPlayer(playerPredicate, this) != null || this.getRandom().nextInt(500) == 0) {
                     this.setNotLanded();
                 }
             } else {
@@ -163,12 +165,12 @@ public class EntityDragonfly extends EntityAnimalWithTypesAndSizeContainable {
                 });
             }
             if (this.getRandom().nextFloat() < 0.0025F && rainTicks > 100) {
-                this.hurt(this.damageSources().drown(), 1F);
+                this.hurtServer(level, this.damageSources().drown(), 1F);
             }
         } else {
             rainTicks = 0;
             if (this.targetPosition == null || this.random.nextInt(30) == 0 || (this.targetPosition.closerThan(this.blockPosition(), 1.0D))) {
-                if (this.level().isRaining() && this.level().getBiome(this.blockPosition()).value().getPrecipitationAt(this.blockPosition()) == Biome.Precipitation.RAIN) {
+                if (this.level().isRaining() && this.level().getBiome(this.blockPosition()).value().getPrecipitationAt(this.blockPosition(), this.level().getSeaLevel()) == Biome.Precipitation.RAIN) {
                     // attempt to land
                     boolean found = false;
                     for (Direction direction : Direction.values()) {
@@ -190,7 +192,7 @@ public class EntityDragonfly extends EntityAnimalWithTypesAndSizeContainable {
                     }
                 } else {
                     boolean found = false;
-                    if (this.level().getNearestPlayer(playerPredicate, this) == null) {
+                    if (level.getNearestPlayer(playerPredicate, this) == null) {
                         for (Direction direction : Direction.values()) {
                             if (direction != Direction.UP) {
                                 BlockPos offset = blockpos.relative(direction);
@@ -289,12 +291,12 @@ public class EntityDragonfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     @Override
-    protected MovementEmission getMovementEmission() {
-        return MovementEmission.NONE;
+    protected Entity.MovementEmission getMovementEmission() {
+        return Entity.MovementEmission.NONE;
     }
 
     @Override
-    public boolean causeFallDamage(float f, float g, DamageSource damageSource) {
+    public boolean causeFallDamage(double f, float g, DamageSource damageSource) {
         return false;
     }
 
@@ -308,25 +310,25 @@ public class EntityDragonfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (this.isInvulnerableTo(level, source)) {
             return false;
         } else {
-            if (!this.level().isClientSide && this.isLanded()) {
+            if (this.isLanded()) {
                 this.setNotLanded();
             }
-            return super.hurt(source, amount);
+            return super.hurtServer(level, source, amount);
         }
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    protected void readAdditionalSaveData(ValueInput compound) {
         super.readAdditionalSaveData(compound);
-        this.entityData.set(LANDED, compound.getInt("Landed"));
+        this.entityData.set(LANDED, compound.getIntOr("Landed", 1));
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    protected void addAdditionalSaveData(ValueOutput compound) {
         super.addAdditionalSaveData(compound);
         compound.putInt("Landed", this.entityData.get(LANDED));
     }
@@ -373,15 +375,15 @@ public class EntityDragonfly extends EntityAnimalWithTypesAndSizeContainable {
     public void readFromContainerTag(CompoundTag tag) {
         super.readFromContainerTag(tag);
         if (tag.contains("SizeTag")) {
-            this.setSize(tag.getFloat("SizeTag"));
+            this.setSize(tag.getFloatOr("SizeTag", 1F));
         }
     }
 
     public static void bottleTooltip(EntityTypeContainerContainable<? extends Mob, ?> container, ItemStack stack, Level worldIn, List<Component> tooltip) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.isEmpty()) {
-            if (tag.contains("SizeTag", Tag.TAG_FLOAT)) {
-                tooltip.add(Component.literal("Size: " + tag.getFloat("SizeTag")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
+            if (tag.getFloat("SizeTag").isPresent()) {
+                tooltip.add(Component.literal("Size: " + tag.getFloatOr("SizeTag", 0F)).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
             }
         }
     }

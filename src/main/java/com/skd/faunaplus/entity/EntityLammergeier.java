@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.ai.EntityAIFollowOwnerFlying;
@@ -15,6 +15,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -25,6 +26,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
@@ -34,8 +36,7 @@ import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
-import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.player.Player;
@@ -158,15 +159,15 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if(this.isTame() && !this.isInvulnerableTo(source)) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if(this.isTame() && !this.isInvulnerableTo(level, source)) {
             this.setInSittingPose(false);
             this.setOrderedToSit(false);
         }
         if(this.getTarget() != null && this.getTarget() == source.getEntity() && this.hasPassenger(this.getTarget())) {
-            return super.hurt(source, amount / 2F);
+            return super.hurtServer(level, source, amount / 2F);
         }
-        return super.hurt(source, amount);
+        return super.hurtServer(level, source, amount);
     }
 
     @Override
@@ -189,7 +190,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
                     }
                 }
             }
-            if(this.isOwnedBy(player) && !this.isVehicle() && !this.level().isClientSide && this.tickCount - this.lastTick > 13 && !itemstack.has(DataComponents.FOOD)) {
+            if(this.isOwnedBy(player) && !this.isVehicle() && !this.level().isClientSide() && this.tickCount - this.lastTick > 13 && !itemstack.has(DataComponents.FOOD)) {
                 if(!this.isInSittingPose() && !this.isOrderedToSit()) {
                     this.setTarget(null);
                     this.navigation.stop();
@@ -207,7 +208,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
                 itemstack.shrink(1);
             }
 
-            if(!this.level().isClientSide) {
+            if(!this.level().isClientSide()) {
                 if(!EventHooks.onAnimalTame(this, player)) {
                     this.tame(player);
                     this.navigation.stop();
@@ -255,8 +256,8 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
-        return entityIn.hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
+        return entityIn.hurtServer(level, this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
     }
 
     @Override
@@ -276,8 +277,8 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
         this.entityData.set(EntityLammergeier.DATA_HEALTH_ID, this.getHealth());
         this.setNoGravity(this.getFlying());
     }
@@ -299,7 +300,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
         if(passenger instanceof LivingEntity && (this.getTarget() == null || this.getTarget() != passenger)) {
             this.setTarget((LivingEntity) passenger);
         }
-        if(this.level().isClientSide) {
+        if(this.level().isClientSide()) {
             this.onPassengerTurned(passenger);
         }
     }
@@ -312,7 +313,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
 
         public AIMeleeAttack(EntityLammergeier lam) {
             this.attacker = lam;
-            this.world = lam.getCommandSenderWorld();
+            this.world = lam.level();
             this.setFlags(EnumSet.of(Flag.MOVE, Flag.TARGET));
         }
 
@@ -378,7 +379,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
             if(distanceToTarget <= reachToTarget && this.attackTick <= 0) {
                 this.attackTick = 20;
                 if(!entitylivingbase.hasPassenger(attacker)) {
-                    this.attacker.doHurtTarget(entitylivingbase);
+                    this.attacker.doHurtTarget(getServerLevel(this.attacker), entitylivingbase);
                 }
             }
 
@@ -389,9 +390,9 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
             }
 
             if(distanceToTarget <= reachToTarget && attacker.getPassengers().size() == 0 && entitylivingbase.getBbHeight() <= 3 && this.attackTick == 15) {
-                this.attacker.moveTo(this.attacker.getX(), this.attacker.getY() + entitylivingbase.getBbHeight() + 2,
+                this.attacker.snapTo(this.attacker.getX(), this.attacker.getY() + entitylivingbase.getBbHeight() + 2,
                 this.attacker.getZ(), this.attacker.getYRot(), this.attacker.getXRot());
-                entitylivingbase.startRiding(this.attacker, true);
+                entitylivingbase.startRiding(this.attacker, true, true);
                 this.liftY = entitylivingbase.getY();
                 if(entitylivingbase instanceof Mob) {
                     Mob el = (Mob) entitylivingbase;
@@ -403,7 +404,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
                 this.attacker.navigation.moveTo(this.attacker.navigation.createPath(new BlockPos(Mth.floor(targetX), Mth.floor(this.liftY + 15), Mth.floor(targetZ)), 0), 0.4D);
             }
 
-            if(attacker.getPassengers().size() == 0 && this.attacker.getCommandSenderWorld().getBlockState(this.attacker.blockPosition().above()).isRedstoneConductor(world, this.attacker.blockPosition().above())) {
+            if(attacker.getPassengers().size() == 0 && this.attacker.level().getBlockState(this.attacker.blockPosition().above()).isRedstoneConductor(world, this.attacker.blockPosition().above())) {
                 entitylivingbase.stopRiding();
                 if(entitylivingbase instanceof Mob) {
                     Mob el = (Mob) entitylivingbase;
@@ -608,7 +609,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
     }
 
     protected BlockPos getTopSolidOrLiquidBlock(Level world, BlockPos pos) {
-        for(int i = world.getMaxBuildHeight(); i > world.getSeaLevel(); i--) {
+        for(int i = world.getMaxY(); i > world.getSeaLevel(); i--) {
             BlockPos pos2 = new BlockPos(pos.getX(), i, pos.getZ());
             if(this.isValidLandingPosition(world, pos2)) {
                 return pos2;

@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.google.common.collect.Sets;
@@ -21,10 +21,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
@@ -88,7 +88,7 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
     }
 
     @Override
-    public boolean checkSpawnRules(LevelAccessor world, MobSpawnType reason) {
+    public boolean checkSpawnRules(LevelAccessor world, EntitySpawnReason reason) {
         int i = Mth.floor(this.getX());
         int j = Mth.floor(this.getBoundingBox().minY);
         int k = Mth.floor(this.getZ());
@@ -108,7 +108,7 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
         FlyingPathNavigation pathnavigateflying = new FlyingPathNavigation(this, worldIn);
         pathnavigateflying.setCanOpenDoors(false);
         pathnavigateflying.setCanFloat(true);
-        pathnavigateflying.setCanPassDoors(true);
+        pathnavigateflying.getNodeEvaluator().setCanPassDoors(true);
         return pathnavigateflying;
     }
 
@@ -133,7 +133,7 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
     }
 
     @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
+    public boolean causeFallDamage(double fallDistance, float damageMultiplier, DamageSource source) {
         return false;
     }
 
@@ -185,11 +185,11 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
 
     @Override
     protected EntitySongbird getBaseChild() {
-        return getContainer().getEntityType().create(this.level());
+        return getContainer().getEntityType().create(this.level(), EntitySpawnReason.BREEDING);
     }
 
     @Override
-    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, MobSpawnType reason) {
+    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, EntitySpawnReason reason) {
         if (types.contains(BiomeTypes.FOREST) && !types.contains(BiomeTypes.CONIFEROUS)) {
             return new String[] { "2", "small_2", "small_3", "small_4" };
         } else if (types.contains(BiomeTypes.CONIFEROUS)) {
@@ -204,7 +204,7 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
     }
 
@@ -213,7 +213,7 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
         return ModEntities.SONGBIRD;
     }
 
-    public static boolean canSongbirdSpawn(EntityType<EntitySongbird> type, ServerLevelAccessor world, MobSpawnType reason, BlockPos pos, RandomSource rand) {
+    public static boolean canSongbirdSpawn(EntityType<EntitySongbird> type, ServerLevelAccessor world, EntitySpawnReason reason, BlockPos pos, RandomSource rand) {
         BlockState below = world.getBlockState(pos.below());
         return Mob.checkMobSpawnRules(type, world, reason, pos, rand) || below.is(BlockTags.LEAVES) || below.is(BlockTags.LOGS);
     }

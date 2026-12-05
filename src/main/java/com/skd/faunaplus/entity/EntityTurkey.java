@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.util.EntityUtil;
@@ -7,19 +7,20 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
@@ -42,6 +43,8 @@ import net.minecraft.world.level.pathfinder.PathType;
 
 public class EntityTurkey extends EntityAnimalWithTypes {
 
+    private static final SoundEvent CHICKEN_HURT_SOUND = SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("entity.chicken.hurt"));
+    private static final SoundEvent CHICKEN_DEATH_SOUND = SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace("entity.chicken.death"));
     protected static final EntityDataAccessor<Integer> PECK_TIME = SynchedEntityData.defineId(EntityTurkey.class, EntityDataSerializers.INT);
     protected static final EntityDataAccessor<Boolean> ATTACKING = SynchedEntityData.defineId(EntityTurkey.class, EntityDataSerializers.BOOLEAN);
     public float wingRotation;
@@ -127,13 +130,13 @@ public class EntityTurkey extends EntityAnimalWithTypes {
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
         if(attacksLeft > 0) {
             attacksLeft--;
         }
         float f = (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue();
         this.lastAttackTime = this.tickCount;
-        return entityIn.hurt(this.damageSources().mobAttack(this), f);
+        return entityIn.hurtServer(level, this.damageSources().mobAttack(this), f);
     }
 
     private int getNewPeck() {
@@ -166,14 +169,14 @@ public class EntityTurkey extends EntityAnimalWithTypes {
             }
         }
 
-        if(!this.level().isClientSide) {
+        if(!this.level().isClientSide()) {
             if(this.setPeckTime(this.getPeckTime() - 1) <= 0) {
                 this.setPeckTime(this.getNewPeck());
             }
 
-            if(!this.level().isClientSide && !this.isBaby() && --this.timeUntilNextEgg <= 0) {
+            if(!this.isBaby() && --this.timeUntilNextEgg <= 0) {
                 this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
-                this.spawnAtLocation(ModItems.TURKEY_EGG.get(), 1);
+                this.spawnAtLocation((ServerLevel) this.level(), ModItems.TURKEY_EGG.get());
                 this.timeUntilNextEgg = this.random.nextInt(6000) + 6000;
             }
 
@@ -192,23 +195,23 @@ public class EntityTurkey extends EntityAnimalWithTypes {
     }
 
     @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
+    public boolean causeFallDamage(double fallDistance, float damageMultiplier, DamageSource source) {
         return false;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return SoundEvents.CHICKEN_HURT;
+        return CHICKEN_HURT_SOUND;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.CHICKEN_DEATH;
+        return CHICKEN_DEATH_SOUND;
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        this.playSound(SoundEvents.CHICKEN_STEP, 0.15F, 1.0F);
+        this.playSound(SoundEvents.CHICKEN_STEP.value(), 0.15F, 1.0F);
     }
 
     @Override
@@ -233,7 +236,7 @@ public class EntityTurkey extends EntityAnimalWithTypes {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
     }
 

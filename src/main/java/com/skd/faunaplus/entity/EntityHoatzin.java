@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.google.common.collect.Sets;
@@ -23,8 +23,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
@@ -83,7 +83,7 @@ public class EntityHoatzin extends Animal implements FlyingAnimal, IContainerEnt
     }
 
     @Override
-    public boolean checkSpawnRules(LevelAccessor world, MobSpawnType reason) {
+    public boolean checkSpawnRules(LevelAccessor world, EntitySpawnReason reason) {
         int i = Mth.floor(this.getX());
         int j = Mth.floor(this.getBoundingBox().minY);
         int k = Mth.floor(this.getZ());
@@ -103,7 +103,7 @@ public class EntityHoatzin extends Animal implements FlyingAnimal, IContainerEnt
         FlyingPathNavigation pathnavigateflying = new FlyingPathNavigation(this, worldIn);
         pathnavigateflying.setCanOpenDoors(false);
         pathnavigateflying.setCanFloat(true);
-        pathnavigateflying.setCanPassDoors(true);
+        pathnavigateflying.getNodeEvaluator().setCanPassDoors(true);
         return pathnavigateflying;
     }
 
@@ -128,7 +128,7 @@ public class EntityHoatzin extends Animal implements FlyingAnimal, IContainerEnt
     }
 
     @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
+    public boolean causeFallDamage(double distance, float damageMultiplier, DamageSource source) {
         return false;
     }
 
@@ -168,7 +168,7 @@ public class EntityHoatzin extends Animal implements FlyingAnimal, IContainerEnt
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
     }
 
@@ -188,7 +188,7 @@ public class EntityHoatzin extends Animal implements FlyingAnimal, IContainerEnt
         return ModEntities.HOATZIN;
     }
 
-    public static boolean canHoatzinSpawn(EntityType<EntityHoatzin> type, ServerLevelAccessor world, MobSpawnType reason, BlockPos pos, RandomSource rand) {
+    public static boolean canHoatzinSpawn(EntityType<EntityHoatzin> type, ServerLevelAccessor world, EntitySpawnReason reason, BlockPos pos, RandomSource rand) {
         return Mob.checkMobSpawnRules(type, world, reason, pos, rand) && pos.getY() > 70;
     }
 }
