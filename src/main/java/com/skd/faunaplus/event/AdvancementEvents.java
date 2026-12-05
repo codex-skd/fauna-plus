@@ -10,11 +10,11 @@ import com.skd.faunaplus.init.ModAttachments;
 import com.skd.faunaplus.init.ModTriggers;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.PolarBear;
+import net.minecraft.world.entity.animal.polarbear.PolarBear;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
@@ -32,7 +32,7 @@ import java.util.List;
 @EventBusSubscriber(modid = FaunaPlus.MODID)
 public class AdvancementEvents {
 
-    private static final ResourceLocation SQUIRREL_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel_kill_100");
+    private static final Identifier SQUIRREL_ADVANCEMENT = Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel_kill_100");
 
     private static boolean isBear(LivingEntity entity) {
         return entity instanceof EntityBear || entity instanceof EntityBearNeutral || entity instanceof PolarBear;
@@ -66,7 +66,7 @@ public class AdvancementEvents {
     }
 
     private static void countSquirrelKill(ServerPlayer player) {
-        AdvancementHolder holder = player.server.getAdvancements().get(SQUIRREL_ADVANCEMENT);
+        AdvancementHolder holder = player.level().getServer().getAdvancements().get(SQUIRREL_ADVANCEMENT);
         if (holder != null && player.getAdvancements().getOrStartProgress(holder).isDone()) {
             return;
         }

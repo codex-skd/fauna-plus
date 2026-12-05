@@ -3,14 +3,17 @@ package com.skd.faunaplus;
 
 import com.mojang.logging.LogUtils;
 import com.skd.faunaplus.imdlib.IMDLib;
+import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
 import com.skd.faunaplus.init.ModArmorMaterials;
 import com.skd.faunaplus.init.ModAttachments;
 import com.skd.faunaplus.init.ModBlockEntities;
 import com.skd.faunaplus.init.ModBlocks;
+import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
 import com.skd.faunaplus.init.ModTriggers;
 import com.skd.faunaplus.init.ModSounds;
+import com.skd.faunaplus.network.ModNetwork;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -30,9 +33,11 @@ public class FaunaPlus {
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     private static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + MODID + ".main"))
-            .icon(() -> new ItemStack(ModItems.ANTLER.get()))
+            .icon(() -> new ItemStack(ModEntities.PHEASANT.getEggItem().get()))
             .displayItems((params, output) -> {
-                // TODO(T2): spawn egg items from ModEntities are added back here
+                ModEntities.getEntities().values().stream()
+                        .filter(EntityTypeContainer::hasEgg)
+                        .forEach(c -> output.accept(c.getEggItem().get()));
                 output.accept(ModItems.VENISON_RAW.get());
                 output.accept(ModItems.VENISON_COOKED.get());
                 output.accept(ModItems.ANTLER.get());
@@ -71,7 +76,10 @@ public class FaunaPlus {
                 output.accept(ModItems.BEAR_CAPE_BLACK.get());
                 output.accept(ModItems.BEAR_CAPE_KERMODE.get());
                 output.accept(ModItems.QUETZAL_FEATHER.get());
-                // TODO(T2): throwable egg items (PHEASANT_EGG, TURKEY_EGG, GOOSE_EGG, GOLDEN_GOOSE_EGG) are added back here
+                output.accept(ModItems.PHEASANT_EGG.get());
+                output.accept(ModItems.TURKEY_EGG.get());
+                output.accept(ModItems.GOOSE_EGG.get());
+                output.accept(ModItems.GOLDEN_GOOSE_EGG.get());
                 output.accept(ModItems.TRILLIUM.get());
                 output.accept(ModItems.TURKEY_RAW_BLOCK.get());
                 output.accept(ModItems.TURKEY_COOKED_BLOCK.get());
@@ -81,7 +89,8 @@ public class FaunaPlus {
 
     public FaunaPlus(IEventBus modBus, ModContainer container) {
         IMDLib.setRegistry(MODID);
-        // TODO(T2): ModEntities.init() (entity registration) is ported back in T2
+        ModEntities.init();
+        ModNetwork.init(modBus);
         ModBlocks.init(modBus);
         ModBlockEntities.init(modBus);
         ModSounds.init(modBus);
@@ -89,7 +98,6 @@ public class FaunaPlus {
         ModTriggers.init(modBus);
         ModAttachments.init(modBus);
         TABS.register(modBus);
-        // TODO(T2): ModNetwork.init(modBus) (network channel registration) is ported back in T2
         // TODO(T3): FaunaPlusClient.init(modBus) on Dist.CLIENT is ported back in T3
         LOGGER.info("Fauna Plus loading");
     }

@@ -1,17 +1,8 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.init;
 
 import com.google.common.collect.Lists;
 import com.skd.faunaplus.FaunaPlus;
-import com.skd.faunaplus.client.model.block.head.ModelBlackBearHead;
-import com.skd.faunaplus.client.model.block.head.ModelBoarHead;
-import com.skd.faunaplus.client.model.block.head.ModelBrownBearHead;
-import com.skd.faunaplus.client.model.block.head.ModelCoyoteHead;
-import com.skd.faunaplus.client.model.block.head.ModelDeerHead;
-import com.skd.faunaplus.client.model.block.head.ModelFeralWolfHead;
-import com.skd.faunaplus.client.model.block.head.ModelGazelleHead;
-import com.skd.faunaplus.client.model.block.head.ModelMooseHead;
-import com.skd.faunaplus.client.model.block.head.ModelReindeerHead;
 import com.skd.faunaplus.entity.EntityAlligator;
 import com.skd.faunaplus.entity.EntityArapaima;
 import com.skd.faunaplus.entity.EntityBadger;
@@ -75,7 +66,8 @@ import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
 import com.skd.faunaplus.util.EntityRegistrarHandlerBAP;
 import com.skd.faunaplus.util.OceanBiomeHelper;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -83,7 +75,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
@@ -224,28 +216,28 @@ public class ModEntities {
             .variants("american", "european", "honey"));
 
     public static final RegistrySupplier<EntityType<EntityBadgerDirt>> PROJECTILE_BADGER_DIRT =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "badgerdirt"),
-                    () -> EntityType.Builder.<EntityBadgerDirt>of(EntityBadgerDirt::new, MobCategory.MISC).sized(1.2F, 1.2F).clientTrackingRange(4).updateInterval(10).build("badgerdirt"));
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "badgerdirt"),
+                    () -> EntityType.Builder.<EntityBadgerDirt>of(EntityBadgerDirt::new, MobCategory.MISC).sized(1.2F, 1.2F).clientTrackingRange(4).updateInterval(10).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "badgerdirt"))));
 
     public static final RegistrySupplier<EntityType<EntityTarantulaHair>> PROJECTILE_TARANTULA_HAIR =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tarantulahair"),
-                    () -> EntityType.Builder.<EntityTarantulaHair>of(EntityTarantulaHair::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(10).build("tarantulahair"));
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "tarantulahair"),
+                    () -> EntityType.Builder.<EntityTarantulaHair>of(EntityTarantulaHair::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(10).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "tarantulahair"))));
 
     public static final RegistrySupplier<EntityType<EntityPheasantEgg>> PROJECTILE_PHEASANT_EGG =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant_egg"),
-                    () -> EntityType.Builder.<EntityPheasantEgg>of(EntityPheasantEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("pheasant_egg"));
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant_egg"),
+                    () -> EntityType.Builder.<EntityPheasantEgg>of(EntityPheasantEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant_egg"))));
 
     public static final RegistrySupplier<EntityType<EntityTurkeyEgg>> PROJECTILE_TURKEY_EGG =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "turkey_egg"),
-                    () -> EntityType.Builder.<EntityTurkeyEgg>of(EntityTurkeyEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("turkey_egg"));
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "turkey_egg"),
+                    () -> EntityType.Builder.<EntityTurkeyEgg>of(EntityTurkeyEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "turkey_egg"))));
 
     public static final RegistrySupplier<EntityType<EntityGooseEgg>> PROJECTILE_GOOSE_EGG =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "goose_egg"),
-                    () -> EntityType.Builder.<EntityGooseEgg>of(EntityGooseEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("goose_egg"));
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "goose_egg"),
+                    () -> EntityType.Builder.<EntityGooseEgg>of(EntityGooseEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "goose_egg"))));
 
     public static final RegistrySupplier<EntityType<EntityGoldenGooseEgg>> PROJECTILE_GOLDEN_GOOSE_EGG =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "golden_goose_egg"),
-                    () -> EntityType.Builder.<EntityGoldenGooseEgg>of(EntityGoldenGooseEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("golden_goose_egg"));
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "golden_goose_egg"),
+                    () -> EntityType.Builder.<EntityGoldenGooseEgg>of(EntityGoldenGooseEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "golden_goose_egg"))));
 
     public static final EntityTypeContainer<EntityBearNeutral> BLACK_BEAR = H.add(EntityBearNeutral.class, EntityBearNeutral::new, "blackbear", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)
@@ -259,7 +251,9 @@ public class ModEntities {
             .size(2F, 1.5F)
             .biomesOverworld(BiomeTypes.FOREST)
             .variants(EntityBearNeutral.BlackBearVariant::new, "black", "kermode")
-            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelBlackBearHead::new, "black_bear_head").done());
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
+            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelBlackBearHead::new)
+            .setModel(() -> o -> null, "black_bear_head").done());
 
     public static final EntityTypeContainer<EntityBear> BROWN_BEAR = H.add(EntityBear.class, EntityBear::new, "brownbear", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)
@@ -274,7 +268,9 @@ public class ModEntities {
             .egg(0x4F2900, 0x8E500E)
             .size(2F, 2F)
             .biomesOverworld(BiomeTypes.FOREST)
-            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).singleton("1", "brownbear").setModel(() -> ModelBrownBearHead::new, "brown_bear_head").done());
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).singleton("1", "brownbear")
+            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelBrownBearHead::new)
+            .setModel(() -> o -> null, "brown_bear_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityFeralWolf> FERAL_WOLF = H.addTame(EntityFeralWolf.class, EntityFeralWolf::new, "feralwolf", () -> Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
@@ -288,7 +284,9 @@ public class ModEntities {
             .tameItems("minecraft:bone")
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL, BiomeTypes.SPOOKY)
             .variants(EntityFeralWolf.WolfVariant::new, "black", "snowy", "timber", "arctic", "brown", "red")
-            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().allowFloor().setModel(() -> ModelFeralWolfHead::new, "feral_wolf_head").done());
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().allowFloor()
+            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelFeralWolfHead::new)
+            .setModel(() -> o -> null, "feral_wolf_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityCoyote> COYOTE = H.addTame(EntityCoyote.class, EntityCoyote::new, "coyote", () -> Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
@@ -302,7 +300,9 @@ public class ModEntities {
             .tameItems("minecraft:rabbit", "minecraft:chicken", "fauna_plus:pheasantraw", "minecraft:cooked_rabbit", "minecraft:cooked_chicken", "fauna_plus:pheasantcooked")
             .biomesOverworld(BiomeTypes.SANDY, BiomeTypes.PLAINS)
             .config((holder, builder) -> holder.put(EntityCoyote.HOSTILE_DAYTIME_KEY, Boolean.class, builder.define(EntityCoyote.HOSTILE_DAYTIME_KEY, "Makes coyote always hostile (removes ability to tame!)", false)))
-            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).allowFloor().singleton("1", "coyote_hostile").setModel(() -> ModelCoyoteHead::new, "coyote_head").done());
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).allowFloor().singleton("1", "coyote_hostile")
+            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelCoyoteHead::new)
+            .setModel(() -> o -> null, "coyote_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityLammergeier> LAMMERGEIER = H.addTame(EntityLammergeier.class, EntityLammergeier::new, "lammergeier", () -> Mob.createMobAttributes()
             .add(Attributes.ATTACK_SPEED)
@@ -332,7 +332,9 @@ public class ModEntities {
             .egg(0x3d3c3b, 0xbca895).size(0.9F, 0.9F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.JUNGLE, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
             .variants("gray", "light_brown", "dark_brown")
-            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelBoarHead::new, "boar_head").done()
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
+            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelBoarHead::new)
+            .setModel(() -> o -> null, "boar_head").done()
             .config((holder, builder) -> {
                 builder.push("nerf_options");
                 holder.put("nerf_options/breed_from_kill", Boolean.class, builder.define("breed_from_kill", "Sets boars in breeding mode if they kill something", true));
@@ -615,7 +617,9 @@ public class ModEntities {
             .size(1F, 1.5F)
             .biomesOverworld(BiomeTypes.SAVANNA)
             .variants("blackbuck_dark", "blackbuck_light", "chinkara", "erlanger", "springbok")
-            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModelMapped(() -> headTypeName -> ModelGazelleHead::new, headTypeName -> headTypeName.startsWith("blackbuck") ? "blackbuck_gazelle_head" : headTypeName + "_gazelle_head").done());
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
+            // TODO(T3): client head model hook, port to 26.1.2 render states (was headTypeName -> ModelGazelleHead::new)
+            .setModelMapped(() -> headTypeName -> o -> null, headTypeName -> headTypeName.startsWith("blackbuck") ? "blackbuck_gazelle_head" : headTypeName + "_gazelle_head").done());
 
     public static final EntityTypeContainer<EntityDeer> DEER = H.add(EntityDeer.class, EntityDeer::new, "deer", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)
@@ -626,7 +630,9 @@ public class ModEntities {
             .size(1.2F, 1.6F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL)
             .variants(EntityDeer.EntityDeerVariant::new, "1", "2", "3", "4")
-            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelDeerHead::new, "deer_head").done());
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
+            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelDeerHead::new)
+            .setModel(() -> o -> null, "deer_head").done());
 
     public static final EntityTypeContainer<EntityReindeer> REINDEER = H.add(EntityReindeer.class, EntityReindeer::new, "reindeer", () -> Mob.createMobAttributes()
             .add(Attributes.JUMP_STRENGTH)
@@ -647,7 +653,9 @@ public class ModEntities {
                     new EntityVariant(FaunaPlus.MODID, "2_christmas", "reindeer_2_christmas", false),
                     new EntityVariant(FaunaPlus.MODID, "3_christmas", "reindeer_3_christmas", false),
                     new EntityVariant(FaunaPlus.MODID, "4_christmas", "reindeer_4_christmas", false))
-            .head("reindeerhead").itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelReindeerHead::new, "reindeer_head").done()
+            .head("reindeerhead").itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
+            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelReindeerHead::new)
+            .setModel(() -> o -> null, "reindeer_head").done()
             .clientConfig((holder, builder) -> holder.put(EntityReindeer.CREATE_SNOW_KEY, Boolean.class, builder.define("create_snow", "Generates snow particles around reindeer.", true))));
 
     public static final EntityTypeContainer<EntityMoose> MOOSE = H.add(EntityMoose.class, EntityMoose::new, "moose", () -> Mob.createMobAttributes()
@@ -664,7 +672,9 @@ public class ModEntities {
                     .extra(BiomeTypes.SWAMP)
                     .extra(Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA))
             .variants(4)
-            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelMooseHead::new, "moose_head").done());
+            .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
+            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelMooseHead::new)
+            .setModel(() -> o -> null, "moose_head").done());
 
     public static final EntityTypeContainer<EntityWalrus> WALRUS = H.add(EntityWalrus.class, EntityWalrus::new, "walrus", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)
