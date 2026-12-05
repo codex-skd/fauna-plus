@@ -1,77 +1,23 @@
 {
-  "replace": false,
-  "values": [
-    {
-      "id": "fauna_plus:bobbit_worm",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:crocodile",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:alligator",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:arapaima",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:barracuda",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:piranha",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:nautilus",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:lamprey",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:eel_freshwater",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:eel_saltwater",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:flying_fish",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:jellyfish",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:shark",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:whale",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:octopus",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:squid_giant",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:squid_colossal",
-      "required": false
-    },
-    {
-      "id": "fauna_plus:walrus",
-      "required": false
-    }
-  ]
+    "replace": false,
+    "values": [
+        "fauna_plus:bobbit_worm",
+        "fauna_plus:crocodile",
+        "fauna_plus:alligator",
+        "fauna_plus:arapaima",
+        "fauna_plus:barracuda",
+        "fauna_plus:piranha",
+        "fauna_plus:nautilus",
+        "fauna_plus:lamprey",
+        "fauna_plus:eel_freshwater",
+        "fauna_plus:eel_saltwater",
+        "fauna_plus:flying_fish",
+        "fauna_plus:jellyfish",
+        "fauna_plus:shark",
+        "fauna_plus:whale",
+        "fauna_plus:octopus",
+        "fauna_plus:squid_giant",
+        "fauna_plus:squid_colossal",
+        "fauna_plus:walrus"
+    ]
 }
