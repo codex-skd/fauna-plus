@@ -1,20 +1,22 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.skd.faunaplus.client.renderer.state.BAPRenderState;
 import com.skd.faunaplus.imdlib.entity.interfaces.IVariantTypes;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Mob;
 import org.apache.commons.lang3.tuple.Pair;
@@ -23,7 +25,7 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseRenderer<T, A> {
+public class ImplRenderer<T extends Mob, A extends EntityModel<BAPRenderState>> extends BaseRenderer<T, A> {
 
     private final TextureContainer<T, A> textureContainer;
     private final ModelContainer<T, A> modelContainer;
@@ -46,48 +48,68 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
         this.blockLightLevel = blockLightLevel;
     }
 
-    public static <T extends Mob, A extends EntityModel<T>> Builder<T, A> factory(String modid, float shadow) {
+    @Override
+    public BAPRenderState createRenderState() {
+        return new BAPRenderState();
+    }
+
+    public static <T extends Mob, A extends EntityModel<BAPRenderState>> Builder<T, A> factory(String modid, float shadow) {
         return new Builder<>(modid, shadow);
     }
 
-    private static ResourceLocation tex(String modid, String location) {
-        return ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + location + ".png");
+    private static Identifier tex(String modid, String location) {
+        return Identifier.fromNamespaceAndPath(modid, "textures/entity/" + location + ".png");
     }
 
     private static ModelLayerLocation mll(String modid, String location) {
-        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(modid, location), "main");
+        return new ModelLayerLocation(Identifier.fromNamespaceAndPath(modid, location), "main");
     }
 
     @Override
-    protected void setupRotations(T e, PoseStack s, float ageInTicks, float rotationYaw, float partialTicks, float extra) {
+    public void extractRenderState(T entity, BAPRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.extractFrom(entity, this.itemModelResolver);
+        if (handleRotation != null) {
+            state.ageInTicks = handleRotation.handleRotation(entity, partialTicks);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public void submit(BAPRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+        this.model = (A) modelContainer.getModel((T) state.entity);
+        super.submit(state, poseStack, submitNodeCollector, camera);
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    protected void setupRotations(BAPRenderState state, PoseStack poseStack, float bodyRot, float entityScale) {
+        T entity = (T) state.entity;
         if (applyRotations == null) {
-            super.setupRotations(e, s, ageInTicks, rotationYaw, partialTicks, extra);
+            super.setupRotations(state, poseStack, bodyRot, entityScale);
         } else {
             if (applyRotationsSuper == SuperCallApplyRotations.PRE) {
-                super.setupRotations(e, s, ageInTicks, rotationYaw, partialTicks, extra);
+                super.setupRotations(state, poseStack, bodyRot, entityScale);
             }
-            applyRotations.applyRotations(e, s, ageInTicks, rotationYaw, partialTicks);
+            applyRotations.applyRotations(entity, poseStack, state.ageInTicks, bodyRot, state.partialTick);
             if (applyRotationsSuper == SuperCallApplyRotations.POST) {
-                super.setupRotations(e, s, ageInTicks, rotationYaw, partialTicks, extra);
+                super.setupRotations(state, poseStack, bodyRot, entityScale);
             }
         }
     }
 
+    @SuppressWarnings("unchecked")
     @Override
-    protected void scale(T e, PoseStack s, float p) {
+    protected void scale(BAPRenderState state, PoseStack poseStack) {
         if (preRenderCallback != null) {
-            preRenderCallback.preRenderCallback(e, s, p);
+            preRenderCallback.preRenderCallback((T) state.entity, poseStack, state.partialTick);
         }
     }
 
+    @SuppressWarnings("unchecked")
     @Override
-    protected float getBob(T e, float p) {
-        return handleRotation == null ? super.getBob(e, p) : handleRotation.handleRotation(e, p);
-    }
-
-    @Override
-    protected RenderType getRenderType(T entity, boolean visible, boolean visibleToPlayer, boolean glowing) {
-        return renderLayer == null ? super.getRenderType(entity, visible, visibleToPlayer, glowing) : renderLayer.renderLayer(entity, visible, visibleToPlayer, glowing, this.getTextureLocation(entity));
+    protected RenderType getRenderType(BAPRenderState state, boolean visible, boolean visibleToPlayer, boolean glowing) {
+        return renderLayer == null ? super.getRenderType(state, visible, visibleToPlayer, glowing) : renderLayer.renderLayer((T) state.entity, visible, visibleToPlayer, glowing, this.getTextureLocation(state));
     }
 
     @Override
@@ -97,14 +119,8 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
 
     @SuppressWarnings("unchecked")
     @Override
-    public void render(T e, float p_225623_2_, float p_225623_3_, PoseStack p_225623_4_, MultiBufferSource p_225623_5_, int p_225623_6_) {
-        this.model = (A) modelContainer.getModel(e);
-        super.render(e, p_225623_2_, p_225623_3_, p_225623_4_, p_225623_5_, p_225623_6_);
-    }
-
-    @Override
-    public ResourceLocation getTextureLocation(T entity) {
-        return textureContainer.getTexture(entity);
+    public Identifier getTextureLocation(BAPRenderState state) {
+        return textureContainer.getTexture((T) state.entity);
     }
 
     public enum Strategy {
@@ -137,11 +153,11 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
 
     @FunctionalInterface
     public interface RenderLayer<T extends Mob> {
-        RenderType renderLayer(T entity, boolean visible, boolean visibleToPlayer, boolean glowing, ResourceLocation texture);
+        RenderType renderLayer(T entity, boolean visible, boolean visibleToPlayer, boolean glowing, Identifier texture);
     }
 
     @FunctionalInterface
-    public interface RenderDef<T extends Mob, A extends EntityModel<T>> {
+    public interface RenderDef<T extends Mob, A extends EntityModel<BAPRenderState>> {
         ImplRenderer.Builder<T, A> apply(ImplRenderer.Builder<T, A> renderer);
     }
 
@@ -150,41 +166,41 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
         int blockLightLevel(T entity, BlockPos pos);
     }
 
-    public static class TextureContainer<T extends Mob, A extends EntityModel<T>> {
+    public static class TextureContainer<T extends Mob, A extends EntityModel<BAPRenderState>> {
 
         private final Strategy strategy;
-        private ResourceLocation singleTexture;
-        private Function<T, ResourceLocation> texMapper;
-        private ResourceLocation trueTex;
-        private ResourceLocation falseTex;
+        private Identifier singleTexture;
+        private Function<T, Identifier> texMapper;
+        private Identifier trueTex;
+        private Identifier falseTex;
         private Predicate<T> condition;
-        private ResourceLocation conditionTex;
+        private Identifier conditionTex;
 
-        public TextureContainer(ResourceLocation singleTexture) {
+        public TextureContainer(Identifier singleTexture) {
             this.strategy = Strategy.SINGLE;
             this.singleTexture = singleTexture;
         }
 
-        public TextureContainer(Function<T, ResourceLocation> texMapper) {
+        public TextureContainer(Function<T, Identifier> texMapper) {
             this.strategy = Strategy.MAPPER;
             this.texMapper = texMapper;
         }
 
-        public TextureContainer(Predicate<T> condition, Function<T, ResourceLocation> texMapper, ResourceLocation conditionTex) {
+        public TextureContainer(Predicate<T> condition, Function<T, Identifier> texMapper, Identifier conditionTex) {
             this.strategy = Strategy.MAPPER_CONDITION;
             this.texMapper = texMapper;
             this.condition = condition;
             this.conditionTex = conditionTex;
         }
 
-        public TextureContainer(Predicate<T> condition, ResourceLocation trueTex, ResourceLocation falseTex) {
+        public TextureContainer(Predicate<T> condition, Identifier trueTex, Identifier falseTex) {
             this.strategy = Strategy.CONDITION;
             this.condition = condition;
             this.trueTex = trueTex;
             this.falseTex = falseTex;
         }
 
-        public ResourceLocation getTexture(T entity) {
+        public Identifier getTexture(T entity) {
             switch (strategy) {
                 case SINGLE:
                     return singleTexture;
@@ -201,19 +217,19 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
         }
     }
 
-    public static class ModelContainer<T extends Mob, A extends EntityModel<T>> {
+    public static class ModelContainer<T extends Mob, A extends EntityModel<BAPRenderState>> {
 
         private final String modId;
         private final Strategy strategy;
         private final Function<EntityRendererProvider.Context, A> baseModelProvider;
-        private final Set<Pair<String, Function<EntityRendererProvider.Context, EntityModel<T>>>> modelEntries = new HashSet<>();
-        private final Map<String, EntityModel<T>> builtModelMap = new HashMap<>();
+        private final Set<Pair<String, Function<EntityRendererProvider.Context, EntityModel<BAPRenderState>>>> modelEntries = new HashSet<>();
+        private final Map<String, EntityModel<BAPRenderState>> builtModelMap = new HashMap<>();
         private Function<T, String> modelKeyMapper;
-        private Function<EntityRendererProvider.Context, EntityModel<T>> falseModelProvider;
+        private Function<EntityRendererProvider.Context, EntityModel<BAPRenderState>> falseModelProvider;
         private Predicate<T> condition;
         private A baseModel;
         private A trueModel;
-        private EntityModel<T> falseModel;
+        private EntityModel<BAPRenderState> falseModel;
 
         public ModelContainer(String modid, Function<ModelPart, A> baseModel, String modelLayerLocation) {
             this.modId = modid;
@@ -228,7 +244,7 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             this.baseModelProvider = convert(baseModel, baseModelLocation);
         }
 
-        public ModelContainer(String modid, Predicate<T> condition, Function<ModelPart, A> trueModel, String trueLayerLocation, Function<ModelPart, EntityModel<T>> falseModel, String falseLayerLocation) {
+        public ModelContainer(String modid, Predicate<T> condition, Function<ModelPart, A> trueModel, String trueLayerLocation, Function<ModelPart, EntityModel<BAPRenderState>> falseModel, String falseLayerLocation) {
             this.modId = modid;
             this.strategy = Strategy.CONDITION;
             this.condition = condition;
@@ -236,18 +252,18 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             this.falseModelProvider = convert(falseModel, falseLayerLocation);
         }
 
-        private <Z extends EntityModel<T>> Function<EntityRendererProvider.Context, Z> convert(Function<ModelPart, Z> m, String location) {
+        private <Z extends EntityModel<BAPRenderState>> Function<EntityRendererProvider.Context, Z> convert(Function<ModelPart, Z> m, String location) {
             return ctx -> m.apply(ctx.bakeLayer(mll(location)));
         }
 
-        public void addMapperEntry(Function<ModelPart, EntityModel<T>> modelSupplier, String modelLayerLocation) {
+        public void addMapperEntry(Function<ModelPart, EntityModel<BAPRenderState>> modelSupplier, String modelLayerLocation) {
             modelEntries.add(Pair.of(modelLayerLocation, convert(modelSupplier, modelLayerLocation)));
         }
 
         public void provideContext(EntityRendererProvider.Context ctx) {
             this.baseModel = baseModelProvider.apply(ctx);
             if (strategy == Strategy.MAPPER) {
-                for (Pair<String, Function<EntityRendererProvider.Context, EntityModel<T>>> pair : modelEntries) {
+                for (Pair<String, Function<EntityRendererProvider.Context, EntityModel<BAPRenderState>>> pair : modelEntries) {
                     builtModelMap.put(pair.getLeft(), pair.getRight().apply(ctx));
                 }
             } else if (strategy == Strategy.CONDITION) {
@@ -256,7 +272,7 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             }
         }
 
-        public EntityModel<T> getModel(T entity) {
+        public EntityModel<BAPRenderState> getModel(T entity) {
             if (baseModel == null) {
                 throw new RuntimeException("getModel called before provideContext!");
             }
@@ -272,7 +288,7 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             }
         }
 
-        public EntityModel<T> getModelForKey(String key) {
+        public EntityModel<BAPRenderState> getModelForKey(String key) {
             return builtModelMap.getOrDefault(key, baseModel);
         }
 
@@ -288,12 +304,12 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
         }
     }
 
-    public static class Builder<T extends Mob, A extends EntityModel<T>> {
+    public static class Builder<T extends Mob, A extends EntityModel<BAPRenderState>> {
 
         private final String modid;
         private final float shadow;
-        private final ArrayList<Function<BaseRenderer<T, A>, net.minecraft.client.renderer.entity.layers.RenderLayer<T, A>>> layers = new ArrayList<>();
-        private final Map<String, ResourceLocation> texMapper = new HashMap<>();
+        private final ArrayList<Function<BaseRenderer<T, A>, net.minecraft.client.renderer.entity.layers.RenderLayer<BAPRenderState, A>>> layers = new ArrayList<>();
+        private final Map<String, Identifier> texMapper = new HashMap<>();
         private TextureContainer<T, A> tex;
         private ModelContainer<T, A> model;
         private PreRenderCallback<T> preRender;
@@ -308,7 +324,7 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             this.shadow = shadow;
         }
 
-        public Builder<T, A> layer(Function<BaseRenderer<T, A>, net.minecraft.client.renderer.entity.layers.RenderLayer<T, A>> layer) {
+        public Builder<T, A> layer(Function<BaseRenderer<T, A>, net.minecraft.client.renderer.entity.layers.RenderLayer<BAPRenderState, A>> layer) {
             layers.add(layer);
             return this;
         }
@@ -328,17 +344,17 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             return this;
         }
 
-        public Builder<T, A> tSingleRaw(ResourceLocation texture) {
+        public Builder<T, A> tSingleRaw(Identifier texture) {
             this.tex = new TextureContainer<>(texture);
             return this;
         }
 
-        public Builder<T, A> tConditionRaw(Predicate<T> condition, ResourceLocation trueTex, ResourceLocation falseTex) {
+        public Builder<T, A> tConditionRaw(Predicate<T> condition, Identifier trueTex, Identifier falseTex) {
             this.tex = new TextureContainer<>(condition, trueTex, falseTex);
             return this;
         }
 
-        public Builder<T, A> tMappedRaw(Function<T, ResourceLocation> texMapper) {
+        public Builder<T, A> tMappedRaw(Function<T, Identifier> texMapper) {
             this.tex = new TextureContainer<>(texMapper);
             return this;
         }
@@ -352,11 +368,11 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             });
         }
 
-        public Builder<T, A> tMappedConditionRaw(Predicate<T> condition, Function<T, ResourceLocation> texMapper, String conditionTex) {
+        public Builder<T, A> tMappedConditionRaw(Predicate<T> condition, Function<T, Identifier> texMapper, String conditionTex) {
             return tMappedConditionRaw(condition, texMapper, tex(modid, conditionTex));
         }
 
-        public Builder<T, A> tMappedConditionRaw(Predicate<T> condition, Function<T, ResourceLocation> texMapper, ResourceLocation conditionTex) {
+        public Builder<T, A> tMappedConditionRaw(Predicate<T> condition, Function<T, Identifier> texMapper, Identifier conditionTex) {
             this.tex = new TextureContainer<>(condition, texMapper, conditionTex);
             return this;
         }
@@ -365,7 +381,7 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             return tVariantCondition(condition, tex(modid, conditionTex));
         }
 
-        public Builder<T, A> tVariantCondition(Predicate<T> condition, ResourceLocation conditionTex) {
+        public Builder<T, A> tVariantCondition(Predicate<T> condition, Identifier conditionTex) {
             this.tex = new TextureContainer<>(condition, e -> {
                 if (e instanceof IVariantTypes<?>) {
                     return ((IVariantTypes<?>) e).getVariantTextureOrNull();
@@ -394,7 +410,7 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             return this;
         }
 
-        public Builder<T, A> mEntry(Function<ModelPart, EntityModel<T>> modelSupplier, String modelLayerLocation) {
+        public Builder<T, A> mEntry(Function<ModelPart, EntityModel<BAPRenderState>> modelSupplier, String modelLayerLocation) {
             if (this.model == null || this.model.strategy != Strategy.MAPPER) {
                 throw new RuntimeException("Must call mMapped before mEntry!");
             }
@@ -402,7 +418,7 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             return this;
         }
 
-        public Builder<T, A> mCondition(Predicate<T> condition, Function<ModelPart, A> trueModelSupplier, String trueLayerLocation, Function<ModelPart, EntityModel<T>> falseModelSupplier, String falseLayerLocation) {
+        public Builder<T, A> mCondition(Predicate<T> condition, Function<ModelPart, A> trueModelSupplier, String trueLayerLocation, Function<ModelPart, EntityModel<BAPRenderState>> falseModelSupplier, String falseLayerLocation) {
             this.model = new ModelContainer<>(modid, condition, trueModelSupplier, trueLayerLocation, falseModelSupplier, falseLayerLocation);
             return this;
         }
@@ -503,14 +519,14 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
             return this;
         }
 
-        public EntityRendererProvider done() {
+        public EntityRendererProvider<T> done() {
             if (tex == null || model == null) {
                 throw new IllegalArgumentException("Must define both a texture and a model before calling build()!");
             }
             return ctx -> new ImplRenderer<>(ctx, shadow, tex, model, preRender, handleRotation, applyRotations, superCallApplyRotations, renderLayer, blockLightLevel).layers(layers);
         }
 
-        private ResourceLocation texStored(String location) {
+        private Identifier texStored(String location) {
             return texMapper.computeIfAbsent(location, l -> tex(modid, l));
         }
     }

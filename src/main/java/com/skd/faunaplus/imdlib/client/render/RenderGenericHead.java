@@ -1,11 +1,12 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.skd.faunaplus.client.renderer.state.BAPRenderState;
 import com.skd.faunaplus.imdlib.block.GenericSkullBlock;
 import com.skd.faunaplus.imdlib.blockentity.HeadBlockEntity;
 import com.skd.faunaplus.imdlib.item.ItemBlockHeadType;
@@ -13,26 +14,31 @@ import com.skd.faunaplus.imdlib.util.HeadType;
 import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 
-public class RenderGenericHead implements BlockEntityRenderer<HeadBlockEntity> {
+public class RenderGenericHead implements BlockEntityRenderer<HeadBlockEntity, RenderGenericHead.HeadRenderState> {
 
-    public HashMap<HeadType, HashMap<String, EntityModel<?>>> modelMap = new HashMap<>();
+    public HashMap<HeadType, HashMap<String, EntityModel<BAPRenderState>>> modelMap = new HashMap<>();
 
+    @SuppressWarnings("unchecked")
     public RenderGenericHead(BlockEntityRendererProvider.Context ctx) {
         for (HeadType type : HeadType.values()) {
             modelMap.computeIfAbsent(type, t -> new HashMap<>());
-            HashMap<String, EntityModel<?>> typeMap = modelMap.get(type);
+            HashMap<String, EntityModel<BAPRenderState>> typeMap = modelMap.get(type);
             if (type.getModelSupplier() == null) {
                 continue;
             }
@@ -41,15 +47,24 @@ public class RenderGenericHead implements BlockEntityRenderer<HeadBlockEntity> {
                 if (headItem == null) {
                     continue;
                 }
-                typeMap.put(headItem.id, type.getModelSupplier().get().apply(headItem.id).apply(ctx.bakeLayer(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(type.getMod(), type.getModelLocation().apply(headItem.id)), "main"))));
+                Object model = type.getModelSupplier().get().apply(headItem.id).apply(ctx.bakeLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(type.getMod(), type.getModelLocation().apply(headItem.id)), "main")));
+                typeMap.put(headItem.id, (EntityModel<BAPRenderState>) model);
             }
         }
     }
 
     @Override
-    public void render(HeadBlockEntity te, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
-        BlockState state = te.getBlockState();
-        if (!(state.getBlock() instanceof GenericSkullBlock)) {
+    public HeadRenderState createRenderState() {
+        return new HeadRenderState();
+    }
+
+    @Override
+    public void extractRenderState(HeadBlockEntity te, HeadRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(te, state, partialTicks, cameraPosition, breakProgress);
+        state.model = null;
+        state.texture = null;
+        BlockState blockState = te.getBlockState();
+        if (!(blockState.getBlock() instanceof GenericSkullBlock block)) {
             return;
         }
         Direction dir = te.getDirection();
@@ -57,11 +72,21 @@ public class RenderGenericHead implements BlockEntityRenderer<HeadBlockEntity> {
         float rotation = -dir.toYRot();
         rotation = (dir == Direction.NORTH || dir == Direction.SOUTH) ? dir.getOpposite().toYRot() : rotation;
         rotation = (dir == Direction.UP) ? te.getTopRotation() : rotation;
-        GenericSkullBlock block = (GenericSkullBlock) state.getBlock();
-        this.render(matrixStackIn, bufferIn, combinedLightIn, combinedOverlayIn, dir, rotation, te.getTexture(), modelMap.get(te.getHeadType()).get(block.id));
+        HashMap<String, EntityModel<BAPRenderState>> typeMap = modelMap.get(te.getHeadType());
+        state.model = typeMap == null ? null : typeMap.get(block.id);
+        state.texture = te.getTexture();
+        state.facing = dir;
+        state.skullRotation = rotation;
     }
 
-    public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, int packedOverlayIn, @Nullable Direction facing, float skullRotation, ResourceLocation texture, EntityModel<? extends Entity> model) {
+    @Override
+    public void submit(HeadRenderState state, PoseStack matrixStackIn, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+        EntityModel<BAPRenderState> model = state.model;
+        Identifier texture = state.texture;
+        if (model == null || texture == null) {
+            return;
+        }
+        Direction facing = state.facing;
         matrixStackIn.pushPose();
         if (model instanceof HeadModel) {
             matrixStackIn.translate(0F, ((HeadModel) model).globalOffsetY() * 0.0625F, 0F);
@@ -77,12 +102,21 @@ public class RenderGenericHead implements BlockEntityRenderer<HeadBlockEntity> {
             }
         }
         matrixStackIn.scale(-1.0F, -1.0F, 1.0F);
-        float rotX = 0F;
-        if (facing != null) {
-            rotX = facing == Direction.UP ? -90F : 0.0F;
-        }
-        model.setupAnim(null, skullRotation, rotX, 0.0F, 0.0F, 0.0F);
-        model.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutoutNoCull(texture)), packedLightIn, packedOverlayIn, -1);
+        float rotX = facing == Direction.UP ? -90F : 0.0F;
+        state.modelState.walkAnimationPos = state.skullRotation;
+        state.modelState.walkAnimationSpeed = rotX;
+        submitNodeCollector.submitModel(model, state.modelState, matrixStackIn, RenderTypes.entityCutout(texture), state.lightCoords, OverlayTexture.NO_OVERLAY, 0, null);
         matrixStackIn.popPose();
+    }
+
+    // TODO(T3): the old public render(PoseStack, MultiBufferSource, int, int, Direction, float, Identifier, EntityModel) helper was removed with the state-based API; re-add as needed for external callers.
+
+    public static class HeadRenderState extends BlockEntityRenderState {
+
+        public EntityModel<BAPRenderState> model;
+        public Identifier texture;
+        public Direction facing = Direction.NORTH;
+        public float skullRotation;
+        public final BAPRenderState modelState = new BAPRenderState();
     }
 }

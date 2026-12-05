@@ -1,11 +1,12 @@
 package com.skd.faunaplus.client.model.abstracts;
 
+import com.skd.faunaplus.client.renderer.state.BAPRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
-public abstract class ModelBAP<T extends Entity> extends EntityModel<T> {
+public abstract class ModelBAP<T extends Entity> extends EntityModel<BAPRenderState> {
 
     private boolean limbInit = false;
     private float lArmInit = 0F;
@@ -26,6 +27,19 @@ public abstract class ModelBAP<T extends Entity> extends EntityModel<T> {
     private boolean flapInit = false;
     private float flapLeftInit = 0F;
     private float flapRightInit = 0F;
+
+    public ModelBAP(ModelPart root) {
+        super(root);
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public void setupAnim(BAPRenderState state) {
+        this.resetPose();
+        this.setupAnim((T) state.entity, state.walkAnimationPos, state.walkAnimationSpeed, state.ageInTicks, state.netHeadYaw(), state.headPitch());
+    }
+
+    public abstract void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch);
 
     public static float pi() {
         return (float) Math.PI;
@@ -124,6 +138,6 @@ public abstract class ModelBAP<T extends Entity> extends EntityModel<T> {
     }
 
     public void setRotationAngleDeg(ModelPart modelRenderer, float x, float y, float z) {
-        setRotateAngleDeg(modelRenderer, x, y, z);
+        setRotateAngleDeg(modelRenderer, rad(x), rad(y), rad(z));
     }
 }

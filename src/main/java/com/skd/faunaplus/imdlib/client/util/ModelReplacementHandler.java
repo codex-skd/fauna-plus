@@ -1,10 +1,11 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for NeoForge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.client.util;
 
+import com.skd.faunaplus.client.renderer.state.BAPRenderState;
 import com.skd.faunaplus.imdlib.client.render.ImplRenderer;
 import com.skd.faunaplus.imdlib.util.SafePlatform;
 import com.skd.faunaplus.imdlib.util.config.CommonConfigAPI;
@@ -82,7 +83,7 @@ public class ModelReplacementHandler {
         });
     }
 
-    public <T extends Mob, A extends EntityModel<T>> ReplaceDefinition<T> lambdaReplace(EntityType<T> type, float shadowSize, ImplRenderer.RenderDef<T, A> renderDef) {
+    public <T extends Mob, A extends EntityModel<BAPRenderState>> ReplaceDefinition<T> lambdaReplace(EntityType<T> type, float shadowSize, ImplRenderer.RenderDef<T, A> renderDef) {
         return new ReplaceDefinition<T>(type, renderDef.apply(ImplRenderer.factory(parent_modid, shadowSize)).done());
     }
 

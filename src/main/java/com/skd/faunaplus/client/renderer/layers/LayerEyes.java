@@ -1,29 +1,31 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.renderer.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.skd.faunaplus.client.renderer.state.BAPRenderState;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Mob;
 
-public class LayerEyes<T extends Mob, A extends EntityModel<T>> extends RenderLayer<T, A> {
+public class LayerEyes<T extends Mob, A extends EntityModel<BAPRenderState>> extends RenderLayer<BAPRenderState, A> {
 
     protected RenderType GLOW_STATE;
 
-    public LayerEyes(RenderLayerParent<T, A> baseRenderer, ResourceLocation texture) {
+    public LayerEyes(RenderLayerParent<BAPRenderState, A> baseRenderer, Identifier texture) {
         super(baseRenderer);
-        this.GLOW_STATE = RenderType.eyes(texture);
+        this.GLOW_STATE = RenderTypes.eyes(texture);
     }
 
     @Override
-    public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (!entity.isInvisible() && !entity.isBaby()) {
-            this.getParentModel().renderToBuffer(matrixStackIn, bufferIn.getBuffer(GLOW_STATE), 15728640, OverlayTexture.NO_OVERLAY, -1);
+    public void submit(PoseStack matrixStackIn, SubmitNodeCollector submitNodeCollector, int packedLightIn, BAPRenderState state, float yRot, float xRot) {
+        if (!state.isInvisible && !state.isBaby) {
+            submitNodeCollector.submitModel(this.getParentModel(), state, matrixStackIn, GLOW_STATE, 15728640, OverlayTexture.NO_OVERLAY, 0, null);
         }
     }
 }
