@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.util.abstracts.EntityWaterMobPathing;
@@ -10,6 +10,7 @@ import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -20,9 +21,9 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
@@ -147,8 +148,8 @@ public class EntityWhale extends EntityWaterMobPathingWithTypesAirBreathing impl
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
-        boolean flag = entityIn.hurt(this.damageSources().mobAttack(this), (float) (isNarwhal() ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 1F));
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
+        boolean flag = entityIn.hurtServer(level, this.damageSources().mobAttack(this), (float) (isNarwhal() ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 1F));
         if(flag) {
             if(!isNarwhal()) {
                 if(attacksLeft > 0) {
@@ -168,8 +169,8 @@ public class EntityWhale extends EntityWaterMobPathingWithTypesAirBreathing impl
                             ticks = 140;
                             break;
                     };
-                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 1, false, false));
-                    player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, ticks + 40, 1, false, false));
+                    player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, 1, false, false));
+                    player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, ticks + 40, 1, false, false));
                 }
             }
             Vec3 pos = this.position();
@@ -180,7 +181,7 @@ public class EntityWhale extends EntityWaterMobPathingWithTypesAirBreathing impl
     }
 
     @Override
-    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, MobSpawnType reason) {
+    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, EntitySpawnReason reason) {
         if(biomeKey == Biomes.COLD_OCEAN || biomeKey == Biomes.DEEP_COLD_OCEAN) {
             return COLD_TYPES;
         } else if(biomeKey == Biomes.DEEP_FROZEN_OCEAN || biomeKey == Biomes.FROZEN_OCEAN) {

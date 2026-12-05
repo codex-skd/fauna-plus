@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.ai.HungerNearestAttackableTargetGoal;
@@ -12,8 +12,8 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.interfaces.IVariantTypes;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
@@ -21,14 +21,13 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -38,7 +37,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -47,6 +46,8 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.UUID;
 
@@ -79,14 +80,14 @@ public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<
             @Override
             public void start() {
                 super.start();
-                if(this.mob.getLastHurtByMob() instanceof Player && ((Player) this.mob.getLastHurtByMob()).getGameProfile().getId() == friend) {
+                if(this.mob.getLastHurtByMob() instanceof Player && ((Player) this.mob.getLastHurtByMob()).getGameProfile().id() == friend) {
                     EntityOctopus.this.friend = null;
                 }
             }
         });
         this.targetSelector.addGoal(1, new OctopusAIAttackForFriend(this));
-        this.targetSelector.addGoal(2, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 0, true, true, e -> (friend == null || ((Player) e).getGameProfile().getId() != friend) && e.distanceTo(EntityOctopus.this) < 4D && "blue_ringed".equals(EntityOctopus.this.getVariantNameOrEmpty())));
-        this.targetSelector.addGoal(3, new HungerNearestAttackableTargetGoal<>(this, WaterAnimal.class, 0, true, true, e -> !(e instanceof Enemy) && e.getDimensions(Pose.STANDING).width() < this.getDimensions(Pose.STANDING).width()));
+        this.targetSelector.addGoal(2, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 0, true, true, (e, level) -> (friend == null || ((Player) e).getGameProfile().id() != friend) && e.distanceTo(EntityOctopus.this) < 4D && "blue_ringed".equals(EntityOctopus.this.getVariantNameOrEmpty())));
+        this.targetSelector.addGoal(3, new HungerNearestAttackableTargetGoal<>(this, WaterAnimal.class, 0, true, true, (e, level) -> !(e instanceof Enemy) && e.getDimensions(Pose.STANDING).width() < this.getDimensions(Pose.STANDING).width()));
     }
 
     @Override
@@ -95,12 +96,12 @@ public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<
     }
 
     @Override
-    protected void handleAirSupply(int air) {
-        if(this.isAlive() && !this.isInWaterOrBubble()) {
+    protected void handleAirSupply(ServerLevel level, int air) {
+        if(this.isAlive() && !this.isInWater()) {
             this.setAirSupply(air - 1);
             if(this.getAirSupply() == -20) {
                 this.setAirSupply(0);
-                this.hurt(this.damageSources().drown(), 2.0F);
+                this.hurtServer(level, this.damageSources().drown(), 2.0F);
             }
         } else {
             this.setAirSupply(1600);
@@ -126,8 +127,8 @@ public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
-        boolean b = super.doHurtTarget(entityIn);
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
+        boolean b = super.doHurtTarget(level, entityIn);
         if(b && entityIn instanceof LivingEntity && "blue_ringed".equals(this.getVariantNameOrEmpty())) {
             ((LivingEntity)entityIn).addEffect(new MobEffectInstance(MobEffects.POISON, 200, 1, false, false));
         }
@@ -137,12 +138,12 @@ public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if(!"blue_ringed".equals(this.getVariantNameOrEmpty()) && player.getItemInHand(hand).is(ItemTags.FISHES) && !this.isBaby()) {
-            this.friend = player.getGameProfile().getId();
+            this.friend = player.getGameProfile().id();
             if(!player.isCreative()) {
                 player.getItemInHand(hand).shrink(1);
             }
-            if(this.getCommandSenderWorld() instanceof ServerLevel) {
-                ServerLevel s = (ServerLevel) this.getCommandSenderWorld();
+            if(this.level() instanceof ServerLevel) {
+                ServerLevel s = (ServerLevel) this.level();
                 s.sendParticles(ParticleTypes.HEART, this.position().x(), this.position().y(), this.position().z(), 20, 0.5, 0.5, 0.5, 0.3D);
             }
         }
@@ -226,26 +227,29 @@ public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        this.writeType(compound);
-        this.writeHunger(compound);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        String variantKey = this.getVariantNameOrEmpty();
+        if (variantKey.isEmpty()) {
+            variantKey = this.getRandomType().getName();
+        }
+        output.putString("VariantId", variantKey);
+        this.writeHunger(output);
         if(friend != null) {
-            compound.putUUID("Friend", this.friend);
+            output.store("Friend", UUIDUtil.CODEC, this.friend);
         }
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.readType(compound);
-        this.readHunger(compound);
-        if (compound.contains("Friend"))
-            this.friend = compound.getUUID("Friend");
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        input.getString("VariantId").ifPresent(this::setType);
+        this.readHunger(input);
+        this.friend = input.read("Friend", UUIDUtil.CODEC).orElse(null);
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         this.setInitialHunger();
         return this.initData(world, reason, super.finalizeSpawn(world, difficulty, reason, livingdata));
     }

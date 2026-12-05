@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.ai.EfficientMoveTowardsTargetGoal;
@@ -15,14 +15,15 @@ import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.util.OceanBiomeHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
@@ -31,7 +32,7 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.biome.Biome;
@@ -64,8 +65,8 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
         this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, LivingEntity.class, 15F));
         this.goalSelector.addGoal(1, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 1D, 1));
-        this.targetSelector.addGoal(1, new HungerNearestAttackableTargetGoal<>(this, LivingEntity.class, 5, false, false, e -> !(e instanceof EntitySharkBase || e instanceof EntityBobbitWorm || e instanceof Player)));
-        this.targetSelector.addGoal(2, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 5, false, false, e -> shouldAttackForHealth(e.getHealth())));
+        this.targetSelector.addGoal(1, new HungerNearestAttackableTargetGoal<>(this, LivingEntity.class, 5, false, false, (e, level) -> !(e instanceof EntitySharkBase || e instanceof EntityBobbitWorm || e instanceof Player)));
+        this.targetSelector.addGoal(2, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 5, false, false, (e, level) -> shouldAttackForHealth(e.getHealth())));
     }
 
     @Override
@@ -89,8 +90,8 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if(super.hurt(source, amount)) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if(super.hurtServer(level, source, amount)) {
             if(source.getDirectEntity() instanceof Player && !this.isPeaceful()) {
                 Player player = (Player) source.getDirectEntity();
                 if(!player.isCreative() && !player.isInvisible()) {
@@ -148,18 +149,19 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
         if(this.getTarget() != null && !this.getTarget().isAlive()) {
             this.setTarget(null);
         }
-        if(!this.level().isClientSide && this.getTarget() != null && this.getTarget().isAlive() && this.isAlive() && !this.isPeaceful()) {
+        if(!this.level().isClientSide() && this.getTarget() != null && this.getTarget().isAlive() && this.isAlive() && !this.isPeaceful()) {
+            ServerLevel serverLevel = (ServerLevel) this.level();
             boolean isBoat = this.getTarget() instanceof Player && this.getTarget().getVehicle() != null && this.getTarget().getVehicle() instanceof Boat;
             float grabDelay = isBoat ? 20F : 60F;
             if(this.getPassengers().contains(this.getTarget())) {
                 float time = 30F * ((float) Math.random() + 1F);
                 if(this.lastAttack + time < this.tickCount) {
-                    this.doHurtTarget(this.getTarget());
+                    this.doHurtTarget(serverLevel, this.getTarget());
                 }
             } else if(lastGrab + grabDelay < this.tickCount && this.distanceToSqr(this.getTarget()) < 5) {
                 if(isBoat) {
                     Boat boat = (Boat) this.getTarget().getVehicle();
-                    boat.hurt(this.damageSources().mobAttack(this), 3F);
+                    boat.hurtServer(serverLevel, this.damageSources().mobAttack(this), 3F);
                 } else if(!this.getTarget().isInvulnerable() && this.getTarget().getBbWidth() < 2.5 && this.getTarget().getBbHeight() < 2.5) {
                     if (this.getTarget() instanceof Mob) {
                         Mob el = (Mob) this.getTarget();
@@ -168,9 +170,9 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
                         el.getNavigation().stop();
                         el.setNoAi(true);
                     }
-                    this.getTarget().startRiding(this, false);
+                    this.getTarget().startRiding(this, false, true);
                 } else if(!this.getTarget().isInvulnerable()) {
-                    this.doHurtTarget(this.getTarget());
+                    this.doHurtTarget(serverLevel, this.getTarget());
                 }
                 lastGrab = this.tickCount;
             }
@@ -186,8 +188,8 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
-        if(super.doHurtTarget(entityIn)) {
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
+        if(super.doHurtTarget(level, entityIn)) {
             this.lastAttack = this.tickCount;
             return true;
         }
@@ -242,7 +244,7 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
     }
 
     @Override
-    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, MobSpawnType reason) {
+    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, EntitySpawnReason reason) {
         // types always contains OCEAN
         List<String> list = new ArrayList<>();
         OceanBiomeHelper.Wrapper b = new OceanBiomeHelper.Wrapper(biomeKey);
@@ -274,7 +276,7 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
     }
 
     @Override
-    public IVariant getRandomVariantForBiome(LevelAccessor world, MobSpawnType reason) {
+    public IVariant getRandomVariantForBiome(LevelAccessor world, EntitySpawnReason reason) {
         Holder<Biome> biome = world.getBiome(this.getImplementation().blockPosition());
         Optional<ResourceKey<Biome>> biomeKey = biome.unwrapKey();
         biomeKey.orElseThrow(() -> new RuntimeException("Biome provided to selective type generation has no ID found."));
@@ -285,7 +287,7 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
                 varStr = validTypes[this.getImplementation().getRandom().nextInt(validTypes.length)];
             }
         }
-        if(world instanceof Level && ((Level) world).isDay()) {
+        if(world instanceof Level && ((Level) world).isBrightOutside()) {
             if(validTypes.length > 1 && "goblin".equals(varStr)) {
                 for(int i = 0; i < validTypes.length && "goblin".equals(varStr); i++) {
                     varStr = validTypes[i];

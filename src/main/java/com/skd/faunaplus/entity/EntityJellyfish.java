@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.util.abstracts.EntityWaterMobWithTypesBucketable;
@@ -8,7 +8,6 @@ import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -24,7 +23,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
@@ -34,6 +33,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -87,7 +88,7 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
 
         jellyRotation += rotationVelocity;
         if (jellyRotation > 6.283185307179586D) {
-            if (level().isClientSide) {
+            if (level().isClientSide()) {
                 jellyRotation = 6.2831855F;
             } else {
                 jellyRotation = ((float) (jellyRotation - 6.283185307179586D));
@@ -97,7 +98,7 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
                 level().broadcastEntityEvent(this, (byte) 19);
             }
         }
-        if (isInWaterOrBubble()) {
+        if (isInWater()) {
             if (jellyRotation < 3.1415927F) {
                 float lvt_1_1_ = jellyRotation / 3.1415927F;
                 if (lvt_1_1_ > 0.75D) {
@@ -110,14 +111,14 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
                 randomMotionSpeed *= 0.9F;
                 rotateSpeed *= 0.99F;
             }
-            if (!level().isClientSide) {
+            if (!level().isClientSide()) {
                 this.setDeltaMovement((randomMotionVecX * randomMotionSpeed), (randomMotionVecY * randomMotionSpeed), (randomMotionVecZ * randomMotionSpeed));
             }
             yBodyRot += (-(float) Mth.atan2(this.getDeltaMovement().x(), this.getDeltaMovement().z()) * 57.295776F - yBodyRot) * 0.1F;
             this.setYRot(yBodyRot);
             jellyYaw = ((float) (jellyYaw + 3.141592653589793D * rotateSpeed * 1.5D));
         } else {
-            if (!level().isClientSide) {
+            if (!level().isClientSide()) {
                 this.setDeltaMovement(0, this.getDeltaMovement().y(), 0);
                 if (hasEffect(MobEffects.LEVITATION)) {
                     this.setDeltaMovement(this.getDeltaMovement().x(), this.getDeltaMovement().y() + 0.05D * (getEffect(MobEffects.LEVITATION).getAmplifier() + 1) - this.getDeltaMovement().y(), this.getDeltaMovement().z());
@@ -189,20 +190,20 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putFloat("Size", this.getDimensions(Pose.STANDING).width());
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putFloat("Size", this.getDimensions(Pose.STANDING).width());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        float size = compound.getFloat("Size");
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        float size = input.getFloatOr("Size", 0.0F);
         this.setSize(size);
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         livingdata = super.finalizeSpawn(world, difficulty, reason, livingdata);
         String i = this.getRandomType().getName();
         float rand = (this.random.nextInt(30) + 1F) / 50F + 0.05F;
@@ -282,14 +283,14 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
     public void readFromContainerTag(CompoundTag tag) {
         super.readFromContainerTag(tag);
         if (tag.contains("JellyfishSizeTag")) {
-            this.setSize(tag.getFloat("JellyfishSizeTag"));
+            this.setSize(tag.getFloatOr("JellyfishSizeTag", 0F));
         }
     }
 
     public static void bucketTooltip(EntityTypeContainer<? extends Mob> container, ItemStack stack, Level worldIn, List<Component> tooltip) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        if (tag != null && tag.contains("JellyfishSizeTag", Tag.TAG_FLOAT)) {
-            tooltip.add(Component.literal("Size: " + tag.getFloat("JellyfishSizeTag")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
+        if (tag != null && tag.contains("JellyfishSizeTag")) {
+            tooltip.add(Component.literal("Size: " + tag.getFloatOr("JellyfishSizeTag", 0F)).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         }
     }
 

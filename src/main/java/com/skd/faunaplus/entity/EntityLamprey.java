@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.util.abstracts.EntityWaterMobPathingWithTypesBucketable;
@@ -6,6 +6,7 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -19,10 +20,10 @@ import com.skd.faunaplus.entity.ai.EfficientMoveTowardsTargetGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
@@ -48,7 +49,7 @@ public class EntityLamprey extends EntityWaterMobPathingWithTypesBucketable impl
         blackList.add(EnderMan.class);
         blackList.add(EntityJellyfish.class);
         blackList.add(EntityBobbitWorm.class);
-        this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 100, true, true, e -> !(e instanceof Enemy) && !(e.level().getDifficulty() == Difficulty.PEACEFUL && e instanceof Player) && !e.isPassenger() && !blackList.contains(e.getClass())));
+        this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 100, true, true, (e, level) -> !(e instanceof Enemy) && !(level.getDifficulty() == Difficulty.PEACEFUL && e instanceof Player) && !e.isPassenger() && !blackList.contains(e.getClass())));
     }
 
     @Override
@@ -67,7 +68,7 @@ public class EntityLamprey extends EntityWaterMobPathingWithTypesBucketable impl
         if (!this.isAlive() && this.getVehicle() != null) {
             this.stopRiding();
         }
-        if (!this.level().isClientSide && this.getTarget() != null && this.getTarget().isAlive()) {
+        if (!this.level().isClientSide() && this.getTarget() != null && this.getTarget().isAlive()) {
             if (this.getVehicle() != null && this.getVehicle() == this.getTarget()) {
                 float time = 20F;
                 if (!this.wasTouchingWater) {
@@ -76,7 +77,7 @@ public class EntityLamprey extends EntityWaterMobPathingWithTypesBucketable impl
                     time += Math.random() * Math.random() * 2 * ((Math.random() < 0.5) ? -1 : 1);
                 }
                 if (this.lastAttack + time < this.tickCount) {
-                    this.doHurtTarget(this.getTarget());
+                    this.doHurtTarget((ServerLevel) this.level(), this.getTarget());
                 }
             } else if (this.distanceToSqr(this.getTarget()) < 3) {
                 this.grabTarget(this.getTarget());
