@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.ai.EntityAIEatGrassCustom;
@@ -7,11 +7,9 @@ import com.skd.faunaplus.entity.util.abstracts.EntityAnimalEatsGrassWithTypes;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
-import net.minecraft.CrashReport;
-import net.minecraft.CrashReportCategory;
-import net.minecraft.ReportedException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -48,7 +46,7 @@ public class EntityMoose extends EntityAnimalEatsGrassWithTypes {
                 return EntityMoose.this.level().getDifficulty() != Difficulty.PEACEFUL && super.canUse();
             }
         });
-        this.targetSelector.addGoal(1, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 75, true, true, e -> e.distanceTo(this) < 15));
+        this.targetSelector.addGoal(1, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 75, true, true, (e, level) -> e.distanceTo(this) < 15));
     }
 
     @Override
@@ -61,9 +59,14 @@ public class EntityMoose extends EntityAnimalEatsGrassWithTypes {
         // prevent pushing
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    protected void checkInsideBlocks() {
+    public void baseTick() {
+        super.baseTick();
+        this.checkLilyPadsInsideBlocks();
+    }
+
+    @SuppressWarnings("deprecation")
+    private void checkLilyPadsInsideBlocks() {
         AABB axisalignedbb = this.getBoundingBox();
         BlockPos blockpos = new BlockPos((int) (axisalignedbb.minX + 0.001D), (int) (axisalignedbb.minY + 0.001D), (int) (axisalignedbb.minZ + 0.001D));
         BlockPos blockpos1 = new BlockPos((int) (axisalignedbb.maxX - 0.001D), (int) (axisalignedbb.maxY - 0.001D), (int) (axisalignedbb.maxZ - 0.001D));
@@ -75,18 +78,9 @@ public class EntityMoose extends EntityAnimalEatsGrassWithTypes {
                         blockpos$mutable.set(i, j, k);
                         BlockState blockstate = this.level().getBlockState(blockpos$mutable);
 
-                        try {
-                            blockstate.entityInside(this.level(), blockpos$mutable, this);
-                            this.onInsideBlock(blockstate);
-                            if(blockstate.getBlock() == Blocks.LILY_PAD) {
-                                Block.dropResources(blockstate, this.level(), blockpos$mutable.immutable());
-                                this.level().setBlockAndUpdate(blockpos$mutable.immutable(), Blocks.AIR.defaultBlockState());
-                            }
-                        } catch(Throwable throwable) {
-                            CrashReport crashreport = CrashReport.forThrowable(throwable, "Colliding entity with block");
-                            CrashReportCategory crashreportcategory = crashreport.addCategory("Block being collided with");
-                            CrashReportCategory.populateBlockDetails(crashreportcategory, this.level(), blockpos$mutable.immutable(), blockstate);
-                            throw new ReportedException(crashreport);
+                        if(blockstate.getBlock() == Blocks.LILY_PAD) {
+                            Block.dropResources(blockstate, this.level(), blockpos$mutable.immutable());
+                            this.level().setBlockAndUpdate(blockpos$mutable.immutable(), Blocks.AIR.defaultBlockState());
                         }
                     }
                 }
@@ -103,12 +97,12 @@ public class EntityMoose extends EntityAnimalEatsGrassWithTypes {
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
         Vec3 pos = this.position();
         Vec3 targetPos = entityIn.position();
         ((LivingEntity) entityIn).knockback(1F, pos.x - targetPos.x, pos.z - targetPos.z);
         float f = (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue();
-        return entityIn.hurt(this.damageSources().mobAttack(this), f);
+        return entityIn.hurtServer(level, this.damageSources().mobAttack(this), f);
     }
 
     @Override

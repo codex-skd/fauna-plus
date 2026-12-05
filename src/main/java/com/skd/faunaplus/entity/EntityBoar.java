@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.ai.EntityAIEatBerries;
@@ -9,7 +9,6 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -23,8 +22,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -36,10 +35,12 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.animal.pig.PigSoundVariant;
+import net.minecraft.world.entity.animal.pig.PigSoundVariants;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
 import net.minecraft.world.entity.monster.hoglin.Hoglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -62,11 +63,12 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
 
     private static final String[] SNOWY_CONIFEROUS_TYPES = new String[] { "dark_brown", "gray" };
     private static final String[] ALL_BOAR_TYPES = new String[] { "dark_brown", "light_brown", "gray" };
+    private static final PigSoundVariant.PigSoundSet PIG_SOUNDS = SoundEvents.PIG_SOUNDS.get(PigSoundVariants.SoundSet.CLASSIC).adultSounds();
 
     public EntityBoar(EntityType<? extends EntityBoar> entityType, Level worldIn) {
         super(entityType, worldIn);
-        this.setPathfindingMalus(PathType.DANGER_OTHER, 0.0F);
-        this.setPathfindingMalus(PathType.DAMAGE_OTHER, 0.0F);
+        this.setPathfindingMalus(PathType.DAMAGING_IN_NEIGHBOR, 0.0F);
+        this.setPathfindingMalus(PathType.DAMAGING, 0.0F);
     }
 
     @Override
@@ -109,7 +111,7 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
                 return !EntityBoar.this.isBaby() && !EntityBoar.this.isPeaceful() && super.canContinueToUse();
             }
         }.setAlertOthers(EntityBoar.class));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<Animal>(this, Animal.class, 90, true, true, (LivingEntity in) -> in instanceof Chicken || in instanceof EntityPheasant || in instanceof Animal && in.isBaby() && !(in instanceof EntityBoar || in instanceof Pig || in instanceof Hoglin)) {
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<Animal>(this, Animal.class, 90, true, true, (LivingEntity in, ServerLevel level) -> in instanceof Chicken || in instanceof EntityPheasant || in instanceof Animal && in.isBaby() && !(in instanceof EntityBoar || in instanceof Pig || in instanceof Hoglin)) {
             @Override
             public boolean canUse() {
                 return EntityBoar.this.shouldAttack() && EntityBoar.this.attackChance() && super.canUse();
@@ -120,7 +122,7 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
                 return EntityBoar.this.shouldAttack() && super.canContinueToUse();
             }
         });
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<LivingEntity>(this, LivingEntity.class, 50, true, true, (LivingEntity in) -> in instanceof Animal && !(in instanceof EntityBoar || in instanceof Pig || in instanceof Hoglin) || in instanceof Player) {
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<LivingEntity>(this, LivingEntity.class, 50, true, true, (LivingEntity in, ServerLevel level) -> in instanceof Animal && !(in instanceof EntityBoar || in instanceof Pig || in instanceof Hoglin) || in instanceof Player) {
             @Override
             public boolean canUse() {
                 return EntityBoar.this.shouldAttack() && EntityBoar.this.attackChance() && super.canUse();
@@ -147,22 +149,22 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PIG_AMBIENT;
+        return PIG_SOUNDS.ambientSound().value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return SoundEvents.PIG_HURT;
+        return PIG_SOUNDS.hurtSound().value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PIG_DEATH;
+        return PIG_SOUNDS.deathSound().value();
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(SoundEvents.PIG_STEP, 0.15F, 1.0F);
+        this.playSound(PIG_SOUNDS.stepSound().value(), 0.15F, 1.0F);
     }
 
     @Override
@@ -172,19 +174,19 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
         Vec3 pos = this.position();
         Vec3 targetPos = entityIn.position();
         ((LivingEntity) entityIn).knockback(0.8F, pos.x - targetPos.x, pos.z - targetPos.z);
-        return super.doHurtTarget(entityIn);
+        return super.doHurtTarget(level, entityIn);
     }
 
     @Override
     public void thunderHit(ServerLevel p_241841_1_, LightningBolt p_241841_2_) {
-        if (!this.level().isClientSide && !this.dead) {
-            ZombifiedPiglin entitypigzombie = EntityType.ZOMBIFIED_PIGLIN.create(this.level());
+        if (!this.level().isClientSide() && !this.dead) {
+            ZombifiedPiglin entitypigzombie = EntityType.ZOMBIFIED_PIGLIN.create(this.level(), EntitySpawnReason.CONVERSION);
             entitypigzombie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_SWORD));
-            entitypigzombie.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+            entitypigzombie.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
             entitypigzombie.setNoAi(this.isNoAi());
 
             if(this.hasCustomName()) {
@@ -201,12 +203,12 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
     public AgeableMob getBreedOffspring(ServerLevel world, AgeableMob ageable) {
         if(this.getVariant().isPresent()) {
             if(ageable instanceof EntityBoar) {
-                EntityBoar boar = getContainer().getEntityType().create(world);
+                EntityBoar boar = getContainer().getEntityType().create(world, EntitySpawnReason.BREEDING);
                 boar.setType(this.getVariant().get());
                 return boar;
             } else if(ageable instanceof Pig) {
                 Pig pig = new Pig(EntityType.PIG, this.level());
-                EntityBoar boar = getContainer().getEntityType().create(world);
+                EntityBoar boar = getContainer().getEntityType().create(world, EntitySpawnReason.BREEDING);
                 boar.setType(this.getVariant().get());
                 return this.random.nextBoolean() ? pig : boar;
             }
@@ -226,8 +228,8 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
-        return super.isInvulnerableTo(source) || source.is(DamageTypes.SWEET_BERRY_BUSH);
+    public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+        return super.isInvulnerableTo(level, source) || source.is(DamageTypes.SWEET_BERRY_BUSH);
     }
 
     @Override
@@ -236,7 +238,7 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
     }
 
     @Override
-    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, MobSpawnType reason) {
+    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, EntitySpawnReason reason) {
         if(types.contains(BiomeTypes.CONIFEROUS) && types.contains(BiomeTypes.SNOWY)) {
             return SNOWY_CONIFEROUS_TYPES;
         } else if(types.contains(BiomeTypes.SNOWY) && !types.contains(BiomeTypes.CONIFEROUS) && !types.contains(BiomeTypes.FOREST)) {
@@ -262,7 +264,7 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
         @Override
         public boolean canUse() {
             if(this.nextStartTick <= 0) {
-                if(!EventHooks.canEntityGrief(this.boar.level(), this.boar)) {
+                if(!(this.boar.level() instanceof ServerLevel serverLevel) || !EventHooks.canEntityGrief(serverLevel, this.boar)) {
                     return false;
                 }
             }
@@ -308,11 +310,11 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
 
     @Override
     protected EntityAnimalWithTypes getBaseChild() {
-        return getContainer().getEntityType().create(this.level());
+        return getContainer().getEntityType().create(this.level(), EntitySpawnReason.BREEDING);
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
     }
 

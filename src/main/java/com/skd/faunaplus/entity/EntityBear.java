@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -13,13 +13,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -35,7 +36,7 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -50,14 +51,13 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.Fox;
-import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.entity.animal.Rabbit;
-import net.minecraft.world.entity.animal.Salmon;
+import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.animal.fox.Fox;
+import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
+import net.minecraft.world.entity.animal.fish.Salmon;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -73,8 +73,8 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
 
     public EntityBear(EntityType<? extends EntityBear> entityType, Level worldIn) {
         super(entityType, worldIn);
-        this.setPathfindingMalus(PathType.DANGER_OTHER, 0.0F);
-        this.setPathfindingMalus(PathType.DAMAGE_OTHER, 0.0F);
+        this.setPathfindingMalus(PathType.DAMAGING_IN_NEIGHBOR, 0.0F);
+        this.setPathfindingMalus(PathType.DAMAGING, 0.0F);
     }
 
     @Override
@@ -89,13 +89,13 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.targetSelector.addGoal(1, new BearHurtByTargetGoal());
         this.targetSelector.addGoal(2, new AttackPlayerGoal());
-        this.targetSelector.addGoal(2, new HungerNearestAttackableTargetGoal<>(this, Salmon.class, 90, true, true, e -> true));
-        this.targetSelector.addGoal(3, new HungerNearestAttackableTargetGoal<>(this, EntityDeer.class, 90, true, true, e -> true));
-        this.targetSelector.addGoal(4, new HungerNearestAttackableTargetGoal<>(this, Pig.class, 90, true, true, e -> true));
-        this.targetSelector.addGoal(5, new HungerNearestAttackableTargetGoal<>(this, Chicken.class, 90, true, true, e -> true));
-        this.targetSelector.addGoal(6, new HungerNearestAttackableTargetGoal<>(this, Rabbit.class, 90, true, true, e -> true));
-        this.targetSelector.addGoal(5, new HungerNearestAttackableTargetGoal<>(this, EntityPheasant.class, 90, true, true, e -> true));
-        this.targetSelector.addGoal(3, new HungerNearestAttackableTargetGoal<>(this, Fox.class, 90, true, true, e -> true));
+        this.targetSelector.addGoal(2, new HungerNearestAttackableTargetGoal<>(this, Salmon.class, 90, true, true, (e, level) -> true));
+        this.targetSelector.addGoal(3, new HungerNearestAttackableTargetGoal<>(this, EntityDeer.class, 90, true, true, (e, level) -> true));
+        this.targetSelector.addGoal(4, new HungerNearestAttackableTargetGoal<>(this, Pig.class, 90, true, true, (e, level) -> true));
+        this.targetSelector.addGoal(5, new HungerNearestAttackableTargetGoal<>(this, Chicken.class, 90, true, true, (e, level) -> true));
+        this.targetSelector.addGoal(6, new HungerNearestAttackableTargetGoal<>(this, Rabbit.class, 90, true, true, (e, level) -> true));
+        this.targetSelector.addGoal(5, new HungerNearestAttackableTargetGoal<>(this, EntityPheasant.class, 90, true, true, (e, level) -> true));
+        this.targetSelector.addGoal(3, new HungerNearestAttackableTargetGoal<>(this, Fox.class, 90, true, true, (e, level) -> true));
     }
 
     @Override
@@ -146,15 +146,15 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        this.writeHunger(compound);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        this.writeHunger(output);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.readHunger(compound);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.readHunger(input);
     }
 
     @Override
@@ -173,8 +173,12 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
     }
 
     @Override
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "entities/bear_brown"));
+    protected void dropFromLootTable(ServerLevel level, DamageSource source, boolean playerKilled) {
+        this.dropFromLootTable(level, source, playerKilled, this.getDefaultLootTable());
+    }
+
+    private ResourceKey<LootTable> getDefaultLootTable() {
+        return ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "entities/bear_brown"));
     }
 
     @Override
@@ -183,7 +187,7 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
         if(this.tickCount % 20 == 0) {
             this.incrementHunger();
         }
-        if(this.level().isClientSide) {
+        if(this.level().isClientSide()) {
             if(this.clientSideStandAnimation != this.clientSideStandAnimation0) {
                 this.refreshDimensions();
             }
@@ -228,16 +232,6 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
         } else {
             return super.getDefaultDimensions(poseIn);
         }
-    }
-
-    @Override
-    public boolean doHurtTarget(Entity entityIn) {
-        DamageSource source = this.damageSources().mobAttack(this);
-        boolean flag = entityIn.hurt(source, (float) ((int) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue()));
-        if (flag && this.level() instanceof ServerLevel serverLevel) {
-            EnchantmentHelper.doPostAttackEffects(serverLevel, entityIn, source);
-        }
-        return flag;
     }
 
     protected void playWarningSound() {
@@ -337,7 +331,7 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
             double d0 = 8.0F + enemy.getBbWidth();
             if (distToEnemySqr <= d0 && this.isTimeToAttack()) {
                 this.resetAttackCooldown();
-                this.mob.doHurtTarget(enemy);
+                this.mob.doHurtTarget(getServerLevel(this.mob), enemy);
                 EntityBear.this.setStanding(false);
             } else if (distToEnemySqr <= d0 * 2.0D) {
                 if (this.isTimeToAttack()) {
@@ -376,8 +370,8 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource source) {
-        return super.isInvulnerableTo(source) || source.is(DamageTypes.SWEET_BERRY_BUSH);
+    public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+        return super.isInvulnerableTo(level, source) || source.is(DamageTypes.SWEET_BERRY_BUSH);
     }
 
     @Override
@@ -402,7 +396,7 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel world, AgeableMob ageable) {
-        return getContainer().getEntityType().create(world);
+        return getContainer().getEntityType().create(world, EntitySpawnReason.BREEDING);
     }
 
     static class GroupData implements SpawnGroupData {
@@ -411,7 +405,7 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, SpawnGroupData spawnDataIn) {
         this.setInitialHunger();
         if(spawnDataIn instanceof GroupData) {
             this.setAge(-24000);

@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -12,12 +12,11 @@ import com.skd.faunaplus.init.ModTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
@@ -33,9 +32,9 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.BreathAirGoal;
@@ -48,6 +47,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.cow.CowSoundVariants;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -59,6 +59,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 public class EntityWalrus extends Animal implements IContainerEntity<EntityWalrus> {
@@ -67,7 +69,7 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
     private static final EntityDataAccessor<BlockPos> TRAVEL_POS = SynchedEntityData.defineId(EntityWalrus.class, EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<Boolean> GOING_HOME = SynchedEntityData.defineId(EntityWalrus.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> TRAVELLING = SynchedEntityData.defineId(EntityWalrus.class, EntityDataSerializers.BOOLEAN);
-    public final DamageSource WALRUS_DAMAGE = new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "walrus"))), this);
+    public final DamageSource WALRUS_DAMAGE = this.damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "walrus")), this);
     public boolean advancementGiven = false;
 
     public EntityWalrus(EntityType<? extends EntityWalrus> entityType, Level worldIn) {
@@ -108,9 +110,9 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
         // 1/3 chance to pierce armor
-        boolean flag = entityIn.hurt(this.getRandom().nextInt(3) == 0 ? this.WALRUS_DAMAGE : this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
+        boolean flag = entityIn.hurtServer(level, this.getRandom().nextInt(3) == 0 ? this.WALRUS_DAMAGE : this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
         if (flag) {
             Vec3 pos = this.position();
             Vec3 targetPos = entityIn.position();
@@ -161,39 +163,39 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putInt("HomePosX", this.getHome().getX());
-        compound.putInt("HomePosY", this.getHome().getY());
-        compound.putInt("HomePosZ", this.getHome().getZ());
-        compound.putInt("TravelPosX", this.getTravelPos().getX());
-        compound.putInt("TravelPosY", this.getTravelPos().getY());
-        compound.putInt("TravelPosZ", this.getTravelPos().getZ());
-        compound.putBoolean("DiscGiven", advancementGiven);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("HomePosX", this.getHome().getX());
+        output.putInt("HomePosY", this.getHome().getY());
+        output.putInt("HomePosZ", this.getHome().getZ());
+        output.putInt("TravelPosX", this.getTravelPos().getX());
+        output.putInt("TravelPosY", this.getTravelPos().getY());
+        output.putInt("TravelPosZ", this.getTravelPos().getZ());
+        output.putBoolean("DiscGiven", advancementGiven);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        int i = compound.getInt("HomePosX");
-        int j = compound.getInt("HomePosY");
-        int k = compound.getInt("HomePosZ");
+    protected void readAdditionalSaveData(ValueInput input) {
+        int i = input.getIntOr("HomePosX", 0);
+        int j = input.getIntOr("HomePosY", 0);
+        int k = input.getIntOr("HomePosZ", 0);
         this.setHome(new BlockPos(i, j, k));
-        super.readAdditionalSaveData(compound);
-        int l = compound.getInt("TravelPosX");
-        int i1 = compound.getInt("TravelPosY");
-        int j1 = compound.getInt("TravelPosZ");
+        super.readAdditionalSaveData(input);
+        int l = input.getIntOr("TravelPosX", 0);
+        int i1 = input.getIntOr("TravelPosY", 0);
+        int j1 = input.getIntOr("TravelPosZ", 0);
         this.setTravelPos(new BlockPos(l, i1, j1));
-        this.advancementGiven = compound.getBoolean("DiscGiven");
+        this.advancementGiven = input.getBooleanOr("DiscGiven", false);
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, EntitySpawnReason reason, SpawnGroupData spawnDataIn) {
         this.setHome(this.blockPosition());
         this.setTravelPos(BlockPos.ZERO);
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
-    public static boolean canSpawn(EntityType<EntityWalrus> walrus, LevelAccessor world, MobSpawnType reason, BlockPos pos, RandomSource rand) {
+    public static boolean canSpawn(EntityType<EntityWalrus> walrus, LevelAccessor world, EntitySpawnReason reason, BlockPos pos, RandomSource rand) {
         return pos.getY() < world.getSeaLevel() + 4 && world.getRawBrightness(pos, 0) > 8;
     }
 
@@ -242,7 +244,7 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(SoundEvents.COW_STEP, 0.15F, 0.6F);
+        this.playSound(SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).stepSound().value(), 0.15F, 0.6F);
     }
 
     @Override

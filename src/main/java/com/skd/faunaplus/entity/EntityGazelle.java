@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.google.common.collect.Lists;
@@ -8,7 +8,6 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,8 +17,8 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.behavior.LongJumpToRandomPos;
@@ -64,7 +63,7 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
     }
 
     @Override
-    protected int calculateFallDamage(float f, float g) {
+    protected int calculateFallDamage(double f, float g) {
         return super.calculateFallDamage(f, g) - 5;
     }
 
@@ -85,7 +84,7 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
     @Override
     public void baseTick() {
         super.baseTick();
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             this.eatTimer = Math.max(0, this.eatTimer - 1);
         }
     }
@@ -136,11 +135,11 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
 
     @Override
     protected EntityGazelle getBaseChild() {
-        return getContainer().getEntityType().create(this.level());
+        return getContainer().getEntityType().create(this.level(), EntitySpawnReason.BREEDING);
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
     }
 
@@ -190,7 +189,7 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
 
         @Override
         public boolean canContinueToUse() {
-            return this.initialPosition.isPresent() && ((Vec3)this.initialPosition.get()).equals(mob.position()) && this.findJumpTries > 0 && !mob.isInWaterOrBubble() && (this.chosenJump != null || !this.jumpCandidates.isEmpty());
+            return this.initialPosition.isPresent() && ((Vec3)this.initialPosition.get()).equals(mob.position()) && this.findJumpTries > 0 && !mob.isInWater() && (this.chosenJump != null || !this.jumpCandidates.isEmpty());
         }
 
         @Override
@@ -250,7 +249,7 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
                     }
 
                     LongJumpToRandomPos.PossibleJump possibleJump = optional.get();
-                    BlockPos blockPos = possibleJump.getJumpTarget();
+                    BlockPos blockPos = possibleJump.targetPos();
                     if (!this.isAcceptableLandingPosition(mob, blockPos)) {
                         continue;
                     }
@@ -278,7 +277,7 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
         }
 
         protected Optional<LongJumpToRandomPos.PossibleJump> getJumpCandidate(Level serverLevel) {
-            Optional<LongJumpToRandomPos.PossibleJump> optional = WeightedRandom.getRandomItem(serverLevel.random, this.jumpCandidates);
+            Optional<LongJumpToRandomPos.PossibleJump> optional = WeightedRandom.getRandomItem(serverLevel.getRandom(), this.jumpCandidates, LongJumpToRandomPos.PossibleJump::weight);
             List var10001 = this.jumpCandidates;
             Objects.requireNonNull(var10001);
             optional.ifPresent(var10001::remove);

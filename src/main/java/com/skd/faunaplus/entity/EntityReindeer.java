@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
@@ -9,7 +9,6 @@ import com.skd.faunaplus.init.ModTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -25,10 +24,10 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PlayerRideableJumping;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -39,8 +38,8 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -52,14 +51,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Calendar;
-import java.util.function.Predicate;
 
 public class EntityReindeer extends Animal implements PlayerRideableJumping, IVariantTypes<EntityReindeer> {
 
-    protected static final Predicate<LivingEntity> IS_REINDEER_BREEDING = (entity) -> entity instanceof EntityReindeer && ((EntityReindeer) entity).isBreeding();
+    protected static final TargetingConditions.Selector IS_REINDEER_BREEDING = (entity, level) -> entity instanceof EntityReindeer && ((EntityReindeer) entity).isBreeding();
     private static final TargetingConditions PARENT_TARGETING = TargetingConditions.forNonCombat().range(16.0D).ignoreLineOfSight().selector(IS_REINDEER_BREEDING);
     protected static final EntityDataAccessor<Byte> STATUS = SynchedEntityData.defineId(EntityReindeer.class, EntityDataSerializers.BYTE);
     private int eatingCounter;
@@ -164,7 +164,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel world, AgeableMob ageable) {
-        EntityReindeer reindeer = getContainer().getEntityType().create(world);
+        EntityReindeer reindeer = getContainer().getEntityType().create(world, EntitySpawnReason.BREEDING);
         this.setOffspringAttributes(ageable, reindeer);
         if(ageable instanceof EntityReindeer) {
             EntityReindeer other = (EntityReindeer) ageable;
@@ -236,9 +236,9 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
      * Called when the entity is attacked.
      */
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         Entity entity = source.getEntity();
-        return (!this.isVehicle() || entity == null || !this.hasPassenger(entity)) && super.hurt(source, amount);
+        return (!this.isVehicle() || entity == null || !this.hasPassenger(entity)) && super.hurtServer(level, source, amount);
     }
 
     /**
@@ -260,7 +260,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
     }
 
     @Override
-    public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource src) {
+    public boolean causeFallDamage(double distance, float damageMultiplier, DamageSource src) {
         if (distance > 1.0F) {
             this.playSound(SoundEvents.HORSE_LAND, 0.4F, 1.0F);
         }
@@ -416,7 +416,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
                     this.getY() + 0.5D + this.random.nextFloat() * this.getBbHeight(),
                     this.getZ() + this.random.nextFloat() * this.getBbWidth() * 2.0F - this.getBbWidth(), 0.0D, 0.0D, 0.0D);
 
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 this.ageUp(i);
             }
 
@@ -447,7 +447,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
         this.setRearing(false);
         ModTriggers.fire(player, "ride_reindeer");
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             player.startRiding(this);
         }
     }
@@ -488,7 +488,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
         if(level().isClientSide() && getContainer().getCustomConfigurationClient().getBoolean(CREATE_SNOW_KEY) && random.nextInt(10) == 0) {
             this.level().addParticle(ParticleTypes.POOF, this.getX() + this.random.nextInt(4) - 2F, this.getY() + this.random.nextInt(4), this.getZ() + this.random.nextInt(4) - 2F, 0F, -0.2F, 0F);
         }
-        if(!this.level().isClientSide) {
+        if(!this.level().isClientSide()) {
             if (this.random.nextInt(900) == 0 && this.deathTime == 0) {
                 this.heal(1.0F);
             }
@@ -508,13 +508,15 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
                 }
             }
 
-            this.followMother();
+            if (this.level() instanceof ServerLevel serverLevel) {
+                this.followMother(serverLevel);
+            }
         }
     }
 
-    protected void followMother() {
+    protected void followMother(ServerLevel level) {
         if(this.isBreeding() && this.isBaby() && !this.isEatingHaystack()) {
-            LivingEntity livingentity = this.level().getNearestEntity(AbstractHorse.class, PARENT_TARGETING, this, this.getX(), this.getY(), this.getZ(), this.getBoundingBox().inflate(16.0D));
+            LivingEntity livingentity = level.getNearestEntity(AbstractHorse.class, PARENT_TARGETING, this, this.getX(), this.getY(), this.getZ(), this.getBoundingBox().inflate(16.0D));
             if(livingentity != null && this.distanceToSqr(livingentity) > 4.0D) {
                 this.navigation.createPath(livingentity, 0);
             }
@@ -537,7 +539,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
             this.setReindeerWatchableBoolean(64, false);
         }
 
-        if (this.isControlledByLocalInstance() && this.jumpRearingCounter > 0 && ++this.jumpRearingCounter > 20) {
+        if (this.isLocalInstanceAuthoritative() && this.jumpRearingCounter > 0 && ++this.jumpRearingCounter > 20) {
             this.jumpRearingCounter = 0;
             this.setRearing(false);
         }
@@ -608,7 +610,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
     }
 
     private void openReindeerMouth() {
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.openMouthCounter = 1;
             this.setReindeerWatchableBoolean(64, true);
         }
@@ -627,7 +629,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
     }
 
     private void makeReindeerRear() {
-        if (this.isControlledByLocalInstance()) {
+        if (this.isLocalInstanceAuthoritative()) {
             this.jumpRearingCounter = 1;
             this.setRearing(true);
         }
@@ -657,12 +659,12 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
             if (this.jumpPower > 0.0F && !this.isReindeerJumping() && this.onGround()) {
                 this.setDeltaMovement(this.getDeltaMovement().add(0, this.getReindeerJumpStrength() * this.jumpPower - this.getDeltaMovement().y, 0));
 
-                if (this.hasEffect(MobEffects.JUMP)) {
-                    this.setDeltaMovement(this.getDeltaMovement().add(0, (this.getEffect(MobEffects.JUMP).getAmplifier() + 1) * 0.1F, 0));
+                if (this.hasEffect(MobEffects.JUMP_BOOST)) {
+                    this.setDeltaMovement(this.getDeltaMovement().add(0, (this.getEffect(MobEffects.JUMP_BOOST).getAmplifier() + 1) * 0.1F, 0));
                 }
 
                 this.setReindeerJumping(true);
-                this.hasImpulse = true;
+                this.needsSync = true;
 
                 if (vec.z > 0.0F) {
                     float f = Mth.sin(this.getYRot() * 0.017453292F);
@@ -674,7 +676,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
                 this.jumpPower = 0.0F;
             }
 
-            if (this.isControlledByLocalInstance()) {
+            if (this.isLocalInstanceAuthoritative()) {
                 this.setSpeed((float) this.getAttribute(Attributes.MOVEMENT_SPEED).getValue());
                 super.travel(vec);
             } else if (entitylivingbase instanceof Player) {
@@ -703,24 +705,28 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putBoolean("EatingHaystack", this.isEatingHaystack());
-        compound.putBoolean("Bred", this.isBreeding());
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putBoolean("EatingHaystack", this.isEatingHaystack());
+        output.putBoolean("Bred", this.isBreeding());
 
-        this.writeType(compound);
-        compound.putBoolean("IsParentRudolph", this.parentRudolph);
+        String variantKey = this.getVariantNameOrEmpty();
+        if (variantKey.isEmpty()) {
+            variantKey = this.getRandomType().getName();
+        }
+        output.putString("VariantId", variantKey);
+        output.putBoolean("IsParentRudolph", this.parentRudolph);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.setEatingHaystack(compound.getBoolean("EatingHaystack"));
-        this.setBreeding(compound.getBoolean("Bred"));
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.setEatingHaystack(input.getBooleanOr("EatingHaystack", false));
+        this.setBreeding(input.getBooleanOr("Bred", false));
 
-        this.parentRudolph = compound.getBoolean("IsParentRudolph");
+        this.parentRudolph = input.getBooleanOr("IsParentRudolph", false);
 
-        this.readType(compound);
+        input.getString("VariantId").ifPresent(this::setType);
         Calendar calendar = Calendar.getInstance();
         if (this.getVariantNameOrEmpty().endsWith("_christmas") && !(calendar.get(Calendar.MONTH) + 1 == 12 && calendar.get(Calendar.DATE) >= 22 && calendar.get(Calendar.DATE) <= 28)
                 && !((this.hasCustomName() && this.getCustomName().getString().equalsIgnoreCase("rudolph")) || this.parentRudolph)) {
@@ -866,7 +872,7 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.getModifiedMaxHealth());
         this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(this.getModifiedMovementSpeed());
         this.getAttribute(Attributes.JUMP_STRENGTH).setBaseValue(this.getModifiedJumpStrength());

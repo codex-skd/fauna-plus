@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -9,13 +9,13 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.variant.EntityVariant;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
@@ -60,7 +60,7 @@ public class EntityDeer extends EntityAnimalEatsGrassWithTypes {
     @Override
     public void baseTick() {
         super.baseTick();
-        if(this.level().isClientSide) {
+        if(this.level().isClientSide()) {
             this.eatTimer = Math.max(0, this.eatTimer - 1);
         }
     }
@@ -110,11 +110,11 @@ public class EntityDeer extends EntityAnimalEatsGrassWithTypes {
 
     @Override
     protected EntityDeer getBaseChild() {
-        return getContainer().getEntityType().create(this.level());
+        return getContainer().getEntityType().create(this.level(), EntitySpawnReason.BREEDING);
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
     }
 
@@ -148,15 +148,15 @@ public class EntityDeer extends EntityAnimalEatsGrassWithTypes {
             }
         }
 
-        private final ResourceLocation christmasTexture;
+        private final Identifier christmasTexture;
 
         public EntityDeerVariant(String nameTexture) {
             super(FaunaPlus.MODID, nameTexture, "deer_" + nameTexture);
-            this.christmasTexture = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/deer_" + nameTexture + "_christmas.png");
+            this.christmasTexture = Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/deer_" + nameTexture + "_christmas.png");
         }
 
         @Override
-        public ResourceLocation getTexture(Entity entity) {
+        public Identifier getTexture(Entity entity) {
             return isChristmas ? christmasTexture : texture;
         }
 

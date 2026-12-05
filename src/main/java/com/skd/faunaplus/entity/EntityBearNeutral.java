@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -13,10 +13,11 @@ import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -27,8 +28,8 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -38,9 +39,9 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.Fox;
-import net.minecraft.world.entity.animal.Rabbit;
+import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.animal.fox.Fox;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -74,8 +75,8 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.targetSelector.addGoal(3, new HungerNearestAttackableTargetGoal<>(this, Chicken.class, true));
         this.targetSelector.addGoal(4, new HungerNearestAttackableTargetGoal<>(this, Rabbit.class, true));
-        this.targetSelector.addGoal(5, new HungerNearestAttackableTargetGoal<>(this, EntityPheasant.class, 90, true, true, e -> true));
-        this.targetSelector.addGoal(4, new HungerNearestAttackableTargetGoal<>(this, Fox.class, 90, true, true, e -> true));
+        this.targetSelector.addGoal(5, new HungerNearestAttackableTargetGoal<>(this, EntityPheasant.class, 90, true, true, (e, level) -> true));
+        this.targetSelector.addGoal(4, new HungerNearestAttackableTargetGoal<>(this, Fox.class, 90, true, true, (e, level) -> true));
     }
 
     @Override
@@ -84,7 +85,7 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         this.setInitialHunger();
         if(livingdata instanceof IVariantTypes.AgeableTypeData) {
             this.setAge(-24000);
@@ -102,15 +103,15 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        this.writeHunger(compound);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        this.writeHunger(output);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.readHunger(compound);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.readHunger(input);
     }
 
     @Override
@@ -153,7 +154,7 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
     @Override
     public void tick() {
         super.tick();
-        if(this.level().isClientSide) {
+        if(this.level().isClientSide()) {
             this.clientSideStandAnimationO = this.clientSideStandAnimation;
             if(this.clientSideStandAnimation < this.clientSideStandTarget) {
                 this.clientSideStandAnimation = Math.min(this.clientSideStandAnimation + 1.0F, this.clientSideStandTarget);
@@ -180,7 +181,7 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
     protected void setStanding(boolean standing) {
         if(this.standingState != standing) {
             this.standingState = standing;
-            if(!this.level().isClientSide) {
+            if(!this.level().isClientSide()) {
                 this.level().broadcastEntityEvent(this, (byte) (standing ? 4 : 5));
             }
         }
@@ -192,7 +193,7 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel world, AgeableMob ageable) {
-        EntityBearNeutral child = this.getContainer().getEntityType().create(world);
+        EntityBearNeutral child = this.getContainer().getEntityType().create(world, EntitySpawnReason.BREEDING);
         if(ageable instanceof EntityBearNeutral) {
             if("kermode".equals(((EntityBearNeutral) ageable).getVariantNameOrEmpty()) && "kermode".equals(this.getVariantNameOrEmpty())) {
                 child.setType("kermode");
@@ -212,8 +213,12 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
     }
 
     @Override
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "kermode".equals(this.getVariantNameOrEmpty()) ? "entities/bear_kermode" : "entities/bear_black"));
+    protected void dropFromLootTable(ServerLevel level, DamageSource source, boolean playerKilled) {
+        this.dropFromLootTable(level, source, playerKilled, this.getDefaultLootTable());
+    }
+
+    private ResourceKey<LootTable> getDefaultLootTable() {
+        return ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "kermode".equals(this.getVariantNameOrEmpty()) ? "entities/bear_kermode" : "entities/bear_black"));
     }
 
     @Override
@@ -233,15 +238,15 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
 
     public static class BlackBearVariant extends EntityVariant {
 
-        private final ResourceLocation babyTexture;
+        private final Identifier babyTexture;
 
         public BlackBearVariant(String nameTexture) {
             super(FaunaPlus.MODID, nameTexture, "blackbear_" + nameTexture);
-            this.babyTexture = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/blackbear_" + nameTexture + "_baby.png");
+            this.babyTexture = Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/blackbear_" + nameTexture + "_baby.png");
         }
 
         @Override
-        public ResourceLocation getTexture(Entity entity) {
+        public Identifier getTexture(Entity entity) {
             if(entity instanceof EntityBearNeutral && ((EntityBearNeutral) entity).isBaby()) {
                 return babyTexture;
             }

@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.projectile.EntityBadgerDirt;
@@ -14,7 +14,8 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -24,7 +25,7 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -60,7 +61,7 @@ public class EntityBadger extends EntityAnimalWithSelectiveTypes implements Enem
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 6.0F));
         if (!this.isBaby() && this.level().getDifficulty() != Difficulty.PEACEFUL) {
             this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
-            this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Animal.class, 90, true, true, (LivingEntity in) -> in instanceof Chicken || in instanceof EntityPheasant || (in instanceof Animal && in.isBaby() && !(in instanceof EntityBadger))));
+            this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Animal.class, 90, true, true, (LivingEntity in, ServerLevel lvl) -> in instanceof Chicken || in instanceof EntityPheasant || (in instanceof Animal && in.isBaby() && !(in instanceof EntityBadger))));
         }
     }
 
@@ -134,7 +135,7 @@ public class EntityBadger extends EntityAnimalWithSelectiveTypes implements Enem
             if(tick % 15 == 0) { // Throw dirt every second (20 ticks)
                 LivingEntity t = badger.getTarget();
                 EntityBadgerDirt proj = new EntityBadgerDirt(ModEntities.PROJECTILE_BADGER_DIRT.get(), badger.level(), badger, stateId);
-                proj.moveTo(badger.getX(), badger.getY() + 1, badger.getZ(), 0, 0);
+                proj.snapTo(badger.getX(), badger.getY() + 1, badger.getZ(), 0.0F, 0.0F);
                 double d0 = t.getY() + t.getEyeHeight() - 1.100000023841858D;
                 double d1 = t.getX() - badger.getX();
                 double d2 = d0 - proj.getY();
@@ -157,7 +158,7 @@ public class EntityBadger extends EntityAnimalWithSelectiveTypes implements Enem
     }
 
     @Override
-    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, MobSpawnType reason) {
+    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, EntitySpawnReason reason) {
         if(types.contains(BiomeTypes.SAVANNA)) {
             return SAVANNA_TYPES;
         } else if(types.contains(BiomeTypes.FOREST) && !types.contains(BiomeTypes.CONIFEROUS)) {
@@ -170,7 +171,7 @@ public class EntityBadger extends EntityAnimalWithSelectiveTypes implements Enem
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
     }
 
