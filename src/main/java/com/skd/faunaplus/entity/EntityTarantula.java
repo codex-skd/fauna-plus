@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.projectile.EntityTarantulaHair;
@@ -6,14 +6,13 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.interfaces.ISelectiveVariantTypes;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import com.skd.faunaplus.init.ModEntities;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -24,13 +23,15 @@ import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.EnumSet;
 import java.util.Set;
@@ -63,7 +64,7 @@ public class EntityTarantula extends Spider implements RangedAttackMob, ISelecti
     @Override
     public void performRangedAttack(LivingEntity target, float distanceFactor) {
         EntityTarantulaHair entityhair = new EntityTarantulaHair(ModEntities.PROJECTILE_TARANTULA_HAIR.get(), this.level(), this);
-        entityhair.moveTo(this.getX(), this.getY() + 1, this.getZ(), 0, 0);
+        entityhair.snapTo(this.getX(), this.getY() + 1, this.getZ(), 0, 0);
         double d0 = target.getY() + target.getEyeHeight() - 1.100000023841858D;
         double d1 = target.getX() - this.getX();
         double d2 = d0 - entityhair.getY();
@@ -75,8 +76,8 @@ public class EntityTarantula extends Spider implements RangedAttackMob, ISelecti
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData entityLivingData) {
-        this.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData entityLivingData) {
+        this.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0F);
         return this.initAgeableData(world, reason, super.finalizeSpawn(world, difficulty, reason, entityLivingData));
     }
 
@@ -102,19 +103,23 @@ public class EntityTarantula extends Spider implements RangedAttackMob, ISelecti
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        this.writeType(compound);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        String variantKey = this.getVariantNameOrEmpty();
+        if(variantKey.isEmpty()) {
+            variantKey = this.getRandomType().getName();
+        }
+        output.putString("VariantId", variantKey);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.readType(compound);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        input.getString("VariantId").ifPresent(this::setType);
     }
 
     @Override
-    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, MobSpawnType reason) {
+    public String[] getTypesFor(ResourceKey<Biome> biomeKey, Biome biome, Set<BiomeTypes.Type> types, EntitySpawnReason reason) {
         if(types.contains(BiomeTypes.JUNGLE)) {
             return JUNGLE_TYPES;
         } else if(types.contains(BiomeTypes.SANDY)) {

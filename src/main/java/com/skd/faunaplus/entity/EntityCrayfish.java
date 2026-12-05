@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.entity.util.EntityUtil;
@@ -8,8 +8,8 @@ import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -39,11 +39,11 @@ public class EntityCrayfish extends EntityAnimalWithTypes {
 
     @Override
     protected EntityCrayfish getBaseChild() {
-        return getContainer().getEntityType().create(this.level());
+        return getContainer().getEntityType().create(this.level(), EntitySpawnReason.BREEDING);
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData livingdata) {
         return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
     }
 
@@ -69,7 +69,7 @@ public class EntityCrayfish extends EntityAnimalWithTypes {
         return ModEntities.CRAYFISH;
     }
 
-    public static boolean canCrayfishSpawn(EntityType<EntityCrayfish> type, ServerLevelAccessor world, MobSpawnType reason, BlockPos pos, RandomSource rand) {
+    public static boolean canCrayfishSpawn(EntityType<EntityCrayfish> type, ServerLevelAccessor world, EntitySpawnReason reason, BlockPos pos, RandomSource rand) {
         Block downBlock = world.getBlockState(pos.below()).getBlock();
         return ((nearWater(world, pos)) || downBlock == Blocks.WATER) && world.getRawBrightness(pos, 0) > 8 && world.isEmptyBlock(pos);
     }

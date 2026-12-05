@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -10,7 +10,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Difficulty;
@@ -27,7 +28,7 @@ import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -44,7 +45,7 @@ import java.util.Set;
 
 public class EntityBobbitWorm extends EntityAnimalWithTypes {
 
-    public static final TagKey<Block> BOBBIT_BURROWABLE = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "bobbit_burrowable"));
+    public static final TagKey<Block> BOBBIT_BURROWABLE = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bobbit_burrowable"));
     protected static final EntityDataAccessor<Integer> ATTACK_STATE = SynchedEntityData.defineId(EntityBobbitWorm.class, EntityDataSerializers.INT);
     private float lastAttack = 0;
     private float lastGrab = 0;
@@ -62,7 +63,7 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
         blackList.add(Skeleton.class);
         blackList.add(EnderMan.class);
         blackList.add(EntityJellyfish.class);
-        this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 0, true, true, e -> e.getBbWidth() < 3 && !(e instanceof Enemy) && !(e instanceof EntityBobbitWorm) && !(e.level().getDifficulty() == Difficulty.PEACEFUL && e instanceof Player) && !blackList.contains(e.getClass())));
+        this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 0, true, true, (e, level) -> e.getBbWidth() < 3 && !(e instanceof Enemy) && !(e instanceof EntityBobbitWorm) && !(level.getDifficulty() == Difficulty.PEACEFUL && e instanceof Player) && !blackList.contains(e.getClass())));
     }
 
     @Override
@@ -80,8 +81,8 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
     }
 
     @Override
-    public boolean doHurtTarget(Entity entityIn) {
-        return entityIn.hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
+        return entityIn.hurtServer(level, this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
     }
 
     protected Vec3 getNewTargetPosition() {
@@ -140,7 +141,7 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
                 this.setDeltaMovement(this.getDeltaMovement().x(), this.getDeltaMovement().y() - 0.08D, this.getDeltaMovement().z());
             }
             this.setDeltaMovement(this.getDeltaMovement().x(), this.getDeltaMovement().y() * 0.9800000190734863D, this.getDeltaMovement().z());
-        } else if(!this.level().isClientSide) {
+        } else if(!this.level().isClientSide()) {
             if(this.targetPosition != null) {
                 this.setDeltaMovement((this.targetPosition.x - this.getX()) * 0.05F, (this.targetPosition.y - this.getY()) * 0.05F, (this.targetPosition.z - this.getZ()) * 0.05F);
             }
@@ -148,7 +149,7 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
                 this.setDeltaMovement(this.getDeltaMovement().x() * 0.2F, this.getDeltaMovement().y(), this.getDeltaMovement().z() * 0.2F);
             }
         }
-        if(this.level().isClientSide) { // shut up client stop MOVING you stupid idiot
+        if(this.level().isClientSide()) { // shut up client stop MOVING you stupid idiot
             this.setDeltaMovement(this.getDeltaMovement().x() * 0.2F, this.getDeltaMovement().y() * 0.2F, this.getDeltaMovement().z() * 0.2F);
         }
         boolean goodPos = this.isGoodBurrowingPosition(this.blockPosition());
@@ -164,21 +165,21 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
         if(this.getAttackState() > 0) {
             this.setAttackState(this.getAttackState() - 1);
         }
-        if(!this.level().isClientSide && this.getTarget() != null && this.getTarget().isAlive() && this.isAlive()) {
+        if(!this.level().isClientSide() && this.getTarget() != null && this.getTarget().isAlive() && this.isAlive()) {
             if(this.getPassengers().contains(this.getTarget())) {
                 float time = 30F;
                 if(this.lastAttack + (time - 20) < this.tickCount) {
                     this.setAttackState(20);
                 }
                 if(this.lastAttack + time < this.tickCount) {
-                    this.doHurtTarget(this.getTarget());
+                    this.doHurtTarget((ServerLevel) this.level(), this.getTarget());
                     this.lastAttack = this.tickCount;
                 }
             } else if(lastGrab + 60F < this.tickCount && this.distanceToSqr(this.getTarget()) < 5) {
                 if(!this.getTarget().isInvulnerable() && this.getTarget().getBbWidth() < 2.5 && this.getTarget().getBbHeight() < 2.5) {
-                    this.getTarget().startRiding(this, false);
+                    this.getTarget().startRiding(this, false, true);
                 } else if(!this.getTarget().isInvulnerable()) {
-                    this.doHurtTarget(this.getTarget());
+                    this.doHurtTarget((ServerLevel) this.level(), this.getTarget());
                 }
                 lastGrab = this.tickCount;
             }
@@ -209,12 +210,12 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
     }
 
     @Override
-    protected int getBaseExperienceReward() {
-        return 1 + this.level().random.nextInt(3);
+    protected int getBaseExperienceReward(ServerLevel level) {
+        return 1 + level.getRandom().nextInt(3);
     }
 
     protected void updateAir(int air) {
-        if(this.isAlive() && !this.isInWaterOrBubble()) {
+        if(this.isAlive() && !this.isInWater()) {
             this.setAirSupply(air - 1);
             if(this.getAirSupply() == -20) {
                 this.setAirSupply(0);
