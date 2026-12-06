@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/crab_spawn_egg"
+    "model": "fauna_plus:item/crab_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -1958634
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -13826812
+      }
+    ]
   }
 }

@@ -50,7 +50,7 @@ public interface IContainerItem<T extends Mob & IContainable> {
         stack.set(IMDDataComponents.bucketVariant(), variant);
     }
 
-    // TODO(T4): bucket variant override now belongs in assets items definition (was net.minecraft.client.renderer.item.ItemProperties.register unlisted-model override)
+    // NOTE: the bucket variant model is selected in assets/<ns>/items/<id>_bucket.json (minecraft:select on the bucket_variant component); this stub is kept for API compatibility.
     @SuppressWarnings("unchecked")
     default <A extends Item & IContainerItem<T>> void addPropertyOverrides(A item) {
     }

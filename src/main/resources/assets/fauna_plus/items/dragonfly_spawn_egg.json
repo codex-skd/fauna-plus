@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/dragonfly_spawn_egg"
+    "model": "fauna_plus:item/dragonfly_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -12540411
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -11393535
+      }
+    ]
   }
 }

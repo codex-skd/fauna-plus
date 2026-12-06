@@ -1,6 +1,27 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "fauna_plus:item/flying_fish_bucket"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "fauna_plus:bucket_variant",
+    "cases": [
+      {
+        "when": "purple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "fauna_plus:item/flying_fish_bucket_purple"
+        }
+      },
+      {
+        "when": "yellow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "fauna_plus:item/flying_fish_bucket_yellow"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "fauna_plus:item/flying_fish_bucket"
+    }
   }
 }

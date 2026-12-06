@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/tarantula_spawn_egg"
+    "model": "fauna_plus:item/tarantula_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -14803426
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -7599092
+      }
+    ]
   }
 }

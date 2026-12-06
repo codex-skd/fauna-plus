@@ -113,7 +113,6 @@ public class FaunaPlusClient {
     }
 
     public static void clientSetup(FMLClientSetupEvent event) {
-        // TODO(T3d-2): addPropertyOverrides is a no-op stub since 26.1.2 removed ItemProperties.register; rewire the flying fish bucket property overrides there.
         event.enqueueWork(() -> ModEntities.FLYING_FISH.getContainerItem().addPropertyOverrides(ModEntities.FLYING_FISH.getContainerItem()));
     }
 

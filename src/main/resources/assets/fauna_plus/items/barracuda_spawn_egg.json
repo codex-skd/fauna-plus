@@ -1,6 +1,16 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/barracuda_spawn_egg"
+    "model": "fauna_plus:item/barracuda_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -11052701
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -3158065
+      }
+    ]
   }
 }
