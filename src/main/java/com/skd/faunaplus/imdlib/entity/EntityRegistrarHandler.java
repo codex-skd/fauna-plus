@@ -30,6 +30,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -127,7 +128,10 @@ public class EntityRegistrarHandler {
     @SuppressWarnings("unchecked")
     private void onEntityAttributes(EntityAttributeCreationEvent event) {
         for (EntityTypeContainer<?> container : ENTITIES.values()) {
-            event.put((EntityType<? extends LivingEntity>) container.getEntityType(), container.getAttributeBuilder().get().build());
+            // 26.1.2: TemptGoal reads Attributes.TEMPT_RANGE, which Mob.createMobAttributes() does not define (Animal does).
+            AttributeSupplier.Builder attributes = container.getAttributeBuilder().get();
+            attributes.add(Attributes.TEMPT_RANGE, 10.0D);
+            event.put((EntityType<? extends LivingEntity>) container.getEntityType(), attributes.build());
         }
     }
 
