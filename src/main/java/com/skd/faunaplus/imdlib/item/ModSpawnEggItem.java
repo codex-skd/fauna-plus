@@ -52,7 +52,7 @@ public class ModSpawnEggItem extends SpawnEggItem {
         return prop.setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(container.getModId(), container.getEntityName().toLowerCase() + "_spawn_egg")));
     }
 
-    // TODO(T3): spawn egg client colors (1.21.1 constructor colors were dropped in 26.1.2; colors now live in client model/render state)
+    // TODO(T4): spawn egg client colors (1.21.1 constructor colors were dropped in 26.1.2; colors now live in client model/render state)
     // NOTE(port): Item#getDescriptionId is final in 26.1.2, so the translation key is resolved manually here.
     private String getEggDescriptionId() {
         if (type != null) {

@@ -252,8 +252,7 @@ public class ModEntities {
             .biomesOverworld(BiomeTypes.FOREST)
             .variants(EntityBearNeutral.BlackBearVariant::new, "black", "kermode")
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
-            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelBlackBearHead::new)
-            .setModel(() -> o -> null, "black_bear_head").done());
+            .setModel(() -> o -> new com.skd.faunaplus.client.model.block.head.ModelBlackBearHead<>((net.minecraft.client.model.geom.ModelPart) o), "black_bear_head").done());
 
     public static final EntityTypeContainer<EntityBear> BROWN_BEAR = H.add(EntityBear.class, EntityBear::new, "brownbear", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)
@@ -269,8 +268,7 @@ public class ModEntities {
             .size(2F, 2F)
             .biomesOverworld(BiomeTypes.FOREST)
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).singleton("1", "brownbear")
-            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelBrownBearHead::new)
-            .setModel(() -> o -> null, "brown_bear_head").done());
+            .setModel(() -> o -> new com.skd.faunaplus.client.model.block.head.ModelBrownBearHead<>((net.minecraft.client.model.geom.ModelPart) o), "brown_bear_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityFeralWolf> FERAL_WOLF = H.addTame(EntityFeralWolf.class, EntityFeralWolf::new, "feralwolf", () -> Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
@@ -285,8 +283,7 @@ public class ModEntities {
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL, BiomeTypes.SPOOKY)
             .variants(EntityFeralWolf.WolfVariant::new, "black", "snowy", "timber", "arctic", "brown", "red")
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().allowFloor()
-            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelFeralWolfHead::new)
-            .setModel(() -> o -> null, "feral_wolf_head").done());
+            .setModel(() -> o -> new com.skd.faunaplus.client.model.block.head.ModelFeralWolfHead<>((net.minecraft.client.model.geom.ModelPart) o), "feral_wolf_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityCoyote> COYOTE = H.addTame(EntityCoyote.class, EntityCoyote::new, "coyote", () -> Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
@@ -301,8 +298,7 @@ public class ModEntities {
             .biomesOverworld(BiomeTypes.SANDY, BiomeTypes.PLAINS)
             .config((holder, builder) -> holder.put(EntityCoyote.HOSTILE_DAYTIME_KEY, Boolean.class, builder.define(EntityCoyote.HOSTILE_DAYTIME_KEY, "Makes coyote always hostile (removes ability to tame!)", false)))
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).allowFloor().singleton("1", "coyote_hostile")
-            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelCoyoteHead::new)
-            .setModel(() -> o -> null, "coyote_head").done());
+            .setModel(() -> o -> new com.skd.faunaplus.client.model.block.head.ModelCoyoteHead<>((net.minecraft.client.model.geom.ModelPart) o), "coyote_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityLammergeier> LAMMERGEIER = H.addTame(EntityLammergeier.class, EntityLammergeier::new, "lammergeier", () -> Mob.createMobAttributes()
             .add(Attributes.ATTACK_SPEED)
@@ -333,8 +329,7 @@ public class ModEntities {
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.JUNGLE, BiomeTypes.PLAINS, BiomeTypes.SAVANNA)
             .variants("gray", "light_brown", "dark_brown")
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
-            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelBoarHead::new)
-            .setModel(() -> o -> null, "boar_head").done()
+            .setModel(() -> o -> new com.skd.faunaplus.client.model.block.head.ModelBoarHead<>((net.minecraft.client.model.geom.ModelPart) o), "boar_head").done()
             .config((holder, builder) -> {
                 builder.push("nerf_options");
                 holder.put("nerf_options/breed_from_kill", Boolean.class, builder.define("breed_from_kill", "Sets boars in breeding mode if they kill something", true));
@@ -618,8 +613,7 @@ public class ModEntities {
             .biomesOverworld(BiomeTypes.SAVANNA)
             .variants("blackbuck_dark", "blackbuck_light", "chinkara", "erlanger", "springbok")
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
-            // TODO(T3): client head model hook, port to 26.1.2 render states (was headTypeName -> ModelGazelleHead::new)
-            .setModelMapped(() -> headTypeName -> o -> null, headTypeName -> headTypeName.startsWith("blackbuck") ? "blackbuck_gazelle_head" : headTypeName + "_gazelle_head").done());
+            .setModelMapped(() -> headTypeName -> o -> new com.skd.faunaplus.client.model.block.head.ModelGazelleHead<>((net.minecraft.client.model.geom.ModelPart) o), headTypeName -> headTypeName.startsWith("blackbuck") ? "blackbuck_gazelle_head" : headTypeName + "_gazelle_head").done());
 
     public static final EntityTypeContainer<EntityDeer> DEER = H.add(EntityDeer.class, EntityDeer::new, "deer", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15.0D)
@@ -631,8 +625,7 @@ public class ModEntities {
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.MAGICAL)
             .variants(EntityDeer.EntityDeerVariant::new, "1", "2", "3", "4")
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
-            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelDeerHead::new)
-            .setModel(() -> o -> null, "deer_head").done());
+            .setModel(() -> o -> new com.skd.faunaplus.client.model.block.head.ModelDeerHead<>((net.minecraft.client.model.geom.ModelPart) o), "deer_head").done());
 
     public static final EntityTypeContainer<EntityReindeer> REINDEER = H.add(EntityReindeer.class, EntityReindeer::new, "reindeer", () -> Mob.createMobAttributes()
             .add(Attributes.JUMP_STRENGTH)
@@ -654,8 +647,7 @@ public class ModEntities {
                     new EntityVariant(FaunaPlus.MODID, "3_christmas", "reindeer_3_christmas", false),
                     new EntityVariant(FaunaPlus.MODID, "4_christmas", "reindeer_4_christmas", false))
             .head("reindeerhead").itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
-            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelReindeerHead::new)
-            .setModel(() -> o -> null, "reindeer_head").done()
+            .setModel(() -> o -> new com.skd.faunaplus.client.model.block.head.ModelReindeerHead<>((net.minecraft.client.model.geom.ModelPart) o), "reindeer_head").done()
             .clientConfig((holder, builder) -> holder.put(EntityReindeer.CREATE_SNOW_KEY, Boolean.class, builder.define("create_snow", "Generates snow particles around reindeer.", true))));
 
     public static final EntityTypeContainer<EntityMoose> MOOSE = H.add(EntityMoose.class, EntityMoose::new, "moose", () -> Mob.createMobAttributes()
@@ -673,8 +665,7 @@ public class ModEntities {
                     .extra(Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA))
             .variants(4)
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames()
-            // TODO(T3): client head model hook, port to 26.1.2 render states (was ModelMooseHead::new)
-            .setModel(() -> o -> null, "moose_head").done());
+            .setModel(() -> o -> new com.skd.faunaplus.client.model.block.head.ModelMooseHead<>((net.minecraft.client.model.geom.ModelPart) o), "moose_head").done());
 
     public static final EntityTypeContainer<EntityWalrus> WALRUS = H.add(EntityWalrus.class, EntityWalrus::new, "walrus", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30.0D)
