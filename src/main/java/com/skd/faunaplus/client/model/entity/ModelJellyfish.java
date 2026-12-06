@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -104,6 +102,7 @@ public class ModelJellyfish<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart middleTentacle4_3;
 
     public ModelJellyfish(ModelPart root) {
+        super(root);
         this.base = root.getChild("base");
         this.crown = base.getChild("crown");
         this.cube_r1 = crown.getChild("cube_r1");
@@ -326,11 +325,6 @@ public class ModelJellyfish<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition middleTentacle4_2 = middleTentacle4_1.addOrReplaceChild("middleTentacle4_2", CubeListBuilder.create().texOffs(72, 24).addBox(0.0F, 0.0F, -1.5F, 0.0F, 7.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 7.0F, 0.0F));
         PartDefinition middleTentacle4_3 = middleTentacle4_2.addOrReplaceChild("middleTentacle4_3", CubeListBuilder.create().texOffs(79, 24).addBox(0.0F, 0.0F, -1.5F, 0.0F, 7.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 7.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 128, 80);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.base.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

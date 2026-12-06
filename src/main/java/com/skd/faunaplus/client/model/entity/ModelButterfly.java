@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityButterfly;
 import net.minecraft.client.model.geom.ModelPart;
@@ -35,6 +33,7 @@ public class ModelButterfly<T extends Entity> extends ModelBAP<T> {
     private double zOff = 0;
 
     public ModelButterfly(ModelPart root) {
+        super(root);
         this.thorax = root.getChild("thorax");
         this.head = thorax.getChild("head");
         this.lAntenna = head.getChild("lAntenna");
@@ -67,14 +66,6 @@ public class ModelButterfly<T extends Entity> extends ModelBAP<T> {
         PartDefinition lWing = thorax.addOrReplaceChild("lWing", CubeListBuilder.create().texOffs(-4, 0).addBox(0.0F, 0.0F, -4.5F, 20.0F, 0.0F, 27.0F, new CubeDeformation(0.0F)), PartPose.offset(1.2F, -1.0F, -1.0F));
         PartDefinition rWing = thorax.addOrReplaceChild("rWing", CubeListBuilder.create().texOffs(-4, 0).mirror().addBox(-20.0F, 0.0F, -4.5F, 20.0F, 0.0F, 27.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-1.2F, -1.0F, -1.0F));
         return LayerDefinition.create(meshdefinition, 64, 32);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        if (this.isOffset) {
-            matrixStackIn.translate(-this.xOff, 0D, this.zOff);
-        }
-        this.thorax.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override
@@ -120,5 +111,9 @@ public class ModelButterfly<T extends Entity> extends ModelBAP<T> {
                 this.thorax.yRot = 0;
             }
         }
+        if (this.isOffset) {
+            this.root.setPos((float) (-this.xOff * 16.0D), 0.0F, (float) (-this.zOff * 16.0D));
+        }
     }
+
 }

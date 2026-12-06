@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity.whale;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityWhale;
 import com.skd.faunaplus.imdlib.client.util.RenderUtil;
@@ -45,6 +43,7 @@ public class ModelWhaleCuviers<T extends EntityWhale> extends ModelBAP<T> {
     private boolean inWater;
 
     public ModelWhaleCuviers(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.torso = body.getChild("torso");
         this.head = torso.getChild("head");
@@ -110,14 +109,6 @@ public class ModelWhaleCuviers<T extends EntityWhale> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        if (!inWater) {
-            matrixStackIn.translate(0F, 0.25F, 0F);
-        }
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-    }
-
-    @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         if (!Minecraft.getInstance().isPaused()) {
             this.inWater = entity.isInWater();
@@ -126,8 +117,9 @@ public class ModelWhaleCuviers<T extends EntityWhale> extends ModelBAP<T> {
                 this.body.xRot = pitch == 0 ? 0 : (float) ((pitch / Math.abs(pitch)) * Math.min(Math.abs(pitch), Math.toRadians(45F)));
                 this.body.yRot = rad(netHeadYaw);
             } else {
-                this.body.yRot = -rad(ModMathHelper.interpolateRotation(entity.yBodyRot, entity.yBodyRotO, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)));
+                this.body.yRot = -rad(ModMathHelper.interpolateRotation(entity.yBodyRot, entity.yBodyRotO, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
                 this.body.xRot = -0.0436F;
+                this.body.y += 0.25F;
             }
             {
                 float ticks = ageInTicks / 5F + (float) entity.getDeltaMovement().length() * 0.05F;

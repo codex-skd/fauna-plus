@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityDragonfly;
 import net.minecraft.client.model.geom.ModelPart;
@@ -38,6 +36,7 @@ public class ModelDragonfly<T extends LivingEntity> extends ModelBAP<T> {
     private double zOff = 0;
 
     public ModelDragonfly(ModelPart root) {
+        super(root);
         this.thorax = root.getChild("thorax");
         this.head = thorax.getChild("head");
         this.lAntenna = head.getChild("lAntenna");
@@ -74,14 +73,6 @@ public class ModelDragonfly<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rWing01 = thorax.addOrReplaceChild("rWing01", CubeListBuilder.create().texOffs(19, 12).addBox(-16.0F, 0.0F, -2.5F, 16.0F, 0.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.2F, -1.2F, -0.6F, 0.0F, -0.1396F, 0.0F));
         PartDefinition rWing02 = thorax.addOrReplaceChild("rWing02", CubeListBuilder.create().texOffs(19, 12).addBox(-16.0F, 0.0F, -1.5F, 16.0F, 0.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.2F, -1.0F, 1.1F, 0.0F, 0.1396F, 0.0F));
         return LayerDefinition.create(meshdefinition, 64, 32);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        if (this.isOffset) {
-            matrixStackIn.translate(-this.xOff, 0D, this.zOff);
-        }
-        this.thorax.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override
@@ -125,5 +116,9 @@ public class ModelDragonfly<T extends LivingEntity> extends ModelBAP<T> {
                 this.thorax.yRot = 0;
             }
         }
+        if (this.isOffset) {
+            this.root.setPos((float) (-this.xOff * 16.0D), 0.0F, (float) (-this.zOff * 16.0D));
+        }
     }
+
 }

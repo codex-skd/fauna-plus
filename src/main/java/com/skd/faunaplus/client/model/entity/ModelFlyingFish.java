@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -33,6 +31,7 @@ public class ModelFlyingFish<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart snout;
 
     public ModelFlyingFish(ModelPart root) {
+        super(root);
         this.front = root.getChild("front");
         this.rear = front.getChild("rear");
         this.tail = rear.getChild("tail");
@@ -69,11 +68,6 @@ public class ModelFlyingFish<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rightFin = front.addOrReplaceChild("rightFin", CubeListBuilder.create().texOffs(0, 65).mirror().addBox(0.0F, 0.0F, -3.0F, 0.0F, 20.0F, 13.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(-2.1F, 0.0F, -6.0F, 0.0F, 0.0F, 1.3659F));
         PartDefinition rLF = front.addOrReplaceChild("rLF", CubeListBuilder.create().texOffs(0, 99).mirror().addBox(0.0F, 0.0F, -2.0F, 0.0F, 7.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(-1.3F, 1.2F, 4.0F, 0.182F, 0.0F, 0.3643F));
         return LayerDefinition.create(meshdefinition, 30, 120);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.front.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

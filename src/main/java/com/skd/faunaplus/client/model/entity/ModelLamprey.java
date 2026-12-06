@@ -1,9 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -33,6 +30,7 @@ public class ModelLamprey<T extends LivingEntity> extends ModelBAP<T> {
     private boolean putOnSide = false;
 
     public ModelLamprey(ModelPart root) {
+        super(root);
         this.body01 = root.getChild("body01");
         this.body02 = body01.getChild("body02");
         this.tail01 = body02.getChild("tail01");
@@ -70,15 +68,6 @@ public class ModelLamprey<T extends LivingEntity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        if (putOnSide) {
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(90F));
-            matrixStackIn.translate(1.5F, -1.75F, 0F);
-        }
-        this.body01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-    }
-
-    @Override
     public void setupAnim(T entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         float factor = (float) entityIn.getDeltaMovement().length() * 10;
         this.body01.yRot = Mth.cos(ageInTicks * 0.3F) * (float) Math.PI * 0.05F * factor;
@@ -86,6 +75,10 @@ public class ModelLamprey<T extends LivingEntity> extends ModelBAP<T> {
         this.body02.yRot = this.body01.yRot * 1.5F;
         this.tail01.yRot = this.body02.yRot * 1.5F;
         this.putOnSide = !entityIn.isInWater() && !entityIn.isPassenger();
+        if (this.putOnSide) {
+            this.root.zRot = rad(90F);
+            this.root.setPos(1.75F, 1.5F, 0.0F);
+        }
     }
 
 }

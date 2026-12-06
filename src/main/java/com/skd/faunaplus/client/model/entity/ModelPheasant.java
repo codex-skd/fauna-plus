@@ -1,7 +1,5 @@
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityPheasant;
 import net.minecraft.client.model.geom.ModelPart;
@@ -49,6 +47,7 @@ public class ModelPheasant<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rWingFeathers;
 
     public ModelPheasant(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.tail01 = body.getChild("tail01");
         this.tail01Feathers = tail01.getChild("tail01Feathers");
@@ -127,11 +126,6 @@ public class ModelPheasant<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rWing02 = rWing01.addOrReplaceChild("rWing02", CubeListBuilder.create().texOffs(30, 14).addBox(-5.75F, -0.51F, -0.5F, 6.0F, 1.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-5.4F, 0.0F, -0.3F, 0.0F, 0.5672F, 0.0F));
         PartDefinition rWingFeathers = rWing02.addOrReplaceChild("rWingFeathers", CubeListBuilder.create().texOffs(4, 24).mirror().addBox(-12.1F, -0.1F, -0.4F, 18.0F, 0.0F, 8.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 64, 32);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -54,6 +52,7 @@ public class ModelGoose<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rWingFeathers02;
 
     public ModelGoose(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.rear = body.getChild("rear");
         this.lTailFeather01 = rear.getChild("lTailFeather01");
@@ -132,11 +131,6 @@ public class ModelGoose<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rWingFeathers02 = rWing02.addOrReplaceChild("rWingFeathers02", CubeListBuilder.create().texOffs(18, 33).mirror().addBox(-14.1F, 0.01F, -2.7F, 13.0F, 0.0F, 10.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(0.0F, 0.0F, 1.2F, 0.0F, -0.1222F, -0.2094F));
         PartDefinition rWingFeathers01 = rWing01.addOrReplaceChild("rWingFeathers01", CubeListBuilder.create().texOffs(21, 24).addBox(-11.8F, 0.0F, -0.7F, 12.0F, 0.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 1.2F));
         return LayerDefinition.create(meshdefinition, 64, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

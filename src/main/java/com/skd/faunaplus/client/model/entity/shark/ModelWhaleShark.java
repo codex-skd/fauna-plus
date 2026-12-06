@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity.shark;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityShark;
 import net.minecraft.client.model.geom.ModelPart;
@@ -49,6 +47,7 @@ public class ModelWhaleShark<T extends EntityShark> extends ModelBAP<T> {
     public ModelPart cube_r6;
 
     public ModelWhaleShark(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.tail00 = body.getChild("tail00");
         this.tail01 = tail00.getChild("tail01");
@@ -127,11 +126,6 @@ public class ModelWhaleShark<T extends EntityShark> extends ModelBAP<T> {
         PartDefinition rFin3 = rFin2.addOrReplaceChild("rFin3", CubeListBuilder.create(), PartPose.offset(0.0F, 20.0F, 0.0F));
         PartDefinition cube_r6 = rFin3.addOrReplaceChild("cube_r6", CubeListBuilder.create().texOffs(398, 403).mirror().addBox(-1.0F, 0.0F, 0.0F, 2.0F, 21.0F, 14.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.2618F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 512, 512);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

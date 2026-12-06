@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityTurkey;
 import net.minecraft.client.model.geom.ModelPart;
@@ -54,6 +52,7 @@ public class ModelTurkey<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rWingFeathers;
 
     public ModelTurkey(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.lLeg01 = body.getChild("lLeg01");
         this.lLeg02 = lLeg01.getChild("lLeg02");
@@ -140,11 +139,6 @@ public class ModelTurkey<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rWing02 = rWing01.addOrReplaceChild("rWing02", CubeListBuilder.create().texOffs(46, 32).addBox(-5.75F, -0.51F, -0.5F, 6.0F, 1.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-5.4F, 0.0F, -0.3F, 0.0F, 0.6545F, 0.0F));
         PartDefinition rWingFeathers = rWing02.addOrReplaceChild("rWingFeathers", CubeListBuilder.create().texOffs(20, 21).mirror().addBox(-11.1F, -0.1F, -0.4F, 17.0F, 0.0F, 10.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 64, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

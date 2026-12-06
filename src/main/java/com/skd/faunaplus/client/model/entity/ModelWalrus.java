@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -47,6 +45,7 @@ public class ModelWalrus<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rFlipper3;
 
     public ModelWalrus(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.body2 = body.getChild("body2");
         this.body3 = body2.getChild("body3");
@@ -113,11 +112,6 @@ public class ModelWalrus<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rFlipper2 = rFlipper1.addOrReplaceChild("rFlipper2", CubeListBuilder.create().texOffs(90, 11).mirror().addBox(-1.0F, 0.0F, 0.0F, 2.0F, 4.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(0.5F, 4.5F, -2.0F, 0.576F, 0.0F, 0.4538F));
         PartDefinition rFlipper3 = rFlipper2.addOrReplaceChild("rFlipper3", CubeListBuilder.create().texOffs(90, 21).mirror().addBox(-0.5F, 0.0F, 0.0F, 1.0F, 8.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(0.4F, 3.8F, 0.0F, 0.6283F, 0.0F, 0.0873F));
         return LayerDefinition.create(meshdefinition, 128, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

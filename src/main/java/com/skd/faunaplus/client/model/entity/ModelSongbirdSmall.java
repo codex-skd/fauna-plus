@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntitySongbird;
 import net.minecraft.client.model.geom.ModelPart;
@@ -51,6 +49,7 @@ public class ModelSongbirdSmall<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rWingFeather03;
 
     public ModelSongbirdSmall(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.tailBase = body.getChild("tailBase");
         this.tailCoverts = tailBase.getChild("tailCoverts");
@@ -123,11 +122,6 @@ public class ModelSongbirdSmall<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rWingFeather02 = rWing02.addOrReplaceChild("rWingFeather02", CubeListBuilder.create().texOffs(16, 38).mirror().addBox(-1.9F, 0.0F, -0.4F, 4.0F, 0.0F, 7.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-2.3F, 0.0F, 1.3F));
         PartDefinition rWingFeather01 = rWing01.addOrReplaceChild("rWingFeather01", CubeListBuilder.create().texOffs(17, 30).mirror().addBox(-2.5F, 0.0F, 0.0F, 5.0F, 0.0F, 6.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(-1.8F, 0.0F, 0.5F, -0.5585F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 64, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

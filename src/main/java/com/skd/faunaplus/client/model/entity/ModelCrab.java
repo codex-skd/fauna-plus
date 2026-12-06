@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityCrab;
 import net.minecraft.client.model.geom.ModelPart;
@@ -60,6 +58,7 @@ public class ModelCrab<T extends LivingEntity> extends ModelBAP<T> {
     private int crabId = 0;
 
     public ModelCrab(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.lShell = body.getChild("lShell");
         this.rShell = body.getChild("rShell");
@@ -146,7 +145,7 @@ public class ModelCrab<T extends LivingEntity> extends ModelBAP<T> {
         return LayerDefinition.create(meshdefinition, 32, 32);
     }
 
-    private void resetPose() {
+    private void resetCrabPose() {
         this.rLeg00a.yRot = -0.3141592653589793F;
         this.lLeg00a.yRot = 0.3141592653589793F;
         this.rLeg01a.yRot = -0.13962634015954636F;
@@ -177,23 +176,8 @@ public class ModelCrab<T extends LivingEntity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        matrixStackIn.translate(0F, 1.15F, 0F);
-        if (crabId == 1) {
-            matrixStackIn.translate(0, -0.25, 0);
-        } else if (crabId == 2) {
-            matrixStackIn.translate(0, -0.15, 0);
-        } else if (crabId == 3) {
-            matrixStackIn.translate(0, -0.05, 0);
-        } else {
-            matrixStackIn.translate(0F, 0.05F, 0F);
-        }
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-    }
-
-    @Override
     public void setupAnim(T entity, float f, float f1, float f2, float f3, float f4) {
-        this.resetPose();
+        this.resetCrabPose();
         if (entity instanceof EntityCrab) {
             EntityCrab crab = (EntityCrab) entity;
             int crabID = crab.getIsCrabRave();
@@ -340,6 +324,17 @@ public class ModelCrab<T extends LivingEntity> extends ModelBAP<T> {
                 this.rArm00.zRot = (float) Math.cos(-f2 * (mul + 0.05F) + add) / div;
             }
         }
+            float crabY = 1.15F;
+        if (this.crabId == 1) {
+            crabY -= 0.25F;
+        } else if (this.crabId == 2) {
+            crabY -= 0.15F;
+        } else if (this.crabId == 3) {
+            crabY -= 0.05F;
+        } else {
+            crabY += 0.05F;
+        }
+        this.root.setPos(0.0F, crabY * 16.0F, 0.0F);
     }
 
 }

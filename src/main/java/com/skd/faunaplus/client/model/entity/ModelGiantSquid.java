@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -89,6 +87,7 @@ public class ModelGiantSquid<T extends Entity> extends ModelBAP<T> {
     protected ModelPart[] mainTentacles;
 
     public ModelGiantSquid(ModelPart root) {
+        super(root);
         this.head = root.getChild("head");
         this.mantle = head.getChild("mantle");
         this.mantleBack = mantle.getChild("mantleBack");
@@ -247,11 +246,6 @@ public class ModelGiantSquid<T extends Entity> extends ModelBAP<T> {
         PartDefinition beakTop = head.addOrReplaceChild("beakTop", CubeListBuilder.create().texOffs(0, 0).addBox(-1.5F, 0.0F, -2.0F, 3.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -2.0F, -9.0F, 0.1367F, 0.0F, 0.0F));
         PartDefinition beakLow = head.addOrReplaceChild("beakLow", CubeListBuilder.create().texOffs(0, 5).addBox(-1.5F, -2.0F, -2.0F, 3.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 2.0F, -8.8F, -0.1367F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 64, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.head.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityLammergeier;
 import net.minecraft.client.Minecraft;
@@ -56,6 +54,7 @@ public class ModelLammergeier<T extends EntityLammergeier> extends ModelBAP<T> {
     private boolean lastFlying = false;
 
     public ModelLammergeier(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.chest = body.getChild("chest");
         this.neck = chest.getChild("neck");
@@ -169,11 +168,6 @@ public class ModelLammergeier<T extends EntityLammergeier> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-    }
-
-    @Override
     public void setupAnim(T lammergeier, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         if (lammergeier.getFlying()) {
             this.rWing01.zRot = Mth.cos(ageInTicks * 0.3F) * (float) Math.PI * 0.25F;
@@ -183,7 +177,7 @@ public class ModelLammergeier<T extends EntityLammergeier> extends ModelBAP<T> {
                     this.rWing01.zRot = Mth.cos(225 * 0.3F) * (float) Math.PI * 0.25F;
                 }
             }
-            float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+            float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
             this.body.xRot = Mth.lerp(partialTick, lammergeier.lastRotX, lammergeier.rotX);
             this.lWing01.zRot = -this.rWing01.zRot;
             this.rWing02.zRot = this.rWing01.zRot * 0.5F;

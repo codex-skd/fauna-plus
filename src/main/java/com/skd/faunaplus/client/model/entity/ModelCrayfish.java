@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -14,6 +12,7 @@ public class ModelCrayfish<T extends LivingEntity> extends ModelBAP<T> {
     private final ModelPart crayfish;
 
     public ModelCrayfish(ModelPart root) {
+        super(root);
         this.crayfish = root.getChild("crayfish");
     }
 
@@ -51,8 +50,4 @@ public class ModelCrayfish<T extends LivingEntity> extends ModelBAP<T> {
 
     }
 
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
-        crayfish.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
-    }
 }

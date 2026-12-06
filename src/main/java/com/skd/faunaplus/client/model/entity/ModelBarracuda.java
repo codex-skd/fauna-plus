@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -37,6 +35,7 @@ public class ModelBarracuda<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart leftlowfin;
 
     public ModelBarracuda(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.rear = body.getChild("rear");
         this.tail = rear.getChild("tail");
@@ -89,11 +88,6 @@ public class ModelBarracuda<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rightlowfin = body.addOrReplaceChild("rightlowfin", CubeListBuilder.create().texOffs(37, 109).addBox(0.0F, -1.5F, 0.0F, 0.0F, 3.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.6F, 2.0F, -11.0F, -0.6829F, 0.0F, 0.5009F));
         PartDefinition leftlowfin = body.addOrReplaceChild("leftlowfin", CubeListBuilder.create().texOffs(37, 109).addBox(0.0F, -1.5F, 0.0F, 0.0F, 3.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(1.6F, 2.0F, -11.0F, -0.6829F, 0.0F, -0.5009F));
         return LayerDefinition.create(meshdefinition, 70, 130);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

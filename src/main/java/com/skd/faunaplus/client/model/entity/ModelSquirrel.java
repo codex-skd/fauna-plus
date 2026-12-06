@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -31,6 +29,7 @@ public class ModelSquirrel<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart tail04;
 
     public ModelSquirrel(ModelPart root) {
+        super(root);
         this.lowerBody = root.getChild("lowerBody");
         this.chest = lowerBody.getChild("chest");
         this.head = chest.getChild("head");
@@ -69,11 +68,6 @@ public class ModelSquirrel<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition tail03 = tail02.addOrReplaceChild("tail03", CubeListBuilder.create().texOffs(20, 9).addBox(-1.5F, -4.0F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.3F)), PartPose.offsetAndRotation(0.0F, -4.0F, 0.0F, 0.9599F, 0.0F, 0.0F));
         PartDefinition tail04 = tail03.addOrReplaceChild("tail04", CubeListBuilder.create().texOffs(20, 17).addBox(-1.5F, -5.0F, -1.5F, 3.0F, 5.0F, 3.0F, new CubeDeformation(0.1F)), PartPose.offsetAndRotation(0.0F, -3.25F, -0.25F, -0.6545F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 32, 32);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.lowerBody.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

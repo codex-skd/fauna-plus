@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.abstracts;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.entity.EntityBearNeutral;
 import net.minecraft.client.model.geom.ModelPart;
 
@@ -42,11 +40,8 @@ public abstract class ModelBear<T extends EntityBearNeutral> extends ModelBAP<T>
     private boolean chestInit = false;
     private float chestYInit = 0F;
 
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.chest.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-        this.lLeg01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-        this.rLeg01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+    public ModelBear(ModelPart root) {
+        super(root);
     }
 
     @Override

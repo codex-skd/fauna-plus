@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityReindeer;
 import net.minecraft.client.model.geom.ModelPart;
@@ -93,6 +91,7 @@ public class ModelReindeer<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart bodyFur;
 
     public ModelReindeer(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.ass = body.getChild("ass");
         this.lHindLeg01 = ass.getChild("lHindLeg01");
@@ -262,11 +261,6 @@ public class ModelReindeer<T extends LivingEntity> extends ModelBAP<T> {
         return LayerDefinition.create(meshdefinition, 128, 64);
     }
 
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(poseStack, vertexConsumer, packedLightIn, packedOverlayIn, color);
-    }
-
     private static float updateReindeerRotation(float p_110683_1_, float p_110683_2_, float p_110683_3_) {
         float f;
         for(f = p_110683_2_ - p_110683_1_; f < -180.0F; f += 360.0F) {
@@ -278,8 +272,7 @@ public class ModelReindeer<T extends LivingEntity> extends ModelBAP<T> {
         return p_110683_1_ + p_110683_3_ * f;
     }
 
-    @Override
-    public void prepareMobModel(T entity, float limbSwing, float limbSwingAmount, float partialTickTime) {
+    private void prepareReindeer(T entity, float limbSwing, float limbSwingAmount, float partialTickTime) {
         float f = ModelReindeer.updateReindeerRotation(entity.yBodyRotO, entity.yBodyRot, partialTickTime);
         float f1 = ModelReindeer.updateReindeerRotation(entity.yHeadRotO, entity.yHeadRot, partialTickTime);
         float f2 = entity.xRotO + (entity.getXRot() - entity.xRotO) * partialTickTime;
@@ -314,5 +307,7 @@ public class ModelReindeer<T extends LivingEntity> extends ModelBAP<T> {
     }
 
     @Override
-    public void setupAnim(T entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {}
+    public void setupAnim(T entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prepareReindeer(entityIn, limbSwing, limbSwingAmount, net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
+    }
 }

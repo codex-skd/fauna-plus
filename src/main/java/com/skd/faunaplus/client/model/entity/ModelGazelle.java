@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityGazelle;
 import net.minecraft.client.model.geom.ModelPart;
@@ -29,6 +27,7 @@ public class ModelGazelle<T extends EntityGazelle> extends ModelBAP<T> {
     public ModelPart rForeleg01;
 
     public ModelGazelle(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.ass = body.getChild("ass");
         this.lHindLeg01 = ass.getChild("lHindLeg01");
@@ -321,11 +320,6 @@ public class ModelGazelle<T extends EntityGazelle> extends ModelBAP<T> {
         PartDefinition rFrontHoofClaw02a = rForeleg03.addOrReplaceChild("rFrontHoofClaw02a", CubeListBuilder.create().texOffs(38, 27).addBox(-0.5F, -0.5F, -2.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.45F, 8.15F, -0.2F, 0.0F, -0.0873F, 0.0F));
         PartDefinition rFrontHoofClaw02b = rFrontHoofClaw02a.addOrReplaceChild("rFrontHoofClaw02b", CubeListBuilder.create().texOffs(29, 26).addBox(-0.51F, -1.1F, -0.7F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -1.0F, 0.4363F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 64, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

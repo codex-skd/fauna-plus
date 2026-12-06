@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
 import com.skd.faunaplus.client.model.abstracts.ModelBear;
@@ -12,6 +12,7 @@ public class ModelBlackBear<T extends EntityBearNeutral> extends ModelBear<T> {
     public ModelPart snout;
 
     public ModelBlackBear(ModelPart root) {
+        super(root);
         this.chest = root.getChild("chest");
         this.neck = chest.getChild("neck");
         this.head = neck.getChild("head");

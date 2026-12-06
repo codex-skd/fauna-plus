@@ -1,10 +1,8 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityBear;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
@@ -47,6 +45,7 @@ public class ModelBrownBear<T extends EntityBear> extends ModelBAP<T> {
     private float chestYInit = 0F;
 
     public ModelBrownBear(ModelPart root) {
+        super(root);
         this.chest = root.getChild("chest");
         this.neck = chest.getChild("neck");
         this.head = neck.getChild("head");
@@ -117,13 +116,6 @@ public class ModelBrownBear<T extends EntityBear> extends ModelBAP<T> {
         PartDefinition rHClaw03_r1 = rFoot.addOrReplaceChild("rHClaw03_r1", CubeListBuilder.create().texOffs(1, 0).addBox(-0.25F, 0.0F, -3.0F, 1.0F, 2.0F, 5.0F, new CubeDeformation(0.2F)).texOffs(1, 0).mirror().addBox(-2.5F, 0.0F, -3.0F, 1.0F, 2.0F, 5.0F, new CubeDeformation(0.2F)).mirror(false), PartPose.offsetAndRotation(1.0F, 0.0F, -5.0F, 0.2182F, 0.0F, 0.0F));
         PartDefinition rHClaw02_r1 = rFoot.addOrReplaceChild("rHClaw02_r1", CubeListBuilder.create().texOffs(1, 0).mirror().addBox(-0.25F, -0.25F, -4.0F, 1.0F, 2.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(-3.0F, 0.0F, -3.0F, 0.2182F, -0.0436F, 0.0F));
         return LayerDefinition.create(meshdefinition, 128, 128);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.chest.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-        this.lLeg01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-        this.rLeg01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

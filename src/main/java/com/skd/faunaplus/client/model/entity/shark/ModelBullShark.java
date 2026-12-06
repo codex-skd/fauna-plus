@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity.shark;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityShark;
 import net.minecraft.client.Minecraft;
@@ -53,6 +51,7 @@ public class ModelBullShark extends ModelBAP<EntityShark> {
     public ModelPart rFin02;
 
     public ModelBullShark(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.tail00 = body.getChild("tail00");
         this.tail01 = tail00.getChild("tail01");
@@ -132,7 +131,7 @@ public class ModelBullShark extends ModelBAP<EntityShark> {
     }
 
     public static void animate(EntityShark entity, float ageInTicks, ModelPart body, ModelPart tail00, ModelPart tail01, ModelPart tail02, ModelPart lowerJaw) {
-        body.xRot = Mth.clampedLerp(entity.lastRotX, entity.rotX, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
+        body.xRot = Mth.clampedLerp(entity.lastRotX, entity.rotX, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
         float motionFactor = Math.min((float) entity.getDeltaMovement().length() * 25F, 75);
         tail00.yRot = Mth.cos(ageInTicks * 0.25F) * 0.05F * motionFactor;
         tail01.yRot = Mth.cos(ageInTicks * 0.25F) * 0.05F * motionFactor;
@@ -145,11 +144,6 @@ public class ModelBullShark extends ModelBAP<EntityShark> {
         } else {
             lowerJaw.xRot = Mth.PI / 4F;
         }
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

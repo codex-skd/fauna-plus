@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityCoyote;
 import net.minecraft.client.model.geom.ModelPart;
@@ -59,6 +57,7 @@ public class ModelCoyote<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rForePaw;
 
     public ModelCoyote(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.stomach = body.getChild("stomach");
         this.tail01 = stomach.getChild("tail01");
@@ -153,11 +152,6 @@ public class ModelCoyote<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition cube_r6 = rArm02.addOrReplaceChild("cube_r6", CubeListBuilder.create().texOffs(46, 22).mirror().addBox(-1.0F, -1.0F, -1.0F, 2.0F, 7.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.0873F, 0.0F, 0.0F));
         PartDefinition rForePaw = rArm02.addOrReplaceChild("rForePaw", CubeListBuilder.create().texOffs(27, 40).mirror().addBox(-1.55F, -0.2F, -2.2F, 3.0F, 1.0F, 3.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(0.0F, 5.75F, -0.25F, -0.0087F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 64, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

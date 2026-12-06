@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityFeralWolf;
 import net.minecraft.client.model.geom.ModelPart;
@@ -61,6 +59,7 @@ public class ModelFeralWolf<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rForePaw;
 
     public ModelFeralWolf(ModelPart root) {
+        super(root);
         this.chest = root.getChild("chest");
         this.torso = chest.getChild("torso");
         this.tail01 = torso.getChild("tail01");
@@ -153,11 +152,6 @@ public class ModelFeralWolf<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition hackles01 = chest.addOrReplaceChild("hackles01", CubeListBuilder.create().texOffs(59, 37).addBox(-2.5F, -1.0F, 0.0F, 5.0F, 2.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -3.9F, -4.5F, 0.1396F, 0.0F, 0.0F));
         PartDefinition hackles02 = chest.addOrReplaceChild("hackles02", CubeListBuilder.create().texOffs(94, 42).addBox(-3.5F, -1.0F, 0.0F, 7.0F, 2.0F, 9.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -3.2F, -3.0F, 0.1047F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 128, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.chest.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

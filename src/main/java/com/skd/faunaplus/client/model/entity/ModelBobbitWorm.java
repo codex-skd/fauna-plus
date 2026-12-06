@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityBobbitWorm;
 import net.minecraft.client.model.geom.ModelPart;
@@ -77,6 +75,7 @@ public class ModelBobbitWorm<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rFin06c;
 
     public ModelBobbitWorm(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.lFin00a = body.getChild("lFin00a");
         this.rFin00a = body.getChild("rFin00a");
@@ -204,12 +203,6 @@ public class ModelBobbitWorm<T extends LivingEntity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        matrixStackIn.translate(0, 1, 0);
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-    }
-
-    @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         if (entity instanceof EntityBobbitWorm) {
             EntityBobbitWorm worm = (EntityBobbitWorm) entity;
@@ -240,6 +233,7 @@ public class ModelBobbitWorm<T extends LivingEntity> extends ModelBAP<T> {
             this.rAntenna00.xRot = (float) Math.cos(ageInTicks * mul + add) / div;
             this.rAntenna01.xRot = (float) Math.cos(ageInTicks * (mul + 0.03F) + add) / div;
         }
+        this.root.setPos(0.0F, 16.0F, 0.0F);
     }
 
 }

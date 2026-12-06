@@ -24,7 +24,11 @@ sourceSets.main.resources {
 sourceSets.main.java {
     include 'com/skd/faunaplus/FaunaPlus.java'
     include 'com/skd/faunaplus/imdlib/**'
-    exclude 'com/skd/faunaplus/imdlib/client/**'
+    include 'com/skd/faunaplus/client/model/abstracts/**'
+    include 'com/skd/faunaplus/client/model/entity/**'
+    include 'com/skd/faunaplus/client/renderer/layers/**'
+    include 'com/skd/faunaplus/client/renderer/state/**'
+    include 'com/skd/faunaplus/client/renderer/entity/**'
     // T1b-1: init (without ModEntities), blocks, block entities, items, advancement triggers
     include 'com/skd/faunaplus/init/**'
     include 'com/skd/faunaplus/entity/**'

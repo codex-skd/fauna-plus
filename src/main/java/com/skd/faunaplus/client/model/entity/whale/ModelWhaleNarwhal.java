@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity.whale;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityWhale;
 import com.skd.faunaplus.imdlib.client.util.RenderUtil;
@@ -42,6 +40,7 @@ public class ModelWhaleNarwhal<T extends EntityWhale> extends ModelBAP<T> {
     private boolean inWater;
 
     public ModelWhaleNarwhal(ModelPart root) {
+        super(root);
         this.torso = root.getChild("torso");
         this.neck = torso.getChild("neck");
         this.neck2 = neck.getChild("neck2");
@@ -99,14 +98,6 @@ public class ModelWhaleNarwhal<T extends EntityWhale> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        if (!inWater) {
-            matrixStackIn.translate(0F, 0.25F, 0F);
-        }
-        this.torso.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-    }
-
-    @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         if (!Minecraft.getInstance().isPaused()) {
             this.inWater = entity.isInWater();
@@ -115,8 +106,9 @@ public class ModelWhaleNarwhal<T extends EntityWhale> extends ModelBAP<T> {
                 this.torso.xRot = pitch == 0 ? 0 : (float) ((pitch / Math.abs(pitch)) * Math.min(Math.abs(pitch), Math.toRadians(45F)));
                 this.torso.yRot = rad(netHeadYaw);
             } else {
-                this.torso.yRot = -rad(ModMathHelper.interpolateRotation(entity.yBodyRot, entity.yBodyRotO, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)));
+                this.torso.yRot = -rad(ModMathHelper.interpolateRotation(entity.yBodyRot, entity.yBodyRotO, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
                 this.torso.xRot = 0F;
+                this.torso.y += 0.25F;
             }
             {
                 float ticks = ageInTicks / 5F + (float) entity.getDeltaMovement().length() * 0.05F;

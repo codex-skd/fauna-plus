@@ -1,9 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -38,9 +35,9 @@ public class ModelPiranha<T extends Entity> extends ModelBAP<T> {
     public ModelPart SmallTopFin;
     public ModelPart TailFin;
     public ModelPart LowFin03;
-    private boolean isInWater;
 
     public ModelPiranha(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.rear = body.getChild("rear");
         this.LowFin01 = rear.getChild("LowFin01");
@@ -92,24 +89,14 @@ public class ModelPiranha<T extends Entity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack stack, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        stack.pushPose();
-        {
-            if (!this.isInWater) {
-                stack.mulPose(Axis.ZP.rotationDegrees(90F));
-                stack.translate(2F, -1F, 0F);
-            }
-            this.body.render(stack, bufferIn, packedLightIn, packedOverlayIn, color);
-        }
-        stack.popPose();
-    }
-
-    @Override
     public void setupAnim(T entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         float factor = (float) entityIn.getDeltaMovement().length() * 10;
         this.body.yRot = Mth.cos(ageInTicks * 0.3F) * (float) Math.PI * 0.05F * factor;
         this.tail01.yRot = this.body.yRot * 1.5F;
-        this.isInWater = entityIn.isInWater();
+        if (!entityIn.isInWater()) {
+            this.root.zRot = rad(90F);
+            this.root.setPos(1.0F, 2.0F, 0.0F);
+        }
     }
 
 }

@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -94,6 +92,7 @@ public class ModelTarantula<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rPedipalp03;
 
     public ModelTarantula(ModelPart root) {
+        super(root);
         this.bodyBase = root.getChild("bodyBase");
         this.abdomen = bodyBase.getChild("abdomen");
         this.thorax = bodyBase.getChild("thorax");
@@ -260,11 +259,6 @@ public class ModelTarantula<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rPedipalp02 = rPedipalp01.addOrReplaceChild("rPedipalp02", CubeListBuilder.create().texOffs(30, 13).addBox(-1.06F, -1.0F, -4.05F, 2.0F, 2.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.05F, -0.4F, -4.15F, 0.9948F, 0.0F, 0.0F));
         PartDefinition rPedipalp03 = rPedipalp02.addOrReplaceChild("rPedipalp03", CubeListBuilder.create().texOffs(28, 11).mirror().addBox(-1.0F, -0.5F, -5.0F, 2.0F, 2.0F, 6.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offsetAndRotation(-0.05F, 0.0F, -4.55F, 0.7418F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 64, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.bodyBase.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override

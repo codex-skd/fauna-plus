@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -39,6 +37,7 @@ public class ModelNautilus<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rTentacle03b;
 
     public ModelNautilus(ModelPart root) {
+        super(root);
         this.shell = root.getChild("shell");
         this.shellEdge = shell.getChild("shellEdge");
         this.headShield = shell.getChild("headShield");
@@ -89,19 +88,6 @@ public class ModelNautilus<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rTentacle03a = partdefinition.addOrReplaceChild("rTentacle03a", CubeListBuilder.create().texOffs(29, 19).addBox(-0.5F, -0.5F, -3.0F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-0.6F, 16.2F, -6.0F, 0.3643F, 0.1367F, 0.0F));
         PartDefinition rTentacle03b = rTentacle03a.addOrReplaceChild("rTentacle03b", CubeListBuilder.create().texOffs(29, 19).addBox(-0.5F, -0.5F, -3.0F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, 0.0F, -2.9F, 0.182F, 0.0F, 0.0F));
         return LayerDefinition.create(meshdefinition, 64, 32);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-        shell.render(poseStack, buffer, packedLight, packedOverlay, color);
-        lTentacle01a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        lTentacle02a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        lTentacle04a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        lTentacle03a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        rTentacle01a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        rTentacle02a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        rTentacle04a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        rTentacle03a.render(poseStack, buffer, packedLight, packedOverlay, color);
     }
 
     @Override

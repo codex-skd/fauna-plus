@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntitySaltwaterEel;
 import com.skd.faunaplus.imdlib.client.util.RenderUtil;
@@ -54,9 +52,9 @@ public class ModelSaltwaterEel<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart lowJawPieceR;
     public ModelPart lowTeethL;
     public ModelPart lowTeethR;
-    private boolean inWater = true;
 
     public ModelSaltwaterEel(ModelPart root) {
+        super(root);
         this.body00 = root.getChild("body00");
         this.body01 = body00.getChild("body01");
         this.body02 = body01.getChild("body02");
@@ -138,18 +136,8 @@ public class ModelSaltwaterEel<T extends LivingEntity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack stack, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        stack.pushPose();
-        if (!inWater) {
-            stack.translate(0F, 0.5F, 0F);
-        }
-        this.body00.render(stack, bufferIn, packedLightIn, packedOverlayIn, color);
-        stack.popPose();
-    }
-
-    @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+        float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
         float ticks = ageInTicks / 5F + (float) entity.getDeltaMovement().length() * 0.05F;
         float factor = 1F;
         float offset = 0F;
@@ -196,7 +184,9 @@ public class ModelSaltwaterEel<T extends LivingEntity> extends ModelBAP<T> {
             eel.body06 = newBody06;
             this.body00.x = 0.5F + Mth.sin((float) RenderUtil.partLocation(this.body00).z() * factor + ticks) * (10F * amplitude);
         }
-        this.inWater = entity.isInWater();
+        if (!entity.isInWater()) {
+            this.root.setPos(0.0F, 8.0F, 0.0F);
+        }
     }
 
 }

@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityOctopus;
 import net.minecraft.client.model.geom.ModelPart;
@@ -58,6 +56,7 @@ public class ModelOctopus<T extends EntityOctopus> extends ModelBAP<T> {
     public ModelPart mantle01;
 
     public ModelOctopus(ModelPart root) {
+        super(root);
         this.head = root.getChild("head");
         this.lEye = head.getChild("lEye");
         this.rEye = head.getChild("rEye");
@@ -157,13 +156,8 @@ public class ModelOctopus<T extends EntityOctopus> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.head.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-    }
-
-    @Override
     public void setupAnim(T entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        if(entityIn.isInWaterOrBubble() && (!entityIn.isAboveBlock() || entityIn.getDeltaMovement().length() > 0.01)) {
+        if(entityIn.isInWater() && (!entityIn.isAboveBlock() || entityIn.getDeltaMovement().length() > 0.01)) {
             this.setSwimPose();
             this.head.xRot = 0F;
             for (ModelPart m : mainTentacles) {

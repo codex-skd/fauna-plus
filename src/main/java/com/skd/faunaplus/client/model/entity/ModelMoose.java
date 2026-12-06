@@ -1,8 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import com.skd.faunaplus.entity.EntityMoose;
 import net.minecraft.client.model.geom.ModelPart;
@@ -89,6 +87,7 @@ public class ModelMoose<T extends LivingEntity> extends ModelBAP<T> {
     public ModelPart rAntler06b;
 
     public ModelMoose(ModelPart root) {
+        super(root);
         this.body = root.getChild("body");
         this.ass = body.getChild("ass");
         this.lHindLeg01 = ass.getChild("lHindLeg01");
@@ -237,11 +236,6 @@ public class ModelMoose<T extends LivingEntity> extends ModelBAP<T> {
         PartDefinition rAntler06a = rAntler02a.addOrReplaceChild("rAntler06a", CubeListBuilder.create().texOffs(84, 57).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-1.9F, 0.0F, 5.0F, -0.7854F, -0.1745F, -1.0472F));
         PartDefinition rAntler06b = rAntler06a.addOrReplaceChild("rAntler06b", CubeListBuilder.create().texOffs(84, 57).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -2.8F, 0.0F, 0.0F, 0.0F, 0.3665F));
         return LayerDefinition.create(meshdefinition, 128, 64);
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
     }
 
     @Override
