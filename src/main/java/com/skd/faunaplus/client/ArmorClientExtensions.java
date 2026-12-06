@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -6,13 +6,12 @@ import com.skd.faunaplus.client.model.armor.ModelBearCape;
 import com.skd.faunaplus.client.model.armor.ModelWolfCape;
 import com.skd.faunaplus.init.ModItems;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
@@ -20,8 +19,8 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 
 public class ArmorClientExtensions {
 
-    private static ModelWolfCape<LivingEntity> wolfCapeModel;
-    private static ModelBearCape<LivingEntity> bearCapeModel;
+    private static ModelWolfCape<HumanoidRenderState> wolfCapeModel;
+    private static ModelBearCape<HumanoidRenderState> bearCapeModel;
 
     public static void init(IEventBus modBus) {
         modBus.addListener(ArmorClientExtensions::registerExtensions);
@@ -30,24 +29,22 @@ public class ArmorClientExtensions {
     private static void registerExtensions(RegisterClientExtensionsEvent event) {
         IClientItemExtensions wolf = new IClientItemExtensions() {
             @Override
-            @SuppressWarnings({"unchecked", "rawtypes"})
-            public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                ModelWolfCape<LivingEntity> model = getWolfModel();
-                ((HumanoidModel) original).copyPropertiesTo(model);
-                applyVisibility(model);
-                model.setupAnim(livingEntity, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
-                return model;
+            public Model getHumanoidArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
+                // Pose and per-slot visibility are applied by the model's setupAnim(renderState); property copying from
+                // the original humanoid model is done by IClientItemExtensions#getGenericArmorModel.
+                // TODO(T3): per-entity animation via IClientItemExtensions#setupModelAnimations is not invoked by the
+                // 26.1.2 equipment render pipeline, so the cape relies on the render-state-driven pose in setupAnim.
+                return getWolfModel();
             }
         };
         IClientItemExtensions bear = new IClientItemExtensions() {
             @Override
-            @SuppressWarnings({"unchecked", "rawtypes"})
-            public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                ModelBearCape<LivingEntity> model = getBearModel();
-                ((HumanoidModel) original).copyPropertiesTo(model);
-                applyVisibility(model);
-                model.setupAnim(livingEntity, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
-                return model;
+            public Model getHumanoidArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
+                // Pose and per-slot visibility are applied by the model's setupAnim(renderState); property copying from
+                // the original humanoid model is done by IClientItemExtensions#getGenericArmorModel.
+                // TODO(T3): per-entity animation via IClientItemExtensions#setupModelAnimations is not invoked by the
+                // 26.1.2 equipment render pipeline, so the cape relies on the render-state-driven pose in setupAnim.
+                return getBearModel();
             }
         };
         event.registerItem(wolf,
@@ -63,26 +60,14 @@ public class ArmorClientExtensions {
                 ModItems.BEAR_CAPE_KERMODE.get());
     }
 
-    @SuppressWarnings("unchecked")
-    private static void applyVisibility(HumanoidModel<?> model) {
-        HumanoidModel<LivingEntity> m = (HumanoidModel<LivingEntity>) model;
-        m.head.visible = false;
-        m.hat.visible = false;
-        m.body.visible = true;
-        m.rightArm.visible = false;
-        m.leftArm.visible = false;
-        m.rightLeg.visible = false;
-        m.leftLeg.visible = false;
-    }
-
-    private static ModelWolfCape<LivingEntity> getWolfModel() {
+    private static ModelWolfCape<HumanoidRenderState> getWolfModel() {
         if (wolfCapeModel == null) {
             wolfCapeModel = new ModelWolfCape<>(bakeLayer("wolf_cape"));
         }
         return wolfCapeModel;
     }
 
-    private static ModelBearCape<LivingEntity> getBearModel() {
+    private static ModelBearCape<HumanoidRenderState> getBearModel() {
         if (bearCapeModel == null) {
             bearCapeModel = new ModelBearCape<>(bakeLayer("bear_cape"));
         }
@@ -90,7 +75,7 @@ public class ArmorClientExtensions {
     }
 
     private static ModelPart bakeLayer(String name) {
-        return Minecraft.getInstance().getEntityModels().bakeLayer(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, name), "main"));
+        return Minecraft.getInstance().getEntityModels().bakeLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, name), "main"));
     }
 
 }

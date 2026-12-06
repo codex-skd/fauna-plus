@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.block.head;
 
 import com.skd.faunaplus.client.model.abstracts.ModelBAPHead;
@@ -27,7 +27,7 @@ public class ModelCoyoteHead<T extends Entity> extends ModelBAPHead<T> {
     public ModelPart cube_r2;
 
     public ModelCoyoteHead(ModelPart root) {
-        super(false);
+        super(root, false);
         this.head = root.getChild("head");
         this.rCheekFur_r1 = head.getChild("rCheekFur_r1");
         this.lCheekFur_r1 = head.getChild("lCheekFur_r1");

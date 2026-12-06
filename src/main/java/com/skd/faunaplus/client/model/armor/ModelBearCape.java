@@ -1,10 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.armor;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -13,15 +9,15 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import org.joml.Quaternionf;
 
 /**
  * BearCape - cybercat5555
  * Created using Tabula 7.0.1
  */
-public class ModelBearCape<T extends LivingEntity> extends HumanoidModel<T> {
+public class ModelBearCape<T extends HumanoidRenderState> extends HumanoidModel<T> {
 
     public ModelPart baseCube;
     public ModelPart bearCapeArmR1;
@@ -37,11 +33,6 @@ public class ModelBearCape<T extends LivingEntity> extends HumanoidModel<T> {
     public ModelPart rClaw01;
     public ModelPart rClaw02;
     public ModelPart rClaw03;
-
-    private float f1_r;
-    private float f2_r;
-    private float f3_r;
-    private boolean isPlayer;
 
     public ModelBearCape(ModelPart root) {
         super(root);
@@ -84,59 +75,25 @@ public class ModelBearCape<T extends LivingEntity> extends HumanoidModel<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.leftArm.visible = false;
+    public void setupAnim(T state) {
+        super.setupAnim(state);
+        this.head.visible = false;
+        this.hat.visible = false;
+        this.body.visible = true;
         this.rightArm.visible = false;
-        if (isPlayer) {
-            matrixStackIn.pushPose();
-            matrixStackIn.translate(0.0F, 0.05F, 0.025F);
-            float angle = 6.0F + f2_r / 2.0F + f1_r;
-            angle = Math.min(angle, 90F);
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(angle));
-            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(f3_r / 2.0F));
-            super.renderToBuffer(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-            matrixStackIn.popPose();
-            this.bearCapeArmL1.visible = true;
-            this.bearCapeArmR1.visible = true;
-            this.bearCapeMain.visible = false;
-            super.renderToBuffer(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-            this.bearCapeArmL1.visible = false;
-            this.bearCapeArmR1.visible = false;
-            this.bearCapeMain.visible = true;
-        } else {
-            this.bearCapeArmL1.visible = true;
-            this.bearCapeArmR1.visible = true;
-            super.renderToBuffer(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+        this.leftArm.visible = false;
+        this.rightLeg.visible = false;
+        this.leftLeg.visible = false;
+        this.bearCapeArmL1.visible = true;
+        this.bearCapeArmR1.visible = true;
+        this.bearCapeMain.visible = true;
+        if (state instanceof AvatarRenderState avatar) {
+            float angle = Math.min(6.0F + avatar.capeLean / 2.0F + avatar.capeFlap, 90.0F);
+            this.body.y += 0.05F;
+            this.body.z += 0.025F;
+            this.body.rotateBy(new Quaternionf().rotateX(angle * (float) (Math.PI / 180.0)).rotateZ(avatar.capeLean2 / 2.0F * (float) (Math.PI / 180.0)));
         }
-    }
-
-    @Override
-    public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        this.isPlayer = entity instanceof Player;
-        if (isPlayer) {
-            Player player = (Player) entity;
-            float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
-            double d0 = player.xCloakO + (player.xCloak - player.xCloakO) * (double) partialTicks - (player.xo + (player.getX() - player.xo) * (double) partialTicks);
-            double d1 = player.yCloakO + (player.yCloak - player.yCloakO) * (double) partialTicks - (player.yo + (player.getY() - player.yo) * (double) partialTicks);
-            double d2 = player.zCloakO + (player.zCloak - player.zCloakO) * (double) partialTicks - (player.zo + (player.getZ() - player.zo) * (double) partialTicks);
-            float f = player.yBodyRotO + (player.yBodyRot - player.yBodyRotO) * partialTicks;
-            double d3 = Mth.sin(f * 0.017453292F);
-            double d4 = -Mth.cos(f * 0.017453292F);
-            float f1 = (float) d1 * 10.0F;
-            f1 = Mth.clamp(f1, -6.0F, 32.0F);
-            float f2 = (float) (d0 * d3 + d2 * d4) * 100.0F;
-            float f3 = (float) (d0 * d4 - d2 * d3) * 100.0F;
-
-            if (f2 < 0.0F) {
-                f2 = 0.0F;
-            }
-
-            float f4 = player.oBob + (player.bob - player.oBob) * partialTicks;
-            f1 = f1 + Mth.sin((player.walkDistO + (player.walkDist - player.walkDistO) * partialTicks) * 6.0F) * 32.0F * f4;
-            this.f1_r = f1;
-            this.f2_r = f2;
-            this.f3_r = f3;
-        }
+        // TODO(T3): the old 1.21.1 renderToBuffer drew two passes for players (cape main rotated by cloak physics, then shoulder straps unrotated); renderToBuffer is final now and the model gets a single submit, so all cape parts share the cloak rotation.
     }
 
 }

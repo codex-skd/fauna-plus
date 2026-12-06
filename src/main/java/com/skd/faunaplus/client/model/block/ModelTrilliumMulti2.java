@@ -1,9 +1,6 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.block;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import com.skd.faunaplus.client.model.abstracts.ModelBAP;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -29,9 +26,8 @@ public class ModelTrilliumMulti2<T extends Entity> extends ModelBAP<T> {
     public ModelPart stem04_2;
     public ModelPart stem05_2;
 
-    private float rotation = 0;
-
     public ModelTrilliumMulti2(ModelPart root) {
+        super(root);
         this.stem01 = root.getChild("stem01");
         this.stem02 = root.getChild("stem02");
         this.stem03 = root.getChild("stem03");
@@ -121,26 +117,8 @@ public class ModelTrilliumMulti2<T extends Entity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotation)); // Yaw
-        stem01.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem02.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem03.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem04.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem05.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem02_1.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem03_1.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem04_1.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem05_1.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem02_2.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem03_2.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem04_2.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem05_2.render(poseStack, buffer, packedLight, packedOverlay, color);
-    }
-
-    @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        this.rotation = netHeadYaw;
+        this.root().yRot = rad(netHeadYaw); // Yaw, applied at the model root pivot instead of the removed renderToBuffer mulPose
     }
 
 }

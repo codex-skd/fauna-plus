@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client.model.block.head;
 
 import com.skd.faunaplus.client.model.abstracts.ModelBAPHead;
@@ -26,7 +26,7 @@ public class ModelBoarHead<T extends Entity> extends ModelBAPHead<T> {
     public ModelPart rEar02;
 
     public ModelBoarHead(ModelPart root) {
-        super(true);
+        super(root, true);
         this.head = root.getChild("head");
         this.snoot = head.getChild("snoot");
         this.nose = snoot.getChild("nose");
