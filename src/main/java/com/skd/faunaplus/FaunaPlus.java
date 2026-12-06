@@ -21,6 +21,9 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
+import com.skd.faunaplus.client.FaunaPlusClient;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
@@ -98,7 +101,9 @@ public class FaunaPlus {
         ModTriggers.init(modBus);
         ModAttachments.init(modBus);
         TABS.register(modBus);
-        // TODO(T3): FaunaPlusClient.init(modBus) on Dist.CLIENT is ported back in T3
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+            FaunaPlusClient.init(modBus);
+        }
         LOGGER.info("Fauna Plus loading");
     }
 }

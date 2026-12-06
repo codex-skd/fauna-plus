@@ -24,14 +24,7 @@ sourceSets.main.resources {
 sourceSets.main.java {
     include 'com/skd/faunaplus/FaunaPlus.java'
     include 'com/skd/faunaplus/imdlib/**'
-    include 'com/skd/faunaplus/client/model/abstracts/**'
-    include 'com/skd/faunaplus/client/model/entity/**'
-    include 'com/skd/faunaplus/client/renderer/layers/**'
-    include 'com/skd/faunaplus/client/renderer/state/**'
-    include 'com/skd/faunaplus/client/renderer/entity/**'
-    include 'com/skd/faunaplus/client/model/**'
-    include 'com/skd/faunaplus/client/renderer/**'
-    include 'com/skd/faunaplus/client/ArmorClientExtensions.java'
+    include 'com/skd/faunaplus/client/**'
     // T1b-1: init (without ModEntities), blocks, block entities, items, advancement triggers
     include 'com/skd/faunaplus/init/**'
     include 'com/skd/faunaplus/entity/**'
