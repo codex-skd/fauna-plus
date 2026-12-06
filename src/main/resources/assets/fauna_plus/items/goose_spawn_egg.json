@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/goose_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -2895921
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -10594478
-      }
-    ]
+    "model": "fauna_plus:item/goose_spawn_egg"
   }
 }

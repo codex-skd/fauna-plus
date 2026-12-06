@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/deer_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -7450357
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -3766725
-      }
-    ]
+    "model": "fauna_plus:item/deer_spawn_egg"
   }
 }

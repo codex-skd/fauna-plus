@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/octopus_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -2059738
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -6147040
-      }
-    ]
+    "model": "fauna_plus:item/octopus_spawn_egg"
   }
 }

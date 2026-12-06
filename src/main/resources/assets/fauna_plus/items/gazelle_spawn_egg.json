@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/gazelle_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -10931450
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -1195119
-      }
-    ]
+    "model": "fauna_plus:item/gazelle_spawn_egg"
   }
 }

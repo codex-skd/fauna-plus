@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/arapaima_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -11053738
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -6673373
-      }
-    ]
+    "model": "fauna_plus:item/arapaima_spawn_egg"
   }
 }

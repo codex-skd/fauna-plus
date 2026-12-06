@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/songbird_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -12127022
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -8522686
-      }
-    ]
+    "model": "fauna_plus:item/songbird_spawn_egg"
   }
 }

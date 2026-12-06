@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/badger_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -15987700
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -2894893
-      }
-    ]
+    "model": "fauna_plus:item/badger_spawn_egg"
   }
 }

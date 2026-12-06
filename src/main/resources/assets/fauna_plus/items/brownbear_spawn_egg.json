@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/brownbear_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -11589376
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -7450610
-      }
-    ]
+    "model": "fauna_plus:item/brownbear_spawn_egg"
   }
 }

@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/reindeer_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -7450357
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -16681216
-      }
-    ]
+    "model": "fauna_plus:item/reindeer_spawn_egg"
   }
 }

@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/coyote_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -7968207
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -4810910
-      }
-    ]
+    "model": "fauna_plus:item/coyote_spawn_egg"
   }
 }

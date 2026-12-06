@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/shark_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -8882056
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -4342339
-      }
-    ]
+    "model": "fauna_plus:item/shark_spawn_egg"
   }
 }

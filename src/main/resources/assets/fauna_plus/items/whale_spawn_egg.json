@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/whale_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -13464152
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -16769969
-      }
-    ]
+    "model": "fauna_plus:item/whale_spawn_egg"
   }
 }

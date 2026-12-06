@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/turkey_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -8031163
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -11494982
-      }
-    ]
+    "model": "fauna_plus:item/turkey_spawn_egg"
   }
 }

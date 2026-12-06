@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/bobbit_worm_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -7281
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -15784001
-      }
-    ]
+    "model": "fauna_plus:item/bobbit_worm_spawn_egg"
   }
 }

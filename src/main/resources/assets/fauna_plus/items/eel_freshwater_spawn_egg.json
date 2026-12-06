@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/eel_freshwater_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -8290185
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -9278385
-      }
-    ]
+    "model": "fauna_plus:item/eel_freshwater_spawn_egg"
   }
 }

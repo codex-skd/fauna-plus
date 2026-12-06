@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/hoatzin_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -8768232
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -1984378
-      }
-    ]
+    "model": "fauna_plus:item/hoatzin_spawn_egg"
   }
 }

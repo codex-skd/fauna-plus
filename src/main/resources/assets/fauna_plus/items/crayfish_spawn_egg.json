@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/crayfish_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -11253730
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -4478829
-      }
-    ]
+    "model": "fauna_plus:item/crayfish_spawn_egg"
   }
 }

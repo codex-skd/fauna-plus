@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/butterfly_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -15327961
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -4969200
-      }
-    ]
+    "model": "fauna_plus:item/butterfly_spawn_egg"
   }
 }

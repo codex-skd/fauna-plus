@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/quetzal_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -16734881
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -7074290
-      }
-    ]
+    "model": "fauna_plus:item/quetzal_spawn_egg"
   }
 }

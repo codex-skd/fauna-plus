@@ -1,16 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "fauna_plus:item/alligator_spawn_egg",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -15647476
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -13226207
-      }
-    ]
+    "model": "fauna_plus:item/alligator_spawn_egg"
   }
 }
