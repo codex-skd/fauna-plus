@@ -1,0 +1,6 @@
+# Decompiled sources and build output are not part of the mod graph
+.mcsrc/
+.mcsrc_nf/
+build/
+run/
+*.log
