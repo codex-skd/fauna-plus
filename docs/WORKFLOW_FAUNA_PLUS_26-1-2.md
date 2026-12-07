@@ -23,3 +23,14 @@ Port de Better Animals Plus (1.19) a NeoForge 26.1.2. Mod independiente, no come
 - Un commit por cambio logico, build antes del JAR final, CHANGELOG al dia.
 - Sin tags git.
 - Actualizar grafo tras push.
+
+## Particularidades del port a 26.1.2
+
+- Render: API de render states. `BAPRenderState` (extiende `LivingEntityRenderState`) guarda la entidad; `ModelBAP<T>` conserva el `setupAnim(T, ...)` antiguo y lo invoca desde `setupAnim(BAPRenderState)`. Todos los modelos llaman `super(root)`.
+- Atributos: `Attributes.TEMPT_RANGE` se anade a todas las entidades en `EntityRegistrarHandler.onEntityAttributes` (lo exige `TemptGoal`).
+- Huevos de spawn: texturas propias por entidad (`textures/item/<id>_spawn_egg.png`), sin `template_spawn_egg`; definiciones en `assets/fauna_plus/items/`.
+- Capas de capa (oso/lobo): aproximacion de una pasada (TODO).
+- Pruebas: datapack local `fauna_test` (fuera del repo, en `run/saves/.../datapacks`) que invoca las 42 entidades con `PersistenceRequired`.
+- Grafo: `.mcsrc/` y `.mcsrc_nf/` (fuentes decompiladas) fuera del grafo via `.graphifyignore`; usar `graphify update .`.
+- CurseForge: `GAME_VERSIONS=9638,9639,10150,16082` (Client, Server, NeoForge, 26.1.2) verificado por API. La descripcion no se puede escribir por API (pegar `project_description.md` en la web); es neutra y comun a ambas ramas.
+- Subida: `SPECTRA_ANNOUNCE=0` si no se quiere anuncio en Discord.

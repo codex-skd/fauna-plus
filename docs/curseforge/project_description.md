@@ -34,9 +34,8 @@
 
 <table>
 <tr><th>Requirement</th><th>Version</th></tr>
-<tr><td>Minecraft</td><td>26.1.2</td></tr>
-<tr><td>Loader</td><td>NeoForge 26.1.2.78 or newer</td></tr>
-<tr><td>Java</td><td>25</td></tr>
+<tr><td>Minecraft 1.21.1</td><td>NeoForge 21.1.259 or newer, Java 21</td></tr>
+<tr><td>Minecraft 26.1.2</td><td>NeoForge 26.1.2.78 or newer, Java 25</td></tr>
 </table>
 
 <h2>Usage</h2>

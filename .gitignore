@@ -39,3 +39,8 @@ graphify-out/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
 # CurseForge logo (local only, never versioned)
 docs/curseforge/logo_*.png
 docs/curseforge/icon_preview.png
+
+# Temp session logs/scripts (local only)
+.t3_full.log
+.t5*.log
+.tmp_verify_src.py
