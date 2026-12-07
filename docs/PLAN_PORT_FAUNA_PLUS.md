@@ -93,3 +93,18 @@ Tanda 4a y 4b hechas (2026-12-02; 4b: huevos lanzables y puesta de huevos de fai
 - Parar a OpenCode si no escribe nada en ~10 min. Prompts acotados (ficheros exactos, prohibir buscar en `~/.gradle`): deepseek-v4.1-flash se colgo 30 min explorando con un prompt amplio; glm-5.3-flash con prompt acotado fue bien. `session-services.ps1 start` fallo con comandos entrecomillados: usar un `.ps1` envoltorio. `opencode run` no puede escribir en `%TEMP%` (external_directory).
 - Antes de `runClient`: `options.txt` con `lang:es_es`, `soundCategory_music:0.0` y `guiScale:2`.
 - Riesgos: volumen grande (portar por tandas de 5-8 entidades); licencia NC (sin Rewards en CurseForge).
+
+## Port a Minecraft 26.1.2 (NeoForge 26.1.2.78)
+
+Repo `fauna_plus/neoforge/26.1.2`, rama `minecraft/26.1.2/neoforge-26.1.2.78/production`, version `0.0.0-beta.1`. Estado a 2026-12-07 (sin push):
+
+| # | Tarea | Estado |
+|---|---|---|
+| T0-T1 | Scaffold, IMDLib, bloques, items y datos | Hecho; el mundo carga los datos sin errores |
+| T2 | 42 entidades, red, eventos y huevos | Hecho |
+| T3 | Cliente: render por estados (`BAPRenderState`), modelos, cabezas, Trillium, capes y registro | Hecho; compila |
+| T4 | Huevos con textura propia y variantes del cubo del pez volador | Hecho |
+| T5 | Prueba en `runClient` y `runServer` | Hecho: 42 entidades aparecen y ejecutan IA (fix `TEMPT_RANGE`); servidor dedicado llega a `Done` sin clases de cliente |
+| T6 | Documentacion | README, CHANGELOG y docs actualizados; pendiente subida a CurseForge |
+
+Pendiente: aviso `Failed to access biome registry`, `accesstransformer.cfg` sin probar, capes con aproximaciones (dos pasadas del render antiguo) y 4 peces que no sobrevivieron a la prueba con depredadores (probable depredacion). IDs de `GAME_VERSIONS` de CurseForge sin verificar para 26.1.2.

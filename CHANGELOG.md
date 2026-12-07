@@ -3,7 +3,10 @@
 ## 0.0.0-beta.1
 
 - Initial scaffold.
-- Embedded port of IMDLib (MIT, by itsmeow) under `com.skd.faunaplus.imdlib`, adapted to NeoForge 1.21.1.
+- This branch is the port to Minecraft 26.1.2 (NeoForge 26.1.2.78, Java 25): client rendering rebuilt on the
+  render-state API, armor on equipment assets, spawn eggs with their own textures, flying fish bucket
+  variants selected by item definition and the `tempt_range` attribute added to every mob.
+- Embedded port of IMDLib (MIT, by itsmeow) under `com.skd.faunaplus.imdlib`, adapted to NeoForge 26.1.2.
 - Added Fauna Plus creative tab.
 - Added pheasant, squirrel, badger, deer, moose and neutral black bear, with spawn eggs.
 - Added goose sounds and the walrus tune (sound events from Better Animals Plus).
