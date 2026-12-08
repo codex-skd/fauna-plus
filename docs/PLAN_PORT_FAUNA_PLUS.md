@@ -112,3 +112,7 @@ Pendiente: aviso `Failed to access biome registry`, `accesstransformer.cfg` sin 
 ## Port a Minecraft 26.2 (NeoForge 26.2.0.57)
 
 Repo `fauna_plus/neoforge/26.2`, rama `minecraft/26.2/neoforge-26.2.0.57/production`, version `0.0.0-beta.1`. Derivado de 26.1.2 (2026-12-08): 70 errores de compilacion por cambios de API corregidos con OpenCode `glm-5.3-flash`; `clean build` limpio y `runServer` llega a `Done` sin errores. Pendiente: prueba en `runClient` (render, huevos, tooltip), los mismos avisos que 26.1.2 (`Failed to access biome registry`, `accesstransformer.cfg`, capes) y la nueva `canCutCorner` del navegador de aves acuaticas.
+
+## Port a Minecraft 26.3 (NeoForge 26.3.0.115)
+
+Repo `fauna_plus/neoforge/26.3`, rama `minecraft/26.3/neoforge-26.3.0.115/production`, version `0.0.0-beta.1`. Derivado de 26.2 (2026-12-08): ~57 errores de compilacion (mulPose/rotate, submitModel, SpawnerData, Player.drop, BiomeModifier, FuelValues, Enderman...) corregidos con OpenCode `glm-5.3-flash` en 3 tandas, mas formatos de datos de 26.3 corregidos a mano (worldgen `feature` en vez de `configured_feature`, tipos `offset`/`weighted`, `id`/`properties` en BlockState, recetas con `cookingtime`, predicados de logros como mapa de subpredicados). `clean build` limpio y `runServer` arranca (Done) sin errores nuevos.

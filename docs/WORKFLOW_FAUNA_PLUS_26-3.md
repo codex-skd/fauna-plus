@@ -10,13 +10,13 @@
 | Clase principal | com.skd.faunaplus.FaunaPlus |
 | Display name | Fauna Plus |
 | Version Minecraft | 26.2 |
-| Version NeoForge | 26.2.0.57 |
-| Rama de trabajo | minecraft/26.2/neoforge-26.2.0.57/production |
+| Version NeoForge | 26.3.0.115 |
+| Rama de trabajo | minecraft/26.3/neoforge-26.3.0.115/production |
 | Repositorio GitLab | https://gitlab.com/stalking-dragons/minecraft/fauna-plus.git |
 | Paquete base | com.skd.faunaplus |
 | Licencia | CC BY-NC-SA 4.0 |
 
-Port de Better Animals Plus (1.19) a NeoForge 26.2. Mod independiente, no comercial.
+Port de Better Animals Plus (1.19) a NeoForge 26.3. Mod independiente, no comercial.
 
 ## Buenas practicas
 
@@ -24,7 +24,7 @@ Port de Better Animals Plus (1.19) a NeoForge 26.2. Mod independiente, no comerc
 - Sin tags git.
 - Actualizar grafo tras push.
 
-## Particularidades del port a 26.2
+## Particularidades del port a 26.3
 
 - Render: API de render states. `BAPRenderState` (extiende `LivingEntityRenderState`) guarda la entidad; `ModelBAP<T>` conserva el `setupAnim(T, ...)` antiguo y lo invoca desde `setupAnim(BAPRenderState)`. Todos los modelos llaman `super(root)`.
 - Atributos: `Attributes.TEMPT_RANGE` se anade a todas las entidades en `EntityRegistrarHandler.onEntityAttributes` (lo exige `TemptGoal`).

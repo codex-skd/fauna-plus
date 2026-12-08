@@ -1,8 +1,8 @@
 <h1>&#129430; Fauna Plus</h1>
 
-<h3>A NeoForge port of Better Animals Plus (Minecraft 1.21.1, 26.1.2 and 26.2): new wildlife for your overworld, from pheasants and badgers to sharks and giant squid.</h3>
+<h3>A NeoForge port of Better Animals Plus (Minecraft 1.21.1, 26.1.2, 26.2 and 26.3): new wildlife for your overworld, from pheasants and badgers to sharks and giant squid.</h3>
 
-<p><img src="https://img.shields.io/badge/loader-NeoForge-orange" alt="NeoForge"> <img src="https://img.shields.io/badge/minecraft-1.21.1%20%7C%2026.1.2%20%7C%2026.2-green" alt="Minecraft 1.21.1, 26.1.2, 26.2"> <img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" alt="CC BY-NC-SA 4.0"> <img src="https://img.shields.io/badge/status-beta-yellow" alt="Beta"></p>
+<p><img src="https://img.shields.io/badge/loader-NeoForge-orange" alt="NeoForge"> <img src="https://img.shields.io/badge/minecraft-1.21.1%20%7C%2026.1.2%20%7C%2026.2%20%7C%2026.3-green" alt="Minecraft 1.21.1, 26.1.2, 26.2"> <img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" alt="CC BY-NC-SA 4.0"> <img src="https://img.shields.io/badge/status-beta-yellow" alt="Beta"></p>
 
 <hr>
 
@@ -37,6 +37,7 @@
 <tr><td>Minecraft 1.21.1</td><td>NeoForge 21.1.259 or newer, Java 21</td></tr>
 <tr><td>Minecraft 26.1.2</td><td>NeoForge 26.1.2.78 or newer, Java 25</td></tr>
 <tr><td>Minecraft 26.2</td><td>NeoForge 26.2.0.57 or newer, Java 25</td></tr>
+<tr><td>Minecraft 26.3</td><td>NeoForge 26.3.0.115 or newer, Java 25</td></tr>
 </table>
 
 <h2>Usage</h2>
