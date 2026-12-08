@@ -380,13 +380,13 @@
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/en_us.json": {
-    "mtime": 1796393324.1533115,
-    "ast_hash": "a0f96c4d612cea4f95b6d8690b7a4ac1",
+    "mtime": 1796688902.7260344,
+    "ast_hash": "8037f9ed6de66f433aa1dd2014248a32",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/lang/es_es.json": {
-    "mtime": 1796393324.1543114,
-    "ast_hash": "3f00b13230c9a1e7caba7ad7a23ede97",
+    "mtime": 1796690313.4553418,
+    "ast_hash": "e78b19d470b4e81e57e7cf9a510e19a2",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/models/item/badger_spawn_egg.json": {
@@ -435,13 +435,13 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1796642421.854665,
-    "ast_hash": "0e45b8a35e92eb811dc534fe69000233",
+    "mtime": 1796690333.2371042,
+    "ast_hash": "4c88375d134293b45f4b7d63543a5727",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796642421.8536644,
-    "ast_hash": "a5257a47bed36f23a8442bf37e040757",
+    "mtime": 1796690332.964228,
+    "ast_hash": "13786d31721e75d30473b4044b18ce94",
     "semantic_hash": ""
   },
   "docs/ANALISIS_BETTER_ANIMALS_PLUS.md": {
@@ -1370,13 +1370,13 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityButterfly.java": {
-    "mtime": 1796439746.3353634,
-    "ast_hash": "7b53222bfdeb128eb1a1bac6719fa9c8",
+    "mtime": 1796688902.3698542,
+    "ast_hash": "458d3ea210ca65c1b2d958eec815dbc7",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityDragonfly.java": {
-    "mtime": 1796439746.3363729,
-    "ast_hash": "fcf24883abca162b1f8a30a888f828c4",
+    "mtime": 1796688902.4014556,
+    "ast_hash": "bf6d39d5cd073bc99475879961223815",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/util/abstracts/EntityAnimalWithTypesAndSize.java": {
@@ -1825,8 +1825,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityJellyfish.java": {
-    "mtime": 1796439746.345961,
-    "ast_hash": "c8e48bf4afd69c72527723b2c070da8d",
+    "mtime": 1796688902.4313715,
+    "ast_hash": "cbba1aed5fdc694ded5254f0064d3169",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityLamprey.java": {
@@ -3985,8 +3985,8 @@
     "semantic_hash": ""
   },
   "docs/curseforge/project_description.md": {
-    "mtime": 1796642428.3224716,
-    "ast_hash": "c95a16a106d17a0c67f2e81c5e4a811d",
+    "mtime": 1796644469.3474214,
+    "ast_hash": "418be2890a29f967f651d103c1136f01",
     "semantic_hash": ""
   },
   "docs/curseforge/versions/0.0.0-beta.1.md": {
@@ -5350,8 +5350,8 @@
     "semantic_hash": ""
   },
   "docs/WORKFLOW_FAUNA_PLUS_26-1-2.md": {
-    "mtime": 1796393457.4764638,
-    "ast_hash": "76f1d4f3aabf3b605ab72626e7ed90c3",
+    "mtime": 1796644469.3494363,
+    "ast_hash": "bf983a703e9761106399c0021bdd46ce",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/textures/entity/equipment/humanoid/bear_cape_black.png": {
@@ -5607,6 +5607,66 @@
   "src/main/resources/assets/fauna_plus/textures/item/whale_spawn_egg.png": {
     "mtime": 1796562217.831411,
     "ast_hash": "3c2c59e47f11b47005c893c657c99dd1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/de_de.json": {
+    "mtime": 1796690313.4654698,
+    "ast_hash": "f3b09c80944fb1eff8dceb8d276a4455",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/es_mx.json": {
+    "mtime": 1796690313.4583826,
+    "ast_hash": "22e7191a46f9e68d2821eb6193e7a342",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/fr_fr.json": {
+    "mtime": 1796690313.4624171,
+    "ast_hash": "1195b4b416158541c68537d5ec37e5f0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/it_it.json": {
+    "mtime": 1796690313.46698,
+    "ast_hash": "866a11b81ebcfc6ccc104a8fc37f04a8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/ja_jp.json": {
+    "mtime": 1796690313.4710763,
+    "ast_hash": "e0252d2db9f30db4d25723d629fb5846",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/ko_kr.json": {
+    "mtime": 1796690313.4730814,
+    "ast_hash": "b32a1283168f7d19dcd9d62de39ef60f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/pl_pl.json": {
+    "mtime": 1796690313.470029,
+    "ast_hash": "641a4b20dd765d92f67bc27c772723f8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/pt_br.json": {
+    "mtime": 1796690313.4604094,
+    "ast_hash": "c68080266237cf342563468453b8a8e7",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/ru_ru.json": {
+    "mtime": 1796690313.4679885,
+    "ast_hash": "c8c3f9f2933cfebc08440d5959d8c114",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/zh_cn.json": {
+    "mtime": 1796690313.4740818,
+    "ast_hash": "30090557089143208a53e08b83a34f3a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/fauna_plus/lang/zh_tw.json": {
+    "mtime": 1796690313.4755917,
+    "ast_hash": "a3fb526a1d37cf3becae46d2ca647c9c",
+    "semantic_hash": ""
+  },
+  "docs/curseforge/versions/0.0.0-beta.2.md": {
+    "mtime": 1796690333.2371042,
+    "ast_hash": "a21d2ae3a73bb99aec4e5502139f899b",
     "semantic_hash": ""
   }
 }
