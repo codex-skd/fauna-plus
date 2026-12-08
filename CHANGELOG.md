@@ -1,19 +1,12 @@
 # Changelog
 
-## 0.0.0-beta.2
-
-- Added translations for 11 more languages: Spanish (Mexico), Portuguese (Brazil), French, German, Italian,
-  Russian, Polish, Japanese, Korean, Simplified Chinese and Traditional Chinese (all 241 strings).
-- The "Size" tooltip of butterflies, dragonflies and jellyfish in bottles is now translatable
-  (`tooltip.fauna_plus.size`).
-
 ## 0.0.0-beta.1
 
 - Initial scaffold.
 - This branch is the port to Minecraft 26.1.2 (NeoForge 26.1.2.78, Java 25): client rendering rebuilt on the
   render-state API, armor on equipment assets, spawn eggs with their own textures, flying fish bucket
   variants selected by item definition and the `tempt_range` attribute added to every mob.
-- Embedded port of IMDLib (MIT, by itsmeow) under `com.skd.faunaplus.imdlib`, adapted to NeoForge 26.1.2.
+- Embedded port of IMDLib (MIT, by itsmeow) under `com.skd.faunaplus.imdlib`, adapted to NeoForge 26.2.
 - Added Fauna Plus creative tab.
 - Added pheasant, squirrel, badger, deer, moose and neutral black bear, with spawn eggs.
 - Added goose sounds and the walrus tune (sound events from Better Animals Plus).

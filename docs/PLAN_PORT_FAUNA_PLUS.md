@@ -108,3 +108,7 @@ Repo `fauna_plus/neoforge/26.1.2`, rama `minecraft/26.1.2/neoforge-26.1.2.78/pro
 | T6 | Documentacion | README, CHANGELOG y docs actualizados; pendiente subida a CurseForge |
 
 Pendiente: aviso `Failed to access biome registry`, `accesstransformer.cfg` sin probar, capes con aproximaciones (dos pasadas del render antiguo) y 4 peces que no sobrevivieron a la prueba con depredadores (probable depredacion). IDs de `GAME_VERSIONS` de CurseForge sin verificar para 26.1.2.
+
+## Port a Minecraft 26.2 (NeoForge 26.2.0.57)
+
+Repo `fauna_plus/neoforge/26.2`, rama `minecraft/26.2/neoforge-26.2.0.57/production`, version `0.0.0-beta.1`. Derivado de 26.1.2 (2026-12-08): 70 errores de compilacion por cambios de API corregidos con OpenCode `glm-5.3-flash`; `clean build` limpio y `runServer` llega a `Done` sin errores. Pendiente: prueba en `runClient` (render, huevos, tooltip), los mismos avisos que 26.1.2 (`Failed to access biome registry`, `accesstransformer.cfg`, capes) y la nueva `canCutCorner` del navegador de aves acuaticas.

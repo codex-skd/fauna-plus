@@ -1,7 +1,7 @@
 # Third-Party Notices
 
 Fauna Plus embeds a port of **IMDLib** (MIT licensed, by itsmeow), originally written for Minecraft 1.19.3
-using Architectury (Fabric + Forge). The port targets NeoForge 26.1.2 and lives under
+using Architectury (Fabric + Forge). The port targets NeoForge 26.2 and lives under
 `src/main/java/com/skd/faunaplus/imdlib/`.
 
 The original library can be found at: https://github.com/itsmeow/IMDLib
