@@ -181,10 +181,13 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
                 lastGrab = this.tickCount;
             }
             if(lastTickHealth - 4F > this.getHealth()) {
-                this.getTarget().stopRiding();
-                if (this.getTarget() instanceof Mob) {
-                    Mob el = (Mob) this.getTarget();
-                    el.setNoAi(false);
+                // The target can be cleared during this tick (e.g. killed by the hurt calls above), so release
+                // whatever is riding the shark instead of dereferencing getTarget().
+                for (Entity rider : new java.util.ArrayList<>(this.getPassengers())) {
+                    rider.stopRiding();
+                    if (rider instanceof Mob el) {
+                        el.setNoAi(false);
+                    }
                 }
             }
         }
