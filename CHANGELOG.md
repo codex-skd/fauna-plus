@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.0-beta.2
+
+- Fixed a server crash ("Ticking entity", `NullPointerException` in `EntityShark.aiStep`) when a shark was hurt
+  while carrying a victim and its target had just been cleared. The shark now releases whatever it carries.
+
 ## 0.0.0-beta.1
 
 - Initial scaffold.
