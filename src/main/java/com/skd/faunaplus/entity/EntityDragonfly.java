@@ -386,7 +386,7 @@ public class EntityDragonfly extends EntityAnimalWithTypesAndSizeContainable {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.isEmpty()) {
             if (tag.getFloat("SizeTag").isPresent()) {
-                tooltip.add(Component.literal("Size: " + tag.getFloatOr("SizeTag", 0F)).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.translatable("tooltip.fauna_plus.size", tag.getFloatOr("SizeTag", 0F)).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
             }
         }
     }
