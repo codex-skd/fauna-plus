@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.0-beta.2
+
+- Added translations for 11 more languages: Spanish (Mexico), Portuguese (Brazil), French, German, Italian,
+  Russian, Polish, Japanese, Korean, Simplified Chinese and Traditional Chinese (all 241 strings).
+- The "Size" tooltip of butterflies, dragonflies and jellyfish in bottles is now translatable
+  (`tooltip.fauna_plus.size`).
+
 ## 0.0.0-beta.1
 
 - Initial scaffold.
