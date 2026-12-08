@@ -435,18 +435,13 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1796690332.4354925,
-    "ast_hash": "a5fb69d23c0239cedcee9a5fb1f87462",
-    "semantic_hash": ""
-  },
-  "HANDOFF_e2a48b21.md": {
-    "mtime": 1795738209.759966,
-    "ast_hash": "6a51d769c4642f10e9979aec94febc0f",
+    "mtime": 1796771166.1959379,
+    "ast_hash": "0faef63b5cf473cc6f3dfac5858c18fe",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796690332.1335192,
-    "ast_hash": "6d3d548557f14320af03160ec1aa7782",
+    "mtime": 1796771165.8673227,
+    "ast_hash": "984241e67b7a4fc0eab24085d1f0431b",
     "semantic_hash": ""
   },
   "docs/ANALISIS_BETTER_ANIMALS_PLUS.md": {
@@ -2095,8 +2090,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityShark.java": {
-    "mtime": 1796090854.032212,
-    "ast_hash": "bd9e959905b10d79661a27718b71aaa5",
+    "mtime": 1796771150.980102,
+    "ast_hash": "7f07402dcda2359d5f71dd891d439118",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/util/IPeacefulAware.java": {
@@ -4592,6 +4587,11 @@
   "docs/curseforge/versions/0.0.0-beta.2.md": {
     "mtime": 1796690332.4354925,
     "ast_hash": "a21d2ae3a73bb99aec4e5502139f899b",
+    "semantic_hash": ""
+  },
+  "docs/curseforge/versions/0.0.0-beta.3.md": {
+    "mtime": 1796771166.2642884,
+    "ast_hash": "1f5c280d5824f87a496b3df9b1ab154a",
     "semantic_hash": ""
   }
 }

@@ -1,16 +1,16 @@
-# Graph Report - 1.21.1  (2026-12-08)
+# Graph Report - 1.21.1  (2026-12-09)
 
 ## Corpus Check
-- 622 files · ~202,251 words
+- 622 files · ~202,010 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4546 nodes · 10022 edges · 233 communities (224 shown, 9 thin omitted)
+- 4540 nodes · 10016 edges · 228 communities (220 shown, 8 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 195 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7491de52`
+- Built from commit: `7230f75c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -217,12 +217,9 @@
 - LammerMoveHelper
 - GoToWaterGoal
 - HurtByTargetGoal
-- ModelBlackBear.java
-- BlockPos
 - .playStepSound
 - ModelTrilliumMulti
 - ModelWhalePilot.java
-- EntityGazelle.java
 - EntityGooseEgg.java
 - EntityPheasantEgg.java
 - EntityTurkeyEgg.java
@@ -237,9 +234,6 @@
 - ModelMooseHead
 - ModelReindeerHead
 - AgeableTypeData
-- ModTriggers.java
-- IMDLibClient.java
-- ModAttachments.java
 - ModBlockEntities.java
 - ModSounds.java
 - .positionRider
@@ -259,23 +253,23 @@
 ## Surprising Connections (you probably didn't know these)
 - `FaunaPlus` --references--> `TabSupplier`  [EXTRACTED]
   src/main/java/com/skd/faunaplus/FaunaPlus.java → src/main/java/com/skd/faunaplus/imdlib/util/registry/CreativeTabRegistry.java
-- `ModTriggers` --references--> `CustomTrigger`  [EXTRACTED]
-  src/main/java/com/skd/faunaplus/init/ModTriggers.java → src/main/java/com/skd/faunaplus/advancement/CustomTrigger.java
 - `ModBlocks` --references--> `BlockTrillium`  [EXTRACTED]
   src/main/java/com/skd/faunaplus/init/ModBlocks.java → src/main/java/com/skd/faunaplus/block/BlockTrillium.java
-- `BlockTurkeyRaw` --inherits--> `BlockTurkey`  [EXTRACTED]
-  src/main/java/com/skd/faunaplus/block/BlockTurkeyRaw.java → src/main/java/com/skd/faunaplus/block/BlockTurkey.java
 - `ModBlocks` --references--> `BlockTurkey`  [EXTRACTED]
   src/main/java/com/skd/faunaplus/init/ModBlocks.java → src/main/java/com/skd/faunaplus/block/BlockTurkey.java
+- `ModBlocks` --references--> `BlockTurkeyRaw`  [EXTRACTED]
+  src/main/java/com/skd/faunaplus/init/ModBlocks.java → src/main/java/com/skd/faunaplus/block/BlockTurkeyRaw.java
+- `RenderBlockTrillium` --references--> `BlockEntityTrillium`  [EXTRACTED]
+  src/main/java/com/skd/faunaplus/client/renderer/blockentity/RenderBlockTrillium.java → src/main/java/com/skd/faunaplus/blockentity/BlockEntityTrillium.java
 
 ## Import Cycles
 - None detected.
 
-## Communities (233 total, 9 thin omitted)
+## Communities (228 total, 8 thin omitted)
 
 ### Community 0 - "Builder"
-Cohesion: 0.15
-Nodes (11): MobRenderer, MultiBufferSource, Override, PoseStack, RenderLayerParent, RenderType, ResourceLocation, LayerEyes (+3 more)
+Cohesion: 0.29
+Nodes (4): MobRenderer, BaseRenderer, Context, RenderLayer
 
 ### Community 1 - "IMDLib.java"
 Cohesion: 0.07
@@ -286,12 +280,12 @@ Cohesion: 0.06
 Nodes (36): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelSongbird, LayerDefinition, ModelPart (+28 more)
 
 ### Community 3 - "EntityBadger.java"
-Cohesion: 0.05
-Nodes (39): EntityRenderer, RangedAttackMob, Spider, Context, MultiBufferSource, Override, Pose, PoseStack (+31 more)
+Cohesion: 0.09
+Nodes (24): EntityRenderer, Context, MultiBufferSource, Override, Pose, PoseStack, ResourceLocation, VertexConsumer (+16 more)
 
 ### Community 4 - "HeadBlockEntity"
-Cohesion: 0.08
-Nodes (32): Item, Position, Projectile, ProjectileItem, ItemBetterFood, ItemStack, LivingEntity, Override (+24 more)
+Cohesion: 0.21
+Nodes (15): Position, Projectile, ProjectileItem, ItemThrowableCustomEgg, Direction, EntityType, InteractionHand, InteractionResultHolder (+7 more)
 
 ### Community 5 - "AnimalSkullBlock"
 Cohesion: 0.09
@@ -302,12 +296,12 @@ Cohesion: 0.07
 Nodes (25): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelDeer, EntityDeer, EntityDeerVariant (+17 more)
 
 ### Community 7 - "EntityTypeDefinition"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (9): EntityTypeDefinition, Biome, EntityFactory, MobCategory, Override, ResourceKey, SpawnPlacementType, SpawnPredicate (+1 more)
 
 ### Community 8 - "EntitySquirrel.java"
-Cohesion: 0.08
-Nodes (25): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelSquirrel, EntitySquirrel, AgeableMob (+17 more)
+Cohesion: 0.18
+Nodes (13): AgeableMob, Biome, BlockPos, DifficultyInstance, EntityDataAccessor, EntityType, Level, MobSpawnType (+5 more)
 
 ### Community 9 - "EntityPheasant"
 Cohesion: 0.09
@@ -326,23 +320,23 @@ Cohesion: 0.21
 Nodes (8): IContainable, Builder, CompoundTag, InteractionHand, Item, ItemStack, Mob, Player
 
 ### Community 13 - "HeadType"
-Cohesion: 0.14
-Nodes (8): GenericSkullBlock, ItemBlockHeadType, Override, HeadType, Block, Pair, ResourceLocation, RegistrySupplier
+Cohesion: 0.11
+Nodes (13): GenericSkullBlock, ItemBlockHeadType, Override, HeadType, Block, BlockPos, BlockState, LivingEntity (+5 more)
 
 ### Community 14 - "EntityAIEatGrassCustom"
-Cohesion: 0.07
-Nodes (19): EntityAIEatGrassCustom, BlockPos, BlockState, Level, Mob, Override, EntityMoose, DamageSource (+11 more)
+Cohesion: 0.17
+Nodes (8): EntityMoose, DamageSource, Entity, EntityType, ItemStack, Level, Override, SuppressWarnings
 
 ### Community 15 - "EntityBearNeutral"
-Cohesion: 0.15
-Nodes (6): EntityBearNeutral, CompoundTag, DamageSource, ItemStack, Override, SoundEvent
+Cohesion: 0.13
+Nodes (8): EntityBearNeutral, AgeableMob, CompoundTag, DamageSource, ItemStack, Override, ServerLevel, SoundEvent
 
 ### Community 16 - "IEntityBuilder"
 Cohesion: 0.10
 Nodes (8): IEntityBuilder, Biome, Builder, MobCategory, ResourceKey, SpawnPlacementType, SpawnPredicate, Types
 
 ### Community 17 - "EntityRegistrarHandler.java"
-Cohesion: 0.15
+Cohesion: 0.12
 Nodes (11): EntityAttributeCreationEvent, RegisterSpawnPlacementsEvent, EntityRegistrarHandler, EntityFactory, EntityType, Mob, MobCategory, SuppressWarnings (+3 more)
 
 ### Community 18 - "EntityAnimalWithTypes"
@@ -350,20 +344,20 @@ Cohesion: 0.14
 Nodes (12): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelGoose, GooseItemLayerRenderer, MultiBufferSource (+4 more)
 
 ### Community 19 - "EntityBearNeutral.java"
-Cohesion: 0.17
-Nodes (7): BoarAIEatCrops, EntityBoar, Animal, DamageSource, Entity, Override, SoundEvent
+Cohesion: 0.06
+Nodes (32): Enemy, LightningBolt, BoarAIEatCrops, EntityBoar, AgeableMob, Animal, Biome, BlockPos (+24 more)
 
 ### Community 20 - "EntityTypeContainer"
-Cohesion: 0.10
-Nodes (14): SpawnerData, EntityConfiguration, EntityTypeContainer, Biome, BlockPos, EntityDataAccessor, EntityType, ImmutableList (+6 more)
+Cohesion: 0.08
+Nodes (16): SpawnerData, EntityConfiguration, EntityTypeContainer, Biome, BlockPos, EntityDataAccessor, EntityType, ImmutableList (+8 more)
 
 ### Community 21 - "ItemModFishBucket.java"
 Cohesion: 0.19
 Nodes (13): BucketItem, Fluid, ItemModFishBucket, BlockPos, Component, CreativeModeTab, ItemStack, Level (+5 more)
 
 ### Community 22 - "RenderUtil"
-Cohesion: 0.13
-Nodes (4): Deprecated, EntityVariantList, Deprecated, ImmutableList
+Cohesion: 0.17
+Nodes (12): EntityTameableWithTypes, AgeableMob, Builder, CompoundTag, DifficultyInstance, EntityType, Level, MobSpawnType (+4 more)
 
 ### Community 23 - "ItemModEntityContainer.java"
 Cohesion: 0.19
@@ -378,8 +372,8 @@ Cohesion: 0.21
 Nodes (12): ItemBlockSkull, Block, BlockPlaceContext, BlockState, CreativeModeTab, InteractionResult, Nullable, Override (+4 more)
 
 ### Community 28 - "ConfigBuilder"
-Cohesion: 0.15
-Nodes (12): EntityShark, Biome, DamageSource, Entity, EntityDataAccessor, EntityDimensions, EntityType, Level (+4 more)
+Cohesion: 0.19
+Nodes (7): EntityShark, DamageSource, Entity, EntityDataAccessor, EntityDimensions, Override, Pose
 
 ### Community 29 - "IContainerItem.java"
 Cohesion: 0.21
@@ -390,44 +384,44 @@ Cohesion: 0.20
 Nodes (8): ModelPart, Override, PoseStack, VertexConsumer, ModelBear, LayerDefinition, ModelPart, ModelBlackBear
 
 ### Community 31 - "EntityVariantList"
-Cohesion: 0.13
-Nodes (6): EntityFeralWolf, Builder, CompoundTag, DamageSource, Override, SoundEvent
+Cohesion: 0.16
+Nodes (5): EntityGazelle, BlockState, DamageSource, ItemStack, Override
 
 ### Community 32 - "Builder"
 Cohesion: 0.11
-Nodes (14): Builder, HeadIDMapping, CUSTOM, NAMES, NUMBERS, SINGLETON, BlockPos, BlockState (+6 more)
+Nodes (11): Builder, HeadIDMapping, CUSTOM, NAMES, NUMBERS, SINGLETON, CreativeModeTab, Entity (+3 more)
 
 ### Community 33 - "TabSupplier"
 Cohesion: 0.26
 Nodes (8): BuildCreativeModeTabContentsEvent, Block, CreativeModeTab, CreativeTabRegistry, CreativeModeTab, IEventBus, Item, TabSupplier
 
 ### Community 34 - "ConfigBuilderForge"
-Cohesion: 0.19
-Nodes (9): ModConfigSpec, ConfigType, CLIENT, COMMON, SERVER, ConfigBuilderForge, Builder, MinecraftServer (+1 more)
+Cohesion: 0.12
+Nodes (12): Loading, ModConfigSpec, CommonConfigAPI, ConfigType, CLIENT, COMMON, SERVER, MinecraftServer (+4 more)
 
 ### Community 35 - "FaunaPlusClient.java"
 Cohesion: 0.17
 Nodes (8): FMLClientSetupEvent, RegisterLayerDefinitions, FaunaPlusClient, IEventBus, RegisterRenderers, EntityRendererProvider, EntityType, RenderFactory
 
 ### Community 36 - "IHaveHunger"
-Cohesion: 0.08
-Nodes (27): EntityTameableFlyingWithTypes, BlockPos, BlockState, Builder, CompoundTag, DamageSource, Entity, EntityDataAccessor (+19 more)
+Cohesion: 0.14
+Nodes (15): EntityTameableFlyingWithTypes, BlockPos, BlockState, Builder, CompoundTag, DamageSource, Entity, EntityDataAccessor (+7 more)
 
 ### Community 37 - "ModelReplacementHandler"
-Cohesion: 0.18
-Nodes (9): FunctionalInterface, RenderDef, EntityRendererProvider, EntityType, Logger, Pair, SuppressWarnings, ModelReplacementHandler (+1 more)
+Cohesion: 0.13
+Nodes (11): IMDLibClient, EventBusSubscriber, RegisterRenderers, SubscribeEvent, EntityRendererProvider, EntityType, Logger, Pair (+3 more)
 
 ### Community 38 - "BiomeTypes.java"
-Cohesion: 0.07
-Nodes (25): PossibleJump, LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelGazelle, EntityGazelle (+17 more)
+Cohesion: 0.18
+Nodes (14): PossibleJump, BlockPos, DifficultyInstance, EntityDimensions, EntityType, Level, Mob, MobSpawnType (+6 more)
 
 ### Community 39 - "NearestAttackableTargetGoal"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (10): AbstractEntityBuilder, Biome, Builder, EntityFactory, MobCategory, Override, ResourceKey, SpawnPlacementType (+2 more)
 
 ### Community 40 - "BiomeListBuilder"
-Cohesion: 0.10
-Nodes (11): EntityBear, AgeableMob, Builder, CompoundTag, DamageSource, Entity, EntityDataAccessor, ItemStack (+3 more)
+Cohesion: 0.11
+Nodes (9): EntityBear, Builder, CompoundTag, DamageSource, Entity, EntityDataAccessor, ItemStack, Override (+1 more)
 
 ### Community 41 - "Plan de ruta - Port Fauna Plus (NeoForge 1.21.1)"
 Cohesion: 0.15
@@ -470,8 +464,8 @@ Cohesion: 0.05
 Nodes (32): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelDragonfly, EntityDragonfly, BlockPos (+24 more)
 
 ### Community 51 - ".ReplacementConfig"
-Cohesion: 0.14
-Nodes (7): RandomStrollGoal, AIRandomFly, EntityLammergeier, Builder, MoveControl, Override, SoundEvent
+Cohesion: 0.13
+Nodes (8): AIRandomFly, EntityLammergeier, Builder, DamageSource, ItemStack, MoveControl, Override, SoundEvent
 
 ### Community 52 - "ConfigType"
 Cohesion: 0.07
@@ -482,12 +476,12 @@ Cohesion: 0.06
 Nodes (29): ParticleOptions, LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelButterfly, EntityButterfly (+21 more)
 
 ### Community 54 - "HANDOFF Fauna Plus (NeoForge 1.21.1) — 2026-11-26"
-Cohesion: 0.25
-Nodes (7): Estado, HANDOFF Fauna Plus (NeoForge 1.21.1) — 2026-11-26, Hecho, Pendiente, Restricciones activas, Rutas clave, Siguiente paso
+Cohesion: 0.21
+Nodes (12): ItemHorseshoeCrabBlood, Component, InteractionHand, InteractionResultHolder, ItemStack, Level, LivingEntity, Override (+4 more)
 
 ### Community 55 - "CustomConfigurationInit"
-Cohesion: 0.15
-Nodes (13): BlackBearVariant, BlockPos, BlockState, DifficultyInstance, Entity, EntityType, Level, LootTable (+5 more)
+Cohesion: 0.11
+Nodes (17): HurtByTargetGoal, BearHurtByTargetGoal, BlackBearVariant, BlockPos, BlockState, DifficultyInstance, Entity, EntityType (+9 more)
 
 ### Community 56 - ".registerPlacement"
 Cohesion: 0.24
@@ -495,11 +489,11 @@ Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, Mode
 
 ### Community 57 - ".HeadType"
 Cohesion: 0.11
-Nodes (13): DataComponentType, Loading, IMDLib, MinecraftServer, Registry, ResourceKey, IMDDataComponents, DeferredHolder (+5 more)
+Nodes (13): DataComponentType, IEventBus, IMDLib, MinecraftServer, Registry, ResourceKey, IMDDataComponents, DeferredHolder (+5 more)
 
 ### Community 58 - "IMDDataComponents"
 Cohesion: 0.15
-Nodes (13): Enemy, EntityAIBadgerDigDirtThrow, EntityBadger, Biome, DifficultyInstance, EntityType, ItemStack, Level (+5 more)
+Nodes (12): EntityAIBadgerDigDirtThrow, EntityBadger, Biome, DifficultyInstance, EntityType, ItemStack, Level, MobSpawnType (+4 more)
 
 ### Community 59 - "Analisis - Better Animals Plus -> Fauna Plus (NeoForge 1.21.1)"
 Cohesion: 0.33
@@ -510,8 +504,8 @@ Cohesion: 0.29
 Nodes (5): IMDLib - MIT License, Sounds, Third-Party Notices, Credits and license, Fauna Plus
 
 ### Community 61 - "GenericSkullBlock.java"
-Cohesion: 0.06
-Nodes (31): EntityWhale, Biome, Entity, EntityDataAccessor, EntityDimensions, EntityType, Level, LivingEntity (+23 more)
+Cohesion: 0.08
+Nodes (21): EntityWhale, Biome, Entity, EntityDataAccessor, EntityDimensions, EntityType, Level, LivingEntity (+13 more)
 
 ### Community 62 - "CLAUDE.md — fauna_plus (1.21.1)"
 Cohesion: 0.40
@@ -530,8 +524,8 @@ Cohesion: 0.15
 Nodes (15): AgeableSizeTypeData, EntityAnimalWithTypesAndSize, AgeableMobGroupData, Builder, CompoundTag, DifficultyInstance, EntityDataAccessor, EntityDimensions (+7 more)
 
 ### Community 66 - "Changelog"
-Cohesion: 0.50
-Nodes (3): 0.0.0-beta.1, 0.0.0-beta.2, Changelog
+Cohesion: 0.40
+Nodes (4): 0.0.0-beta.1, 0.0.0-beta.2, 0.0.0-beta.3, Changelog
 
 ### Community 69 - ".onPickupSuccess"
 Cohesion: 0.11
@@ -542,8 +536,8 @@ Cohesion: 0.14
 Nodes (9): AbstractEntityBuilderContainable, Builder, ContainableEntityTypeDefinition, EntityTypeContainerContainable, EntityDataAccessor, EntityFactory, Item, LazyLoadedValue (+1 more)
 
 ### Community 71 - "Strategy"
-Cohesion: 0.16
-Nodes (20): Block, BlockHitResult, BlockTurkey, BlockGetter, BlockPlaceContext, BlockPos, BlockState, Builder (+12 more)
+Cohesion: 0.06
+Nodes (45): Block, BlockHitResult, Mirror, Rotation, SimpleWaterloggedBlock, BlockTurkey, BlockGetter, BlockPlaceContext (+37 more)
 
 ### Community 72 - ".getAttributeBuilder"
 Cohesion: 0.24
@@ -562,20 +556,20 @@ Cohesion: 0.18
 Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelReindeer
 
 ### Community 76 - "BiomeTypes.java"
-Cohesion: 0.13
-Nodes (14): SpawnGroupData, GroupData, BlockPos, BlockState, DifficultyInstance, EntityDimensions, EntityType, Level (+6 more)
+Cohesion: 0.15
+Nodes (13): SpawnGroupData, GroupData, AgeableMob, BlockPos, BlockState, DifficultyInstance, EntityDimensions, LootTable (+5 more)
 
 ### Community 77 - "EntityAIEatGrassCustom"
 Cohesion: 0.29
 Nodes (7): GroundPathNavigation, PathType, Level, Mob, Override, PathFinder, WaterfowlNavigator
 
 ### Community 78 - "BiomeListBuilder"
-Cohesion: 0.11
-Nodes (10): MoveToBlockGoal, EntityOctopus, GoToWaterGoal, BlockPos, Builder, CompoundTag, Entity, LevelReader (+2 more)
+Cohesion: 0.15
+Nodes (6): EntityOctopus, Builder, CompoundTag, Entity, Override, OctopusAIAttackForFriend
 
 ### Community 79 - "FollowParentGoalButNotStupid"
-Cohesion: 0.14
-Nodes (12): IVariantTypes, CompoundTag, LevelAccessor, MobSpawnType, Nullable, ResourceLocation, SpawnGroupData, TypeData (+4 more)
+Cohesion: 0.13
+Nodes (12): Deprecated, IVariantTypes, Builder, CompoundTag, LevelAccessor, MobSpawnType, Nullable, ResourceLocation (+4 more)
 
 ### Community 80 - "IMDLibClient.java"
 Cohesion: 0.11
@@ -594,8 +588,8 @@ Cohesion: 0.20
 Nodes (8): NearestAttackableTargetGoal, HungerNearestAttackableTargetGoal, LivingEntity, Override, LivingEntity, Mob, Override, PeacefulNearestAttackableTargetGoal
 
 ### Community 84 - "CustomConfigurationInit"
-Cohesion: 0.14
-Nodes (13): EntitySharkBase, CompoundTag, DifficultyInstance, Entity, EntityType, Level, LivingEntity, MobSpawnType (+5 more)
+Cohesion: 0.05
+Nodes (41): AttachmentType, Codec, ContextAwarePredicate, CriterionTrigger, LivingDeathEvent, LivingIncomingDamageEvent, RightClickBlock, SimpleCriterionTrigger (+33 more)
 
 ### Community 85 - ".onPickupSuccess"
 Cohesion: 0.13
@@ -622,12 +616,12 @@ Cohesion: 0.20
 Nodes (3): AttackPlayerGoal, BearMeleeAttackGoal, Player
 
 ### Community 91 - "EntityTameableBetterAnimalsPlus"
-Cohesion: 0.25
-Nodes (11): EntityWaterMobPathingWithSelectiveTypes, EntityType, Level, ISelectiveVariantTypes, Biome, LevelAccessor, MobSpawnType, Nullable (+3 more)
+Cohesion: 0.06
+Nodes (39): RangedAttackMob, Spider, EntityTarantula, Biome, Builder, CompoundTag, DifficultyInstance, EntityType (+31 more)
 
 ### Community 92 - "AIMeleeAttack"
-Cohesion: 0.17
-Nodes (9): CommonConfigAPI, MinecraftServer, DeferredRegister, IEventBus, Registry, ResourceKey, ResourceLocation, SuppressWarnings (+1 more)
+Cohesion: 0.28
+Nodes (7): DeferredRegister, IEventBus, Registry, ResourceKey, ResourceLocation, SuppressWarnings, Registrar
 
 ### Community 93 - "Builder"
 Cohesion: 0.21
@@ -638,20 +632,20 @@ Cohesion: 0.24
 Nodes (6): Goal, EntityAIFollowOwnerFlying, FlyingPathNavigation, Level, LivingEntity, Override
 
 ### Community 95 - "ModEntities.java"
-Cohesion: 0.23
-Nodes (8): BiomeModifier, Phase, IMDBiomeModifier, Biome, Holder, IEventBus, MapCodec, Override
+Cohesion: 0.27
+Nodes (7): BiomeModifier, Phase, IMDBiomeModifier, Biome, Holder, MapCodec, Override
 
 ### Community 96 - "Goal"
 Cohesion: 0.33
 Nodes (4): FollowParentGoalButNotStupid, Animal, Mob, Override
 
 ### Community 97 - "ModelLammergeier"
-Cohesion: 0.13
-Nodes (15): EntityCrabLikeBase, BlockPos, Builder, Entity, EntityType, InteractionHand, InteractionResult, ItemStack (+7 more)
+Cohesion: 0.05
+Nodes (34): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelCrab, AIHurtByTarget, EntityCrab (+26 more)
 
 ### Community 98 - "FaunaPlus.java"
-Cohesion: 0.18
-Nodes (3): Builder, ResourceLocation, TextureContainer
+Cohesion: 0.19
+Nodes (3): Builder, ResourceLocation, PreRenderCallback
 
 ### Community 99 - ".init"
 Cohesion: 0.14
@@ -670,20 +664,20 @@ Cohesion: 0.33
 Nodes (7): DefaultDispenseItemBehavior, SpawnEggItem, Component, EntityType, ItemStack, Override, ModSpawnEggItem
 
 ### Community 103 - "EntityLammergeier.java"
-Cohesion: 0.22
-Nodes (7): DamageSource, EntityDataAccessor, EntityType, InteractionHand, InteractionResult, ItemStack, Player
+Cohesion: 0.14
+Nodes (11): ApplyRotations, BlockLightLevel, BlockPos, EntityRendererProvider, FunctionalInterface, Pair, RenderDef, SuperCallApplyRotations (+3 more)
 
 ### Community 104 - ".getAmbientSound"
 Cohesion: 0.05
-Nodes (29): JumpGoal, EntityFlyingFish, FlyingFishFlyGoal, BlockPos, EntityType, Level, Override, SoundEvent (+21 more)
+Nodes (30): JumpGoal, EntityFlyingFish, FlyingFishFlyGoal, BlockPos, EntityType, Level, Override, SoundEvent (+22 more)
 
 ### Community 105 - "ClientConfigurationPacket"
 Cohesion: 0.17
 Nodes (13): PanicGoal, EntityCrayfish, BlockPos, DifficultyInstance, EntityType, ItemStack, Level, LevelAccessor (+5 more)
 
 ### Community 106 - "AILanding"
-Cohesion: 0.24
-Nodes (3): AILanding, BlockPos, Level
+Cohesion: 0.21
+Nodes (8): AILanding, BlockPos, EntityDataAccessor, EntityType, InteractionHand, InteractionResult, Level, Player
 
 ### Community 107 - "LammerMoveHelper"
 Cohesion: 0.18
@@ -694,36 +688,36 @@ Cohesion: 0.20
 Nodes (10): DifficultyInstance, EntityType, InteractionHand, InteractionResult, Level, MobSpawnType, PathNavigation, Player (+2 more)
 
 ### Community 109 - ".createNavigation"
-Cohesion: 0.06
-Nodes (33): EntityNautilus, DamageSource, EntityType, Level, MovementEmission, Override, PathNavigation, SoundEvent (+25 more)
+Cohesion: 0.07
+Nodes (25): RandomStrollGoal, HybridPathNavigator, BlockPos, Level, Override, PathFinder, EntityNautilus, DamageSource (+17 more)
 
 ### Community 110 - ".playStepSound"
-Cohesion: 0.24
-Nodes (4): PlayerLoggedInEvent, RegisterPayloadHandlersEvent, IEventBus, ModNetwork
+Cohesion: 0.15
+Nodes (9): CustomPacketPayload, FriendlyByteBuf, PlayerLoggedInEvent, RegisterPayloadHandlersEvent, ClientConfigurationPacket, Override, IEventBus, ModNetwork (+1 more)
 
 ### Community 111 - "EntityHorseshoeCrab.java"
-Cohesion: 0.17
-Nodes (17): BushBlock, EntityBlock, BlockTrillium, Block, BlockEntity, BlockGetter, BlockPlaceContext, BlockPos (+9 more)
+Cohesion: 0.18
+Nodes (16): BushBlock, BlockTrillium, Block, BlockEntity, BlockGetter, BlockPlaceContext, BlockPos, BlockState (+8 more)
 
 ### Community 112 - "EntityCrab"
-Cohesion: 0.15
-Nodes (17): Mirror, Rotation, SimpleWaterloggedBlock, AnimalSkullBlock, BlockGetter, BlockPlaceContext, BlockPos, BlockState (+9 more)
+Cohesion: 0.20
+Nodes (6): EntitySquirrel, Builder, DamageSource, ItemStack, Override, PathNavigation
 
 ### Community 113 - "EntityCrab.java"
 Cohesion: 0.29
 Nodes (4): EfficientMoveTowardsTargetGoal, LivingEntity, Override, PathfinderMob
 
 ### Community 114 - "IHaveHunger"
-Cohesion: 0.08
-Nodes (23): AIMoveRandom, EntityJellyfish, Builder, Component, CompoundTag, DamageSource, DifficultyInstance, EntityDataAccessor (+15 more)
+Cohesion: 0.06
+Nodes (33): AIMoveRandom, EntityJellyfish, Builder, Component, CompoundTag, DamageSource, DifficultyInstance, EntityDataAccessor (+25 more)
 
 ### Community 115 - "IContainerEntity"
-Cohesion: 0.22
+Cohesion: 0.21
 Nodes (7): EntityTameableBetterAnimalsPlus, EntityType, Item, Level, LivingEntity, Override, TamableAnimal
 
 ### Community 116 - "Builder"
-Cohesion: 0.23
-Nodes (5): AbstractEntityBuilderBAPTameable, Builder, EntityFactory, Override, TameableEntityTypeDefinition
+Cohesion: 0.16
+Nodes (8): AbstractEntityBuilderBAPTameable, Builder, EntityTypeContainerBAPTameable, EntityFactory, Override, TameableEntityTypeDefinition, Builder, EntityFactory
 
 ### Community 117 - "ModelCrayfish"
 Cohesion: 0.27
@@ -742,8 +736,8 @@ Cohesion: 0.27
 Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelFreshwaterEel
 
 ### Community 122 - ".createNavigation"
-Cohesion: 0.18
-Nodes (11): Biome, BlockPos, BlockState, DifficultyInstance, EntityType, Level, LevelReader, MobSpawnType (+3 more)
+Cohesion: 0.23
+Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelGazelle
 
 ### Community 123 - "ModSpawnEggItem"
 Cohesion: 0.20
@@ -759,7 +753,7 @@ Nodes (12): EntityHorseshoeCrab, CompoundTag, DifficultyInstance, EntityType, In
 
 ### Community 126 - "Builder"
 Cohesion: 0.23
-Nodes (3): EntityCrab, Builder, Override
+Nodes (5): EntityAnimalEatsGrassWithTypes, Animal, EntityType, Level, Override
 
 ### Community 127 - "ModelAlligator"
 Cohesion: 0.27
@@ -774,8 +768,8 @@ Cohesion: 0.29
 Nodes (7): EntityCrocodile, Biome, EntityType, Level, MobSpawnType, Override, ResourceKey
 
 ### Community 130 - "RenderLayer"
-Cohesion: 0.19
-Nodes (10): AIHurtByTarget, DifficultyInstance, EntityDataAccessor, EntityType, Level, LivingEntity, Mob, MobSpawnType (+2 more)
+Cohesion: 0.22
+Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelSquirrel
 
 ### Community 131 - "LayerEyesCondition.java"
 Cohesion: 0.24
@@ -786,12 +780,12 @@ Cohesion: 0.39
 Nodes (4): EntityAlligator, EntityType, Level, Override
 
 ### Community 133 - "HungerNonTamedTargetGoal.java"
-Cohesion: 0.38
+Cohesion: 0.32
 Nodes (4): NonTameRandomTargetGoal, HungerNonTamedTargetGoal, LivingEntity, Override
 
 ### Community 134 - "Strategy"
-Cohesion: 0.17
-Nodes (9): ClientboundBlockEntityDataPacket, Provider, BlockEntityTrillium, BlockPos, BlockState, CompoundTag, Override, ResourceLocation (+1 more)
+Cohesion: 0.22
+Nodes (8): ClientboundBlockEntityDataPacket, Provider, BlockEntityTrillium, BlockPos, BlockState, CompoundTag, Override, ResourceLocation
 
 ### Community 135 - "SuperCallApplyRotations"
 Cohesion: 0.27
@@ -806,8 +800,8 @@ Cohesion: 0.26
 Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelBlueShark
 
 ### Community 139 - "EntityCrab.java"
-Cohesion: 0.15
-Nodes (13): BlockEntityRenderer, LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelTrilliumMulti2, Context (+5 more)
+Cohesion: 0.27
+Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelTrilliumMulti2
 
 ### Community 140 - "ISelectiveVariantTypes"
 Cohesion: 0.27
@@ -822,16 +816,16 @@ Cohesion: 0.35
 Nodes (5): Cube, ModelPart, PoseStack, Vec3, RenderUtil
 
 ### Community 143 - "IContainerEntity"
-Cohesion: 0.34
-Nodes (7): BiomeTypes, Biome, LazyLoadedValue, Registry, ResourceKey, TagKey, Type
+Cohesion: 0.27
+Nodes (7): BlockEntityRenderer, Entity, ModelLayerLocation, MultiBufferSource, Override, PoseStack, RenderBlockTrillium
 
 ### Community 144 - "ModelCrab"
-Cohesion: 0.19
-Nodes (12): Blocks, DeferredBlock, BlockTurkeyRaw, BlockPos, BlockState, InteractionResult, Level, MapCodec (+4 more)
+Cohesion: 0.23
+Nodes (7): Blocks, EntityAIEatGrassCustom, BlockPos, BlockState, Level, Mob, Override
 
 ### Community 145 - "EntityWaterMobPathing"
-Cohesion: 0.24
-Nodes (8): EntityWaterMobPathing, EntityType, Level, Override, PathNavigation, Vec3, WaterAnimal, WaterBoundPathNavigation
+Cohesion: 0.28
+Nodes (7): EntityWaterMobPathing, EntityType, Level, Override, PathNavigation, Vec3, WaterAnimal
 
 ### Community 146 - "ModelArapaima"
 Cohesion: 0.27
@@ -850,12 +844,12 @@ Cohesion: 0.27
 Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelPiranha
 
 ### Community 150 - "WaterBoundPathNavigation"
-Cohesion: 0.47
+Cohesion: 0.24
 Nodes (3): CustomConfigurationInit, CustomConfigurationLoad, FunctionalInterface
 
 ### Community 151 - ".getAmbientSound"
-Cohesion: 0.29
-Nodes (7): EntityGoldenGooseEgg, Entity, EntityType, Item, Level, LivingEntity, Override
+Cohesion: 0.27
+Nodes (6): Entity, EntityType, Item, Level, LivingEntity, Override
 
 ### Community 152 - "ClientConfigurationPacket"
 Cohesion: 0.27
@@ -914,24 +908,24 @@ Cohesion: 0.25
 Nodes (5): Context, EntityModel, ModelLayerLocation, ModelPart, ModelContainer
 
 ### Community 166 - "LammerMoveHelper"
-Cohesion: 0.47
-Nodes (3): Biome, ResourceKey, OceanBiomeHelper
+Cohesion: 0.27
+Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelWhaleRight
 
 ### Community 167 - "ModelBlackBear.java"
 Cohesion: 0.31
-Nodes (5): HybridPathNavigator, BlockPos, Level, Override, PathFinder
+Nodes (7): MultiBufferSource, Override, PoseStack, RenderLayerParent, RenderType, ResourceLocation, LayerEyes
 
 ### Community 168 - "ModEntities.java"
-Cohesion: 0.26
-Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelCrab
+Cohesion: 0.36
+Nodes (5): Item, ItemBetterFood, ItemStack, LivingEntity, Override
 
 ### Community 169 - "EntityWaterMobPathingWithTypes"
-Cohesion: 0.21
+Cohesion: 0.17
 Nodes (4): AIMeleeAttack, Entity, LivingEntity, MoveFunction
 
 ### Community 170 - "EntityShark.java"
-Cohesion: 0.22
-Nodes (10): LivingDeathEvent, LivingIncomingDamageEvent, RightClickBlock, AdvancementEvents, EventBusSubscriber, LivingEntity, ResourceLocation, ServerPlayer (+2 more)
+Cohesion: 0.29
+Nodes (4): MoveToBlockGoal, GoToWaterGoal, BlockPos, LevelReader
 
 ### Community 172 - "IVariant"
 Cohesion: 0.27
@@ -949,21 +943,25 @@ Nodes (9): EntityWaterMobPathingBucketable, Builder, CompoundTag, EntityType, In
 Cohesion: 0.27
 Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelWhaleBlue
 
+### Community 176 - "ModelWhaleCuviers.java"
+Cohesion: 0.20
+Nodes (7): Biome, EntityType, Level, LevelAccessor, MobSpawnType, ResourceKey, Wrapper
+
 ### Community 177 - "ModelWhaleFalseKiller.java"
 Cohesion: 0.27
 Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelWhaleFalseKiller
 
 ### Community 178 - "ModelWhaleNarwhal.java"
-Cohesion: 0.27
-Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelWhaleNarwhal
+Cohesion: 0.43
+Nodes (5): IBucketable, InteractionHand, ItemStack, Override, Player
 
 ### Community 179 - "ModelWhaleNorthernBottlenose.java"
 Cohesion: 0.36
 Nodes (4): EntityColossalSquid, EntityType, Level, Override
 
 ### Community 180 - "ModelWhalePilot.java"
-Cohesion: 0.31
-Nodes (8): Mod, ModContainer, FaunaPlus, CreativeModeTab, DeferredHolder, DeferredRegister, IEventBus, Logger
+Cohesion: 0.21
+Nodes (11): DeferredBlock, Mod, ModContainer, FaunaPlus, CreativeModeTab, DeferredHolder, DeferredRegister, IEventBus (+3 more)
 
 ### Community 181 - "ModelWhaleRight.java"
 Cohesion: 0.27
@@ -978,28 +976,28 @@ Cohesion: 0.27
 Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelMoose
 
 ### Community 184 - "EntityVariant"
-Cohesion: 0.36
-Nodes (5): CustomPacketPayload, FriendlyByteBuf, ClientConfigurationPacket, Override, StreamCodec
+Cohesion: 0.40
+Nodes (3): EntityType, Level, PathNavigation
 
 ### Community 185 - "LayerEyesCondition.java"
 Cohesion: 0.33
 Nodes (6): MultiBufferSource, Override, PoseStack, RenderLayerParent, ResourceLocation, LayerEyesCondition
 
 ### Community 186 - "FaunaPlusClient.java"
-Cohesion: 0.47
-Nodes (4): BlockEntity, BlockPos, BlockState, Override
+Cohesion: 0.38
+Nodes (5): EntityBlock, BlockEntity, BlockPos, BlockState, Override
 
 ### Community 187 - "EntityWaterMobPathingWithSelectiveTypes"
-Cohesion: 0.09
-Nodes (22): ApplyRotations, BlockLightLevel, HandleRotation, ImplRenderer, BlockPos, EntityRendererProvider, MultiBufferSource, Override (+14 more)
+Cohesion: 0.17
+Nodes (8): HandleRotation, ImplRenderer, MultiBufferSource, Override, PoseStack, RenderType, SuppressWarnings, TextureContainer
 
 ### Community 188 - ".getBreedOffspring"
-Cohesion: 0.09
-Nodes (22): Biome, BlockPos, BlockState, DifficultyInstance, Entity, EntityDataAccessor, EntityType, InteractionHand (+14 more)
+Cohesion: 0.07
+Nodes (28): EntityFeralWolf, Biome, BlockPos, BlockState, Builder, CompoundTag, DamageSource, DifficultyInstance (+20 more)
 
 ### Community 189 - "AIRandomFly"
-Cohesion: 0.29
-Nodes (4): LightningBolt, AgeableMob, ItemStack, ServerLevel
+Cohesion: 0.40
+Nodes (5): Strategy, CONDITION, MAPPER, MAPPER_CONDITION, SINGLE
 
 ### Community 190 - ".getBreedOffspring"
 Cohesion: 0.27
@@ -1012,10 +1010,6 @@ Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, Mode
 ### Community 192 - "EntityAnimalWithSelectiveTypes"
 Cohesion: 0.24
 Nodes (10): ArmorItem, BlockItem, Items, DeferredItem, IEventBus, Item, ModItems, ItemCape (+2 more)
-
-### Community 193 - ".doHurtTarget"
-Cohesion: 0.33
-Nodes (4): HurtByTargetGoal, BearHurtByTargetGoal, LivingEntity, Mob
 
 ### Community 194 - ".registerGoals"
 Cohesion: 0.60
@@ -1030,8 +1024,8 @@ Cohesion: 0.10
 Nodes (20): HumanoidModel, RegisterClientExtensionsEvent, ArmorClientExtensions, HumanoidModel, IEventBus, LivingEntity, ModelPart, SuppressWarnings (+12 more)
 
 ### Community 198 - "EntityGiantSquid.java"
-Cohesion: 0.15
-Nodes (11): EntityGiantSquid, EntityType, Level, Override, EntityTypeContainerBAPTameable, EntityType, Mob, ModEntities (+3 more)
+Cohesion: 0.36
+Nodes (4): EntityGiantSquid, EntityType, Level, Override
 
 ### Community 199 - "MoveHelperController"
 Cohesion: 0.26
@@ -1046,24 +1040,16 @@ Cohesion: 0.43
 Nodes (3): Override, Vec3, LammerMoveHelper
 
 ### Community 202 - "GoToWaterGoal"
-Cohesion: 0.26
-Nodes (8): EntityModEgg, Entity, EntityType, HitResult, Level, LivingEntity, Override, ThrowableItemProjectile
+Cohesion: 0.15
+Nodes (16): EntityGoldenGooseEgg, EntityGooseEgg, EntityModEgg, Entity, EntityType, HitResult, Level, LivingEntity (+8 more)
 
 ### Community 203 - "HurtByTargetGoal"
-Cohesion: 0.26
-Nodes (4): IContainerEntity, EntityType, SuppressWarnings, Builder
-
-### Community 204 - "ModelBlackBear.java"
-Cohesion: 0.60
-Nodes (3): EntityTameableWithSelectiveTypes, EntityType, Level
-
-### Community 205 - "BlockPos"
 Cohesion: 0.31
-Nodes (8): Codec, ContextAwarePredicate, SimpleCriterionTrigger, SimpleInstance, CustomTrigger, Override, ServerPlayer, TriggerInstance
+Nodes (3): IContainerEntity, EntityType, SuppressWarnings
 
 ### Community 206 - ".playStepSound"
-Cohesion: 0.27
-Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelTrillium
+Cohesion: 0.22
+Nodes (7): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelTrillium, Context
 
 ### Community 207 - "ModelTrilliumMulti"
 Cohesion: 0.27
@@ -1074,16 +1060,16 @@ Cohesion: 0.27
 Nodes (6): LayerDefinition, ModelPart, Override, PoseStack, VertexConsumer, ModelWhalePilot
 
 ### Community 210 - "EntityGooseEgg.java"
-Cohesion: 0.29
-Nodes (7): EntityGooseEgg, Entity, EntityType, Item, Level, LivingEntity, Override
+Cohesion: 0.27
+Nodes (6): Entity, EntityType, Item, Level, LivingEntity, Override
 
 ### Community 211 - "EntityPheasantEgg.java"
-Cohesion: 0.29
-Nodes (7): EntityPheasantEgg, Entity, EntityType, Item, Level, LivingEntity, Override
+Cohesion: 0.27
+Nodes (6): Entity, EntityType, Item, Level, LivingEntity, Override
 
 ### Community 212 - "EntityTurkeyEgg.java"
-Cohesion: 0.29
-Nodes (7): EntityTurkeyEgg, Entity, EntityType, Item, Level, LivingEntity, Override
+Cohesion: 0.27
+Nodes (6): Entity, EntityType, Item, Level, LivingEntity, Override
 
 ### Community 213 - "ModelBAPHead"
 Cohesion: 0.33
@@ -1129,18 +1115,6 @@ Nodes (4): LayerDefinition, ModelPart, Override, ModelReindeerHead
 Cohesion: 0.36
 Nodes (3): AgeableMobGroupData, AgeableTypeData, Override
 
-### Community 225 - "ModTriggers.java"
-Cohesion: 0.48
-Nodes (5): CriterionTrigger, DeferredHolder, DeferredRegister, IEventBus, ModTriggers
-
-### Community 228 - "IMDLibClient.java"
-Cohesion: 0.32
-Nodes (4): IMDLibClient, EventBusSubscriber, RegisterRenderers, SubscribeEvent
-
-### Community 229 - "ModAttachments.java"
-Cohesion: 0.48
-Nodes (5): AttachmentType, DeferredHolder, DeferredRegister, IEventBus, ModAttachments
-
 ### Community 230 - "ModBlockEntities.java"
 Cohesion: 0.48
 Nodes (5): BlockEntityType, DeferredHolder, DeferredRegister, IEventBus, ModBlockEntities
@@ -1150,24 +1124,24 @@ Cohesion: 0.48
 Nodes (5): DeferredHolder, DeferredRegister, IEventBus, SoundEvent, ModSounds
 
 ## Knowledge Gaps
-- **46 isolated node(s):** `SINGLE`, `MAPPER`, `MAPPER_CONDITION`, `CONDITION`, `PRE` (+41 more)
+- **41 isolated node(s):** `SINGLE`, `MAPPER`, `MAPPER_CONDITION`, `CONDITION`, `PRE` (+36 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `EntityTypeContainer` connect `EntityTypeContainer` to `EntityCrocodile.java`, `RenderLayer`, `IMDLib.java`, `EntityAlligator.java`, `IVariant`, `EntityDeer.java`, `EntityBadger.java`, `EntitySquirrel.java`, `EntityPheasant`, `EntityWaterMobPathingBucketable`, `AbstractEntityBuilder`, `IEntityTypeDefinition`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `IEntityBuilder`, `EntityWaterMobPathing`, `EntityRegistrarHandler.java`, `EntityBearNeutral.java`, `ItemModFishBucket.java`, `RenderUtil`, `ItemModEntityContainer.java`, `CustomConfigurationHolder`, `ConfigBuilder`, `IContainerItem.java`, `Builder`, `BiomeTypes.java`, `BiomeListBuilder`, `AbstractEntityBuilderContainable`, `ModelDeer.java`, `ModelPheasant.java`, `ModelSquirrel.java`, `HeadType.java`, `AttackPlayerGoal`, `ModelWhaleNorthernBottlenose.java`, `ConfigType`, `EntityTypeContainer.java`, `ModelWhalePilot.java`, `CustomConfigurationInit`, `EntityVariant`, `IMDDataComponents`, `GenericSkullBlock.java`, `EntityGiantSquid.java`, `SuperCallApplyRotations`, `TravelGoal`, `HurtByTargetGoal`, `BiomeTypes.java`, `IMDLibClient.java`, `.onPickupSuccess`, `ModEntities.java`, `.init`, `EntityTameableFlying`, `ModNetwork.java`, `.getAmbientSound`, `ClientConfigurationPacket`, `.playStepSound`, `.createNavigation`, `.playStepSound`, `IHaveHunger`, `IContainerEntity`, `.createNavigation`, `EntityAIEatGrassCustom`, `Builder`?**
+- **Why does `EntityTypeContainer` connect `EntityTypeContainer` to `EntityCrocodile.java`, `IMDLib.java`, `IVariant`, `EntityAlligator.java`, `EntityDeer.java`, `EntitySquirrel.java`, `EntityPheasant`, `EntityWaterMobPathingBucketable`, `AbstractEntityBuilder`, `IEntityTypeDefinition`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `IEntityBuilder`, `EntityRegistrarHandler.java`, `EntityBearNeutral.java`, `ItemModFishBucket.java`, `ItemModEntityContainer.java`, `CustomConfigurationHolder`, `ConfigBuilder`, `IContainerItem.java`, `EntityVariantList`, `Builder`, `BiomeTypes.java`, `BiomeListBuilder`, `AbstractEntityBuilderContainable`, `ModelDeer.java`, `ModelPheasant.java`, `ModelSquirrel.java`, `HeadType.java`, `AttackPlayerGoal`, `ModelWhaleNorthernBottlenose.java`, `ConfigType`, `EntityTypeContainer.java`, `ModelWhaleCuviers.java`, `CustomConfigurationInit`, `ModelWhalePilot.java`, `IMDDataComponents`, `GenericSkullBlock.java`, `EntityGiantSquid.java`, `SuperCallApplyRotations`, `TravelGoal`, `GoToWaterGoal`, `HurtByTargetGoal`, `BiomeTypes.java`, `BiomeListBuilder`, `FollowParentGoalButNotStupid`, `IMDLibClient.java`, `.onPickupSuccess`, `EntityTameableBetterAnimalsPlus`, `ModEntities.java`, `ModelLammergeier`, `.init`, `EntityTameableFlying`, `ModNetwork.java`, `.getAmbientSound`, `ClientConfigurationPacket`, `.playStepSound`, `.createNavigation`, `.playStepSound`, `EntityCrab`, `IHaveHunger`, `IContainerEntity`, `Builder`, `EntityAIEatGrassCustom`?**
   _High betweenness centrality (0.160) - this node is a cross-community bridge._
-- **Why does `ModelBAP` connect `ModelBAP` to `ModelCrocodile`, `IVariant`, `LayerEyesCondition.java`, `EntityDeer.java`, `SuperCallApplyRotations`, `EntitySquirrel.java`, `EntityWaterMobPathingWithTypes`, `EntityCrab.java`, `AbstractEntityBuilder`, `ModelLammergeier`, `ISelectiveVariantTypes`, `ModelArapaima`, `ModelBarracuda`, `EntityAnimalWithTypes`, `ModelNautilus`, `ModelPiranha`, `ClientConfigurationPacket`, `EntityTypeDefinition.java`, `IMDDataComponents`, `LammerMoveHelper`, `ModelGreatWhiteShark`, `ModelBear`, `ModelGreenlandShark`, `ModelHammerheadShark`, `ModelMakoShark`, `ModelTigerShark`, `ModelWhaleShark.java`, `ModelWhiteTipShark`, `BiomeTypes.java`, `ModEntities.java`, `ModelBadger`, `IVariant`, `ModMathHelper.java`, `ModelWhaleBlue.java`, `ModelWhaleFalseKiller.java`, `AttackPlayerGoal`, `ModelWhaleNarwhal.java`, `ConfigType`, `EntityTypeContainer.java`, `ModelWhaleRight.java`, `RenderLayer`, `.registerPlacement`, `ModelWhaleSperm.java`, `.getBreedOffspring`, `BlackBearVariant`, `.getAttributeBuilder`, `ModEntities.java`, `ModelReindeer`, `.playStepSound`, `ModelTrilliumMulti`, `ModelWhalePilot.java`, `.getAmbientSound`, `ModelBAPHead`, `IMDDataComponents`, `EntityAnimalWithSelectiveTypes`, `ModelCrayfish`, `ModelHorseshoeCrab`, `IMDBiomeModifier.java`, `EntityUtil.java`, `ModelTarantula`, `ModelAlligator`?**
+- **Why does `ModelBAP` connect `ModelBAP` to `ModelCrocodile`, `IVariant`, `LayerEyesCondition.java`, `RenderLayer`, `EntityDeer.java`, `SuperCallApplyRotations`, `EntityWaterMobPathingWithTypes`, `EntityCrab.java`, `AbstractEntityBuilder`, `ModelLammergeier`, `ISelectiveVariantTypes`, `ModelArapaima`, `ModelBarracuda`, `EntityAnimalWithTypes`, `ModelNautilus`, `ModelPiranha`, `ClientConfigurationPacket`, `EntityTypeDefinition.java`, `IMDDataComponents`, `LammerMoveHelper`, `ModelGreatWhiteShark`, `ModelBear`, `ModelGreenlandShark`, `ModelHammerheadShark`, `ModelMakoShark`, `ModelTigerShark`, `ModelWhaleShark.java`, `ModelWhiteTipShark`, `LammerMoveHelper`, `ModelBadger`, `IVariant`, `ModMathHelper.java`, `ModelWhaleBlue.java`, `ModelWhaleFalseKiller.java`, `AttackPlayerGoal`, `ConfigType`, `EntityTypeContainer.java`, `ModelWhaleRight.java`, `RenderLayer`, `.registerPlacement`, `ModelWhaleSperm.java`, `.getBreedOffspring`, `BlackBearVariant`, `.getAttributeBuilder`, `ModEntities.java`, `ModelReindeer`, `.playStepSound`, `ModelTrilliumMulti`, `ModelWhalePilot.java`, `.getAmbientSound`, `ModelBAPHead`, `IMDDataComponents`, `EntityAnimalWithSelectiveTypes`, `ModelLammergeier`, `ModelCrayfish`, `ModelHorseshoeCrab`, `IMDBiomeModifier.java`, `EntityUtil.java`, `.createNavigation`, `ModelTarantula`, `ModelAlligator`?**
   _High betweenness centrality (0.102) - this node is a cross-community bridge._
-- **Why does `ModEntities` connect `EntityGiantSquid.java` to `EntityCrocodile.java`, `IMDLib.java`, `IVariant`, `EntityAlligator.java`, `AnimalSkullBlock`, `EntityDeer.java`, `EntityBadger.java`, `EntitySquirrel.java`, `EntityPheasant`, `AbstractEntityBuilder`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `EntityBearNeutral.java`, `EntityTypeContainer`, `ItemModFishBucket.java`, `.getAmbientSound`, `ItemModEntityContainer.java`, `ConfigBuilder`, `EntityVariantList`, `BiomeTypes.java`, `BiomeListBuilder`, `SafePlatform`, `ModelDeer.java`, `ModelPheasant.java`, `ModelSquirrel.java`, `HeadType.java`, `AttackPlayerGoal`, `ModelWhaleNorthernBottlenose.java`, `ConfigType`, `EntityTypeContainer.java`, `.ReplacementConfig`, `ModelWhalePilot.java`, `IMDDataComponents`, `GenericSkullBlock.java`, `SuperCallApplyRotations`, `BiomeListBuilder`, `IMDLibClient.java`, `EntityGooseEgg.java`, `EntityPheasantEgg.java`, `EntityTurkeyEgg.java`, `.init`, `EntityTameableFlying`, `.getAmbientSound`, `ClientConfigurationPacket`, `.createNavigation`, `IHaveHunger`, `EntityAIEatGrassCustom`, `Builder`?**
+- **Why does `ModEntities` connect `GoToWaterGoal` to `EntityCrocodile.java`, `IMDLib.java`, `IVariant`, `EntityAlligator.java`, `AnimalSkullBlock`, `EntityDeer.java`, `EntityBadger.java`, `EntityPheasant`, `AbstractEntityBuilder`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `EntityBearNeutral.java`, `EntityTypeContainer`, `ItemModFishBucket.java`, `ItemModEntityContainer.java`, `ConfigBuilder`, `EntityVariantList`, `BiomeListBuilder`, `SafePlatform`, `ModelDeer.java`, `ModelPheasant.java`, `ModelSquirrel.java`, `HeadType.java`, `AttackPlayerGoal`, `ModelWhaleNorthernBottlenose.java`, `ConfigType`, `EntityTypeContainer.java`, `.ReplacementConfig`, `ModelWhalePilot.java`, `IMDDataComponents`, `.getBreedOffspring`, `GenericSkullBlock.java`, `EntityGiantSquid.java`, `SuperCallApplyRotations`, `BiomeListBuilder`, `IMDLibClient.java`, `EntityTameableBetterAnimalsPlus`, `ModelLammergeier`, `.init`, `EntityTameableFlying`, `.getAmbientSound`, `ClientConfigurationPacket`, `.createNavigation`, `EntityCrab`, `IHaveHunger`, `Builder`, `EntityAIEatGrassCustom`?**
   _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **What connects `SINGLE`, `MAPPER`, `MAPPER_CONDITION` to the rest of the system?**
-  _46 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _41 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `IMDLib.java` be split into smaller, more focused modules?**
   _Cohesion score 0.06875 - nodes in this community are weakly interconnected._
 - **Should `IVariant` be split into smaller, more focused modules?**
   _Cohesion score 0.05662862159789289 - nodes in this community are weakly interconnected._
 - **Should `EntityBadger.java` be split into smaller, more focused modules?**
-  _Cohesion score 0.05480769230769231 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09103840682788052 - nodes in this community are weakly interconnected._
