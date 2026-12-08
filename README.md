@@ -2,7 +2,7 @@
 
 NeoForge 26.1.2 port of Better Animals Plus (Minecraft 26.1.2, NeoForge 26.1.2.78, Java 25).
 
-Status: **0.0.0-beta.2** — public beta. Includes 48 entities (mobs, projectiles and
+Status: **0.0.0-beta.3** — public beta. Includes 48 entities (mobs, projectiles and
 throwable bird eggs) with spawn eggs, food and material items, 30 decorative mob heads,
 blocks (trillium, raw/cooked turkey), entity loot tables, crafting/smoking recipes,
 24 advancements and the goose/walrus sounds from the original mod.
