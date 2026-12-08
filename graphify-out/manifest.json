@@ -435,13 +435,13 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1796690333.2371042,
-    "ast_hash": "4c88375d134293b45f4b7d63543a5727",
+    "mtime": 1796771166.8274877,
+    "ast_hash": "96a4f642733c27f2274b2d82f82ae2ce",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796690332.964228,
-    "ast_hash": "13786d31721e75d30473b4044b18ce94",
+    "mtime": 1796771166.5938368,
+    "ast_hash": "1b364d096ca093785bca47ad2bc771bb",
     "semantic_hash": ""
   },
   "docs/ANALISIS_BETTER_ANIMALS_PLUS.md": {
@@ -457,11 +457,6 @@
   "docs/THIRD_PARTY_NOTICES.md": {
     "mtime": 1796642421.854665,
     "ast_hash": "9c73d8071bdd55e4995c2b435495bb20",
-    "semantic_hash": ""
-  },
-  "docs/WORKFLOW_FAUNA_PLUS_1-21-1.md": {
-    "mtime": 1796393323.6814356,
-    "ast_hash": "506ab96914ab677e1f5fc4ef026bdd41",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/textures/entity/badger_american.png": {
@@ -2090,8 +2085,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/EntityShark.java": {
-    "mtime": 1796439746.3499696,
-    "ast_hash": "2798db85de9946c69babf8be7933056a",
+    "mtime": 1796771143.4394958,
+    "ast_hash": "8c682701993421610bb34c933d2184b3",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/util/IPeacefulAware.java": {
@@ -4529,26 +4524,6 @@
     "ast_hash": "1b2c88b0762c2d50803bc61c44743d6a",
     "semantic_hash": ""
   },
-  ".t1b2_migrate.py": {
-    "mtime": 1796414475.862534,
-    "ast_hash": "0cf3cde2059ba1dda1e5cfe0c48016b6",
-    "semantic_hash": ""
-  },
-  ".t1b2_report.json": {
-    "mtime": 1796414484.2290578,
-    "ast_hash": "9f742ac3441b9fc96a79c0f1d7bed7af",
-    "semantic_hash": ""
-  },
-  ".t1b2_verify.py": {
-    "mtime": 1796414513.8298213,
-    "ast_hash": "36347dede049935bbc5baaa9ed7d4ba5",
-    "semantic_hash": ""
-  },
-  ".t2f_bal.py": {
-    "mtime": 1796435085.49681,
-    "ast_hash": "267fced9b88d41502198764ecb5925a6",
-    "semantic_hash": ""
-  },
   ".tmp_verify_src.py": {
     "mtime": 1796525483.4151409,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
@@ -5667,6 +5642,11 @@
   "docs/curseforge/versions/0.0.0-beta.2.md": {
     "mtime": 1796690333.2371042,
     "ast_hash": "a21d2ae3a73bb99aec4e5502139f899b",
+    "semantic_hash": ""
+  },
+  "docs/curseforge/versions/0.0.0-beta.3.md": {
+    "mtime": 1796771166.8733537,
+    "ast_hash": "1f5c280d5824f87a496b3df9b1ab154a",
     "semantic_hash": ""
   }
 }
