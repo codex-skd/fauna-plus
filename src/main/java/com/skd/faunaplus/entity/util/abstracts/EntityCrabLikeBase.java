@@ -51,7 +51,7 @@ public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implement
         Vec3 pos = this.position();
         Vec3 targetPos = entityIn.position();
         if(entityIn instanceof LivingEntity) {
-            ((LivingEntity) entityIn).knockback(0.1F, pos.x - targetPos.x, pos.z - targetPos.z);
+            ((LivingEntity) entityIn).knockback(0.1F, pos.x - targetPos.x, pos.z - targetPos.z, this.damageSources().mobAttack(this), 0.0F);
         }
         return super.doHurtTarget(level, entityIn);
     }

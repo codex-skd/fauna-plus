@@ -2,7 +2,7 @@ package com.skd.faunaplus.init;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.advancement.CustomTrigger;
-import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;

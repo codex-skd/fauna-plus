@@ -37,7 +37,6 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -55,7 +54,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Set;
 import java.util.function.Predicate;
 
-public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements FlyingAnimal {
+public class EntitySongbird extends EntityAnimalWithSelectiveTypes {
     public static final EntityDataAccessor<String> VARIANT_DATA_KEY = SynchedEntityData.defineId(EntitySongbird.class, EntityDataSerializers.STRING);
 
 
@@ -169,7 +168,7 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
         return true;
     }
 
-    @Override
+    // NOTE(port): 26.2 removed the vanilla FlyingAnimal interface, so this is no longer an override.
     public boolean isFlying() {
         return !this.entityData.get(LANDED);
     }

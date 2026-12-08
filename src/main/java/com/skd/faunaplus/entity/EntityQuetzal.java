@@ -36,7 +36,6 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -54,7 +53,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Set;
 import java.util.function.Predicate;
 
-public class EntityQuetzal extends Animal implements FlyingAnimal, IContainerEntity<EntityQuetzal> {
+public class EntityQuetzal extends Animal implements IContainerEntity<EntityQuetzal> {
 
     protected static final EntityDataAccessor<Boolean> LANDED = SynchedEntityData.defineId(EntityQuetzal.class, EntityDataSerializers.BOOLEAN);
     protected static final Set<Item> SEEDS = Sets.newHashSet(Items.WHEAT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.BEETROOT_SEEDS);
@@ -162,7 +161,7 @@ public class EntityQuetzal extends Animal implements FlyingAnimal, IContainerEnt
         return true;
     }
 
-    @Override
+    // NOTE(port): 26.2 removed the vanilla FlyingAnimal interface, so this is no longer an override.
     public boolean isFlying() {
         return !this.entityData.get(LANDED);
     }
