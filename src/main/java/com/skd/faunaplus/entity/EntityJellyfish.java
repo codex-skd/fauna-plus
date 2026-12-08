@@ -289,7 +289,7 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
     public static void bucketTooltip(EntityTypeContainer<? extends Mob> container, ItemStack stack, Level worldIn, List<Component> tooltip) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (tag != null && tag.contains("JellyfishSizeTag", Tag.TAG_FLOAT)) {
-            tooltip.add(Component.literal("Size: " + tag.getFloat("JellyfishSizeTag")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.fauna_plus.size", tag.getFloat("JellyfishSizeTag")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         }
     }
 

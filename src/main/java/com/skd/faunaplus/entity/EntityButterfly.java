@@ -511,7 +511,7 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.isEmpty()) {
             if (tag.contains("SizeTag", Tag.TAG_FLOAT)) {
-                tooltip.add(Component.literal("Size: " + tag.getFloat("SizeTag")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.translatable("tooltip.fauna_plus.size", tag.getFloat("SizeTag")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
             }
             if (tag.contains("HasNectar") && tag.getBoolean("HasNectar")) {
                 tooltip.add(Component.translatable("tooltip.fauna_plus.nectar").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.YELLOW));
