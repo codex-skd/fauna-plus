@@ -225,16 +225,11 @@
   "223": "ModelBobbitWorm.java",
   "224": "AgeableTypeData",
   "225": "ModTriggers.java",
-  "226": "MoveToBlockGoal",
-  "227": ".tick",
   "228": "IMDLibClient.java",
   "229": "ModAttachments.java",
   "230": "ModBlockEntities.java",
   "231": "ModSounds.java",
-  "232": ".loadAdditional",
-  "233": "SuperCallApplyRotations",
   "234": ".positionRider",
-  "235": ".doHurtTarget",
   "236": "project_description.md",
   "237": "0.0.0-beta.1.md"
 }

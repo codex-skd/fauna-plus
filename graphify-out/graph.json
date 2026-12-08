@@ -756,7 +756,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "blockhitresult",
-      "community": 23,
+      "community": 71,
       "norm_label": "blockhitresult"
     },
     {
@@ -1026,7 +1026,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "blockentity",
-      "community": 134,
+      "community": 86,
       "norm_label": "blockentity"
     },
     {
@@ -1106,7 +1106,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_blockentity_blockentitytrillium_blockentitytrillium_loadadditional",
-      "community": 232,
+      "community": 134,
       "norm_label": ".loadadditional()"
     },
     {
@@ -1116,7 +1116,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_blockentity_blockentitytrillium_java_compoundtag",
-      "community": 232,
+      "community": 134,
       "norm_label": "compoundtag"
     },
     {
@@ -1126,7 +1126,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "provider",
-      "community": 232,
+      "community": 134,
       "norm_label": "provider"
     },
     {
@@ -1136,7 +1136,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_blockentity_blockentitytrillium_java_override",
-      "community": 232,
+      "community": 134,
       "norm_label": "override"
     },
     {
@@ -1146,7 +1146,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_blockentity_blockentitytrillium_blockentitytrillium_saveadditional",
-      "community": 232,
+      "community": 134,
       "norm_label": ".saveadditional()"
     },
     {
@@ -1196,7 +1196,7 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_blockentity_blockentitytrillium_blockentitytrillium_getupdatetag",
-      "community": 232,
+      "community": 134,
       "norm_label": ".getupdatetag()"
     },
     {
@@ -1396,7 +1396,7 @@
       "source_location": "L104",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_faunaplusclient_faunaplusclient_init",
-      "community": 197,
+      "community": 35,
       "norm_label": ".init()"
     },
     {
@@ -1406,7 +1406,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_faunaplusclient_java_ieventbus",
-      "community": 197,
+      "community": 35,
       "norm_label": "ieventbus"
     },
     {
@@ -3916,7 +3916,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm",
-      "community": 223,
+      "community": 52,
       "norm_label": "modelbobbitworm.java"
     },
     {
@@ -3926,7 +3926,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_modelbobbitworm",
-      "community": 223,
+      "community": 52,
       "norm_label": "modelbobbitworm"
     },
     {
@@ -3936,7 +3936,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_java_modelpart",
-      "community": 223,
+      "community": 52,
       "norm_label": "modelpart"
     },
     {
@@ -3946,7 +3946,7 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_modelbobbitworm_modelbobbitworm",
-      "community": 223,
+      "community": 52,
       "norm_label": ".modelbobbitworm()"
     },
     {
@@ -3956,7 +3956,7 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_modelbobbitworm_createbodylayer",
-      "community": 223,
+      "community": 52,
       "norm_label": ".createbodylayer()"
     },
     {
@@ -3966,7 +3966,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_java_layerdefinition",
-      "community": 223,
+      "community": 52,
       "norm_label": "layerdefinition"
     },
     {
@@ -3976,7 +3976,7 @@
       "source_location": "L206",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_modelbobbitworm_rendertobuffer",
-      "community": 223,
+      "community": 52,
       "norm_label": ".rendertobuffer()"
     },
     {
@@ -3986,7 +3986,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_java_posestack",
-      "community": 223,
+      "community": 52,
       "norm_label": "posestack"
     },
     {
@@ -3996,7 +3996,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_java_vertexconsumer",
-      "community": 223,
+      "community": 52,
       "norm_label": "vertexconsumer"
     },
     {
@@ -4006,7 +4006,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_java_override",
-      "community": 227,
+      "community": 52,
       "norm_label": "override"
     },
     {
@@ -4016,7 +4016,7 @@
       "source_location": "L212",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelbobbitworm_modelbobbitworm_setupanim",
-      "community": 227,
+      "community": 52,
       "norm_label": ".setupanim()"
     },
     {
@@ -4506,7 +4506,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab",
-      "community": 97,
+      "community": 168,
       "norm_label": "modelcrab.java"
     },
     {
@@ -4516,7 +4516,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_modelcrab",
-      "community": 97,
+      "community": 168,
       "norm_label": "modelcrab"
     },
     {
@@ -4526,7 +4526,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_java_modelpart",
-      "community": 97,
+      "community": 168,
       "norm_label": "modelpart"
     },
     {
@@ -4536,7 +4536,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_modelcrab_modelcrab",
-      "community": 97,
+      "community": 168,
       "norm_label": ".modelcrab()"
     },
     {
@@ -4546,7 +4546,7 @@
       "source_location": "L104",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_modelcrab_createbodylayer",
-      "community": 97,
+      "community": 168,
       "norm_label": ".createbodylayer()"
     },
     {
@@ -4556,7 +4556,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_java_layerdefinition",
-      "community": 97,
+      "community": 168,
       "norm_label": "layerdefinition"
     },
     {
@@ -4566,7 +4566,7 @@
       "source_location": "L149",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_modelcrab_resetpose",
-      "community": 97,
+      "community": 168,
       "norm_label": ".resetpose()"
     },
     {
@@ -4576,7 +4576,7 @@
       "source_location": "L179",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_modelcrab_rendertobuffer",
-      "community": 97,
+      "community": 168,
       "norm_label": ".rendertobuffer()"
     },
     {
@@ -4586,7 +4586,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_java_posestack",
-      "community": 97,
+      "community": 168,
       "norm_label": "posestack"
     },
     {
@@ -4596,7 +4596,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_java_vertexconsumer",
-      "community": 97,
+      "community": 168,
       "norm_label": "vertexconsumer"
     },
     {
@@ -4606,7 +4606,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_java_override",
-      "community": 97,
+      "community": 168,
       "norm_label": "override"
     },
     {
@@ -4616,7 +4616,7 @@
       "source_location": "L194",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelcrab_modelcrab_setupanim",
-      "community": 97,
+      "community": 168,
       "norm_label": ".setupanim()"
     },
     {
@@ -5396,7 +5396,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle",
-      "community": 143,
+      "community": 38,
       "norm_label": "modelgazelle.java"
     },
     {
@@ -5406,7 +5406,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_modelgazelle",
-      "community": 143,
+      "community": 38,
       "norm_label": "modelgazelle"
     },
     {
@@ -5416,7 +5416,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_java_modelpart",
-      "community": 143,
+      "community": 38,
       "norm_label": "modelpart"
     },
     {
@@ -5426,7 +5426,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_modelgazelle_modelgazelle",
-      "community": 143,
+      "community": 38,
       "norm_label": ".modelgazelle()"
     },
     {
@@ -5436,7 +5436,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_modelgazelle_createblackbuck",
-      "community": 143,
+      "community": 38,
       "norm_label": ".createblackbuck()"
     },
     {
@@ -5446,7 +5446,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_java_layerdefinition",
-      "community": 143,
+      "community": 38,
       "norm_label": "layerdefinition"
     },
     {
@@ -5456,7 +5456,7 @@
       "source_location": "L118",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_modelgazelle_createchinkara",
-      "community": 143,
+      "community": 38,
       "norm_label": ".createchinkara()"
     },
     {
@@ -5466,7 +5466,7 @@
       "source_location": "L186",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_modelgazelle_createerlanger",
-      "community": 143,
+      "community": 38,
       "norm_label": ".createerlanger()"
     },
     {
@@ -5476,7 +5476,7 @@
       "source_location": "L254",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_modelgazelle_createspringbok",
-      "community": 143,
+      "community": 38,
       "norm_label": ".createspringbok()"
     },
     {
@@ -5486,7 +5486,7 @@
       "source_location": "L326",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_modelgazelle_rendertobuffer",
-      "community": 143,
+      "community": 38,
       "norm_label": ".rendertobuffer()"
     },
     {
@@ -5496,7 +5496,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_java_posestack",
-      "community": 143,
+      "community": 38,
       "norm_label": "posestack"
     },
     {
@@ -5506,7 +5506,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_java_vertexconsumer",
-      "community": 143,
+      "community": 38,
       "norm_label": "vertexconsumer"
     },
     {
@@ -5516,7 +5516,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_java_override",
-      "community": 143,
+      "community": 38,
       "norm_label": "override"
     },
     {
@@ -5526,7 +5526,7 @@
       "source_location": "L331",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelgazelle_modelgazelle_setupanim",
-      "community": 143,
+      "community": 38,
       "norm_label": ".setupanim()"
     },
     {
@@ -6676,7 +6676,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant",
-      "community": 47,
+      "community": 172,
       "norm_label": "modelpheasant.java"
     },
     {
@@ -6686,7 +6686,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_modelpheasant",
-      "community": 47,
+      "community": 172,
       "norm_label": "modelpheasant"
     },
     {
@@ -6696,7 +6696,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_java_modelpart",
-      "community": 47,
+      "community": 172,
       "norm_label": "modelpart"
     },
     {
@@ -6706,7 +6706,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_modelpheasant_modelpheasant",
-      "community": 47,
+      "community": 172,
       "norm_label": ".modelpheasant()"
     },
     {
@@ -6716,7 +6716,7 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_modelpheasant_createbodylayer",
-      "community": 47,
+      "community": 172,
       "norm_label": ".createbodylayer()"
     },
     {
@@ -6726,7 +6726,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_java_layerdefinition",
-      "community": 47,
+      "community": 172,
       "norm_label": "layerdefinition"
     },
     {
@@ -6736,7 +6736,7 @@
       "source_location": "L132",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_modelpheasant_rendertobuffer",
-      "community": 47,
+      "community": 172,
       "norm_label": ".rendertobuffer()"
     },
     {
@@ -6746,7 +6746,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_java_posestack",
-      "community": 47,
+      "community": 172,
       "norm_label": "posestack"
     },
     {
@@ -6756,7 +6756,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_java_vertexconsumer",
-      "community": 47,
+      "community": 172,
       "norm_label": "vertexconsumer"
     },
     {
@@ -6766,7 +6766,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_java_override",
-      "community": 47,
+      "community": 172,
       "norm_label": "override"
     },
     {
@@ -6776,7 +6776,7 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelpheasant_modelpheasant_setupanim",
-      "community": 47,
+      "community": 172,
       "norm_label": ".setupanim()"
     },
     {
@@ -7466,7 +7466,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel",
-      "community": 189,
+      "community": 8,
       "norm_label": "modelsquirrel.java"
     },
     {
@@ -7476,7 +7476,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_modelsquirrel",
-      "community": 189,
+      "community": 8,
       "norm_label": "modelsquirrel"
     },
     {
@@ -7486,7 +7486,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_java_modelpart",
-      "community": 189,
+      "community": 8,
       "norm_label": "modelpart"
     },
     {
@@ -7496,7 +7496,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_modelsquirrel_modelsquirrel",
-      "community": 189,
+      "community": 8,
       "norm_label": ".modelsquirrel()"
     },
     {
@@ -7506,7 +7506,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_modelsquirrel_createbodylayer",
-      "community": 189,
+      "community": 8,
       "norm_label": ".createbodylayer()"
     },
     {
@@ -7516,7 +7516,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_java_layerdefinition",
-      "community": 189,
+      "community": 8,
       "norm_label": "layerdefinition"
     },
     {
@@ -7526,7 +7526,7 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_modelsquirrel_rendertobuffer",
-      "community": 189,
+      "community": 8,
       "norm_label": ".rendertobuffer()"
     },
     {
@@ -7536,7 +7536,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_java_posestack",
-      "community": 189,
+      "community": 8,
       "norm_label": "posestack"
     },
     {
@@ -7546,7 +7546,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_java_vertexconsumer",
-      "community": 189,
+      "community": 8,
       "norm_label": "vertexconsumer"
     },
     {
@@ -7556,7 +7556,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_java_override",
-      "community": 189,
+      "community": 8,
       "norm_label": "override"
     },
     {
@@ -7566,7 +7566,7 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_modelsquirrel_modelsquirrel_setupanim",
-      "community": 189,
+      "community": 8,
       "norm_label": ".setupanim()"
     },
     {
@@ -9356,7 +9356,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers",
-      "community": 173,
+      "community": 181,
       "norm_label": "modelwhalecuviers.java"
     },
     {
@@ -9366,7 +9366,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_modelwhalecuviers",
-      "community": 173,
+      "community": 181,
       "norm_label": "modelwhalecuviers"
     },
     {
@@ -9376,7 +9376,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_java_modelpart",
-      "community": 173,
+      "community": 181,
       "norm_label": "modelpart"
     },
     {
@@ -9386,7 +9386,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_modelwhalecuviers_modelwhalecuviers",
-      "community": 173,
+      "community": 181,
       "norm_label": ".modelwhalecuviers()"
     },
     {
@@ -9396,7 +9396,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_modelwhalecuviers_createbodylayer",
-      "community": 173,
+      "community": 181,
       "norm_label": ".createbodylayer()"
     },
     {
@@ -9406,7 +9406,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_java_layerdefinition",
-      "community": 173,
+      "community": 181,
       "norm_label": "layerdefinition"
     },
     {
@@ -9416,7 +9416,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_modelwhalecuviers_rendertobuffer",
-      "community": 173,
+      "community": 181,
       "norm_label": ".rendertobuffer()"
     },
     {
@@ -9426,7 +9426,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_java_posestack",
-      "community": 173,
+      "community": 181,
       "norm_label": "posestack"
     },
     {
@@ -9436,7 +9436,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_java_vertexconsumer",
-      "community": 173,
+      "community": 181,
       "norm_label": "vertexconsumer"
     },
     {
@@ -9446,7 +9446,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_java_override",
-      "community": 173,
+      "community": 181,
       "norm_label": "override"
     },
     {
@@ -9456,7 +9456,7 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhalecuviers_modelwhalecuviers_setupanim",
-      "community": 173,
+      "community": 181,
       "norm_label": ".setupanim()"
     },
     {
@@ -9906,7 +9906,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright",
-      "community": 181,
+      "community": 173,
       "norm_label": "modelwhaleright.java"
     },
     {
@@ -9916,7 +9916,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_modelwhaleright",
-      "community": 181,
+      "community": 173,
       "norm_label": "modelwhaleright"
     },
     {
@@ -9926,7 +9926,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_java_modelpart",
-      "community": 181,
+      "community": 173,
       "norm_label": "modelpart"
     },
     {
@@ -9936,7 +9936,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_modelwhaleright_modelwhaleright",
-      "community": 181,
+      "community": 173,
       "norm_label": ".modelwhaleright()"
     },
     {
@@ -9946,7 +9946,7 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_modelwhaleright_createbodylayer",
-      "community": 181,
+      "community": 173,
       "norm_label": ".createbodylayer()"
     },
     {
@@ -9956,7 +9956,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_java_layerdefinition",
-      "community": 181,
+      "community": 173,
       "norm_label": "layerdefinition"
     },
     {
@@ -9966,7 +9966,7 @@
       "source_location": "L131",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_modelwhaleright_rendertobuffer",
-      "community": 181,
+      "community": 173,
       "norm_label": ".rendertobuffer()"
     },
     {
@@ -9976,7 +9976,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_java_posestack",
-      "community": 181,
+      "community": 173,
       "norm_label": "posestack"
     },
     {
@@ -9986,7 +9986,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_java_vertexconsumer",
-      "community": 181,
+      "community": 173,
       "norm_label": "vertexconsumer"
     },
     {
@@ -9996,7 +9996,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_java_override",
-      "community": 181,
+      "community": 173,
       "norm_label": "override"
     },
     {
@@ -10006,7 +10006,7 @@
       "source_location": "L139",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_model_entity_whale_modelwhaleright_modelwhaleright_setupanim",
-      "community": 181,
+      "community": 173,
       "norm_label": ".setupanim()"
     },
     {
@@ -10206,7 +10206,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_blockentity_renderblocktrillium_java_posestack",
-      "community": 134,
+      "community": 139,
       "norm_label": "posestack"
     },
     {
@@ -10256,7 +10256,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "entityrenderer",
-      "community": 35,
+      "community": 3,
       "norm_label": "entityrenderer"
     },
     {
@@ -10476,7 +10476,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes",
-      "community": 22,
+      "community": 0,
       "norm_label": "layereyes.java"
     },
     {
@@ -10486,7 +10486,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes_layereyes",
-      "community": 22,
+      "community": 0,
       "norm_label": "layereyes"
     },
     {
@@ -10496,7 +10496,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes_java_rendertype",
-      "community": 22,
+      "community": 0,
       "norm_label": "rendertype"
     },
     {
@@ -10506,7 +10506,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes_layereyes_layereyes",
-      "community": 22,
+      "community": 0,
       "norm_label": ".layereyes()"
     },
     {
@@ -10516,7 +10516,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes_java_renderlayerparent",
-      "community": 22,
+      "community": 0,
       "norm_label": "renderlayerparent"
     },
     {
@@ -10526,7 +10526,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes_java_resourcelocation",
-      "community": 22,
+      "community": 0,
       "norm_label": "resourcelocation"
     },
     {
@@ -10536,7 +10536,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes_layereyes_render",
-      "community": 22,
+      "community": 0,
       "norm_label": ".render()"
     },
     {
@@ -10546,7 +10546,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes_java_posestack",
-      "community": 22,
+      "community": 0,
       "norm_label": "posestack"
     },
     {
@@ -10556,7 +10556,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes_java_multibuffersource",
-      "community": 22,
+      "community": 0,
       "norm_label": "multibuffersource"
     },
     {
@@ -10566,7 +10566,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_client_renderer_layers_layereyes_java_override",
-      "community": 22,
+      "community": 0,
       "norm_label": "override"
     },
     {
@@ -11136,7 +11136,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "enemy",
-      "community": 100,
+      "community": 58,
       "norm_label": "enemy"
     },
     {
@@ -11786,7 +11786,7 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybear_entitybear_entitybear",
-      "community": 122,
+      "community": 76,
       "norm_label": ".entitybear()"
     },
     {
@@ -11796,7 +11796,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybear_java_entitytype",
-      "community": 122,
+      "community": 76,
       "norm_label": "entitytype"
     },
     {
@@ -11806,7 +11806,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybear_java_level",
-      "community": 122,
+      "community": 76,
       "norm_label": "level"
     },
     {
@@ -11836,7 +11836,7 @@
       "source_location": "L101",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybear_entitybear_createnavigation",
-      "community": 122,
+      "community": 76,
       "norm_label": ".createnavigation()"
     },
     {
@@ -11846,7 +11846,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybear_java_pathnavigation",
-      "community": 122,
+      "community": 76,
       "norm_label": "pathnavigation"
     },
     {
@@ -12056,7 +12056,7 @@
       "source_location": "L233",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybear_entitybear_dohurttarget",
-      "community": 235,
+      "community": 40,
       "norm_label": ".dohurttarget()"
     },
     {
@@ -12066,7 +12066,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybear_java_entity",
-      "community": 235,
+      "community": 40,
       "norm_label": "entity"
     },
     {
@@ -12256,7 +12256,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "hurtbytargetgoal",
-      "community": 55,
+      "community": 193,
       "norm_label": "hurtbytargetgoal"
     },
     {
@@ -12366,7 +12366,7 @@
       "source_location": "L367",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybear_bearpanicgoal",
-      "community": 194,
+      "community": 69,
       "norm_label": "bearpanicgoal"
     },
     {
@@ -12376,7 +12376,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "panicgoal",
-      "community": 194,
+      "community": 105,
       "norm_label": "panicgoal"
     },
     {
@@ -12396,7 +12396,7 @@
       "source_location": "L372",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybear_bearpanicgoal_canuse",
-      "community": 194,
+      "community": 69,
       "norm_label": ".canuse()"
     },
     {
@@ -12886,7 +12886,7 @@
       "source_location": "L193",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybearneutral_entitybearneutral_getbreedoffspring",
-      "community": 15,
+      "community": 209,
       "norm_label": ".getbreedoffspring()"
     },
     {
@@ -12896,7 +12896,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybearneutral_java_serverlevel",
-      "community": 15,
+      "community": 209,
       "norm_label": "serverlevel"
     },
     {
@@ -12906,7 +12906,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybearneutral_java_ageablemob",
-      "community": 15,
+      "community": 209,
       "norm_label": "ageablemob"
     },
     {
@@ -13076,7 +13076,7 @@
       "source_location": "L276",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybearneutral_bearhurtbytargetgoal",
-      "community": 55,
+      "community": 193,
       "norm_label": "bearhurtbytargetgoal"
     },
     {
@@ -13096,7 +13096,7 @@
       "source_location": "L282",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybearneutral_bearhurtbytargetgoal_start",
-      "community": 55,
+      "community": 193,
       "norm_label": ".start()"
     },
     {
@@ -13106,7 +13106,7 @@
       "source_location": "L291",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybearneutral_bearhurtbytargetgoal_alertother",
-      "community": 55,
+      "community": 193,
       "norm_label": ".alertother()"
     },
     {
@@ -13116,7 +13116,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybearneutral_java_mob",
-      "community": 55,
+      "community": 193,
       "norm_label": "mob"
     },
     {
@@ -13126,7 +13126,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybearneutral_java_livingentity",
-      "community": 55,
+      "community": 193,
       "norm_label": "livingentity"
     },
     {
@@ -13176,7 +13176,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar",
-      "community": 19,
+      "community": 122,
       "norm_label": "entityboar.java"
     },
     {
@@ -13196,7 +13196,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_entityboar_entityboar",
-      "community": 19,
+      "community": 122,
       "norm_label": ".entityboar()"
     },
     {
@@ -13206,7 +13206,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_entitytype",
-      "community": 19,
+      "community": 122,
       "norm_label": "entitytype"
     },
     {
@@ -13216,7 +13216,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_level",
-      "community": 19,
+      "community": 122,
       "norm_label": "level"
     },
     {
@@ -13326,7 +13326,7 @@
       "source_location": "L163",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_entityboar_playstepsound",
-      "community": 19,
+      "community": 122,
       "norm_label": ".playstepsound()"
     },
     {
@@ -13336,7 +13336,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_blockpos",
-      "community": 19,
+      "community": 122,
       "norm_label": "blockpos"
     },
     {
@@ -13346,7 +13346,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_blockstate",
-      "community": 19,
+      "community": 122,
       "norm_label": "blockstate"
     },
     {
@@ -13386,7 +13386,7 @@
       "source_location": "L182",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_entityboar_thunderhit",
-      "community": 19,
+      "community": 189,
       "norm_label": ".thunderhit()"
     },
     {
@@ -13396,7 +13396,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_serverlevel",
-      "community": 19,
+      "community": 189,
       "norm_label": "serverlevel"
     },
     {
@@ -13406,7 +13406,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "lightningbolt",
-      "community": 19,
+      "community": 189,
       "norm_label": "lightningbolt"
     },
     {
@@ -13416,7 +13416,7 @@
       "source_location": "L200",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_entityboar_getbreedoffspring",
-      "community": 19,
+      "community": 189,
       "norm_label": ".getbreedoffspring()"
     },
     {
@@ -13426,7 +13426,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_ageablemob",
-      "community": 19,
+      "community": 189,
       "norm_label": "ageablemob"
     },
     {
@@ -13466,7 +13466,7 @@
       "source_location": "L233",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_entityboar_isfood",
-      "community": 19,
+      "community": 189,
       "norm_label": ".isfood()"
     },
     {
@@ -13476,7 +13476,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_itemstack",
-      "community": 19,
+      "community": 189,
       "norm_label": "itemstack"
     },
     {
@@ -13486,7 +13486,7 @@
       "source_location": "L238",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_entityboar_gettypesfor",
-      "community": 19,
+      "community": 122,
       "norm_label": ".gettypesfor()"
     },
     {
@@ -13496,7 +13496,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_resourcekey",
-      "community": 19,
+      "community": 122,
       "norm_label": "resourcekey"
     },
     {
@@ -13506,7 +13506,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_biome",
-      "community": 19,
+      "community": 122,
       "norm_label": "biome"
     },
     {
@@ -13516,7 +13516,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_mobspawntype",
-      "community": 19,
+      "community": 122,
       "norm_label": "mobspawntype"
     },
     {
@@ -13546,7 +13546,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "movetoblockgoal",
-      "community": 226,
+      "community": 78,
       "norm_label": "movetoblockgoal"
     },
     {
@@ -13596,7 +13596,7 @@
       "source_location": "L298",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_boaraieatcrops_isvalidtarget",
-      "community": 19,
+      "community": 122,
       "norm_label": ".isvalidtarget()"
     },
     {
@@ -13606,7 +13606,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_levelreader",
-      "community": 19,
+      "community": 122,
       "norm_label": "levelreader"
     },
     {
@@ -13626,7 +13626,7 @@
       "source_location": "L314",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_entityboar_finalizespawn",
-      "community": 19,
+      "community": 122,
       "norm_label": ".finalizespawn()"
     },
     {
@@ -13636,7 +13636,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_serverlevelaccessor",
-      "community": 19,
+      "community": 122,
       "norm_label": "serverlevelaccessor"
     },
     {
@@ -13646,7 +13646,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_difficultyinstance",
-      "community": 19,
+      "community": 122,
       "norm_label": "difficultyinstance"
     },
     {
@@ -13656,7 +13656,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityboar_java_spawngroupdata",
-      "community": 19,
+      "community": 122,
       "norm_label": "spawngroupdata"
     },
     {
@@ -13666,7 +13666,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm",
-      "community": 204,
+      "community": 52,
       "norm_label": "entitybobbitworm.java"
     },
     {
@@ -13686,7 +13686,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_tagkey",
-      "community": 204,
+      "community": 52,
       "norm_label": "tagkey"
     },
     {
@@ -13696,7 +13696,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_block",
-      "community": 204,
+      "community": 52,
       "norm_label": "block"
     },
     {
@@ -13706,7 +13706,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_entitydataaccessor",
-      "community": 204,
+      "community": 52,
       "norm_label": "entitydataaccessor"
     },
     {
@@ -13726,7 +13726,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_entitybobbitworm_entitybobbitworm",
-      "community": 204,
+      "community": 52,
       "norm_label": ".entitybobbitworm()"
     },
     {
@@ -13736,7 +13736,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_entitytype",
-      "community": 204,
+      "community": 52,
       "norm_label": "entitytype"
     },
     {
@@ -13746,7 +13746,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_level",
-      "community": 204,
+      "community": 52,
       "norm_label": "level"
     },
     {
@@ -13796,7 +13796,7 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_entitybobbitworm_getattackstate",
-      "community": 227,
+      "community": 52,
       "norm_label": ".getattackstate()"
     },
     {
@@ -13806,7 +13806,7 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_entitybobbitworm_setattackstate",
-      "community": 227,
+      "community": 52,
       "norm_label": ".setattackstate()"
     },
     {
@@ -13836,7 +13836,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_entitybobbitworm_getnewtargetposition",
-      "community": 227,
+      "community": 52,
       "norm_label": ".getnewtargetposition()"
     },
     {
@@ -13846,7 +13846,7 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_entitybobbitworm_isgoodburrowingposition",
-      "community": 227,
+      "community": 52,
       "norm_label": ".isgoodburrowingposition()"
     },
     {
@@ -13856,7 +13856,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_blockpos",
-      "community": 227,
+      "community": 52,
       "norm_label": "blockpos"
     },
     {
@@ -13866,7 +13866,7 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_entitybobbitworm_createnavigation",
-      "community": 204,
+      "community": 52,
       "norm_label": ".createnavigation()"
     },
     {
@@ -13876,7 +13876,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_pathnavigation",
-      "community": 204,
+      "community": 52,
       "norm_label": "pathnavigation"
     },
     {
@@ -13926,7 +13926,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_livingentity",
-      "community": 204,
+      "community": 52,
       "norm_label": "livingentity"
     },
     {
@@ -13936,7 +13936,7 @@
       "source_location": "L134",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_entitybobbitworm_tick",
-      "community": 227,
+      "community": 52,
       "norm_label": ".tick()"
     },
     {
@@ -13976,7 +13976,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_levelreader",
-      "community": 204,
+      "community": 52,
       "norm_label": "levelreader"
     },
     {
@@ -14046,7 +14046,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitybobbitworm_java_itemstack",
-      "community": 204,
+      "community": 52,
       "norm_label": "itemstack"
     },
     {
@@ -15256,7 +15256,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab",
-      "community": 97,
+      "community": 130,
       "norm_label": "entitycrab.java"
     },
     {
@@ -15266,7 +15266,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab",
-      "community": 97,
+      "community": 126,
       "norm_label": "entitycrab"
     },
     {
@@ -15276,7 +15276,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_entitydataaccessor",
-      "community": 97,
+      "community": 130,
       "norm_label": "entitydataaccessor"
     },
     {
@@ -15286,7 +15286,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_entitycrab",
-      "community": 97,
+      "community": 130,
       "norm_label": ".entitycrab()"
     },
     {
@@ -15296,7 +15296,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_entitytype",
-      "community": 97,
+      "community": 130,
       "norm_label": "entitytype"
     },
     {
@@ -15306,7 +15306,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_level",
-      "community": 97,
+      "community": 130,
       "norm_label": "level"
     },
     {
@@ -15316,7 +15316,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_registergoals",
-      "community": 97,
+      "community": 126,
       "norm_label": ".registergoals()"
     },
     {
@@ -15326,7 +15326,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_override",
-      "community": 97,
+      "community": 126,
       "norm_label": "override"
     },
     {
@@ -15336,7 +15336,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_definesyncheddata",
-      "community": 97,
+      "community": 126,
       "norm_label": ".definesyncheddata()"
     },
     {
@@ -15346,7 +15346,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_builder",
-      "community": 97,
+      "community": 126,
       "norm_label": "builder"
     },
     {
@@ -15356,7 +15356,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_getiscrabrave",
-      "community": 97,
+      "community": 126,
       "norm_label": ".getiscrabrave()"
     },
     {
@@ -15366,7 +15366,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_setcrabrave",
-      "community": 97,
+      "community": 126,
       "norm_label": ".setcrabrave()"
     },
     {
@@ -15376,7 +15376,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_removewhenfaraway",
-      "community": 97,
+      "community": 126,
       "norm_label": ".removewhenfaraway()"
     },
     {
@@ -15386,7 +15386,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_crabrave",
-      "community": 97,
+      "community": 126,
       "norm_label": ".crabrave()"
     },
     {
@@ -15396,7 +15396,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_uncrabrave",
-      "community": 97,
+      "community": 126,
       "norm_label": ".uncrabrave()"
     },
     {
@@ -15406,7 +15406,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_tick",
-      "community": 97,
+      "community": 126,
       "norm_label": ".tick()"
     },
     {
@@ -15416,7 +15416,7 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_isnoai",
-      "community": 97,
+      "community": 126,
       "norm_label": ".isnoai()"
     },
     {
@@ -15426,7 +15426,7 @@
       "source_location": "L104",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_getbasechild",
-      "community": 97,
+      "community": 126,
       "norm_label": ".getbasechild()"
     },
     {
@@ -15436,7 +15436,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_finalizespawn",
-      "community": 97,
+      "community": 130,
       "norm_label": ".finalizespawn()"
     },
     {
@@ -15446,7 +15446,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_serverlevelaccessor",
-      "community": 97,
+      "community": 130,
       "norm_label": "serverlevelaccessor"
     },
     {
@@ -15456,7 +15456,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_difficultyinstance",
-      "community": 97,
+      "community": 130,
       "norm_label": "difficultyinstance"
     },
     {
@@ -15466,7 +15466,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_mobspawntype",
-      "community": 97,
+      "community": 130,
       "norm_label": "mobspawntype"
     },
     {
@@ -15476,7 +15476,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_spawngroupdata",
-      "community": 97,
+      "community": 130,
       "norm_label": "spawngroupdata"
     },
     {
@@ -15486,7 +15486,7 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_getwaterslowdown",
-      "community": 97,
+      "community": 126,
       "norm_label": ".getwaterslowdown()"
     },
     {
@@ -15496,7 +15496,7 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_aihurtbytarget",
-      "community": 97,
+      "community": 130,
       "norm_label": "aihurtbytarget"
     },
     {
@@ -15506,7 +15506,7 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_aihurtbytarget_aihurtbytarget",
-      "community": 97,
+      "community": 126,
       "norm_label": ".aihurtbytarget()"
     },
     {
@@ -15516,7 +15516,7 @@
       "source_location": "L124",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_aihurtbytarget_start",
-      "community": 97,
+      "community": 130,
       "norm_label": ".start()"
     },
     {
@@ -15526,7 +15526,7 @@
       "source_location": "L134",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_aihurtbytarget_alertother",
-      "community": 97,
+      "community": 130,
       "norm_label": ".alertother()"
     },
     {
@@ -15536,7 +15536,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_mob",
-      "community": 97,
+      "community": 130,
       "norm_label": "mob"
     },
     {
@@ -15546,7 +15546,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_java_livingentity",
-      "community": 97,
+      "community": 130,
       "norm_label": "livingentity"
     },
     {
@@ -15556,7 +15556,7 @@
       "source_location": "L142",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_getcontainer",
-      "community": 97,
+      "community": 126,
       "norm_label": ".getcontainer()"
     },
     {
@@ -15566,7 +15566,7 @@
       "source_location": "L147",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitycrab_entitycrab_getcontainablecontainer",
-      "community": 97,
+      "community": 126,
       "norm_label": ".getcontainablecontainer()"
     },
     {
@@ -16726,7 +16726,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf",
-      "community": 31,
+      "community": 188,
       "norm_label": "entityferalwolf.java"
     },
     {
@@ -16746,7 +16746,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_tagkey",
-      "community": 31,
+      "community": 188,
       "norm_label": "tagkey"
     },
     {
@@ -16756,7 +16756,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_item",
-      "community": 31,
+      "community": 188,
       "norm_label": "item"
     },
     {
@@ -16766,7 +16766,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_entitydataaccessor",
-      "community": 31,
+      "community": 188,
       "norm_label": "entitydataaccessor"
     },
     {
@@ -16776,7 +16776,7 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_entityferalwolf_entityferalwolf",
-      "community": 31,
+      "community": 188,
       "norm_label": ".entityferalwolf()"
     },
     {
@@ -16786,7 +16786,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_entitytype",
-      "community": 31,
+      "community": 188,
       "norm_label": "entitytype"
     },
     {
@@ -16796,7 +16796,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_level",
-      "community": 31,
+      "community": 188,
       "norm_label": "level"
     },
     {
@@ -16896,7 +16896,7 @@
       "source_location": "L145",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_entityferalwolf_getdefaultloottable",
-      "community": 31,
+      "community": 188,
       "norm_label": ".getdefaultloottable()"
     },
     {
@@ -16906,7 +16906,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_resourcekey",
-      "community": 31,
+      "community": 188,
       "norm_label": "resourcekey"
     },
     {
@@ -16916,7 +16916,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_loottable",
-      "community": 31,
+      "community": 188,
       "norm_label": "loottable"
     },
     {
@@ -16956,7 +16956,7 @@
       "source_location": "L163",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_entityferalwolf_playstepsound",
-      "community": 31,
+      "community": 188,
       "norm_label": ".playstepsound()"
     },
     {
@@ -16966,7 +16966,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_blockpos",
-      "community": 31,
+      "community": 188,
       "norm_label": "blockpos"
     },
     {
@@ -16976,7 +16976,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_blockstate",
-      "community": 31,
+      "community": 188,
       "norm_label": "blockstate"
     },
     {
@@ -17076,7 +17076,7 @@
       "source_location": "L237",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_entityferalwolf_mobinteract",
-      "community": 31,
+      "community": 188,
       "norm_label": ".mobinteract()"
     },
     {
@@ -17086,7 +17086,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_player",
-      "community": 31,
+      "community": 188,
       "norm_label": "player"
     },
     {
@@ -17096,7 +17096,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_interactionhand",
-      "community": 31,
+      "community": 188,
       "norm_label": "interactionhand"
     },
     {
@@ -17106,7 +17106,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_interactionresult",
-      "community": 31,
+      "community": 188,
       "norm_label": "interactionresult"
     },
     {
@@ -17146,7 +17146,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_itemstack",
-      "community": 31,
+      "community": 188,
       "norm_label": "itemstack"
     },
     {
@@ -17176,7 +17176,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_livingentity",
-      "community": 31,
+      "community": 188,
       "norm_label": "livingentity"
     },
     {
@@ -17206,7 +17206,7 @@
       "source_location": "L350",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_entityferalwolf_gettypesfor",
-      "community": 31,
+      "community": 188,
       "norm_label": ".gettypesfor()"
     },
     {
@@ -17216,7 +17216,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_biome",
-      "community": 31,
+      "community": 188,
       "norm_label": "biome"
     },
     {
@@ -17226,7 +17226,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_mobspawntype",
-      "community": 31,
+      "community": 188,
       "norm_label": "mobspawntype"
     },
     {
@@ -17236,7 +17236,7 @@
       "source_location": "L369",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_entityferalwolf_finalizespawn",
-      "community": 31,
+      "community": 188,
       "norm_label": ".finalizespawn()"
     },
     {
@@ -17246,7 +17246,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_serverlevelaccessor",
-      "community": 31,
+      "community": 188,
       "norm_label": "serverlevelaccessor"
     },
     {
@@ -17256,7 +17256,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_difficultyinstance",
-      "community": 31,
+      "community": 188,
       "norm_label": "difficultyinstance"
     },
     {
@@ -17266,7 +17266,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityferalwolf_java_spawngroupdata",
-      "community": 31,
+      "community": 188,
       "norm_label": "spawngroupdata"
     },
     {
@@ -17766,7 +17766,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle",
-      "community": 209,
+      "community": 38,
       "norm_label": "entitygazelle.java"
     },
     {
@@ -17776,7 +17776,7 @@
       "source_location": "L60",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle",
-      "community": 126,
+      "community": 38,
       "norm_label": "entitygazelle"
     },
     {
@@ -17786,7 +17786,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_entitygazelle",
-      "community": 209,
+      "community": 38,
       "norm_label": ".entitygazelle()"
     },
     {
@@ -17796,7 +17796,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_java_entitytype",
-      "community": 209,
+      "community": 38,
       "norm_label": "entitytype"
     },
     {
@@ -17816,7 +17816,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_calculatefalldamage",
-      "community": 126,
+      "community": 38,
       "norm_label": ".calculatefalldamage()"
     },
     {
@@ -17826,7 +17826,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_java_override",
-      "community": 126,
+      "community": 38,
       "norm_label": "override"
     },
     {
@@ -17836,7 +17836,7 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_geteattime",
-      "community": 126,
+      "community": 38,
       "norm_label": ".geteattime()"
     },
     {
@@ -17846,7 +17846,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_handleentityevent",
-      "community": 126,
+      "community": 38,
       "norm_label": ".handleentityevent()"
     },
     {
@@ -17856,7 +17856,7 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_basetick",
-      "community": 126,
+      "community": 38,
       "norm_label": ".basetick()"
     },
     {
@@ -17866,7 +17866,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_isfood",
-      "community": 126,
+      "community": 38,
       "norm_label": ".isfood()"
     },
     {
@@ -17876,7 +17876,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_java_itemstack",
-      "community": 209,
+      "community": 38,
       "norm_label": "itemstack"
     },
     {
@@ -17886,7 +17886,7 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_getmaxspawnclustersize",
-      "community": 126,
+      "community": 38,
       "norm_label": ".getmaxspawnclustersize()"
     },
     {
@@ -17896,7 +17896,7 @@
       "source_location": "L104",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_playstepsound",
-      "community": 126,
+      "community": 38,
       "norm_label": ".playstepsound()"
     },
     {
@@ -17916,7 +17916,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_java_blockstate",
-      "community": 209,
+      "community": 38,
       "norm_label": "blockstate"
     },
     {
@@ -17926,7 +17926,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_registergoals",
-      "community": 126,
+      "community": 38,
       "norm_label": ".registergoals()"
     },
     {
@@ -17936,7 +17936,7 @@
       "source_location": "L125",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_ate",
-      "community": 126,
+      "community": 38,
       "norm_label": ".ate()"
     },
     {
@@ -17946,7 +17946,7 @@
       "source_location": "L131",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_die",
-      "community": 126,
+      "community": 38,
       "norm_label": ".die()"
     },
     {
@@ -17956,7 +17956,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_java_damagesource",
-      "community": 209,
+      "community": 38,
       "norm_label": "damagesource"
     },
     {
@@ -17966,7 +17966,7 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_getbasechild",
-      "community": 126,
+      "community": 38,
       "norm_label": ".getbasechild()"
     },
     {
@@ -17976,7 +17976,7 @@
       "source_location": "L142",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_finalizespawn",
-      "community": 209,
+      "community": 38,
       "norm_label": ".finalizespawn()"
     },
     {
@@ -17986,7 +17986,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_java_serverlevelaccessor",
-      "community": 209,
+      "community": 38,
       "norm_label": "serverlevelaccessor"
     },
     {
@@ -17996,7 +17996,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_java_difficultyinstance",
-      "community": 209,
+      "community": 38,
       "norm_label": "difficultyinstance"
     },
     {
@@ -18006,7 +18006,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_java_mobspawntype",
-      "community": 209,
+      "community": 38,
       "norm_label": "mobspawntype"
     },
     {
@@ -18016,7 +18016,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_java_spawngroupdata",
-      "community": 209,
+      "community": 38,
       "norm_label": "spawngroupdata"
     },
     {
@@ -18026,7 +18026,7 @@
       "source_location": "L147",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitygazelle_entitygazelle_getcontainer",
-      "community": 126,
+      "community": 38,
       "norm_label": ".getcontainer()"
     },
     {
@@ -18976,7 +18976,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "flyinganimal",
-      "community": 9,
+      "community": 101,
       "norm_label": "flyinganimal"
     },
     {
@@ -20186,7 +20186,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_entitylammergeier_entitylammergeier",
-      "community": 103,
+      "community": 106,
       "norm_label": ".entitylammergeier()"
     },
     {
@@ -20336,7 +20336,7 @@
       "source_location": "L160",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_entitylammergeier_hurt",
-      "community": 51,
+      "community": 103,
       "norm_label": ".hurt()"
     },
     {
@@ -20396,7 +20396,7 @@
       "source_location": "L230",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_entitylammergeier_isfood",
-      "community": 51,
+      "community": 103,
       "norm_label": ".isfood()"
     },
     {
@@ -20416,7 +20416,7 @@
       "source_location": "L235",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_entitylammergeier_wantstoattack",
-      "community": 51,
+      "community": 169,
       "norm_label": ".wantstoattack()"
     },
     {
@@ -20426,7 +20426,7 @@
       "source_location": "L257",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_entitylammergeier_dohurttarget",
-      "community": 51,
+      "community": 169,
       "norm_label": ".dohurttarget()"
     },
     {
@@ -20436,7 +20436,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_java_entity",
-      "community": 103,
+      "community": 169,
       "norm_label": "entity"
     },
     {
@@ -20476,7 +20476,7 @@
       "source_location": "L295",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_entitylammergeier_positionrider",
-      "community": 103,
+      "community": 169,
       "norm_label": ".positionrider()"
     },
     {
@@ -20486,7 +20486,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_java_movefunction",
-      "community": 103,
+      "community": 169,
       "norm_label": "movefunction"
     },
     {
@@ -20526,7 +20526,7 @@
       "source_location": "L332",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_aimeleeattack_cancontinuetouse",
-      "community": 169,
+      "community": 106,
       "norm_label": ".cancontinuetouse()"
     },
     {
@@ -20656,7 +20656,7 @@
       "source_location": "L517",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_ailanding_ailanding",
-      "community": 51,
+      "community": 106,
       "norm_label": ".ailanding()"
     },
     {
@@ -20666,7 +20666,7 @@
       "source_location": "L522",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitylammergeier_ailanding_canuse",
-      "community": 169,
+      "community": 106,
       "norm_label": ".canuse()"
     },
     {
@@ -21196,7 +21196,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus",
-      "community": 130,
+      "community": 109,
       "norm_label": "entitynautilus.java"
     },
     {
@@ -21206,7 +21206,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus",
-      "community": 130,
+      "community": 109,
       "norm_label": "entitynautilus"
     },
     {
@@ -21216,7 +21216,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_entitynautilus",
-      "community": 130,
+      "community": 109,
       "norm_label": ".entitynautilus()"
     },
     {
@@ -21226,7 +21226,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_java_entitytype",
-      "community": 130,
+      "community": 109,
       "norm_label": "entitytype"
     },
     {
@@ -21236,7 +21236,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_java_level",
-      "community": 130,
+      "community": 109,
       "norm_label": "level"
     },
     {
@@ -21246,7 +21246,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_registergoals",
-      "community": 130,
+      "community": 109,
       "norm_label": ".registergoals()"
     },
     {
@@ -21256,7 +21256,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_java_override",
-      "community": 130,
+      "community": 109,
       "norm_label": "override"
     },
     {
@@ -21266,7 +21266,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_createnavigation",
-      "community": 130,
+      "community": 109,
       "norm_label": ".createnavigation()"
     },
     {
@@ -21276,7 +21276,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_java_pathnavigation",
-      "community": 130,
+      "community": 109,
       "norm_label": "pathnavigation"
     },
     {
@@ -21286,7 +21286,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_travel",
-      "community": 130,
+      "community": 109,
       "norm_label": ".travel()"
     },
     {
@@ -21296,7 +21296,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_java_vec3",
-      "community": 130,
+      "community": 109,
       "norm_label": "vec3"
     },
     {
@@ -21306,7 +21306,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_tick",
-      "community": 130,
+      "community": 109,
       "norm_label": ".tick()"
     },
     {
@@ -21316,7 +21316,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_gethurtsound",
-      "community": 130,
+      "community": 109,
       "norm_label": ".gethurtsound()"
     },
     {
@@ -21326,7 +21326,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_java_damagesource",
-      "community": 130,
+      "community": 109,
       "norm_label": "damagesource"
     },
     {
@@ -21336,7 +21336,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_java_soundevent",
-      "community": 130,
+      "community": 109,
       "norm_label": "soundevent"
     },
     {
@@ -21346,7 +21346,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_getdeathsound",
-      "community": 130,
+      "community": 109,
       "norm_label": ".getdeathsound()"
     },
     {
@@ -21356,7 +21356,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_getmovementemission",
-      "community": 130,
+      "community": 109,
       "norm_label": ".getmovementemission()"
     },
     {
@@ -21366,7 +21366,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_java_movementemission",
-      "community": 130,
+      "community": 109,
       "norm_label": "movementemission"
     },
     {
@@ -21376,7 +21376,7 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_getimplementation",
-      "community": 130,
+      "community": 109,
       "norm_label": ".getimplementation()"
     },
     {
@@ -21386,7 +21386,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_getcontainer",
-      "community": 130,
+      "community": 109,
       "norm_label": ".getcontainer()"
     },
     {
@@ -21396,7 +21396,7 @@
       "source_location": "L88",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitynautilus_entitynautilus_getcontainablecontainer",
-      "community": 130,
+      "community": 109,
       "norm_label": ".getcontainablecontainer()"
     },
     {
@@ -21606,7 +21606,7 @@
       "source_location": "L156",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityoctopus_entityoctopus_getcontainer",
-      "community": 78,
+      "community": 145,
       "norm_label": ".getcontainer()"
     },
     {
@@ -21666,7 +21666,7 @@
       "source_location": "L191",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityoctopus_gotowatergoal",
-      "community": 226,
+      "community": 78,
       "norm_label": "gotowatergoal"
     },
     {
@@ -21686,7 +21686,7 @@
       "source_location": "L200",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityoctopus_gotowatergoal_cancontinuetouse",
-      "community": 226,
+      "community": 78,
       "norm_label": ".cancontinuetouse()"
     },
     {
@@ -21696,7 +21696,7 @@
       "source_location": "L205",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityoctopus_gotowatergoal_canuse",
-      "community": 226,
+      "community": 78,
       "norm_label": ".canuse()"
     },
     {
@@ -21706,7 +21706,7 @@
       "source_location": "L210",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityoctopus_gotowatergoal_shouldrecalculatepath",
-      "community": 226,
+      "community": 78,
       "norm_label": ".shouldrecalculatepath()"
     },
     {
@@ -21716,7 +21716,7 @@
       "source_location": "L215",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityoctopus_gotowatergoal_isvalidtarget",
-      "community": 226,
+      "community": 78,
       "norm_label": ".isvalidtarget()"
     },
     {
@@ -21726,7 +21726,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityoctopus_java_levelreader",
-      "community": 226,
+      "community": 78,
       "norm_label": "levelreader"
     },
     {
@@ -21736,7 +21736,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityoctopus_java_blockpos",
-      "community": 226,
+      "community": 78,
       "norm_label": "blockpos"
     },
     {
@@ -24006,7 +24006,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityshark",
-      "community": 176,
+      "community": 28,
       "norm_label": "entityshark.java"
     },
     {
@@ -24036,7 +24036,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityshark_entityshark_entityshark",
-      "community": 176,
+      "community": 28,
       "norm_label": ".entityshark()"
     },
     {
@@ -24046,7 +24046,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityshark_java_entitytype",
-      "community": 176,
+      "community": 28,
       "norm_label": "entitytype"
     },
     {
@@ -24056,7 +24056,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityshark_java_level",
-      "community": 176,
+      "community": 28,
       "norm_label": "level"
     },
     {
@@ -24266,7 +24266,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityshark_java_biome",
-      "community": 176,
+      "community": 28,
       "norm_label": "biome"
     },
     {
@@ -24276,7 +24276,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityshark_java_mobspawntype",
-      "community": 176,
+      "community": 28,
       "norm_label": "mobspawntype"
     },
     {
@@ -24286,7 +24286,7 @@
       "source_location": "L276",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityshark_entityshark_getrandomvariantforbiome",
-      "community": 176,
+      "community": 28,
       "norm_label": ".getrandomvariantforbiome()"
     },
     {
@@ -24296,7 +24296,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entityshark_java_levelaccessor",
-      "community": 176,
+      "community": 28,
       "norm_label": "levelaccessor"
     },
     {
@@ -24826,7 +24826,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitysquirrel_entitysquirrel_registergoals",
-      "community": 194,
+      "community": 8,
       "norm_label": ".registergoals()"
     },
     {
@@ -25136,7 +25136,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula",
-      "community": 91,
+      "community": 3,
       "norm_label": "entitytarantula.java"
     },
     {
@@ -25146,7 +25146,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula",
-      "community": 91,
+      "community": 3,
       "norm_label": "entitytarantula"
     },
     {
@@ -25156,7 +25156,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "spider",
-      "community": 91,
+      "community": 3,
       "norm_label": "spider"
     },
     {
@@ -25166,7 +25166,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "rangedattackmob",
-      "community": 91,
+      "community": 3,
       "norm_label": "rangedattackmob"
     },
     {
@@ -25176,7 +25176,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_entitytarantula",
-      "community": 91,
+      "community": 3,
       "norm_label": ".entitytarantula()"
     },
     {
@@ -25186,7 +25186,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_entitytype",
-      "community": 91,
+      "community": 3,
       "norm_label": "entitytype"
     },
     {
@@ -25196,7 +25196,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_level",
-      "community": 91,
+      "community": 3,
       "norm_label": "level"
     },
     {
@@ -25206,7 +25206,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_registergoals",
-      "community": 91,
+      "community": 3,
       "norm_label": ".registergoals()"
     },
     {
@@ -25216,7 +25216,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_override",
-      "community": 91,
+      "community": 3,
       "norm_label": "override"
     },
     {
@@ -25226,7 +25226,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_performrangedattack",
-      "community": 91,
+      "community": 3,
       "norm_label": ".performrangedattack()"
     },
     {
@@ -25236,7 +25236,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_livingentity",
-      "community": 91,
+      "community": 3,
       "norm_label": "livingentity"
     },
     {
@@ -25246,7 +25246,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_finalizespawn",
-      "community": 91,
+      "community": 3,
       "norm_label": ".finalizespawn()"
     },
     {
@@ -25256,7 +25256,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_serverlevelaccessor",
-      "community": 91,
+      "community": 3,
       "norm_label": "serverlevelaccessor"
     },
     {
@@ -25266,7 +25266,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_difficultyinstance",
-      "community": 91,
+      "community": 3,
       "norm_label": "difficultyinstance"
     },
     {
@@ -25276,7 +25276,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_mobspawntype",
-      "community": 91,
+      "community": 3,
       "norm_label": "mobspawntype"
     },
     {
@@ -25286,7 +25286,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_spawngroupdata",
-      "community": 91,
+      "community": 3,
       "norm_label": "spawngroupdata"
     },
     {
@@ -25296,7 +25296,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_removewhenfaraway",
-      "community": 91,
+      "community": 3,
       "norm_label": ".removewhenfaraway()"
     },
     {
@@ -25306,7 +25306,7 @@
       "source_location": "L88",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_getimplementation",
-      "community": 91,
+      "community": 3,
       "norm_label": ".getimplementation()"
     },
     {
@@ -25316,7 +25316,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_getcontainer",
-      "community": 91,
+      "community": 3,
       "norm_label": ".getcontainer()"
     },
     {
@@ -25326,7 +25326,7 @@
       "source_location": "L98",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_definesyncheddata",
-      "community": 91,
+      "community": 3,
       "norm_label": ".definesyncheddata()"
     },
     {
@@ -25336,7 +25336,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_builder",
-      "community": 91,
+      "community": 3,
       "norm_label": "builder"
     },
     {
@@ -25346,7 +25346,7 @@
       "source_location": "L104",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_addadditionalsavedata",
-      "community": 91,
+      "community": 3,
       "norm_label": ".addadditionalsavedata()"
     },
     {
@@ -25356,7 +25356,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_compoundtag",
-      "community": 91,
+      "community": 3,
       "norm_label": "compoundtag"
     },
     {
@@ -25366,7 +25366,7 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_readadditionalsavedata",
-      "community": 91,
+      "community": 3,
       "norm_label": ".readadditionalsavedata()"
     },
     {
@@ -25376,7 +25376,7 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_entitytarantula_gettypesfor",
-      "community": 91,
+      "community": 3,
       "norm_label": ".gettypesfor()"
     },
     {
@@ -25386,7 +25386,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_resourcekey",
-      "community": 91,
+      "community": 3,
       "norm_label": "resourcekey"
     },
     {
@@ -25396,7 +25396,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitytarantula_java_biome",
-      "community": 91,
+      "community": 3,
       "norm_label": "biome"
     },
     {
@@ -25826,7 +25826,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitywalrus_entitywalrus_entitywalrus",
-      "community": 137,
+      "community": 42,
       "norm_label": ".entitywalrus()"
     },
     {
@@ -25846,7 +25846,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitywalrus_java_level",
-      "community": 137,
+      "community": 42,
       "norm_label": "level"
     },
     {
@@ -25916,7 +25916,7 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitywalrus_entitywalrus_dohurttarget",
-      "community": 42,
+      "community": 137,
       "norm_label": ".dohurttarget()"
     },
     {
@@ -25926,7 +25926,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitywalrus_java_entity",
-      "community": 42,
+      "community": 137,
       "norm_label": "entity"
     },
     {
@@ -26166,7 +26166,7 @@
       "source_location": "L228",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitywalrus_entitywalrus_isfood",
-      "community": 42,
+      "community": 137,
       "norm_label": ".isfood()"
     },
     {
@@ -26176,7 +26176,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitywalrus_java_itemstack",
-      "community": 42,
+      "community": 137,
       "norm_label": "itemstack"
     },
     {
@@ -26236,7 +26236,7 @@
       "source_location": "L253",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitywalrus_entitywalrus_createnavigation",
-      "community": 137,
+      "community": 42,
       "norm_label": ".createnavigation()"
     },
     {
@@ -26246,7 +26246,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitywalrus_java_pathnavigation",
-      "community": 137,
+      "community": 42,
       "norm_label": "pathnavigation"
     },
     {
@@ -26456,7 +26456,7 @@
       "source_location": "L392",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_entitywalrus_movehelpercontroller_movehelpercontroller",
-      "community": 137,
+      "community": 42,
       "norm_label": ".movehelpercontroller()"
     },
     {
@@ -26566,7 +26566,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "randomstrollgoal",
-      "community": 58,
+      "community": 51,
       "norm_label": "randomstrollgoal"
     },
     {
@@ -27276,7 +27276,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom",
-      "community": 166,
+      "community": 14,
       "norm_label": "entityaieatgrasscustom.java"
     },
     {
@@ -27286,7 +27286,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_entityaieatgrasscustom",
-      "community": 166,
+      "community": 14,
       "norm_label": "entityaieatgrasscustom"
     },
     {
@@ -27296,7 +27296,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_java_blockstate",
-      "community": 166,
+      "community": 14,
       "norm_label": "blockstate"
     },
     {
@@ -27306,7 +27306,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_java_mob",
-      "community": 166,
+      "community": 14,
       "norm_label": "mob"
     },
     {
@@ -27316,7 +27316,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_java_level",
-      "community": 166,
+      "community": 14,
       "norm_label": "level"
     },
     {
@@ -27326,7 +27326,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_java_blockpos",
-      "community": 166,
+      "community": 14,
       "norm_label": "blockpos"
     },
     {
@@ -27336,7 +27336,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_entityaieatgrasscustom_entityaieatgrasscustom",
-      "community": 166,
+      "community": 14,
       "norm_label": ".entityaieatgrasscustom()"
     },
     {
@@ -27346,7 +27346,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_entityaieatgrasscustom_canuse",
-      "community": 166,
+      "community": 14,
       "norm_label": ".canuse()"
     },
     {
@@ -27356,7 +27356,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_java_override",
-      "community": 166,
+      "community": 14,
       "norm_label": "override"
     },
     {
@@ -27366,7 +27366,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_entityaieatgrasscustom_start",
-      "community": 166,
+      "community": 14,
       "norm_label": ".start()"
     },
     {
@@ -27376,7 +27376,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_entityaieatgrasscustom_stop",
-      "community": 166,
+      "community": 14,
       "norm_label": ".stop()"
     },
     {
@@ -27386,7 +27386,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_entityaieatgrasscustom_cancontinuetouse",
-      "community": 166,
+      "community": 14,
       "norm_label": ".cancontinuetouse()"
     },
     {
@@ -27396,7 +27396,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_entityaieatgrasscustom_geteatinggrasstimer",
-      "community": 168,
+      "community": 14,
       "norm_label": ".geteatinggrasstimer()"
     },
     {
@@ -27406,7 +27406,7 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_ai_entityaieatgrasscustom_entityaieatgrasscustom_tick",
-      "community": 166,
+      "community": 14,
       "norm_label": ".tick()"
     },
     {
@@ -27866,7 +27866,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "waterboundpathnavigation",
-      "community": 130,
+      "community": 145,
       "norm_label": "waterboundpathnavigation"
     },
     {
@@ -29076,7 +29076,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_entitytypecontainerbaptameable",
-      "community": 116,
+      "community": 115,
       "norm_label": "entitytypecontainerbaptameable.java"
     },
     {
@@ -29086,7 +29086,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_entitytypecontainerbaptameable_entitytypecontainerbaptameable",
-      "community": 116,
+      "community": 198,
       "norm_label": "entitytypecontainerbaptameable"
     },
     {
@@ -29106,7 +29106,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_entitytypecontainerbaptameable_entitytypecontainerbaptameable_gettameitems",
-      "community": 116,
+      "community": 198,
       "norm_label": ".gettameitems()"
     },
     {
@@ -29516,7 +29516,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes",
-      "community": 168,
+      "community": 14,
       "norm_label": "entityanimaleatsgrasswithtypes.java"
     },
     {
@@ -29526,7 +29526,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes",
-      "community": 168,
+      "community": 14,
       "norm_label": "entityanimaleatsgrasswithtypes"
     },
     {
@@ -29536,7 +29536,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes",
-      "community": 168,
+      "community": 14,
       "norm_label": ".entityanimaleatsgrasswithtypes()"
     },
     {
@@ -29546,7 +29546,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_java_entitytype",
-      "community": 168,
+      "community": 14,
       "norm_label": "entitytype"
     },
     {
@@ -29556,7 +29556,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_java_animal",
-      "community": 168,
+      "community": 14,
       "norm_label": "animal"
     },
     {
@@ -29566,7 +29566,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_java_level",
-      "community": 168,
+      "community": 14,
       "norm_label": "level"
     },
     {
@@ -29576,7 +29576,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes_geteattime",
-      "community": 168,
+      "community": 14,
       "norm_label": ".geteattime()"
     },
     {
@@ -29586,7 +29586,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes_handleentityevent",
-      "community": 168,
+      "community": 14,
       "norm_label": ".handleentityevent()"
     },
     {
@@ -29596,7 +29596,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_java_override",
-      "community": 168,
+      "community": 14,
       "norm_label": "override"
     },
     {
@@ -29606,7 +29606,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes_aistep",
-      "community": 168,
+      "community": 14,
       "norm_label": ".aistep()"
     },
     {
@@ -29616,7 +29616,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes_ate",
-      "community": 168,
+      "community": 14,
       "norm_label": ".ate()"
     },
     {
@@ -29626,7 +29626,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes_customserveraistep",
-      "community": 168,
+      "community": 14,
       "norm_label": ".customserveraistep()"
     },
     {
@@ -29636,7 +29636,7 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes_registergoals",
-      "community": 168,
+      "community": 14,
       "norm_label": ".registergoals()"
     },
     {
@@ -29646,7 +29646,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimaleatsgrasswithtypes_entityanimaleatsgrasswithtypes_provideeattask",
-      "community": 168,
+      "community": 14,
       "norm_label": ".provideeattask()"
     },
     {
@@ -29656,7 +29656,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimalwithselectivetypes",
-      "community": 91,
+      "community": 194,
       "norm_label": "entityanimalwithselectivetypes.java"
     },
     {
@@ -29666,7 +29666,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimalwithselectivetypes_entityanimalwithselectivetypes",
-      "community": 91,
+      "community": 194,
       "norm_label": "entityanimalwithselectivetypes"
     },
     {
@@ -29676,7 +29676,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimalwithselectivetypes_entityanimalwithselectivetypes_entityanimalwithselectivetypes",
-      "community": 91,
+      "community": 194,
       "norm_label": ".entityanimalwithselectivetypes()"
     },
     {
@@ -29686,7 +29686,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimalwithselectivetypes_java_entitytype",
-      "community": 91,
+      "community": 194,
       "norm_label": "entitytype"
     },
     {
@@ -29696,7 +29696,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entityanimalwithselectivetypes_java_level",
-      "community": 91,
+      "community": 194,
       "norm_label": "level"
     },
     {
@@ -31826,7 +31826,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "tamableanimal",
-      "community": 116,
+      "community": 115,
       "norm_label": "tamableanimal"
     },
     {
@@ -31946,7 +31946,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameableflying",
-      "community": 9,
+      "community": 101,
       "norm_label": "entitytameableflying.java"
     },
     {
@@ -31956,7 +31956,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameableflying_entitytameableflying",
-      "community": 9,
+      "community": 101,
       "norm_label": "entitytameableflying"
     },
     {
@@ -31966,7 +31966,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameableflying_entitytameableflying_entitytameableflying",
-      "community": 9,
+      "community": 101,
       "norm_label": ".entitytameableflying()"
     },
     {
@@ -31976,7 +31976,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameableflying_java_entitytype",
-      "community": 9,
+      "community": 101,
       "norm_label": "entitytype"
     },
     {
@@ -31986,7 +31986,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameableflying_java_level",
-      "community": 9,
+      "community": 101,
       "norm_label": "level"
     },
     {
@@ -31996,7 +31996,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameableflying_entitytameableflying_travel",
-      "community": 9,
+      "community": 101,
       "norm_label": ".travel()"
     },
     {
@@ -32006,7 +32006,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameableflying_java_vec3",
-      "community": 9,
+      "community": 101,
       "norm_label": "vec3"
     },
     {
@@ -32016,7 +32016,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameableflying_java_override",
-      "community": 9,
+      "community": 101,
       "norm_label": "override"
     },
     {
@@ -32026,7 +32026,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameableflying_entitytameableflying_onclimbable",
-      "community": 9,
+      "community": 101,
       "norm_label": ".onclimbable()"
     },
     {
@@ -32336,7 +32336,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameablewithselectivetypes",
-      "community": 91,
+      "community": 204,
       "norm_label": "entitytameablewithselectivetypes.java"
     },
     {
@@ -32346,7 +32346,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameablewithselectivetypes_entitytameablewithselectivetypes",
-      "community": 91,
+      "community": 204,
       "norm_label": "entitytameablewithselectivetypes"
     },
     {
@@ -32356,7 +32356,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameablewithselectivetypes_entitytameablewithselectivetypes_entitytameablewithselectivetypes",
-      "community": 91,
+      "community": 204,
       "norm_label": ".entitytameablewithselectivetypes()"
     },
     {
@@ -32366,7 +32366,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameablewithselectivetypes_java_entitytype",
-      "community": 91,
+      "community": 204,
       "norm_label": "entitytype"
     },
     {
@@ -32376,7 +32376,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitytameablewithselectivetypes_java_level",
-      "community": 91,
+      "community": 204,
       "norm_label": "level"
     },
     {
@@ -33876,7 +33876,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable",
-      "community": 114,
+      "community": 109,
       "norm_label": "entitywatermobwithtypesbucketable.java"
     },
     {
@@ -33886,7 +33886,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable",
-      "community": 114,
+      "community": 109,
       "norm_label": "entitywatermobwithtypesbucketable"
     },
     {
@@ -33896,7 +33896,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable",
-      "community": 114,
+      "community": 109,
       "norm_label": ".entitywatermobwithtypesbucketable()"
     },
     {
@@ -33906,7 +33906,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_java_entitytype",
-      "community": 114,
+      "community": 109,
       "norm_label": "entitytype"
     },
     {
@@ -33916,7 +33916,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_java_level",
-      "community": 114,
+      "community": 109,
       "norm_label": "level"
     },
     {
@@ -33926,7 +33926,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable_definesyncheddata",
-      "community": 114,
+      "community": 109,
       "norm_label": ".definesyncheddata()"
     },
     {
@@ -33936,7 +33936,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_java_builder",
-      "community": 114,
+      "community": 109,
       "norm_label": "builder"
     },
     {
@@ -33946,7 +33946,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_java_override",
-      "community": 114,
+      "community": 109,
       "norm_label": "override"
     },
     {
@@ -33956,7 +33956,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable_addadditionalsavedata",
-      "community": 114,
+      "community": 109,
       "norm_label": ".addadditionalsavedata()"
     },
     {
@@ -33966,7 +33966,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_java_compoundtag",
-      "community": 114,
+      "community": 109,
       "norm_label": "compoundtag"
     },
     {
@@ -33976,7 +33976,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable_readadditionalsavedata",
-      "community": 114,
+      "community": 109,
       "norm_label": ".readadditionalsavedata()"
     },
     {
@@ -33986,7 +33986,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable_removewhenfaraway",
-      "community": 114,
+      "community": 109,
       "norm_label": ".removewhenfaraway()"
     },
     {
@@ -33996,7 +33996,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable_requirescustompersistence",
-      "community": 114,
+      "community": 109,
       "norm_label": ".requirescustompersistence()"
     },
     {
@@ -34006,7 +34006,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable_setcontainerdata",
-      "community": 114,
+      "community": 109,
       "norm_label": ".setcontainerdata()"
     },
     {
@@ -34016,7 +34016,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_java_itemstack",
-      "community": 114,
+      "community": 109,
       "norm_label": "itemstack"
     },
     {
@@ -34026,7 +34026,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable_mobinteract",
-      "community": 114,
+      "community": 109,
       "norm_label": ".mobinteract()"
     },
     {
@@ -34036,7 +34036,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_java_player",
-      "community": 114,
+      "community": 109,
       "norm_label": "player"
     },
     {
@@ -34046,7 +34046,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_java_interactionhand",
-      "community": 114,
+      "community": 109,
       "norm_label": "interactionhand"
     },
     {
@@ -34056,7 +34056,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_java_interactionresult",
-      "community": 114,
+      "community": 109,
       "norm_label": "interactionresult"
     },
     {
@@ -34066,7 +34066,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_entity_util_abstracts_entitywatermobwithtypesbucketable_entitywatermobwithtypesbucketable_readfromcontainertag",
-      "community": 114,
+      "community": 109,
       "norm_label": ".readfromcontainertag()"
     },
     {
@@ -34236,7 +34236,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib",
-      "community": 92,
+      "community": 57,
       "norm_label": "imdlib.java"
     },
     {
@@ -34246,7 +34246,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_imdlib",
-      "community": 92,
+      "community": 57,
       "norm_label": "imdlib"
     },
     {
@@ -34256,7 +34256,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_java_minecraftserver",
-      "community": 92,
+      "community": 57,
       "norm_label": "minecraftserver"
     },
     {
@@ -34266,7 +34266,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_imdlib_getregistries",
-      "community": 92,
+      "community": 57,
       "norm_label": ".getregistries()"
     },
     {
@@ -34276,7 +34276,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_imdlib_getregistry",
-      "community": 92,
+      "community": 57,
       "norm_label": ".getregistry()"
     },
     {
@@ -34286,7 +34286,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_java_resourcekey",
-      "community": 92,
+      "community": 57,
       "norm_label": "resourcekey"
     },
     {
@@ -34296,7 +34296,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_java_registry",
-      "community": 92,
+      "community": 57,
       "norm_label": "registry"
     },
     {
@@ -34306,7 +34306,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_imdlib_setregistry",
-      "community": 92,
+      "community": 57,
       "norm_label": ".setregistry()"
     },
     {
@@ -34316,7 +34316,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_imdlib_setstaticserverinstance",
-      "community": 92,
+      "community": 57,
       "norm_label": ".setstaticserverinstance()"
     },
     {
@@ -34326,7 +34326,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_imdlib_getstaticserverinstance",
-      "community": 34,
+      "community": 57,
       "norm_label": ".getstaticserverinstance()"
     },
     {
@@ -34336,7 +34336,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_imdlib_imdlib_entityhandler",
-      "community": 92,
+      "community": 57,
       "norm_label": ".entityhandler()"
     },
     {
@@ -35066,7 +35066,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer",
-      "community": 171,
+      "community": 187,
       "norm_label": "implrenderer.java"
     },
     {
@@ -35106,7 +35106,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_implrenderer_factory",
-      "community": 193,
+      "community": 98,
       "norm_label": ".factory()"
     },
     {
@@ -35206,7 +35206,7 @@
       "source_location": "L88",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_implrenderer_getrendertype",
-      "community": 0,
+      "community": 187,
       "norm_label": ".getrendertype()"
     },
     {
@@ -35216,7 +35216,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_java_rendertype",
-      "community": 0,
+      "community": 187,
       "norm_label": "rendertype"
     },
     {
@@ -35226,7 +35226,7 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_implrenderer_getblocklightlevel",
-      "community": 171,
+      "community": 187,
       "norm_label": ".getblocklightlevel()"
     },
     {
@@ -35236,7 +35236,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_java_blockpos",
-      "community": 171,
+      "community": 187,
       "norm_label": "blockpos"
     },
     {
@@ -35286,7 +35286,7 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_strategy",
-      "community": 171,
+      "community": 187,
       "norm_label": "strategy"
     },
     {
@@ -35296,7 +35296,7 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_strategy_single",
-      "community": 171,
+      "community": 187,
       "norm_label": "single"
     },
     {
@@ -35306,7 +35306,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_strategy_mapper",
-      "community": 171,
+      "community": 187,
       "norm_label": "mapper"
     },
     {
@@ -35316,7 +35316,7 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_strategy_mapper_condition",
-      "community": 171,
+      "community": 187,
       "norm_label": "mapper_condition"
     },
     {
@@ -35326,7 +35326,7 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_strategy_condition",
-      "community": 171,
+      "community": 187,
       "norm_label": "condition"
     },
     {
@@ -35336,7 +35336,7 @@
       "source_location": "L117",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_supercallapplyrotations",
-      "community": 233,
+      "community": 187,
       "norm_label": "supercallapplyrotations"
     },
     {
@@ -35346,7 +35346,7 @@
       "source_location": "L118",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_supercallapplyrotations_pre",
-      "community": 233,
+      "community": 187,
       "norm_label": "pre"
     },
     {
@@ -35356,7 +35356,7 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_supercallapplyrotations_none",
-      "community": 233,
+      "community": 187,
       "norm_label": "none"
     },
     {
@@ -35366,7 +35366,7 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_supercallapplyrotations_post",
-      "community": 233,
+      "community": 187,
       "norm_label": "post"
     },
     {
@@ -35376,7 +35376,7 @@
       "source_location": "L123",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_prerendercallback",
-      "community": 98,
+      "community": 187,
       "norm_label": "prerendercallback"
     },
     {
@@ -35386,7 +35386,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_java_functionalinterface",
-      "community": 187,
+      "community": 37,
       "norm_label": "functionalinterface"
     },
     {
@@ -35456,7 +35456,7 @@
       "source_location": "L140",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_renderlayer_renderlayer",
-      "community": 0,
+      "community": 187,
       "norm_label": ".renderlayer()"
     },
     {
@@ -35466,7 +35466,7 @@
       "source_location": "L143",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_renderdef",
-      "community": 193,
+      "community": 37,
       "norm_label": "renderdef"
     },
     {
@@ -35476,7 +35476,7 @@
       "source_location": "L145",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_renderdef_apply",
-      "community": 193,
+      "community": 37,
       "norm_label": ".apply()"
     },
     {
@@ -35486,7 +35486,7 @@
       "source_location": "L148",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_blocklightlevel",
-      "community": 171,
+      "community": 187,
       "norm_label": "blocklightlevel"
     },
     {
@@ -35496,7 +35496,7 @@
       "source_location": "L150",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_blocklightlevel_blocklightlevel",
-      "community": 171,
+      "community": 187,
       "norm_label": ".blocklightlevel()"
     },
     {
@@ -35546,7 +35546,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_java_pair",
-      "community": 171,
+      "community": 187,
       "norm_label": "pair"
     },
     {
@@ -35666,7 +35666,7 @@
       "source_location": "L306",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_builder_builder",
-      "community": 193,
+      "community": 98,
       "norm_label": ".builder()"
     },
     {
@@ -35896,7 +35896,7 @@
       "source_location": "L486",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_builder_applyrotations",
-      "community": 233,
+      "community": 187,
       "norm_label": ".applyrotations()"
     },
     {
@@ -35916,7 +35916,7 @@
       "source_location": "L501",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_builder_blocklightlevel",
-      "community": 171,
+      "community": 187,
       "norm_label": ".blocklightlevel()"
     },
     {
@@ -35926,7 +35926,7 @@
       "source_location": "L506",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_builder_done",
-      "community": 171,
+      "community": 187,
       "norm_label": ".done()"
     },
     {
@@ -35936,7 +35936,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_render_implrenderer_java_entityrendererprovider",
-      "community": 171,
+      "community": 187,
       "norm_label": "entityrendererprovider"
     },
     {
@@ -36266,7 +36266,7 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_client_util_modelreplacementhandler_modelreplacementhandler_lambdareplace",
-      "community": 193,
+      "community": 37,
       "norm_label": ".lambdareplace()"
     },
     {
@@ -37186,7 +37186,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_entitytypecontainer_entitytypecontainer",
-      "community": 20,
+      "community": 22,
       "norm_label": ".entitytypecontainer()"
     },
     {
@@ -37316,7 +37316,7 @@
       "source_location": "L108",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_entitytypecontainer_hasspawns",
-      "community": 34,
+      "community": 85,
       "norm_label": ".hasspawns()"
     },
     {
@@ -37416,7 +37416,7 @@
       "source_location": "L148",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_entitytypecontainer_hasvariants",
-      "community": 20,
+      "community": 22,
       "norm_label": ".hasvariants()"
     },
     {
@@ -37426,7 +37426,7 @@
       "source_location": "L152",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_entitytypecontainer_getvariantmax",
-      "community": 20,
+      "community": 22,
       "norm_label": ".getvariantmax()"
     },
     {
@@ -37596,7 +37596,7 @@
       "source_location": "L242",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_entitytypecontainer_getvariantforname",
-      "community": 20,
+      "community": 22,
       "norm_label": ".getvariantforname()"
     },
     {
@@ -37606,7 +37606,7 @@
       "source_location": "L246",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_entitytypecontainer_getvariantforindex",
-      "community": 79,
+      "community": 22,
       "norm_label": ".getvariantforindex()"
     },
     {
@@ -37616,7 +37616,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_java_deprecated",
-      "community": 79,
+      "community": 22,
       "norm_label": "deprecated"
     },
     {
@@ -37646,7 +37646,7 @@
       "source_location": "L255",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_entitytypecontainer_getvariantindex",
-      "community": 79,
+      "community": 22,
       "norm_label": ".getvariantindex()"
     },
     {
@@ -37666,7 +37666,7 @@
       "source_location": "L273",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_entitytypecontainer_initsuperclasses",
-      "community": 20,
+      "community": 70,
       "norm_label": ".initsuperclasses()"
     },
     {
@@ -37716,7 +37716,7 @@
       "source_location": "L294",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_builder_rawbuild",
-      "community": 20,
+      "community": 22,
       "norm_label": ".rawbuild()"
     },
     {
@@ -37766,7 +37766,7 @@
       "source_location": "L350",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypecontainer_entityconfiguration_load",
-      "community": 34,
+      "community": 85,
       "norm_label": ".load()"
     },
     {
@@ -37996,7 +37996,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypedefinition_entitytypedefinition_entitytypedefinition",
-      "community": 7,
+      "community": 39,
       "norm_label": ".entitytypedefinition()"
     },
     {
@@ -38206,7 +38206,7 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypedefinition_entitytypedefinition_getcustomconfigload",
-      "community": 150,
+      "community": 7,
       "norm_label": ".getcustomconfigload()"
     },
     {
@@ -38216,7 +38216,7 @@
       "source_location": "L121",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypedefinition_entitytypedefinition_getcustomconfiginit",
-      "community": 150,
+      "community": 7,
       "norm_label": ".getcustomconfiginit()"
     },
     {
@@ -38226,7 +38226,7 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypedefinition_entitytypedefinition_getcustomclientconfigload",
-      "community": 150,
+      "community": 7,
       "norm_label": ".getcustomclientconfigload()"
     },
     {
@@ -38236,7 +38236,7 @@
       "source_location": "L131",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_entitytypedefinition_entitytypedefinition_getcustomclientconfiginit",
-      "community": 150,
+      "community": 7,
       "norm_label": ".getcustomclientconfiginit()"
     },
     {
@@ -39256,7 +39256,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes",
-      "community": 91,
+      "community": 143,
       "norm_label": "biometypes.java"
     },
     {
@@ -39266,7 +39266,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_biometypes",
-      "community": 91,
+      "community": 143,
       "norm_label": "biometypes"
     },
     {
@@ -39276,7 +39276,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_java_lazyloadedvalue",
-      "community": 91,
+      "community": 143,
       "norm_label": "lazyloadedvalue"
     },
     {
@@ -39286,7 +39286,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_java_registry",
-      "community": 91,
+      "community": 143,
       "norm_label": "registry"
     },
     {
@@ -39296,7 +39296,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_java_biome",
-      "community": 91,
+      "community": 143,
       "norm_label": "biome"
     },
     {
@@ -39306,7 +39306,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_biometypes_init",
-      "community": 91,
+      "community": 143,
       "norm_label": ".init()"
     },
     {
@@ -39316,7 +39316,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_biometypes_get",
-      "community": 91,
+      "community": 143,
       "norm_label": ".get()"
     },
     {
@@ -39326,7 +39326,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_java_tagkey",
-      "community": 91,
+      "community": 143,
       "norm_label": "tagkey"
     },
     {
@@ -39336,7 +39336,7 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_biometypes_gettypes",
-      "community": 91,
+      "community": 166,
       "norm_label": ".gettypes()"
     },
     {
@@ -39346,7 +39346,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_java_resourcekey",
-      "community": 91,
+      "community": 143,
       "norm_label": "resourcekey"
     },
     {
@@ -39356,7 +39356,7 @@
       "source_location": "L130",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_biometypes_getbiomes",
-      "community": 91,
+      "community": 143,
       "norm_label": ".getbiomes()"
     },
     {
@@ -39366,7 +39366,7 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_type",
-      "community": 91,
+      "community": 143,
       "norm_label": "type"
     },
     {
@@ -39376,7 +39376,7 @@
       "source_location": "L147",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_type_type",
-      "community": 91,
+      "community": 143,
       "norm_label": ".type()"
     },
     {
@@ -39386,7 +39386,7 @@
       "source_location": "L157",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_type_adddefaults",
-      "community": 91,
+      "community": 143,
       "norm_label": ".adddefaults()"
     },
     {
@@ -39396,7 +39396,7 @@
       "source_location": "L162",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_biometypes_type_hastype",
-      "community": 91,
+      "community": 143,
       "norm_label": ".hastype()"
     },
     {
@@ -40176,7 +40176,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_builder_ientitytypedefinition_ientitytypedefinition_getentityname",
-      "community": 10,
+      "community": 85,
       "norm_label": ".getentityname()"
     },
     {
@@ -40236,7 +40236,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_builder_ientitytypedefinition_ientitytypedefinition_hasspawns",
-      "community": 34,
+      "community": 85,
       "norm_label": ".hasspawns()"
     },
     {
@@ -40336,7 +40336,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_builder_ientitytypedefinition_ientitytypedefinition_getvariantamount",
-      "community": 20,
+      "community": 22,
       "norm_label": ".getvariantamount()"
     },
     {
@@ -40346,7 +40346,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_builder_ientitytypedefinition_ientitytypedefinition_getvariants",
-      "community": 20,
+      "community": 22,
       "norm_label": ".getvariants()"
     },
     {
@@ -40606,7 +40606,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist",
-      "community": 20,
+      "community": 22,
       "norm_label": "entityvariantlist.java"
     },
     {
@@ -40616,7 +40616,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist_entityvariantlist",
-      "community": 20,
+      "community": 22,
       "norm_label": "entityvariantlist"
     },
     {
@@ -40626,7 +40626,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist_entityvariantlist_entityvariantlist",
-      "community": 20,
+      "community": 22,
       "norm_label": ".entityvariantlist()"
     },
     {
@@ -40636,7 +40636,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist_entityvariantlist_getvariantforindex",
-      "community": 79,
+      "community": 22,
       "norm_label": ".getvariantforindex()"
     },
     {
@@ -40646,7 +40646,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist_java_deprecated",
-      "community": 79,
+      "community": 22,
       "norm_label": "deprecated"
     },
     {
@@ -40656,7 +40656,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist_entityvariantlist_getvariantindex",
-      "community": 79,
+      "community": 22,
       "norm_label": ".getvariantindex()"
     },
     {
@@ -40666,7 +40666,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist_entityvariantlist_getvariantforname",
-      "community": 20,
+      "community": 22,
       "norm_label": ".getvariantforname()"
     },
     {
@@ -40676,7 +40676,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist_entityvariantlist_getvariantlist",
-      "community": 20,
+      "community": 22,
       "norm_label": ".getvariantlist()"
     },
     {
@@ -40686,7 +40686,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist_java_immutablelist",
-      "community": 20,
+      "community": 22,
       "norm_label": "immutablelist"
     },
     {
@@ -40696,7 +40696,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_entityvariantlist_entityvariantlist_add",
-      "community": 20,
+      "community": 22,
       "norm_label": ".add()"
     },
     {
@@ -40706,7 +40706,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_ivariant",
-      "community": 172,
+      "community": 79,
       "norm_label": "ivariant.java"
     },
     {
@@ -40736,7 +40736,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_ivariant_ivariant_gettexture",
-      "community": 172,
+      "community": 79,
       "norm_label": ".gettexture()"
     },
     {
@@ -40746,7 +40746,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_ivariant_java_entity",
-      "community": 172,
+      "community": 79,
       "norm_label": "entity"
     },
     {
@@ -40756,7 +40756,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_entity_util_variant_ivariant_java_resourcelocation",
-      "community": 172,
+      "community": 79,
       "norm_label": "resourcelocation"
     },
     {
@@ -40816,7 +40816,7 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_item_icontaineritem_icontaineritem_setvariant",
-      "community": 12,
+      "community": 29,
       "norm_label": ".setvariant()"
     },
     {
@@ -40966,7 +40966,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_item_itemblockheadtype",
-      "community": 13,
+      "community": 33,
       "norm_label": "itemblockheadtype.java"
     },
     {
@@ -40986,7 +40986,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_item_itemblockheadtype_itemblockheadtype_itemblockheadtype",
-      "community": 13,
+      "community": 33,
       "norm_label": ".itemblockheadtype()"
     },
     {
@@ -40996,7 +40996,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_item_itemblockheadtype_java_block",
-      "community": 13,
+      "community": 33,
       "norm_label": "block"
     },
     {
@@ -41006,7 +41006,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_item_itemblockheadtype_java_creativemodetab",
-      "community": 13,
+      "community": 33,
       "norm_label": "creativemodetab"
     },
     {
@@ -41816,7 +41816,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_classloadhacks",
-      "community": 37,
+      "community": 171,
       "norm_label": "classloadhacks.java"
     },
     {
@@ -41826,7 +41826,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_classloadhacks_classloadhacks",
-      "community": 37,
+      "community": 171,
       "norm_label": "classloadhacks"
     },
     {
@@ -41836,7 +41836,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_classloadhacks_classloadhacks_runondist",
-      "community": 37,
+      "community": 171,
       "norm_label": ".runondist()"
     },
     {
@@ -41846,7 +41846,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_classloadhacks_classloadhacks_runwhenloaded",
-      "community": 37,
+      "community": 171,
       "norm_label": ".runwhenloaded()"
     },
     {
@@ -41856,7 +41856,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_classloadhacks_classloadhacks_runif",
-      "community": 37,
+      "community": 171,
       "norm_label": ".runif()"
     },
     {
@@ -41866,7 +41866,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_classloadhacks_classloadhacks_getinteropproxy",
-      "community": 37,
+      "community": 171,
       "norm_label": ".getinteropproxy()"
     },
     {
@@ -41876,7 +41876,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_classloadhacks_classloadhacks_getclassifactive",
-      "community": 37,
+      "community": 171,
       "norm_label": ".getclassifactive()"
     },
     {
@@ -42076,7 +42076,7 @@
       "source_location": "L157",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_headtype_headtype_getitemforvariant",
-      "community": 79,
+      "community": 13,
       "norm_label": ".getitemforvariant()"
     },
     {
@@ -42466,7 +42466,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_safeplatform_safeplatform",
-      "community": 37,
+      "community": 171,
       "norm_label": "safeplatform"
     },
     {
@@ -42476,7 +42476,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_safeplatform_safeplatform_ismodloaded",
-      "community": 37,
+      "community": 171,
       "norm_label": ".ismodloaded()"
     },
     {
@@ -42496,7 +42496,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_safeplatform_safeplatform_isserverenv",
-      "community": 37,
+      "community": 171,
       "norm_label": ".isserverenv()"
     },
     {
@@ -42506,7 +42506,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_safeplatform_safeplatform_isforge",
-      "community": 37,
+      "community": 171,
       "norm_label": ".isforge()"
     },
     {
@@ -42516,7 +42516,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_safeplatform_safeplatform_isfabric",
-      "community": 37,
+      "community": 171,
       "norm_label": ".isfabric()"
     },
     {
@@ -42526,7 +42526,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_safeplatform_safeplatform_modid",
-      "community": 92,
+      "community": 57,
       "norm_label": ".modid()"
     },
     {
@@ -42536,7 +42536,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_config_commonconfigapi",
-      "community": 85,
+      "community": 92,
       "norm_label": "commonconfigapi.java"
     },
     {
@@ -42546,7 +42546,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_config_commonconfigapi_commonconfigapi",
-      "community": 85,
+      "community": 92,
       "norm_label": "commonconfigapi"
     },
     {
@@ -42556,7 +42556,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_config_commonconfigapi_commonconfigapi_createconfig",
-      "community": 85,
+      "community": 92,
       "norm_label": ".createconfig()"
     },
     {
@@ -42566,7 +42566,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_config_commonconfigapi_commonconfigapi_createclientreplaceconfig",
-      "community": 85,
+      "community": 92,
       "norm_label": ".createclientreplaceconfig()"
     },
     {
@@ -42576,7 +42576,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_config_commonconfigapi_commonconfigapi_createserverconfig",
-      "community": 85,
+      "community": 92,
       "norm_label": ".createserverconfig()"
     },
     {
@@ -42586,7 +42586,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_config_commonconfigapi_java_minecraftserver",
-      "community": 85,
+      "community": 92,
       "norm_label": "minecraftserver"
     },
     {
@@ -42816,7 +42816,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_config_configbuilderforge_configbuilderforge_onloadforge",
-      "community": 34,
+      "community": 57,
       "norm_label": ".onloadforge()"
     },
     {
@@ -42826,7 +42826,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "loading",
-      "community": 34,
+      "community": 57,
       "norm_label": "loading"
     },
     {
@@ -42996,7 +42996,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_registry_imddatacomponents",
-      "community": 184,
+      "community": 57,
       "norm_label": "imddatacomponents.java"
     },
     {
@@ -43006,7 +43006,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_registry_imddatacomponents_imddatacomponents",
-      "community": 184,
+      "community": 57,
       "norm_label": "imddatacomponents"
     },
     {
@@ -43016,7 +43016,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_registry_imddatacomponents_java_deferredholder",
-      "community": 184,
+      "community": 57,
       "norm_label": "deferredholder"
     },
     {
@@ -43026,7 +43026,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "datacomponenttype",
-      "community": 184,
+      "community": 57,
       "norm_label": "datacomponenttype"
     },
     {
@@ -43036,7 +43036,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_registry_imddatacomponents_imddatacomponents_imddatacomponents",
-      "community": 184,
+      "community": 57,
       "norm_label": ".imddatacomponents()"
     },
     {
@@ -43046,7 +43046,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_registry_imddatacomponents_imddatacomponents_init",
-      "community": 184,
+      "community": 57,
       "norm_label": ".init()"
     },
     {
@@ -43056,7 +43056,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_imdlib_util_registry_imddatacomponents_imddatacomponents_bucketvariant",
-      "community": 184,
+      "community": 57,
       "norm_label": ".bucketvariant()"
     },
     {
@@ -43686,7 +43686,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_init_modentities",
-      "community": 151,
+      "community": 198,
       "norm_label": "modentities.java"
     },
     {
@@ -43696,7 +43696,7 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_init_modentities_modentities",
-      "community": 151,
+      "community": 198,
       "norm_label": "modentities"
     },
     {
@@ -43706,7 +43706,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_init_modentities_java_entitytype",
-      "community": 151,
+      "community": 198,
       "norm_label": "entitytype"
     },
     {
@@ -43716,7 +43716,7 @@
       "source_location": "L683",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_init_modentities_modentities_getentities",
-      "community": 151,
+      "community": 198,
       "norm_label": ".getentities()"
     },
     {
@@ -43726,7 +43726,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_init_modentities_java_mob",
-      "community": 151,
+      "community": 198,
       "norm_label": "mob"
     },
     {
@@ -43976,7 +43976,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_init_modtriggers_java_entity",
-      "community": 225,
+      "community": 170,
       "norm_label": "entity"
     },
     {
@@ -44526,7 +44526,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_network_clientconfigurationpacket",
-      "community": 110,
+      "community": 184,
       "norm_label": "clientconfigurationpacket.java"
     },
     {
@@ -44536,7 +44536,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_network_clientconfigurationpacket_clientconfigurationpacket",
-      "community": 110,
+      "community": 184,
       "norm_label": "clientconfigurationpacket"
     },
     {
@@ -44546,7 +44546,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "custompacketpayload",
-      "community": 110,
+      "community": 184,
       "norm_label": "custompacketpayload"
     },
     {
@@ -44556,7 +44556,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "streamcodec",
-      "community": 110,
+      "community": 184,
       "norm_label": "streamcodec"
     },
     {
@@ -44566,7 +44566,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "friendlybytebuf",
-      "community": 110,
+      "community": 184,
       "norm_label": "friendlybytebuf"
     },
     {
@@ -44576,7 +44576,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_network_clientconfigurationpacket_clientconfigurationpacket_encode",
-      "community": 110,
+      "community": 184,
       "norm_label": ".encode()"
     },
     {
@@ -44586,7 +44586,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_network_clientconfigurationpacket_clientconfigurationpacket_decode",
-      "community": 110,
+      "community": 184,
       "norm_label": ".decode()"
     },
     {
@@ -44606,7 +44606,7 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_network_clientconfigurationpacket_clientconfigurationpacket_type",
-      "community": 110,
+      "community": 184,
       "norm_label": ".type()"
     },
     {
@@ -44616,7 +44616,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_network_clientconfigurationpacket_java_override",
-      "community": 110,
+      "community": 184,
       "norm_label": "override"
     },
     {
@@ -44706,7 +44706,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_entityregistrarhandlerbap",
-      "community": 116,
+      "community": 198,
       "norm_label": "entityregistrarhandlerbap.java"
     },
     {
@@ -44716,7 +44716,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_entityregistrarhandlerbap_entityregistrarhandlerbap",
-      "community": 151,
+      "community": 198,
       "norm_label": "entityregistrarhandlerbap"
     },
     {
@@ -44726,7 +44726,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_entityregistrarhandlerbap_entityregistrarhandlerbap_entityregistrarhandlerbap",
-      "community": 151,
+      "community": 198,
       "norm_label": ".entityregistrarhandlerbap()"
     },
     {
@@ -44736,7 +44736,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_entityregistrarhandlerbap_entityregistrarhandlerbap_addtame",
-      "community": 116,
+      "community": 198,
       "norm_label": ".addtame()"
     },
     {
@@ -44746,7 +44746,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_entityregistrarhandlerbap_java_entityfactory",
-      "community": 116,
+      "community": 198,
       "norm_label": "entityfactory"
     },
     {
@@ -44756,7 +44756,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_entityregistrarhandlerbap_java_builder",
-      "community": 116,
+      "community": 198,
       "norm_label": "builder"
     },
     {
@@ -44796,7 +44796,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper",
-      "community": 91,
+      "community": 166,
       "norm_label": "oceanbiomehelper.java"
     },
     {
@@ -44806,7 +44806,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_oceanbiomehelper",
-      "community": 91,
+      "community": 166,
       "norm_label": "oceanbiomehelper"
     },
     {
@@ -44816,7 +44816,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_oceanbiomehelper_iscoldorfrozenocean",
-      "community": 91,
+      "community": 166,
       "norm_label": ".iscoldorfrozenocean()"
     },
     {
@@ -44826,7 +44826,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_java_resourcekey",
-      "community": 91,
+      "community": 166,
       "norm_label": "resourcekey"
     },
     {
@@ -44836,7 +44836,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_java_biome",
-      "community": 91,
+      "community": 166,
       "norm_label": "biome"
     },
     {
@@ -44846,7 +44846,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_oceanbiomehelper_isdeepocean",
-      "community": 91,
+      "community": 166,
       "norm_label": ".isdeepocean()"
     },
     {
@@ -44856,7 +44856,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_oceanbiomehelper_isfrozenocean",
-      "community": 91,
+      "community": 166,
       "norm_label": ".isfrozenocean()"
     },
     {
@@ -44866,7 +44866,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_oceanbiomehelper_iswarmocean",
-      "community": 91,
+      "community": 166,
       "norm_label": ".iswarmocean()"
     },
     {
@@ -44876,7 +44876,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_oceanbiomehelper_islukewarmocean",
-      "community": 91,
+      "community": 166,
       "norm_label": ".islukewarmocean()"
     },
     {
@@ -44886,7 +44886,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_oceanbiomehelper_subtropicalocean",
-      "community": 91,
+      "community": 166,
       "norm_label": ".subtropicalocean()"
     },
     {
@@ -44896,7 +44896,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_oceanbiomehelper_returnif",
-      "community": 91,
+      "community": 166,
       "norm_label": ".returnif()"
     },
     {
@@ -44906,7 +44906,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_oceanbiomehelper_removeif",
-      "community": 91,
+      "community": 166,
       "norm_label": ".removeif()"
     },
     {
@@ -44926,7 +44926,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_main_java_com_skd_faunaplus_util_oceanbiomehelper_wrapper_wrapper",
-      "community": 91,
+      "community": 166,
       "norm_label": ".wrapper()"
     },
     {
@@ -45050,10 +45050,20 @@
       "norm_label": "changelog"
     },
     {
-      "label": "0.0.0-beta.1",
+      "label": "0.0.0-beta.2",
       "file_type": "document",
       "source_file": "CHANGELOG.md",
       "source_location": "L3",
+      "_origin": "ast",
+      "id": "changelog_0_0_0_beta_2",
+      "community": 66,
+      "norm_label": "0.0.0-beta.2"
+    },
+    {
+      "label": "0.0.0-beta.1",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L10",
       "_origin": "ast",
       "id": "changelog_0_0_0_beta_1",
       "community": 66,
@@ -45458,6 +45468,16 @@
       "id": "docs_curseforge_versions_0_0_0_beta_1",
       "community": 237,
       "norm_label": "0.0.0-beta.1.md"
+    },
+    {
+      "label": "0.0.0-beta.2.md",
+      "file_type": "document",
+      "source_file": "docs/curseforge/versions/0.0.0-beta.2.md",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "docs_curseforge_versions_0_0_0_beta_2",
+      "community": 223,
+      "norm_label": "0.0.0-beta.2.md"
     }
   ],
   "links": [
@@ -152714,10 +152734,20 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L3",
+      "source_location": "L10",
       "weight": 1.0,
       "source": "changelog_changelog",
       "target": "changelog_0_0_0_beta_1",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "changelog_changelog",
+      "target": "changelog_0_0_0_beta_2",
       "confidence_score": 1.0
     },
     {
@@ -153052,5 +153082,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "48a6448b7566e3c56ffcadc3579df73bae8aab65"
+  "built_at_commit": "7491de523e3e7db5ebba7f4f4c2cdaa03252f4d4"
 }
