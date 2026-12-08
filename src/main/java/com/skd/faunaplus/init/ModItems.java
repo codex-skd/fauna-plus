@@ -17,9 +17,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.level.block.entity.FuelValues;
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
 
 import java.util.function.Consumer;
 
@@ -34,12 +36,8 @@ public class ModItems {
     public static final DeferredItem<Item> VENISON_RAW = ITEMS.registerItem("venisonraw", p -> new ItemBetterFood(p, 4, 0F, 32, true));
     public static final DeferredItem<Item> VENISON_COOKED = ITEMS.registerItem("venisoncooked", p -> new ItemBetterFood(p, 8, 1.2F, 32, true));
     public static final DeferredItem<Item> ANTLER = ITEMS.registerItem("antler", Item::new);
-    public static final DeferredItem<Item> BLUBBER = ITEMS.registerItem("blubber", p -> new ItemBetterFood(p, 1, 2.0F, 32, false) {
-        @Override
-        public int getBurnTime(ItemStack stack, RecipeType<?> recipeType, FuelValues fuelValues) {
-            return 800;
-        }
-    });
+    public static final DeferredItem<Item> BLUBBER = ITEMS.registerItem("blubber", p -> new ItemBetterFood(
+        p.component(DataComponents.COOKING_FUEL, new CookingFuel(new ResolvableInt.Constant(800), new ResolvableFloat.Constant(1.0F))), 1, 2.0F, 32, false));
     public static final DeferredItem<Item> PHEASANT_RAW = ITEMS.registerItem("pheasantraw", p -> new ItemBetterFood(p, 3, 0F, 32, true));
     public static final DeferredItem<Item> PHEASANT_COOKED = ITEMS.registerItem("pheasantcooked", p -> new ItemBetterFood(p, 7, 1.2F, 32, true));
     public static final DeferredItem<Item> CRAB_MEAT_RAW = ITEMS.registerItem("crab_meat_raw", p -> new ItemBetterFood(p, 2, 1F, 16, true));

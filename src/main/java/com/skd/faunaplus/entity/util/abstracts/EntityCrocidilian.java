@@ -10,11 +10,12 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.goal.BreathAirGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
-import net.minecraft.world.entity.ai.goal.TryFindWaterGoal;
+import net.minecraft.world.entity.ai.goal.TryFindLiquidGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import com.skd.faunaplus.entity.ai.HybridMoveController;
 import com.skd.faunaplus.entity.ai.HybridPathNavigator;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -36,7 +37,8 @@ public abstract class EntityCrocidilian extends EntityAnimalWithTypes implements
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(0, new BreathAirGoal(this));
-        this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
+        // NOTE(port): TryFindWaterGoal was replaced by the generic TryFindLiquidGoal in 26.3.
+        this.goalSelector.addGoal(0, new TryFindLiquidGoal(this, FluidTags.WATER));
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1D, true));
         this.goalSelector.addGoal(3, new RandomSwimmingGoal(this, 1.0D, 10));
         this.targetSelector.addGoal(0, new HurtByTargetGoal(this) {

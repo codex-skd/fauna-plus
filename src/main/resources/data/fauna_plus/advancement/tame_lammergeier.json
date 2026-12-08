@@ -28,15 +28,13 @@
     "tame_lammergeier": {
       "trigger": "minecraft:tame_animal",
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "fauna_plus:lammergeier"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "fauna_plus:lammergeier"
           }
-        ]
+        }
       }
     }
   },

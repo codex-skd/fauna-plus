@@ -33,12 +33,13 @@ import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.BreathAirGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
-import net.minecraft.world.entity.ai.goal.TryFindWaterGoal;
+import net.minecraft.world.entity.ai.goal.TryFindLiquidGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Set;
@@ -69,7 +70,8 @@ public class EntityWhale extends EntityWaterMobPathingWithTypesAirBreathing impl
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(0, new BreathAirGoal(this));
-        this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
+        // NOTE(port): TryFindWaterGoal was replaced by the generic TryFindLiquidGoal in 26.3.
+        this.goalSelector.addGoal(0, new TryFindLiquidGoal(this, FluidTags.WATER));
         this.goalSelector.addGoal(2, new WhaleMeleeAttackGoal(this));
         this.goalSelector.addGoal(3, new RandomSwimmingGoal(this, 1.0D, 10));
         this.targetSelector.addGoal(0, new HurtByTargetGoal(this) {

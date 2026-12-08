@@ -171,7 +171,7 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.LAMPREY::getEntityType, 0.4F, r -> r.tVariant().mSingle(ModelLamprey::new, "lamprey").preRender((e, s, p) -> {
             s.scale(0.5F, 0.5F, 0.5F);
             if (e.getVehicle() != null) {
-                s.mulPose(Axis.YP.rotationDegrees(180F));
+                s.rotateDegrees(Axis.YP, 180F);
                 s.translate(0, 0, 0.5F);
             }
         }));
@@ -180,7 +180,7 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.FLYING_FISH::getEntityType, 1F, r -> r.tVariant().mSingle(ModelFlyingFish::new, "flying_fish").simpleScale(e -> 0.4F));
         R.addRender(ModEntities.TARANTULA::getEntityType, 1F, r -> r.tVariant().mSingle(ModelTarantula::new, "tarantula").preRender((e, s, p) -> {
             if(e.isClimbing()) {
-                s.mulPose(Axis.XP.rotationDegrees(-90F));
+                s.rotateDegrees(Axis.XP, -90F);
                 s.translate(0.0F, 0.75F, -0.5F);
             }
         }).layer(t -> new LayerEyes<>(t, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/tarantula_eyes.png"))));
@@ -260,27 +260,27 @@ public class FaunaPlusClient {
             float f = Mth.lerp(p, e.prevSquidPitch, e.squidPitch);
             float f1 = Mth.lerp(p, e.prevSquidYaw, e.squidYaw);
             s.translate(0.0F, 0.5F, 0.0F);
-            s.mulPose(Axis.YP.rotationDegrees(180.0F - y));
-            s.mulPose(Axis.XP.rotationDegrees(f));
-            s.mulPose(Axis.YP.rotationDegrees(f1));
+            s.rotateDegrees(Axis.YP, 180.0F - y);
+            s.rotateDegrees(Axis.XP, f);
+            s.rotateDegrees(Axis.YP, f1);
             s.translate(0.0F, -1.2F, 0.0F);
         }));
         R.addRender(ModEntities.SQUID_GIANT::getEntityType, 3F, r -> r.tSingle("squid_giant").mSingle(ModelGiantSquid::new, "giant_squid").simpleScale(e -> 2.2F).handleRotation((e, p) -> Mth.lerp(p, e.lastTentacleAngle, e.tentacleAngle)).applyRotations((e, s, a, y, p) -> {
             float f = Mth.lerp(p, e.prevSquidPitch, e.squidPitch);
             float f1 = Mth.lerp(p, e.prevSquidYaw, e.squidYaw);
             s.translate(0.0F, 0.5F, 0.0F);
-            s.mulPose(Axis.YP.rotationDegrees(180.0F - y));
-            s.mulPose(Axis.XP.rotationDegrees(f));
-            s.mulPose(Axis.YP.rotationDegrees(f1));
+            s.rotateDegrees(Axis.YP, 180.0F - y);
+            s.rotateDegrees(Axis.XP, f);
+            s.rotateDegrees(Axis.YP, f1);
             s.translate(0.0F, -1.2F, 0.0F);
         }));
         R.addRender(ModEntities.OCTOPUS::getEntityType, 1F, r -> r.tVariant().mSingle(ModelOctopus::new, "octopus").handleRotation((e, p) -> Mth.lerp(p, e.lastTentacleAngle, e.tentacleAngle)).applyRotations((e, s, a, y, p) -> {
-            s.mulPose(Axis.YP.rotationDegrees(180.0F - y));
+            s.rotateDegrees(Axis.YP, 180.0F - y);
             if(e.isInWater() && (!e.isAboveBlock() || e.getDeltaMovement().length() > 0.01)) {
                 float f = Mth.lerp(p, e.prevSquidPitch, e.squidPitch);
                 float f1 = Mth.lerp(p, e.prevSquidYaw, e.squidYaw);
-                s.mulPose(Axis.XP.rotationDegrees(f));
-                s.mulPose(Axis.YP.rotationDegrees(f1));
+                s.rotateDegrees(Axis.XP, f);
+                s.rotateDegrees(Axis.YP, f1);
             }
         }));
         R.addRender(ModEntities.WALRUS::getEntityType, 1.5F, r -> r.tSingle("walrus").mSingle(ModelWalrus::new, "walrus"));

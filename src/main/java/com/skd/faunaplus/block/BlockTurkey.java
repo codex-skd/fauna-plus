@@ -1,7 +1,6 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -35,8 +34,6 @@ public class BlockTurkey extends Block implements SimpleWaterloggedBlock {
     public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 7);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
-    public static final MapCodec<BlockTurkey> CODEC = simpleCodec(BlockTurkey::new);
-
     protected static final VoxelShape[] X_SHAPES = new VoxelShape[]{
             Shapes.box(0.0625D * 2, 0.0D, 0.0625D * 3, 1D - (0.0625D * 2), 0.0625D * 7D, 1D - (0.0625D * 3)),
             Shapes.box(0.0625D * 2, 0.0D, 0.0625D * 3, 1D - (0.0625D * 2), 0.0625D * 7D, 1D - (0.0625D * 3)),
@@ -61,11 +58,6 @@ public class BlockTurkey extends Block implements SimpleWaterloggedBlock {
     public BlockTurkey(Properties properties) {
         super(properties.mapColor(MapColor.COLOR_YELLOW).instabreak());
         this.registerDefaultState(this.stateDefinition.any().setValue(BITES, 0).setValue(FACING, Direction.NORTH).setValue(BlockStateProperties.WATERLOGGED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

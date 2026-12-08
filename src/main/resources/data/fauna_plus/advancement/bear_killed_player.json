@@ -40,43 +40,37 @@
     "bear_kill1": {
       "trigger": "minecraft:entity_killed_player",
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "fauna_plus:brownbear"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "fauna_plus:brownbear"
           }
-        ]
+        }
       }
     },
     "bear_kill2": {
       "trigger": "minecraft:entity_killed_player",
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "fauna_plus:blackbear"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "fauna_plus:blackbear"
           }
-        ]
+        }
       }
     },
     "bear_kill3": {
       "trigger": "minecraft:entity_killed_player",
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "minecraft:polar_bear"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:polar_bear"
           }
-        ]
+        }
       }
     }
   },

@@ -54,13 +54,14 @@ public class ConfigBuilderForge extends ConfigBuilder {
             return this;
         });
         this.spec = specPair.getRight();
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.SERVER, spec);
+        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.SYNCED, spec);
         ModLoadingContext.get().getActiveContainer().getEventBus().addListener(ModConfigEvent.Loading.class, this::onLoadForge);
     }
 
     private static ModConfig.Type configType(CommonConfigAPI.ConfigType type) {
+        // NOTE(port): SERVER configs are now SYNCED; COMMON configs are now LOCAL in 26.3.
         return type == CommonConfigAPI.ConfigType.CLIENT ? ModConfig.Type.CLIENT
-                : (type == CommonConfigAPI.ConfigType.COMMON ? ModConfig.Type.COMMON : ModConfig.Type.SERVER);
+                : (type == CommonConfigAPI.ConfigType.COMMON ? ModConfig.Type.LOCAL : ModConfig.Type.SYNCED);
     }
 
     private void onLoadForge(ModConfigEvent.Loading event) {

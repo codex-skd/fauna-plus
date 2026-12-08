@@ -1,7 +1,6 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -13,15 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockTurkeyRaw extends BlockTurkey {
 
-    public static final MapCodec<BlockTurkeyRaw> CODEC = simpleCodec(BlockTurkeyRaw::new);
-
     public BlockTurkeyRaw(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BlockTurkey> codec() {
-        return CODEC;
     }
 
     @Override

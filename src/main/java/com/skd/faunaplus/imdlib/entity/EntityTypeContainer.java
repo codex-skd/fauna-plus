@@ -29,6 +29,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
@@ -62,7 +63,8 @@ public class EntityTypeContainer<T extends Mob> {
     protected final CustomConfigurationHolder<T> customConfigHolderClient = new CustomConfigurationHolder<>(this);
 
     // NOTE(port): SpawnerData no longer carries the spawn weight in 26.1.2; weight is passed to MobSpawnSettings.Builder#addSpawn.
-    protected final Supplier<MobSpawnSettings.SpawnerData> spawnEntry = Suppliers.memoize(() -> new MobSpawnSettings.SpawnerData(this.entityType.get(), config.spawnMinGroup.get(), config.spawnMaxGroup.get()));
+    // NOTE(port): SpawnerData now carries an IntProvider count instead of min/max ints.
+    protected final Supplier<MobSpawnSettings.SpawnerData> spawnEntry = Suppliers.memoize(() -> new MobSpawnSettings.SpawnerData(this.entityType.get(), new UniformInt(config.spawnMinGroup.get(), config.spawnMaxGroup.get())));
 
     public EntityTypeContainer(IEntityTypeDefinition<T> def) {
         this.definition = def;

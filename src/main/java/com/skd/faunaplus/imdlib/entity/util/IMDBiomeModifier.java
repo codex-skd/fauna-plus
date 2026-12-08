@@ -11,6 +11,7 @@ import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.util.registry.RegistrarManager;
 import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.bus.api.IEventBus;
@@ -44,7 +45,7 @@ public final class IMDBiomeModifier implements BiomeModifier {
     }
 
     @Override
-    public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
+    public void modify(RegistryAccess registries, Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
         if (phase != Phase.ADD) {
             return;
         }
@@ -64,12 +65,12 @@ public final class IMDBiomeModifier implements BiomeModifier {
             try {
                 if (container.getSpawnBiomes().contains(biomeKey.get())) {
                     container.registerPlacement();
-                    // NOTE(port): MobSpawnSettings.Builder#addSpawn now takes the spawn weight separately; SpawnerData no longer carries it.
-                    spawns.addSpawn(container.getDefinition().getSpawnClassification(), config.spawnWeight.get(), container.getSpawnEntry());
+                    // NOTE(port): MobSpawnSettings.Builder#addSpawn now takes the EntityType directly, plus weight and count.
+                    spawns.addSpawn(container.getEntityType(), container.getDefinition().getSpawnClassification(), config.spawnWeight.get(), container.getSpawnEntry().count());
                 }
                 if (config.useSpawnCosts.get() && config.spawnCostPer.get() != 0 && config.spawnMaxCost.get() != 0
                         && container.getSpawnCostBiomes().contains(biomeKey.get())) {
-                    spawns.addMobCharge(container.getEntityType(), config.spawnCostPer.get(), config.spawnMaxCost.get());
+                    spawns.addMobSpawnCost(container.getEntityType(), config.spawnCostPer.get(), config.spawnMaxCost.get());
                 }
             } catch (RuntimeException e) {
                 LogManager.getLogger().warn("Failed to inject spawns for entity {} into biome {}", container.getEntityName(), biomeKey.get().identifier(), e);
