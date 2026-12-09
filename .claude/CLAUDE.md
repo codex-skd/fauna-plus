@@ -1,6 +1,6 @@
 # CLAUDE.md — fauna_plus (26.1.2)
 
-Este repositorio es un mod NeoForge del grupo `stalking-dragons/minecraft`: port de **Better Animals Plus** (CC BY-NC-SA 4.0). Estado: port a 26.1.2 en curso (T0 esqueleto).
+Este repositorio es un mod Forge del grupo `stalking-dragons/minecraft`: port de **Better Animals Plus** (CC BY-NC-SA 4.0). Estado: port a 26.1.2 en curso (T0 esqueleto).
 
 ## Workflow del mod
 

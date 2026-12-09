@@ -1,4 +1,4 @@
-# Flujo de trabajo — Fauna Plus (NeoForge)
+# Flujo de trabajo — Fauna Plus (Forge)
 
 > Version del workflow: 1.21.0 (codex-docs)
 
@@ -10,13 +10,13 @@
 | Clase principal | com.skd.faunaplus.FaunaPlus |
 | Display name | Fauna Plus |
 | Version Minecraft | 26.1.2 |
-| Version NeoForge | 26.1.2.78 |
-| Rama de trabajo | minecraft/26.1.2/neoforge-26.1.2.78/production |
+| Version Forge | 64.1.4 |
+| Rama de trabajo | minecraft/26.1.2/forge-64.1.4/production |
 | Repositorio GitLab | https://gitlab.com/stalking-dragons/minecraft/fauna-plus.git |
 | Paquete base | com.skd.faunaplus |
 | Licencia | CC BY-NC-SA 4.0 |
 
-Port de Better Animals Plus (1.19) a NeoForge 26.1.2. Mod independiente, no comercial.
+Port de Better Animals Plus (1.19) a Forge 26.1.2. Mod independiente, no comercial.
 
 ## Buenas practicas
 
@@ -32,5 +32,5 @@ Port de Better Animals Plus (1.19) a NeoForge 26.1.2. Mod independiente, no come
 - Capas de capa (oso/lobo): aproximacion de una pasada (TODO).
 - Pruebas: datapack local `fauna_test` (fuera del repo, en `run/saves/.../datapacks`) que invoca las 42 entidades con `PersistenceRequired`.
 - Grafo: `.mcsrc/` y `.mcsrc_nf/` (fuentes decompiladas) fuera del grafo via `.graphifyignore`; usar `graphify update .`.
-- CurseForge: `GAME_VERSIONS=9638,9639,10150,16082` (Client, Server, NeoForge, 26.1.2) verificado por API. La descripcion no se puede escribir por API (pegar `project_description.md` en la web); es neutra y comun a ambas ramas.
+- CurseForge: `GAME_VERSIONS=9638,9639,7498,16082` (Client, Server, Forge, 26.1.2) verificado por API. La descripcion no se puede escribir por API (pegar `project_description.md` en la web); es neutra y comun a todas las lineas.
 - Subida: `SPECTRA_ANNOUNCE=0` si no se quiere anuncio en Discord.
