@@ -7,6 +7,15 @@ throwable bird eggs) with spawn eggs, food and material items, 30 decorative mob
 blocks (trillium, raw/cooked turkey), entity loot tables, crafting/smoking recipes,
 24 advancements and the goose/walrus sounds from the original mod.
 
+## Supported versions
+
+| Minecraft | NeoForge | Java |
+|---|---|---|
+| 26.3 | 26.3.0.115 or newer | 25 |
+| 26.2 | 26.2.0.57 or newer | 25 |
+| 26.1.2 | 26.1.2.78 or newer | 25 |
+| 1.21.1 | 21.1.259 or newer | 21 |
+
 ## Credits and license
 
 Fauna Plus is an adaptation of [Better Animals Plus](https://github.com/itsmeow/betteranimalsplus)
