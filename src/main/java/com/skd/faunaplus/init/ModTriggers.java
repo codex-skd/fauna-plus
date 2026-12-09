@@ -7,17 +7,17 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
 public class ModTriggers {
 
-    public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS = DeferredRegister.create(BuiltInRegistries.TRIGGER_TYPES, FaunaPlus.MODID);
+    public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS = DeferredRegister.create(BuiltInRegistries.TRIGGER_TYPES.key(), FaunaPlus.MODID);
 
-    public static final DeferredHolder<CriterionTrigger<?>, CustomTrigger> CUSTOM = TRIGGERS.register("custom", CustomTrigger::new);
+    public static final RegistryObject<CustomTrigger> CUSTOM = TRIGGERS.register("custom", CustomTrigger::new);
 
-    public static void init(IEventBus bus) {
+    public static void init(BusGroup bus) {
         TRIGGERS.register(bus);
     }
 

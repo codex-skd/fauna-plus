@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for Forge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus;
 
 import com.mojang.logging.LogUtils;
@@ -13,19 +13,20 @@ import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
 import com.skd.faunaplus.init.ModTriggers;
 import com.skd.faunaplus.init.ModSounds;
+import com.skd.faunaplus.event.AdvancementEvents;
 import com.skd.faunaplus.network.ModNetwork;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import com.skd.faunaplus.client.FaunaPlusClient;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
 
 @Mod(FaunaPlus.MODID)
@@ -34,7 +35,7 @@ public class FaunaPlus {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
-    private static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+    private static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + MODID + ".main"))
             .icon(() -> new ItemStack(ModEntities.PHEASANT.getEggItem().get()))
             .displayItems((params, output) -> {
@@ -90,10 +91,12 @@ public class FaunaPlus {
             .build());
     public static final CreativeTabRegistry.TabSupplier TAB_SUPPLIER = () -> TAB.get();
 
-    public FaunaPlus(IEventBus modBus, ModContainer container) {
+    public FaunaPlus(FMLJavaModLoadingContext context) {
+        BusGroup modBus = context.getModBusGroup();
         IMDLib.setRegistry(MODID);
         ModEntities.init();
         ModNetwork.init(modBus);
+        AdvancementEvents.init();
         ModBlocks.init(modBus);
         ModBlockEntities.init(modBus);
         ModSounds.init(modBus);
@@ -101,7 +104,7 @@ public class FaunaPlus {
         ModTriggers.init(modBus);
         ModAttachments.init(modBus);
         TABS.register(modBus);
-        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+        if (FMLEnvironment.dist == Dist.CLIENT) {
             FaunaPlusClient.init(modBus);
         }
         LOGGER.info("Fauna Plus loading");

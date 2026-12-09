@@ -96,20 +96,18 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Pose;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 public class FaunaPlusClient {
 
     private static final RenderFactory R = new RenderFactory(FaunaPlus.MODID);
 
-    public static void init(IEventBus modBus) {
-        modBus.addListener(FaunaPlusClient::registerRenderers);
-        modBus.addListener(FaunaPlusClient::registerBlockEntityRenderers);
-        modBus.addListener(FaunaPlusClient::registerLayerDefinitions);
-        modBus.addListener(FaunaPlusClient::clientSetup);
-        ArmorClientExtensions.init(modBus);
+    public static void init(net.minecraftforge.eventbus.api.bus.BusGroup modBus) {
+        EntityRenderersEvent.RegisterRenderers.BUS.addListener(FaunaPlusClient::registerRenderers);
+        EntityRenderersEvent.RegisterRenderers.BUS.addListener(FaunaPlusClient::registerBlockEntityRenderers);
+        EntityRenderersEvent.RegisterLayerDefinitions.BUS.addListener(FaunaPlusClient::registerLayerDefinitions);
+        FMLClientSetupEvent.getBus(modBus).addListener(FaunaPlusClient::clientSetup);
     }
 
     public static void clientSetup(FMLClientSetupEvent event) {

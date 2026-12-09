@@ -13,6 +13,8 @@ public class BAPRenderState extends LivingEntityRenderState {
     public Entity entity;
     public ItemStack mainHandItem = ItemStack.EMPTY;
     public final ItemStackRenderState mainHandItemState = new ItemStackRenderState();
+    // 26.1.2 render states no longer carry the partial tick; captured at extract time like NeoForge's state field.
+    public float partialTick;
 
     public float limbSwing() {
         return this.walkAnimationPos;

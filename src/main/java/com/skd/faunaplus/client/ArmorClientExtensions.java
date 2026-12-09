@@ -1,63 +1,61 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for Forge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.client;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.client.model.armor.ModelBearCape;
 import com.skd.faunaplus.client.model.armor.ModelWolfCape;
-import com.skd.faunaplus.init.ModItems;
+import com.skd.faunaplus.init.ModArmorMaterials;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraft.world.entity.EquipmentSlot;
 
 public class ArmorClientExtensions {
 
     private static ModelWolfCape<HumanoidRenderState> wolfCapeModel;
     private static ModelBearCape<HumanoidRenderState> bearCapeModel;
 
-    public static void init(IEventBus modBus) {
-        modBus.addListener(ArmorClientExtensions::registerExtensions);
+    public static void init(BusGroup modBus) {
+        // No-op on Forge: client item extensions are attached through Item#initializeClient (see ItemCape),
+        // as Forge has no RegisterClientExtensionsEvent.
     }
 
-    private static void registerExtensions(RegisterClientExtensionsEvent event) {
-        IClientItemExtensions wolf = new IClientItemExtensions() {
+    public static IClientItemExtensions extensionsFor(ArmorMaterial material) {
+        if (material == ModArmorMaterials.BEAR_CAPE_BROWN || material == ModArmorMaterials.BEAR_CAPE_BLACK
+                || material == ModArmorMaterials.BEAR_CAPE_KERMODE) {
+            return bearExtensions();
+        }
+        return wolfExtensions();
+    }
+
+    public static IClientItemExtensions wolfExtensions() {
+        return new IClientItemExtensions() {
             @Override
-            public Model getHumanoidArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
-                // Pose and per-slot visibility are applied by the model's setupAnim(renderState); property copying from
-                // the original humanoid model is done by IClientItemExtensions#getGenericArmorModel.
-                // TODO(T3): per-entity animation via IClientItemExtensions#setupModelAnimations is not invoked by the
-                // 26.1.2 equipment render pipeline, so the cape relies on the render-state-driven pose in setupAnim.
+            public Model getGenericArmorModel(HumanoidRenderState renderState, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+                // Pose and per-slot visibility are applied by the model's setupAnim(renderState); the caller copies
+                // no properties, matching the render-state-driven equipment pipeline used on NeoForge.
                 return getWolfModel();
             }
         };
-        IClientItemExtensions bear = new IClientItemExtensions() {
+    }
+
+    public static IClientItemExtensions bearExtensions() {
+        return new IClientItemExtensions() {
             @Override
-            public Model getHumanoidArmorModel(ItemStack itemStack, EquipmentClientInfo.LayerType layerType, Model original) {
-                // Pose and per-slot visibility are applied by the model's setupAnim(renderState); property copying from
-                // the original humanoid model is done by IClientItemExtensions#getGenericArmorModel.
-                // TODO(T3): per-entity animation via IClientItemExtensions#setupModelAnimations is not invoked by the
-                // 26.1.2 equipment render pipeline, so the cape relies on the render-state-driven pose in setupAnim.
+            public Model getGenericArmorModel(HumanoidRenderState renderState, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+                // Pose and per-slot visibility are applied by the model's setupAnim(renderState); the caller copies
+                // no properties, matching the render-state-driven equipment pipeline used on NeoForge.
                 return getBearModel();
             }
         };
-        event.registerItem(wolf,
-                ModItems.WOLF_CAPE_CLASSIC.get(),
-                ModItems.WOLF_CAPE_TIMBER.get(),
-                ModItems.WOLF_CAPE_BLACK.get(),
-                ModItems.WOLF_CAPE_ARCTIC.get(),
-                ModItems.WOLF_CAPE_BROWN.get(),
-                ModItems.WOLF_CAPE_RED.get());
-        event.registerItem(bear,
-                ModItems.BEAR_CAPE_BROWN.get(),
-                ModItems.BEAR_CAPE_BLACK.get(),
-                ModItems.BEAR_CAPE_KERMODE.get());
     }
 
     private static ModelWolfCape<HumanoidRenderState> getWolfModel() {

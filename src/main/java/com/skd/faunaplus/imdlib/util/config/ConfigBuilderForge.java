@@ -1,16 +1,17 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for Forge 26.1.2 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util.config;
 
 import com.skd.faunaplus.imdlib.IMDLib;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.fml.ModLoadingContext;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 
@@ -21,8 +22,8 @@ import java.util.function.Supplier;
 
 public class ConfigBuilderForge extends ConfigBuilder {
 
-    private ModConfigSpec.Builder builder;
-    private ModConfigSpec spec;
+    private ForgeConfigSpec.Builder builder;
+    private ForgeConfigSpec spec;
     private CommonConfigAPI.ConfigType type;
 
     public ConfigBuilderForge(CommonConfigAPI.ConfigType type, Consumer<ConfigBuilder> init, Runnable onLoad) {
@@ -32,7 +33,7 @@ public class ConfigBuilderForge extends ConfigBuilder {
     public ConfigBuilderForge(CommonConfigAPI.ConfigType type, Consumer<ConfigBuilder> init, Runnable onLoad, boolean includeComment) {
         super(type, init, onLoad);
         this.type = type;
-        final Pair<ConfigBuilder, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(b -> {
+        final Pair<ConfigBuilder, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(b -> {
             this.builder = b;
             if (includeComment) {
                 b.comment("This is a " + type.name().toLowerCase() + " configuration file. Configurations with further options are located in: .minecraft/saves/(your world)/serverconfig/. Placing a server configuration in .minecraft/defaultconfigs/ will copy it to newly created worlds automatically.");
@@ -41,21 +42,21 @@ public class ConfigBuilderForge extends ConfigBuilder {
             return this;
         });
         this.spec = specPair.getRight();
-        ModLoadingContext.get().getActiveContainer().registerConfig(configType(type), spec);
-        ModLoadingContext.get().getActiveContainer().getEventBus().addListener(ModConfigEvent.Loading.class, this::onLoadForge);
+        ModLoadingContext.get().registerConfig(configType(type), spec);
+        ModConfigEvent.Loading.getBus(FMLJavaModLoadingContext.get().getModBusGroup()).addListener(this::onLoadForge);
     }
 
     public ConfigBuilderForge(Consumer<ConfigBuilder> init, Consumer<MinecraftServer> onLoad) {
         super(init, onLoad);
         this.type = CommonConfigAPI.ConfigType.SERVER;
-        final Pair<ConfigBuilder, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(b -> {
+        final Pair<ConfigBuilder, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(b -> {
             this.builder = b;
             init.accept(this);
             return this;
         });
         this.spec = specPair.getRight();
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.SERVER, spec);
-        ModLoadingContext.get().getActiveContainer().getEventBus().addListener(ModConfigEvent.Loading.class, this::onLoadForge);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, spec);
+        ModConfigEvent.Loading.getBus(FMLJavaModLoadingContext.get().getModBusGroup()).addListener(this::onLoadForge);
     }
 
     private static ModConfig.Type configType(CommonConfigAPI.ConfigType type) {

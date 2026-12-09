@@ -1,8 +1,9 @@
 plugins {
     id 'java-library'
-    id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.142'
+    id 'eclipse'
     id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -12,130 +13,96 @@ tasks.named('wrapper', Wrapper).configure {
 version = mod_version
 group = mod_group_id
 
-sourceSets.main.resources {
-    srcDir('src/generated/resources')
-    exclude("**/*.bbmodel")
-    exclude(".cache")
-    exclude("**/.cache/**")
-    exclude("templates/**")
-}
-
-// T0 skeleton: only the empty main class compiles; later tasks widen this include as each package is ported to 26.1.2.
-sourceSets.main.java {
-    include 'com/skd/faunaplus/FaunaPlus.java'
-    include 'com/skd/faunaplus/imdlib/**'
-    include 'com/skd/faunaplus/client/**'
-    // T1b-1: init (without ModEntities), blocks, block entities, items, advancement triggers
-    include 'com/skd/faunaplus/init/**'
-    include 'com/skd/faunaplus/entity/**'
-    include 'com/skd/faunaplus/network/**'
-    include 'com/skd/faunaplus/event/**'
-    include 'com/skd/faunaplus/util/**'
-    include 'com/skd/faunaplus/block/**'
-    include 'com/skd/faunaplus/blockentity/**'
-    include 'com/skd/faunaplus/item/**'
-    include 'com/skd/faunaplus/advancement/**'
-}
-
-repositories {
-    flatDir {
-        dir('libs')
-    }
-}
-
 base {
-    archivesName = "${mod_id}-${minecraft_version}-neoforge-${neo_version}"
+    archivesName = "${mod_id}-${minecraft_version}-${mod_framework}-${forge_version}"
 }
 
-// Mojang ships Java 25 to end users in 26.1.2, so mods target Java 25.
+// Mojang ships Java 25 to end users in 26.1+, so the mod targets Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
 
 java {
     withSourcesJar()
 }
 
-neoForge {
-    version = project.neo_version
-    accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+
+    exclude '.cache'
+    exclude '**/*.bbmodel'
+    exclude 'templates/**'
+}
+
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+
+    // Applied in dev and discovered from META-INF/accesstransformer.cfg in production.
+    accessTransformer = 'META-INF/accesstransformer.cfg'
 
     runs {
-        client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        data {
-            serverData()
-            programArguments.addAll '--mod', project.mod_id, '--all',
-                    '--output', file('src/generated/resources').getAbsolutePath(),
-                    '--existing', file('src/main/resources').getAbsolutePath()
-        }
-
         configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
-    }
+            workingDir = layout.projectDirectory.dir('run')
 
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        register('client')
+
+        register('server') {
+            args '--nogui'
+        }
+
+        register('data') {
+            args '--mod', mod_id, '--all', '--output', layout.projectDirectory.dir('src/generated/resources'), '--existing', layout.projectDirectory.dir('src/main/resources')
         }
     }
 }
 
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
 }
 
 dependencies {
-}
-
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-    var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            loader_version_range   : loader_version_range,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
-            mod_authors            : mod_authors,
-            mod_description        : mod_description,
-            issue_tracker          : issue_tracker,
-    ]
-    inputs.properties replaceProperties
-    expand replaceProperties
-    from "src/main/resources/templates"
-    into "build/generated/sources/modMetadata"
-}
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
-
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
-        }
-    }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/repo"
-        }
-    }
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.compilerArgs << '-Xmaxerrs' << '2000'
 }
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            forge_version          : forge_version,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            mod_version            : mod_version,
+            issue_tracker          : issue_tracker,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties
+    }
+}
+
 
 tasks.withType(Jar).configureEach {
     manifest {
@@ -148,6 +115,17 @@ tasks.withType(Jar).configureEach {
                 'Implementation-Vendor'   : mod_authors,
                 'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
         ])
+    }
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven { url = "file://${project.projectDir}/repo" }
     }
 }
 

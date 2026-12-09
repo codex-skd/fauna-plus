@@ -69,7 +69,7 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
     private static final EntityDataAccessor<BlockPos> TRAVEL_POS = SynchedEntityData.defineId(EntityWalrus.class, EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<Boolean> GOING_HOME = SynchedEntityData.defineId(EntityWalrus.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> TRAVELLING = SynchedEntityData.defineId(EntityWalrus.class, EntityDataSerializers.BOOLEAN);
-    public final DamageSource WALRUS_DAMAGE = this.damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "walrus")), this);
+    public final DamageSource WALRUS_DAMAGE = new DamageSource(this.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "walrus"))), this, this);
     public boolean advancementGiven = false;
 
     public EntityWalrus(EntityType<? extends EntityWalrus> entityType, Level worldIn) {

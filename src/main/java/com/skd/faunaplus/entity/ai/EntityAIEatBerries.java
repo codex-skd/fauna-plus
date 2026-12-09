@@ -50,7 +50,7 @@ public class EntityAIEatBerries extends MoveToBlockGoal {
     }
 
     protected void eatBerry() {
-        if(net.neoforged.neoforge.event.EventHooks.canEntityGrief(getServerLevel(this.mob.level()), this.mob)) {
+        if(net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(getServerLevel(this.mob.level()), this.mob)) {
             BlockState blockstate = this.mob.level().getBlockState(this.blockPos);
             if(blockstate.getBlock() == Blocks.SWEET_BERRY_BUSH) {
                 int i = blockstate.getValue(SweetBerryBushBlock.AGE);

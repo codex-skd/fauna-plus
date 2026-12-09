@@ -1,3 +1,4 @@
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for Forge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.event;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -20,32 +21,33 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.List;
 
 /** Fires the advancement triggers that the original mod raised from its common event handler. */
-@EventBusSubscriber(modid = FaunaPlus.MODID)
 public class AdvancementEvents {
 
     private static final Identifier SQUIRREL_ADVANCEMENT = Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel_kill_100");
+
+    public static void init() {
+        LivingHurtEvent.BUS.addListener(AdvancementEvents::onIncomingDamage);
+        LivingDeathEvent.BUS.addListener(AdvancementEvents::onDeath);
+        PlayerInteractEvent.RightClickBlock.BUS.addListener(AdvancementEvents::onRightClickBlock);
+    }
 
     private static boolean isBear(LivingEntity entity) {
         return entity instanceof EntityBear || entity instanceof EntityBearNeutral || entity instanceof PolarBear;
     }
 
-    @SubscribeEvent
-    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+    public static void onIncomingDamage(LivingHurtEvent event) {
         if (event.getSource().getEntity() instanceof ServerPlayer player && isBear(event.getEntity()) && player.getMainHandItem().isEmpty()) {
             ModTriggers.fire(player, "punch_bear");
         }
     }
 
-    @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity entity = event.getEntity();
         DamageSource source = event.getSource();
@@ -70,17 +72,16 @@ public class AdvancementEvents {
         if (holder != null && player.getAdvancements().getOrStartProgress(holder).isDone()) {
             return;
         }
-        int kills = player.getData(ModAttachments.SQUIRREL_KILLS) + 1;
+        int kills = ModAttachments.SQUIRREL_KILLS.get(player) + 1;
         if (kills > 100) {
             kills = 1;
         }
-        player.setData(ModAttachments.SQUIRREL_KILLS, kills);
+        ModAttachments.SQUIRREL_KILLS.set(player, kills);
         if (kills == 100) {
             ModTriggers.fire(player, "squirrel_kill_100");
         }
     }
 
-    @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !player.level().getBlockState(event.getPos()).is(Blocks.JUKEBOX)) {
             return;
