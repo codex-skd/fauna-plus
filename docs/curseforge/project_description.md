@@ -1,14 +1,14 @@
 <h1>&#129430; Fauna Plus</h1>
 
-<h3>A NeoForge 26.1.2 port of Better Animals Plus: new wildlife for your overworld, from pheasants and badgers to sharks and giant squid.</h3>
+<h3>A NeoForge port of Better Animals Plus (Minecraft 1.21.1, 26.1.2, 26.2 and 26.3): new wildlife for your overworld, from pheasants and badgers to sharks and giant squid.</h3>
 
-<p><img src="https://img.shields.io/badge/loader-NeoForge-orange" alt="NeoForge"> <img src="https://img.shields.io/badge/minecraft-26.1.2-green" alt="Minecraft 26.1.2"> <img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" alt="CC BY-NC-SA 4.0"> <img src="https://img.shields.io/badge/status-beta-yellow" alt="Beta"></p>
+<p><img src="https://img.shields.io/badge/loader-NeoForge-orange" alt="NeoForge"> <img src="https://img.shields.io/badge/minecraft-1.21.1%20%7C%2026.1.2%20%7C%2026.2%20%7C%2026.3-green" alt="Minecraft 1.21.1, 26.1.2, 26.2"> <img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" alt="CC BY-NC-SA 4.0"> <img src="https://img.shields.io/badge/status-beta-yellow" alt="Beta"></p>
 
 <hr>
 
 <h2>Overview</h2>
 
-<p>Fauna Plus is an unofficial NeoForge port of <a href="https://github.com/itsmeow/betteranimalsplus">Better Animals Plus</a>, bringing a wide range of new animals to Minecraft 26.1.2: mammals, birds, reptiles, bugs, fish and large marine creatures, with their spawn eggs, loot, recipes and advancements. Everything works out of the box - no datapack or extra setup required. This release is a <strong>beta</strong>: feature-complete compared to the original mod's content ported so far, but still undergoing testing.</p>
+<p>Fauna Plus is an unofficial NeoForge port of <a href="https://github.com/itsmeow/betteranimalsplus">Better Animals Plus</a>, bringing a wide range of new animals to Minecraft: mammals, birds, reptiles, bugs, fish and large marine creatures, with their spawn eggs, loot, recipes and advancements. Everything works out of the box - no datapack or extra setup required. This release is a <strong>beta</strong>: feature-complete compared to the original mod's content ported so far, but still undergoing testing.</p>
 
 <h2>Features</h2>
 
@@ -36,6 +36,8 @@
 <tr><th>Requirement</th><th>Version</th></tr>
 <tr><td>Minecraft 1.21.1</td><td>NeoForge 21.1.259 or newer, Java 21</td></tr>
 <tr><td>Minecraft 26.1.2</td><td>NeoForge 26.1.2.78 or newer, Java 25</td></tr>
+<tr><td>Minecraft 26.2</td><td>NeoForge 26.2.0.57 or newer, Java 25</td></tr>
+<tr><td>Minecraft 26.3</td><td>NeoForge 26.3.0.115 or newer, Java 25</td></tr>
 </table>
 
 <h2>Usage</h2>
@@ -50,6 +52,6 @@
 
 <h2>Credits &amp; Licensing</h2>
 
-<p>Fauna Plus is an adaptation of <a href="https://github.com/itsmeow/betteranimalsplus">Better Animals Plus</a> by <strong>Cybercat5555</strong> (design, models, textures), <strong>its_meow</strong> (code) and <strong>Wolverbyte</strong> (design, models, textures). This port made the following changes: it was ported from Minecraft 1.19.3 (Architectury, Forge/Fabric) to NeoForge 26.1.2 and renamed to Fauna Plus. It is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: non-commercial use only, and adaptations must be shared under the same license. The mod also embeds a port of <a href="https://github.com/itsmeow/IMDLib">IMDLib</a> by itsmeow, licensed under the MIT License.</p>
+<p>Fauna Plus is an adaptation of <a href="https://github.com/itsmeow/betteranimalsplus">Better Animals Plus</a> by <strong>Cybercat5555</strong> (design, models, textures), <strong>its_meow</strong> (code) and <strong>Wolverbyte</strong> (design, models, textures). This port made the following changes: it was ported from Minecraft 1.19.3 (Architectury, Forge/Fabric) to NeoForge and renamed to Fauna Plus. It is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: non-commercial use only, and adaptations must be shared under the same license. The mod also embeds a port of <a href="https://github.com/itsmeow/IMDLib">IMDLib</a> by itsmeow, licensed under the MIT License.</p>
 
 <p>This is an unofficial port, not affiliated with or endorsed by the original Better Animals Plus authors. This release is a beta.</p>
