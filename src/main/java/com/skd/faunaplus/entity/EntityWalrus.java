@@ -116,7 +116,7 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
         if (flag) {
             Vec3 pos = this.position();
             Vec3 targetPos = entityIn.position();
-            ((LivingEntity) entityIn).knockback(0.5F, pos.x - targetPos.x, pos.z - targetPos.z);
+            ((LivingEntity) entityIn).knockback(0.5F, pos.x - targetPos.x, pos.z - targetPos.z, this.damageSources().mobAttack(this), 0.0F);
         }
         return flag;
     }
