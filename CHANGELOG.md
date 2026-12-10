@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.0-beta.2
+
+- Fixed: mob spawns and trillium generation did not work on Forge because the biome modifiers were in the
+  NeoForge data path. They now live in `data/fauna_plus/forge/biome_modifier` with Forge modifier types.
+
 ## 0.0.0-beta.1
 
 - Initial Forge release of this line: port of Fauna Plus to Minecraft 26.1.2 on Forge 64.1.4 (Java 25), from the
