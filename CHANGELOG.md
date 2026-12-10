@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.0-beta.3
+
+- Fixed 8 advancements that failed to load on Minecraft 26.2 (bad_fox, bear_killed_player, boar_killed_player,
+  jellyfish_killed, jellyfish_sting, lamprey_succ, tame_feral_wolf, tame_lammergeier) by updating their entity
+  predicates to the 26.2 data format.
+
 ## 0.0.0-beta.2
 
 - Fixed a server crash ("Ticking entity", `NullPointerException` in `EntityShark.aiStep`) when a shark was hurt
