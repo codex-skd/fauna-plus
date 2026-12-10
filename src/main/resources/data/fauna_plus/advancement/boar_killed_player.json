@@ -33,7 +33,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "fauna_plus:boar"
+              "minecraft:entity_type": "fauna_plus:boar"
             }
           }
         ]

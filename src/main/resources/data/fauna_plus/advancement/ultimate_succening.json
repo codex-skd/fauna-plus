@@ -30,7 +30,7 @@
       "conditions": {
         "damage": {
           "source_entity": {
-            "type": "fauna_plus:lamprey"
+            "minecraft:entity_type": "fauna_plus:lamprey"
           }
         }
       }
@@ -40,7 +40,7 @@
       "conditions": {
         "damage": {
           "source_entity": {
-            "type": "whisperwoods:zotzpyre"
+            "minecraft:entity_type": "whisperwoods:zotzpyre"
           }
         }
       }
@@ -50,7 +50,7 @@
       "conditions": {
         "damage": {
           "source_entity": {
-            "type": "fauna_plus:bobbit_worm"
+            "minecraft:entity_type": "fauna_plus:bobbit_worm"
           }
         }
       }
@@ -68,9 +68,9 @@
     ]
   ],
   "parent": "fauna_plus:lamprey_succ",
-  "neoforge:conditions": [
+  "forge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
+      "type": "forge:mod_loaded",
       "modid": "whisperwoods"
     }
   ]
