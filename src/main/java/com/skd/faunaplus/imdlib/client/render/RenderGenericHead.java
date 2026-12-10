@@ -105,7 +105,7 @@ public class RenderGenericHead implements BlockEntityRenderer<HeadBlockEntity, R
         float rotX = facing == Direction.UP ? -90F : 0.0F;
         state.modelState.walkAnimationPos = state.skullRotation;
         state.modelState.walkAnimationSpeed = rotX;
-        submitNodeCollector.submitModel(model, state.modelState, matrixStackIn, RenderTypes.entityCutout(texture), state.lightCoords, OverlayTexture.NO_OVERLAY, 0, null);
+        submitNodeCollector.submitModel(model, state.modelState, matrixStackIn, RenderTypes.entityCutout(texture), state.lightCoords, OverlayTexture.NO_OVERLAY, 0, null, 0);
         matrixStackIn.popPose();
     }
 

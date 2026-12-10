@@ -4,5 +4,6 @@
   "result": {
     "id": "fauna_plus:calamari_cooked"
   },
-  "experience": 0.3
+  "experience": 0.3,
+  "cookingtime": 600
 }

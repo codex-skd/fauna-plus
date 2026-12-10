@@ -4,5 +4,6 @@
   "result": {
     "id": "fauna_plus:venisoncooked"
   },
-  "experience": 0.3
+  "experience": 0.3,
+  "cookingtime": 600
 }

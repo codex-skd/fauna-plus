@@ -10,6 +10,7 @@ import com.skd.faunaplus.imdlib.item.IContainerItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.InteractionHand;
@@ -92,7 +93,7 @@ public interface IContainable {
             if (itemstack.isEmpty()) {
                 player.setItemInHand(hand, itemstack1);
             } else if (!player.getInventory().add(itemstack1)) {
-                player.drop(itemstack1, false);
+                player.drop(itemstack1, false, Prediction.SERVER_ONLY);
             }
             this.getImplementation().discard();
             return true;

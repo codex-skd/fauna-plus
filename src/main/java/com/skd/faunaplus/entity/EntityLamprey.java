@@ -24,7 +24,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.player.Player;
@@ -52,7 +52,7 @@ public class EntityLamprey extends EntityWaterMobPathingWithTypesBucketable impl
         this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 0.5D, 1));
         Set<Class<? extends LivingEntity>> blackList = new HashSet<>();
         blackList.add(Skeleton.class);
-        blackList.add(EnderMan.class);
+        blackList.add(Enderman.class);
         blackList.add(EntityJellyfish.class);
         blackList.add(EntityBobbitWorm.class);
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 100, true, true, (e, level) -> !(e instanceof Enemy) && !(level.getDifficulty() == Difficulty.PEACEFUL && e instanceof Player) && !e.isPassenger() && !blackList.contains(e.getClass())));

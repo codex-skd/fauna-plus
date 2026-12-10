@@ -17,9 +17,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.level.block.entity.FuelValues;
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
 
 import java.util.function.Consumer;
 
@@ -39,12 +41,8 @@ public class ModItems {
     public static final RegistryObject<Item> VENISON_RAW = ITEMS.register("venisonraw", () -> new ItemBetterFood(new Item.Properties().setId(itemId("venisonraw")), 4, 0F, 32, true));
     public static final RegistryObject<Item> VENISON_COOKED = ITEMS.register("venisoncooked", () -> new ItemBetterFood(new Item.Properties().setId(itemId("venisoncooked")), 8, 1.2F, 32, true));
     public static final RegistryObject<Item> ANTLER = ITEMS.register("antler", () -> new Item(new Item.Properties().setId(itemId("antler"))));
-    public static final RegistryObject<Item> BLUBBER = ITEMS.register("blubber", () -> new ItemBetterFood(new Item.Properties().setId(itemId("blubber")), 1, 2.0F, 32, false) {
-        @Override
-        public int getBurnTime(ItemStack stack, RecipeType<?> recipeType) {
-            return 800;
-        }
-    });
+    public static final RegistryObject<Item> BLUBBER = ITEMS.register("blubber", () -> new ItemBetterFood(
+        new Item.Properties().setId(itemId("blubber")).component(DataComponents.COOKING_FUEL, new CookingFuel(new ResolvableInt.Constant(800), new ResolvableFloat.Constant(1.0F))), 1, 2.0F, 32, false));
     public static final RegistryObject<Item> PHEASANT_RAW = ITEMS.register("pheasantraw", () -> new ItemBetterFood(new Item.Properties().setId(itemId("pheasantraw")), 3, 0F, 32, true));
     public static final RegistryObject<Item> PHEASANT_COOKED = ITEMS.register("pheasantcooked", () -> new ItemBetterFood(new Item.Properties().setId(itemId("pheasantcooked")), 7, 1.2F, 32, true));
     public static final RegistryObject<Item> CRAB_MEAT_RAW = ITEMS.register("crab_meat_raw", () -> new ItemBetterFood(new Item.Properties().setId(itemId("crab_meat_raw")), 2, 1F, 16, true));

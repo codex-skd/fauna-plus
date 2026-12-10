@@ -12,8 +12,11 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.util.registry.RegistrarManager;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.attribute.modifier.MobSpawnSettingsModifier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.common.world.BiomeModifier;
+import net.minecraftforge.common.world.MobSpawnSettingsBuilder;
 import net.minecraftforge.common.world.ModifiableBiomeInfo;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
@@ -52,7 +55,12 @@ public final class IMDBiomeModifier implements BiomeModifier {
         if (biomeKey.isEmpty()) {
             return;
         }
-        var spawns = builder.getMobSpawnSettings();
+        // NOTE(port): in 26.3 mob spawns are an environment attribute instead of a MobSpawnSettings builder.
+        var entry = builder.attributes().get(EnvironmentAttributes.NATURAL_MOB_SPAWNS);
+        if (entry == null || entry.modifier() != MobSpawnSettingsModifier.overlay()) {
+            return;
+        }
+        var spawns = new MobSpawnSettingsBuilder(entry.cast(MobSpawnSettingsModifier.overlay()));
         for (EntityTypeContainer<?> container : EntityRegistrarHandler.getAllContainers()) {
             if (!container.hasSpawns() || container.getConfiguration() == null) {
                 continue;
@@ -64,17 +72,18 @@ public final class IMDBiomeModifier implements BiomeModifier {
             try {
                 if (container.getSpawnBiomes().contains(biomeKey.get())) {
                     container.registerPlacement();
-                    // NOTE(port): MobSpawnSettings.Builder#addSpawn now takes the spawn weight separately; SpawnerData no longer carries it.
-                    spawns.addSpawn(container.getDefinition().getSpawnClassification(), config.spawnWeight.get(), container.getSpawnEntry());
+                    // NOTE(port): MobSpawnSettings.Builder#addSpawn now takes the EntityType directly, plus weight and count.
+                    spawns.addSpawn(container.getEntityType(), config.spawnWeight.get(), container.getSpawnEntry().count());
                 }
                 if (config.useSpawnCosts.get() && config.spawnCostPer.get() != 0 && config.spawnMaxCost.get() != 0
                         && container.getSpawnCostBiomes().contains(biomeKey.get())) {
-                    spawns.addMobCharge(container.getEntityType(), config.spawnCostPer.get(), config.spawnMaxCost.get());
+                    spawns.addMobSpawnCost(container.getEntityType(), config.spawnCostPer.get(), config.spawnMaxCost.get());
                 }
             } catch (RuntimeException e) {
                 LogManager.getLogger().warn("Failed to inject spawns for entity {} into biome {}", container.getEntityName(), biomeKey.get().identifier(), e);
             }
         }
+        builder.attributes().modify(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettingsModifier.overlay(), spawns.build());
     }
 
     @Override
