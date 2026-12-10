@@ -1,5 +1,5 @@
 {
-  "type": "neoforge:add_features",
+  "type": "forge:add_features",
   "biomes": "minecraft:mangrove_swamp",
   "features": "fauna_plus:trillium_dense",
   "step": "vegetal_decoration"
