@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for Forge 1.21.1 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.util;
 
@@ -13,11 +13,11 @@ import com.skd.faunaplus.imdlib.util.registry.RegistrarManager;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.world.BiomeModifier;
+import net.minecraftforge.common.world.ModifiableBiomeInfo;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 
 import java.util.Optional;
@@ -37,7 +37,7 @@ public final class IMDBiomeModifier implements BiomeModifier {
             return;
         }
         String modid = IMDLib.getRegistries().map(RegistrarManager::getModId).orElse("fauna_plus");
-        DeferredRegister<MapCodec<? extends BiomeModifier>> register = DeferredRegister.create(NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, modid);
+        DeferredRegister<MapCodec<? extends BiomeModifier>> register = DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, modid);
         register.register("spawns", () -> CODEC);
         register.register(eventBus);
         serializerRegistered = true;

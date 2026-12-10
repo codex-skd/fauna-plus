@@ -1,20 +1,24 @@
 # Fauna Plus
 
-NeoForge 1.21.1 port of Better Animals Plus.
+Forge 1.21.1 port of Better Animals Plus (Minecraft 1.21.1, Forge 52.1.21, Java 21).
 
-Status: **0.0.0-beta.3** — public beta. Includes 48 entities (mobs, projectiles and
+Status: **0.0.0-beta.1** — public beta. Includes 48 entities (mobs, projectiles and
 throwable bird eggs) with spawn eggs, food and material items, 30 decorative mob heads,
 blocks (trillium, raw/cooked turkey), entity loot tables, crafting/smoking recipes,
 24 advancements and the goose/walrus sounds from the original mod.
 
 ## Supported versions
 
-| Minecraft | NeoForge | Java |
+| Minecraft | Loader | Java |
 |---|---|---|
-| 26.3 | 26.3.0.115 or newer | 25 |
-| 26.2 | 26.2.0.57 or newer | 25 |
-| 26.1.2 | 26.1.2.78 or newer | 25 |
-| 1.21.1 | 21.1.259 or newer | 21 |
+| 26.3 | NeoForge 26.3.0.115 or newer | 25 |
+| 26.2 | NeoForge 26.2.0.57 or newer | 25 |
+| 26.1.2 | NeoForge 26.1.2.78 or newer | 25 |
+| 1.21.1 | NeoForge 21.1.259 or newer | 21 |
+| 26.3 | Forge 66.1.9 or newer | 25 |
+| 26.2 | Forge 65.1.4 or newer | 25 |
+| 26.1.2 | Forge 64.1.4 or newer | 25 |
+| 1.21.1 | Forge 52.1.21 or newer | 21 |
 
 ## Credits and license
 

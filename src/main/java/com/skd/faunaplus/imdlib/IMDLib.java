@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for Forge 1.21.1 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib;
 
@@ -12,7 +12,7 @@ import com.skd.faunaplus.imdlib.util.registry.RegistrarManager;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.minecraftforge.server.ServerLifecycleHooks;
 
 import java.util.Optional;
 

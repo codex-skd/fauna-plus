@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for Forge 1.21.1 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.util;
 
@@ -15,7 +15,7 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.world.level.biome.Biome;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraftforge.common.Tags;
 import org.apache.logging.log4j.LogManager;
 
 import java.util.HashMap;

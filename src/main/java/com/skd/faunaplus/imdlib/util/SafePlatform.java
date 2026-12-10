@@ -1,15 +1,15 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for Forge 1.21.1 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util;
 
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.client.util.ModelReplacementHandler;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.loading.FMLEnvironment;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 
 public class SafePlatform {
 

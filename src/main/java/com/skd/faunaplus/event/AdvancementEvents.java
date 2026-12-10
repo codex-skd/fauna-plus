@@ -20,16 +20,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.List;
 
 /** Fires the advancement triggers that the original mod raised from its common event handler. */
-@EventBusSubscriber(modid = FaunaPlus.MODID)
+@Mod.EventBusSubscriber(modid = FaunaPlus.MODID)
 public class AdvancementEvents {
 
     private static final ResourceLocation SQUIRREL_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel_kill_100");
@@ -39,7 +39,7 @@ public class AdvancementEvents {
     }
 
     @SubscribeEvent
-    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+    public static void onIncomingDamage(LivingHurtEvent event) {
         if (event.getSource().getEntity() instanceof ServerPlayer player && isBear(event.getEntity()) && player.getMainHandItem().isEmpty()) {
             ModTriggers.fire(player, "punch_bear");
         }
@@ -70,11 +70,11 @@ public class AdvancementEvents {
         if (holder != null && player.getAdvancements().getOrStartProgress(holder).isDone()) {
             return;
         }
-        int kills = player.getData(ModAttachments.SQUIRREL_KILLS) + 1;
+        int kills = ModAttachments.SQUIRREL_KILLS.get(player) + 1;
         if (kills > 100) {
             kills = 1;
         }
-        player.setData(ModAttachments.SQUIRREL_KILLS, kills);
+        ModAttachments.SQUIRREL_KILLS.set(player, kills);
         if (kills == 100) {
             ModTriggers.fire(player, "squirrel_kill_100");
         }

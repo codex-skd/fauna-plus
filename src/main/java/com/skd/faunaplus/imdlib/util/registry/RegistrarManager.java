@@ -1,14 +1,14 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for Forge 1.21.1 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util.registry;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModLoadingContext;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,7 +24,7 @@ public class RegistrarManager {
 
     public RegistrarManager(String modid) {
         this.modid = modid;
-        this.eventBus = ModLoadingContext.get().getActiveContainer().getEventBus();
+        this.eventBus = FMLJavaModLoadingContext.get().getModEventBus();
     }
 
     public String getModId() {

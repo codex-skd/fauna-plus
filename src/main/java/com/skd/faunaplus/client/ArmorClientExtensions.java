@@ -1,22 +1,22 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for Forge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.client;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.client.model.armor.ModelBearCape;
 import com.skd.faunaplus.client.model.armor.ModelWolfCape;
-import com.skd.faunaplus.init.ModItems;
+import com.skd.faunaplus.init.ModArmorMaterials;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 public class ArmorClientExtensions {
 
@@ -24,11 +24,21 @@ public class ArmorClientExtensions {
     private static ModelBearCape<LivingEntity> bearCapeModel;
 
     public static void init(IEventBus modBus) {
-        modBus.addListener(ArmorClientExtensions::registerExtensions);
+        // No-op on Forge: Forge 1.21.1 has no RegisterClientExtensionsEvent. The extensions are attached
+        // through Item#initializeClient (see ItemCape) instead, so behaviour is kept identical.
     }
 
-    private static void registerExtensions(RegisterClientExtensionsEvent event) {
-        IClientItemExtensions wolf = new IClientItemExtensions() {
+    public static IClientItemExtensions extensionsFor(Holder<ArmorMaterial> material) {
+        if (material.value() == ModArmorMaterials.BEAR_CAPE_BROWN.get()
+                || material.value() == ModArmorMaterials.BEAR_CAPE_BLACK.get()
+                || material.value() == ModArmorMaterials.BEAR_CAPE_KERMODE.get()) {
+            return bearExtensions();
+        }
+        return wolfExtensions();
+    }
+
+    public static IClientItemExtensions wolfExtensions() {
+        return new IClientItemExtensions() {
             @Override
             @SuppressWarnings({"unchecked", "rawtypes"})
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
@@ -39,7 +49,10 @@ public class ArmorClientExtensions {
                 return model;
             }
         };
-        IClientItemExtensions bear = new IClientItemExtensions() {
+    }
+
+    public static IClientItemExtensions bearExtensions() {
+        return new IClientItemExtensions() {
             @Override
             @SuppressWarnings({"unchecked", "rawtypes"})
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
@@ -50,17 +63,6 @@ public class ArmorClientExtensions {
                 return model;
             }
         };
-        event.registerItem(wolf,
-                ModItems.WOLF_CAPE_CLASSIC.get(),
-                ModItems.WOLF_CAPE_TIMBER.get(),
-                ModItems.WOLF_CAPE_BLACK.get(),
-                ModItems.WOLF_CAPE_ARCTIC.get(),
-                ModItems.WOLF_CAPE_BROWN.get(),
-                ModItems.WOLF_CAPE_RED.get());
-        event.registerItem(bear,
-                ModItems.BEAR_CAPE_BROWN.get(),
-                ModItems.BEAR_CAPE_BLACK.get(),
-                ModItems.BEAR_CAPE_KERMODE.get());
     }
 
     @SuppressWarnings("unchecked")

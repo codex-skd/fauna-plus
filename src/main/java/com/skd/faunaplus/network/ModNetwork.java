@@ -1,30 +1,39 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for Forge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.network;
 
+import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.EntityCoyote;
 import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.init.ModEntities;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.network.ChannelBuilder;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.SimpleChannel;
 
 import java.util.Map;
 import java.util.stream.Collectors;
 
 public class ModNetwork {
 
-    public static void init(IEventBus modBus) {
-        modBus.addListener(ModNetwork::registerPayloads);
-        NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, ModNetwork::onPlayerJoin);
-    }
+    private static SimpleChannel CHANNEL;
 
-    private static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(ClientConfigurationPacket.TYPE, ClientConfigurationPacket.STREAM_CODEC,
-                (payload, context) -> context.enqueueWork(() -> ClientConfigurationPacket.handle(payload)));
+    public static void init(IEventBus modBus) {
+        CHANNEL = ChannelBuilder
+                .named(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "main"))
+                .networkProtocolVersion(1)
+                .simpleChannel();
+        CHANNEL.messageBuilder(ClientConfigurationPacket.class)
+                .direction(PacketFlow.CLIENTBOUND)
+                .codec(ClientConfigurationPacket.STREAM_CODEC)
+                .consumerMainThread((payload, context) -> ClientConfigurationPacket.handle(payload))
+                .add();
+        MinecraftForge.EVENT_BUS.addListener(ModNetwork::onPlayerJoin);
     }
 
     private static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
@@ -35,7 +44,8 @@ public class ModNetwork {
                 .filter(c -> c instanceof EntityTypeContainerBAPTameable)
                 .map(c -> (EntityTypeContainerBAPTameable<?>) c)
                 .collect(Collectors.toMap(EntityTypeContainer::getEntityName, EntityTypeContainerBAPTameable::getTameItems));
-        PacketDistributor.sendToPlayer(player, new ClientConfigurationPacket(ModEntities.COYOTE.getCustomConfiguration().getBoolean(EntityCoyote.HOSTILE_DAYTIME_KEY), tameItems));
+        CHANNEL.send(new ClientConfigurationPacket(ModEntities.COYOTE.getCustomConfiguration().getBoolean(EntityCoyote.HOSTILE_DAYTIME_KEY), tameItems),
+                PacketDistributor.PLAYER.with(player));
     }
 
 }

@@ -54,7 +54,7 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.EventHooks;
+import net.minecraftforge.event.ForgeEventFactory;
 
 import java.util.Set;
 
@@ -262,7 +262,7 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
         @Override
         public boolean canUse() {
             if(this.nextStartTick <= 0) {
-                if(!EventHooks.canEntityGrief(this.boar.level(), this.boar)) {
+                if(!ForgeEventFactory.getMobGriefingEvent(this.boar.level(), this.boar)) {
                     return false;
                 }
             }

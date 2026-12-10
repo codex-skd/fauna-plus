@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.0-beta.1
+
+- Initial Forge release of this line: port of Fauna Plus to Minecraft 1.21.1 on Forge 52.1.21 (Java 21), from the
+  NeoForge 1.21.1 code base (features: 48 entities, items, blocks, loot, recipes, advancements, 12 languages).
+- Registration, config, biome spawns, network channel and client armor extensions rebuilt on the Forge API;
+  the squirrel-kill advancement counter is stored in the player's persistent data.
+
 ## 0.0.0-beta.3
 
 - Fixed a server crash ("Ticking entity", `NullPointerException` in `EntityShark.aiStep`) when a shark was hurt

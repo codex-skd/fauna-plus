@@ -18,13 +18,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 
 @Mod(FaunaPlus.MODID)
@@ -33,7 +33,7 @@ public class FaunaPlus {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
-    private static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+    private static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + MODID + ".main"))
             .icon(() -> new ItemStack(ModEntities.PHEASANT.getEggItem().get()))
             .displayItems((params, output) -> {
@@ -89,7 +89,8 @@ public class FaunaPlus {
             .build());
     public static final CreativeTabRegistry.TabSupplier TAB_SUPPLIER = () -> TAB.get();
 
-    public FaunaPlus(IEventBus modBus, ModContainer container) {
+    public FaunaPlus() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         IMDLib.setRegistry(MODID);
         ModEntities.init();
         ModNetwork.init(modBus);

@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for Forge 1.21.1 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity;
 
@@ -33,11 +33,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.fml.ModLoadingContext;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.minecraftforge.event.server.ServerStartingEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -67,11 +68,11 @@ public class EntityRegistrarHandler {
     }
 
     public void init() {
-        var eventBus = ModLoadingContext.get().getActiveContainer().getEventBus();
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ServerStartingEvent.class, event -> IMDLib.setStaticServerInstance(event.getServer()));
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> IMDLib.setStaticServerInstance(null));
-        eventBus.addListener(EntityAttributeCreationEvent.class, this::onEntityAttributes);
-        eventBus.addListener(RegisterSpawnPlacementsEvent.class, this::onRegisterSpawnPlacements);
+        var eventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        MinecraftForge.EVENT_BUS.addListener((ServerStartingEvent event) -> IMDLib.setStaticServerInstance(event.getServer()));
+        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> IMDLib.setStaticServerInstance(null));
+        eventBus.addListener(this::onEntityAttributes);
+        eventBus.addListener(this::onRegisterSpawnPlacements);
         CreativeTabRegistry.register(eventBus);
         IMDBiomeModifier.register(eventBus);
 
@@ -130,13 +131,13 @@ public class EntityRegistrarHandler {
     }
 
     @SuppressWarnings("unchecked")
-    private void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+    private void onRegisterSpawnPlacements(SpawnPlacementRegisterEvent event) {
         for (EntityTypeContainer<?> container : PENDING_PLACEMENTS) {
             EntityTypeContainer<? extends Mob> c = (EntityTypeContainer<? extends Mob>) container;
             SpawnPlacementType placementType = c.getDefinition().getPlacementType();
             Heightmap.Types heightmap = c.getDefinition().getPlacementHeightMapType();
             SpawnPlacements.SpawnPredicate<? extends Mob> predicate = c.getDefinition().getPlacementPredicate();
-            event.register(c.getEntityType(), placementType, heightmap, (SpawnPlacements.SpawnPredicate) predicate, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            event.register(c.getEntityType(), placementType, heightmap, (SpawnPlacements.SpawnPredicate) predicate, SpawnPlacementRegisterEvent.Operation.REPLACE);
         }
     }
 
