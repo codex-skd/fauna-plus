@@ -263,8 +263,8 @@ public class ModelReindeer<T extends LivingEntity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(poseStack, vertexConsumer, packedLightIn, packedOverlayIn, color);
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
+        this.body.render(poseStack, vertexConsumer, packedLightIn, packedOverlayIn, red, green, blue, alpha);
     }
 
     private static float updateReindeerRotation(float p_110683_1_, float p_110683_2_, float p_110683_3_) {

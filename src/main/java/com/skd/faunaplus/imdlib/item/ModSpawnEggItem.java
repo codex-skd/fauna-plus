@@ -8,7 +8,8 @@ package com.skd.faunaplus.imdlib.item;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -27,9 +28,9 @@ public class ModSpawnEggItem extends SpawnEggItem {
     protected static final DefaultDispenseItemBehavior EGG_DISPENSE_ACTION = new DefaultDispenseItemBehavior() {
         @Override
         protected ItemStack execute(BlockSource source, ItemStack stack) {
-            Direction direction = source.state().getValue(DispenserBlock.FACING);
-            EntityType<?> entitytype = ((SpawnEggItem) stack.getItem()).getType(stack);
-            entitytype.spawn(source.level(), stack, null, source.pos().relative(direction), MobSpawnType.DISPENSER, direction != Direction.UP, false);
+            Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
+            EntityType<?> entitytype = ((SpawnEggItem) stack.getItem()).getType(stack.getTag());
+            entitytype.spawn(source.getLevel(), stack, null, source.getPos().relative(direction), MobSpawnType.DISPENSER, direction != Direction.UP, false);
             stack.shrink(1);
             return stack;
         }
@@ -51,7 +52,7 @@ public class ModSpawnEggItem extends SpawnEggItem {
         if (type != null) {
             Optional<ResourceKey<EntityType<?>>> typeRL = IMDLib.getRegistry(Registries.ENTITY_TYPE).getKey(this.type);
             if (typeRL.isPresent()) {
-                ResourceLocation eh = ResourceLocation.parse(typeRL.get().location().getPath());
+                ResourceLocation eh = new ResourceLocation(typeRL.get().location().getPath());
                 return "entity." + modid + "." + eh.getPath();
             }
         }
@@ -64,12 +65,12 @@ public class ModSpawnEggItem extends SpawnEggItem {
     }
 
     @Override
-    public EntityType<?> getType(ItemStack stack) {
+    public EntityType<?> getType(CompoundTag tag) {
         return this.type;
     }
 
     @Override
-    public boolean spawnsEntity(ItemStack stack, EntityType<?> type) {
+    public boolean spawnsEntity(CompoundTag tag, EntityType<?> type) {
         return type == this.type;
     }
 }

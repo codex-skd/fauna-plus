@@ -15,25 +15,25 @@ public class EntityVariant implements IVariant {
     protected final boolean hasHead;
 
     public EntityVariant(String modid, String nameTexture) {
-        this.texture = ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + nameTexture + ".png");
+        this.texture = new ResourceLocation(modid, "textures/entity/" + nameTexture + ".png");
         this.name = nameTexture;
         this.hasHead = true;
     }
 
     public EntityVariant(String modid, String nameTexture, boolean hasHead) {
-        this.texture = ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + nameTexture + ".png");
+        this.texture = new ResourceLocation(modid, "textures/entity/" + nameTexture + ".png");
         this.name = nameTexture;
         this.hasHead = hasHead;
     }
 
     public EntityVariant(String modid, String name, String texture) {
-        this.texture = ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + texture + ".png");
+        this.texture = new ResourceLocation(modid, "textures/entity/" + texture + ".png");
         this.name = name;
         this.hasHead = true;
     }
 
     public EntityVariant(String modid, String name, String texture, boolean hasHead) {
-        this.texture = ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + texture + ".png");
+        this.texture = new ResourceLocation(modid, "textures/entity/" + texture + ".png");
         this.name = name;
         this.hasHead = hasHead;
     }

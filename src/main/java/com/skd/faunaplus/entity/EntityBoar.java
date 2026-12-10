@@ -52,7 +52,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.ForgeEventFactory;
 
@@ -65,8 +65,8 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
 
     public EntityBoar(EntityType<? extends EntityBoar> entityType, Level worldIn) {
         super(entityType, worldIn);
-        this.setPathfindingMalus(PathType.DANGER_OTHER, 0.0F);
-        this.setPathfindingMalus(PathType.DAMAGE_OTHER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.DANGER_OTHER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.DAMAGE_OTHER, 0.0F);
     }
 
     @Override
@@ -312,8 +312,8 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
 }

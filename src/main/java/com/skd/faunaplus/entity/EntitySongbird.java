@@ -1,6 +1,7 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.nbt.CompoundTag;
 import com.google.common.collect.Sets;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalWithSelectiveTypes;
@@ -96,7 +97,7 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
         if (world instanceof Level && !((Level) world).isLoaded(blockpos)) {
             BlockState state = this.level().getBlockState(blockpos.below());
             Block block = state.getBlock();
-            return block instanceof LeavesBlock || block == Blocks.SHORT_GRASS || state.is(BlockTags.LOGS)
+            return block instanceof LeavesBlock || block == Blocks.GRASS || state.is(BlockTags.LOGS)
                     || block == Blocks.AIR && this.level().getMaxLocalRawBrightness(blockpos) > 8 && super.checkSpawnRules(world, reason);
         } else {
             return super.checkSpawnRules(world, reason);
@@ -113,9 +114,9 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(LANDED, true);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(LANDED, true);
     }
 
     @Override
@@ -204,8 +205,8 @@ public class EntitySongbird extends EntityAnimalWithSelectiveTypes implements Fl
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
     @Override

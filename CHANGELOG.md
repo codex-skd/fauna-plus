@@ -2,10 +2,10 @@
 
 ## 0.0.0-beta.1
 
-- Initial Forge release of this line: port of Fauna Plus to Minecraft 1.21.1 on Forge 52.1.21 (Java 21), from the
-  NeoForge 1.21.1 code base (features: 48 entities, items, blocks, loot, recipes, advancements, 12 languages).
-- Registration, config, biome spawns, network channel and client armor extensions rebuilt on the Forge API;
-  the squirrel-kill advancement counter is stored in the player's persistent data.
+- Initial Forge release of this line: port of Fauna Plus to Minecraft 1.20.1 on Forge 47.4.23 (Java 17), down-ported
+  from the Forge 1.21.1 code base (features: 48 entities, items, blocks, loot, recipes, advancements, 12 languages).
+- Data components replaced by item NBT, armor materials as plain `ArmorMaterial` objects, classic `SimpleChannel`
+  network, 1.20.1 data/advancement formats; the squirrel-kill counter stays in the player's persistent data.
 
 ## 0.0.0-beta.3
 

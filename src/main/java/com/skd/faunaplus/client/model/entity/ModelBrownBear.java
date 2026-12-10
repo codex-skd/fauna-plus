@@ -120,10 +120,10 @@ public class ModelBrownBear<T extends EntityBear> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.chest.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-        this.lLeg01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
-        this.rLeg01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
+        this.chest.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
+        this.lLeg01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
+        this.rLeg01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
     }
 
     @Override

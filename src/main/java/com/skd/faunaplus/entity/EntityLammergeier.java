@@ -10,7 +10,6 @@ import com.skd.faunaplus.entity.util.abstracts.EntityTameableWithTypes;
 import com.skd.faunaplus.imdlib.entity.interfaces.IVariantTypes;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -137,9 +136,9 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(EntityLammergeier.DATA_HEALTH_ID, 1.0F);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(EntityLammergeier.DATA_HEALTH_ID, 1.0F);
     }
 
     @Override
@@ -175,7 +174,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
 
         if(this.isTame()) {
             if(!itemstack.isEmpty()) {
-                FoodProperties food = itemstack.get(DataComponents.FOOD);
+                FoodProperties food = itemstack.getFoodProperties(this);
                 if(food != null) {
                     if(this.entityData.get(EntityLammergeier.DATA_HEALTH_ID) < 20.0F) {
                         if(!player.isCreative()) {
@@ -184,12 +183,12 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
                         for(int i = 0; i < 10; i++) {
                             this.level().addParticle(ParticleTypes.HAPPY_VILLAGER, getX() + (this.getRandom().nextFloat() - 0.5F), getY() + this.getRandom().nextFloat(), getZ() + (this.getRandom().nextFloat() - 0.5F), 0, 0, 0);
                         }
-                        this.heal((float) food.nutrition());
+                        this.heal((float) food.getNutrition());
                         return InteractionResult.SUCCESS;
                     }
                 }
             }
-            if(this.isOwnedBy(player) && !this.isVehicle() && !this.level().isClientSide && this.tickCount - this.lastTick > 13 && !itemstack.has(DataComponents.FOOD)) {
+            if(this.isOwnedBy(player) && !this.isVehicle() && !this.level().isClientSide && this.tickCount - this.lastTick > 13 && !itemstack.isEdible()) {
                 if(!this.isInSittingPose() && !this.isOrderedToSit()) {
                     this.setTarget(null);
                     this.navigation.stop();
@@ -283,8 +282,8 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
     }
 
     @Override
-    public void setTame(boolean tamed, boolean updateAttributes) {
-        super.setTame(tamed, updateAttributes);
+    public void setTame(boolean tamed) {
+        super.setTame(tamed);
         if(tamed) {
             this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0D);
         } else {

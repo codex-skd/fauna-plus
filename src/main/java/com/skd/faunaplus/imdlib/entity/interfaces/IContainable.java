@@ -7,15 +7,13 @@ package com.skd.faunaplus.imdlib.entity.interfaces;
 
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
 import com.skd.faunaplus.imdlib.item.IContainerItem;
-import net.minecraft.core.component.DataComponents;
+import com.skd.faunaplus.imdlib.util.registry.IMDDataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 
 public interface IContainable {
 
@@ -26,7 +24,7 @@ public interface IContainable {
     default void setContainerData(ItemStack container) {
         Mob entity = this.getImplementation();
         if (entity.hasCustomName()) {
-            container.set(DataComponents.CUSTOM_NAME, entity.getCustomName());
+            container.setHoverName(entity.getCustomName());
         }
         CompoundTag customTag = new CompoundTag();
         this.writeFromContainerToEntity(customTag);
@@ -37,10 +35,10 @@ public interface IContainable {
                 IContainerItem.setVariant(container, variant);
             }
         }
-        CustomData.set(DataComponents.CUSTOM_DATA, container, customTag);
+        IMDDataComponents.setCustomData(container, customTag);
         CompoundTag entityTag = new CompoundTag();
         if (entity.saveAsPassenger(entityTag)) {
-            CustomData.set(DataComponents.ENTITY_DATA, container, entityTag);
+            container.getOrCreateTag().put(IMDDataComponents.BUCKET_ENTITY_DATA_TAG, entityTag);
         }
     }
 
@@ -60,8 +58,9 @@ public interface IContainable {
         return getContainableContainer().getEmptyContainerItem();
     }
 
-    default void registerFromContainerKey(SynchedEntityData.Builder builder) {
-        builder.define(getContainableContainer().getFromContainerDataKey(), false);
+    default void registerFromContainerKey() {
+        // 1.20.1 has no SynchedEntityData.Builder; define directly on the entity data.
+        this.getImplementation().getEntityData().define(getContainableContainer().getFromContainerDataKey(), false);
     }
 
     default boolean isFromContainer() {

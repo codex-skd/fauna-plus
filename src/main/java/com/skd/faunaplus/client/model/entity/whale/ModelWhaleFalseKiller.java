@@ -119,11 +119,11 @@ public class ModelWhaleFalseKiller<T extends EntityWhale> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
         if (!inWater) {
             matrixStackIn.translate(0F, 0.25F, 0F);
         }
-        this.Body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+        this.Body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
     }
 
     @Override
@@ -135,7 +135,7 @@ public class ModelWhaleFalseKiller<T extends EntityWhale> extends ModelBAP<T> {
                 this.Body.xRot = pitch == 0 ? 0 : (float) ((pitch / Math.abs(pitch)) * Math.min(Math.abs(pitch), Math.toRadians(45F)));
                 this.Body.yRot = rad(netHeadYaw);
             } else {
-                this.Body.yRot = -rad(ModMathHelper.interpolateRotation(entity.yBodyRot, entity.yBodyRotO, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)));
+                this.Body.yRot = -rad(ModMathHelper.interpolateRotation(entity.yBodyRot, entity.yBodyRotO, Minecraft.getInstance().getFrameTime()));
                 this.Body.xRot = 0F;
             }
             {

@@ -1,7 +1,6 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.block;
 
-import com.mojang.serialization.MapCodec;
 import com.skd.faunaplus.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,23 +21,18 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 public class BlockTrillium extends BushBlock implements EntityBlock {
 
     private static final VoxelShape SHAPE = Shapes.box(0.15F, 0.0F, 0.15F, 0.85F, 0.9F, 0.85F);
 
-    public static final MapCodec<BlockTrillium> CODEC = simpleCodec(p -> new BlockTrillium());
 
     public BlockTrillium() {
         super(Properties.of().mapColor(MapColor.PLANT).instabreak().sound(SoundType.GRASS).noCollission().pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends BushBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext ctx) {
@@ -46,7 +40,7 @@ public class BlockTrillium extends BushBlock implements EntityBlock {
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos neighbor, boolean bl) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos neighbor, boolean bl) {
         super.neighborChanged(state, level, pos, block, neighbor, bl);
         if (!level.getBlockState(neighbor).isFaceSturdy(level, neighbor, Direction.UP) && pos.below().equals(neighbor)) {
             level.destroyBlock(pos, true);
@@ -71,7 +65,7 @@ public class BlockTrillium extends BushBlock implements EntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 

@@ -19,7 +19,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
 
 public abstract class EntityCrocidilian extends EntityAnimalWithTypes implements Enemy {
@@ -27,9 +27,9 @@ public abstract class EntityCrocidilian extends EntityAnimalWithTypes implements
     public EntityCrocidilian(EntityType<? extends EntityCrocidilian> entityType, Level level) {
         super(entityType, level);
         this.moveControl = new HybridMoveController(this);
-        this.setPathfindingMalus(PathType.WALKABLE, 1.5F);
-        this.setPathfindingMalus(PathType.WATER, 1.5F);
-        this.setPathfindingMalus(PathType.WATER_BORDER, 1F);
+        this.setPathfindingMalus(BlockPathTypes.WALKABLE, 1.5F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 1.5F);
+        this.setPathfindingMalus(BlockPathTypes.WATER_BORDER, 1F);
     }
 
     @Override
@@ -72,7 +72,7 @@ public abstract class EntityCrocidilian extends EntityAnimalWithTypes implements
     }
 
     @Override
-    public boolean canBeLeashed() {
+    public boolean canBeLeashed(Player player) {
         return false;
     }
 

@@ -36,7 +36,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashSet;
@@ -44,7 +44,7 @@ import java.util.Set;
 
 public class EntityBobbitWorm extends EntityAnimalWithTypes {
 
-    public static final TagKey<Block> BOBBIT_BURROWABLE = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "bobbit_burrowable"));
+    public static final TagKey<Block> BOBBIT_BURROWABLE = TagKey.create(Registries.BLOCK, new ResourceLocation(FaunaPlus.MODID, "bobbit_burrowable"));
     protected static final EntityDataAccessor<Integer> ATTACK_STATE = SynchedEntityData.defineId(EntityBobbitWorm.class, EntityDataSerializers.INT);
     private float lastAttack = 0;
     private float lastGrab = 0;
@@ -52,7 +52,7 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
 
     public EntityBobbitWorm(EntityType<? extends EntityBobbitWorm> entityType, Level worldIn) {
         super(entityType, worldIn);
-        this.setPathfindingMalus(PathType.WATER, 10F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 10F);
     }
 
     @Override
@@ -66,9 +66,9 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(ATTACK_STATE, 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(ATTACK_STATE, 0);
     }
 
     public int getAttackState() {
@@ -104,7 +104,7 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
             below = here;
             here = this.level().getBlockState(pos.above());
         }
-        return below.is(BOBBIT_BURROWABLE) && here.isPathfindable(PathComputationType.WATER) && here.getFluidState().is(FluidTags.WATER);
+        return below.is(BOBBIT_BURROWABLE) && here.isPathfindable(this.level(), pos, PathComputationType.WATER) && here.getFluidState().is(FluidTags.WATER);
     }
 
     @Override
@@ -209,7 +209,7 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
     }
 
     @Override
-    protected int getBaseExperienceReward() {
+    public int getExperienceReward() {
         return 1 + this.level().random.nextInt(3);
     }
 

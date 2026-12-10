@@ -130,9 +130,8 @@ public abstract class EntityBAPCephalopod extends EntityWaterMobPathing {
     }
 
     @Override
-    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
-        EntityDimensions size = super.getDefaultDimensions(poseIn);
-        return size.withEyeHeight(size.height() * 0.5F);
+    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions dimensions) {
+        return dimensions.height * 0.5F;
     }
 
     @Override

@@ -23,6 +23,16 @@ public class ItemHorseshoeCrabBlood extends Item {
         super(properties);
     }
 
+    @Override
+    public boolean hasCraftingRemainingItem(ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public ItemStack getCraftingRemainingItem(ItemStack stack) {
+        return new ItemStack(Items.GLASS_BOTTLE);
+    }
+
     public boolean cure(LivingEntity entity) {
         if(entity.level().isClientSide) {
             return false;
@@ -36,7 +46,7 @@ public class ItemHorseshoeCrabBlood extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+    public int getUseDuration(ItemStack stack) {
         return 32;
     }
 
@@ -52,7 +62,7 @@ public class ItemHorseshoeCrabBlood extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> list, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level level, List<Component> list, TooltipFlag flag) {
         list.add(Component.translatable("tooltip.fauna_plus.cures_wither").withStyle(ChatFormatting.GREEN));
     }
 

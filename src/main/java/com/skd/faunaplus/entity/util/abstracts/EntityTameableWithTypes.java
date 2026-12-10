@@ -20,9 +20,9 @@ public abstract class EntityTameableWithTypes extends EntityTameableBetterAnimal
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        this.registerTypeKey(builder);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.registerTypeKey();
     }
 
     @Override
@@ -38,8 +38,8 @@ public abstract class EntityTameableWithTypes extends EntityTameableBetterAnimal
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return this.initAgeableData(world, reason, super.finalizeSpawn(world, difficulty, reason, livingdata));
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return this.initAgeableData(world, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag));
     }
 
     @Override

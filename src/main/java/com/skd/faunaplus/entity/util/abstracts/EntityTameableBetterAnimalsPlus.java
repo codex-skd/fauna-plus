@@ -44,7 +44,7 @@ public abstract class EntityTameableBetterAnimalsPlus extends TamableAnimal impl
             String id = BuiltInRegistries.ITEM.getKey(item).toString();
             for(String itemsId : items) {
                 if(itemsId.startsWith("#")) {
-                    if(item.builtInRegistryHolder().is(TagKey.create(Registries.ITEM, ResourceLocation.parse(itemsId.substring(1))))) {
+                    if(item.builtInRegistryHolder().is(TagKey.create(Registries.ITEM, new ResourceLocation(itemsId.substring(1))))) {
                         return true;
                     }
                 } else if(id.equals(itemsId)) {

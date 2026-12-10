@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": {
+    "item": "fauna_plus:crayfish_blue"
+  },
+  "result": "fauna_plus:crayfish_cooked",
+  "experience": 0.0,
+  "cookingtime": 100
+}

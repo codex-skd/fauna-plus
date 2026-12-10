@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "fauna_plus:pheasantraw"
+  },
+  "result": "fauna_plus:pheasantcooked",
+  "experience": 0.3,
+  "cookingtime": 200
+}

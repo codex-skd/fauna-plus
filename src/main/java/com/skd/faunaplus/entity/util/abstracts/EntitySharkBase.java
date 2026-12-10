@@ -80,9 +80,9 @@ public abstract class EntitySharkBase extends EntityWaterMobPathingWithSelective
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
         this.setInitialHunger();
-        return super.finalizeSpawn(world, difficulty, reason, livingdata);
+        return super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag);
     }
 
     @Override

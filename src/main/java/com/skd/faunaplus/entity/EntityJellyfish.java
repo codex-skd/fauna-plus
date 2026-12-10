@@ -6,7 +6,6 @@ import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -31,7 +30,6 @@ import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
@@ -172,13 +170,13 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
     /* NBT AND TYPE CODE: */
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(EntityJellyfish.SIZE, 1F);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(EntityJellyfish.SIZE, 1F);
     }
 
     @Override
-    protected EntityDimensions getDefaultDimensions(Pose pose) {
+    public EntityDimensions getDimensions(Pose pose) {
         float size = this.entityData.get(EntityJellyfish.SIZE);
         return EntityDimensions.scalable(size, size).scale(this.getScale());
     }
@@ -191,7 +189,7 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
     @Override
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
-        compound.putFloat("Size", this.getDimensions(Pose.STANDING).width());
+        compound.putFloat("Size", this.getDimensions(Pose.STANDING).width);
     }
 
     @Override
@@ -202,8 +200,8 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        livingdata = super.finalizeSpawn(world, difficulty, reason, livingdata);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        livingdata = super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag);
         String i = this.getRandomType().getName();
         float rand = (this.random.nextInt(30) + 1F) / 50F + 0.05F;
 
@@ -273,9 +271,9 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
     @Override
     public void setContainerData(ItemStack bucket) {
         super.setContainerData(bucket);
-        CompoundTag tag = bucket.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        CompoundTag tag = bucket.getOrCreateTag();
         tag.putFloat("JellyfishSizeTag", this.entityData.get(EntityJellyfish.SIZE));
-        CustomData.set(DataComponents.CUSTOM_DATA, bucket, tag);
+        bucket.setTag(tag);
     }
 
     @Override
@@ -287,7 +285,7 @@ public class EntityJellyfish extends EntityWaterMobWithTypesBucketable {
     }
 
     public static void bucketTooltip(EntityTypeContainer<? extends Mob> container, ItemStack stack, Level worldIn, List<Component> tooltip) {
-        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains("JellyfishSizeTag", Tag.TAG_FLOAT)) {
             tooltip.add(Component.translatable("tooltip.fauna_plus.size", tag.getFloat("JellyfishSizeTag")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         }

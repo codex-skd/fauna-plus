@@ -21,7 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.HashMap;
 
@@ -41,7 +41,7 @@ public class RenderGenericHead implements BlockEntityRenderer<HeadBlockEntity> {
                 if (headItem == null) {
                     continue;
                 }
-                typeMap.put(headItem.id, type.getModelSupplier().get().apply(headItem.id).apply(ctx.bakeLayer(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(type.getMod(), type.getModelLocation().apply(headItem.id)), "main"))));
+                typeMap.put(headItem.id, type.getModelSupplier().get().apply(headItem.id).apply(ctx.bakeLayer(new ModelLayerLocation(new ResourceLocation(type.getMod(), type.getModelLocation().apply(headItem.id)), "main"))));
             }
         }
     }
@@ -82,7 +82,7 @@ public class RenderGenericHead implements BlockEntityRenderer<HeadBlockEntity> {
             rotX = facing == Direction.UP ? -90F : 0.0F;
         }
         model.setupAnim(null, skullRotation, rotX, 0.0F, 0.0F, 0.0F);
-        model.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutoutNoCull(texture)), packedLightIn, packedOverlayIn, -1);
+        model.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutoutNoCull(texture)), packedLightIn, packedOverlayIn, 1.0F, 1.0F, 1.0F, 1.0F);
         matrixStackIn.popPose();
     }
 }

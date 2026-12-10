@@ -16,7 +16,7 @@ import net.minecraft.util.Mth;
 
 public class RenderTarantulaHair extends EntityRenderer<EntityTarantulaHair> {
 
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/projectile/tarantula_hair.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(FaunaPlus.MODID, "textures/entity/projectile/tarantula_hair.png");
 
     public RenderTarantulaHair(EntityRendererProvider.Context ctx) {
         super(ctx);
@@ -53,7 +53,7 @@ public class RenderTarantulaHair extends EntityRenderer<EntityTarantulaHair> {
     }
 
     public void vert(PoseStack.Pose pose, VertexConsumer vertexBuilder, int x, int y, int z, float texU, float texV, int normX, int normZ, int normY, int light) {
-        vertexBuilder.addVertex(pose, (float) x, (float) y, (float) z).setColor(255, 255, 255, 255).setUv(texU, texV).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, (float) normX, (float) normY, (float) normZ);
+        vertexBuilder.vertex(pose.pose(), (float) x, (float) y, (float) z).color(255, 255, 255, 255).uv(texU, texV).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose.normal(), (float) normX, (float) normY, (float) normZ).endVertex();
     }
 
     @Override

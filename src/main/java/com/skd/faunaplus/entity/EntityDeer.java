@@ -1,6 +1,7 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.nbt.CompoundTag;
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalEatsGrassWithTypes;
@@ -114,8 +115,8 @@ public class EntityDeer extends EntityAnimalEatsGrassWithTypes {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
     @Override
@@ -152,7 +153,7 @@ public class EntityDeer extends EntityAnimalEatsGrassWithTypes {
 
         public EntityDeerVariant(String nameTexture) {
             super(FaunaPlus.MODID, nameTexture, "deer_" + nameTexture);
-            this.christmasTexture = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/deer_" + nameTexture + "_christmas.png");
+            this.christmasTexture = new ResourceLocation(FaunaPlus.MODID, "textures/entity/deer_" + nameTexture + "_christmas.png");
         }
 
         @Override

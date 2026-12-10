@@ -2,7 +2,6 @@
 package com.skd.faunaplus.entity.util.abstracts;
 
 import com.skd.faunaplus.entity.ai.PeacefulNearestAttackableTargetGoal;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -26,7 +25,7 @@ import java.util.function.Predicate;
 
 public abstract class EntityEelBase extends EntityWaterMobPathingWithTypesBucketable {
 
-    private static final Predicate<ItemEntity> ITEM_SELECTOR = (item) -> !item.hasPickUpDelay() && item.isAlive() && item.getItem().has(DataComponents.FOOD);
+    private static final Predicate<ItemEntity> ITEM_SELECTOR = (item) -> !item.hasPickUpDelay() && item.isAlive() && item.getItem().isEdible();
     private int collideWithItemTicks = 0;
     private ItemEntity collidedItem = null;
 
@@ -79,10 +78,10 @@ public abstract class EntityEelBase extends EntityWaterMobPathingWithTypesBucket
                     collideWithItemTicks = 0;
                     ItemEntity item = collidedItem;
                     ItemStack stack = item.getItem();
-                    if (stack.has(DataComponents.FOOD)) {
-                        FoodProperties food = stack.get(DataComponents.FOOD);
+                    if (stack.isEdible()) {
+                        FoodProperties food = stack.getFoodProperties(this);
                         if (food != null) {
-                            this.heal(food.saturation());
+                            this.heal(food.getSaturationModifier());
                         }
                         item.discard();
                         collidedItem = null;
@@ -119,7 +118,7 @@ public abstract class EntityEelBase extends EntityWaterMobPathingWithTypesBucket
     }
 
     protected static boolean isHoldingFood(LivingEntity entity) {
-        return entity.getMainHandItem().has(DataComponents.FOOD) || entity.getOffhandItem().has(DataComponents.FOOD);
+        return entity.getMainHandItem().isEdible() || entity.getOffhandItem().isEdible();
     }
 
     public class MoveToFoodItemsGoal extends Goal {

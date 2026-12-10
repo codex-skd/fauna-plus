@@ -9,7 +9,7 @@ import com.skd.faunaplus.entity.util.abstracts.EntityTameableBetterAnimalsPlus;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -18,7 +18,9 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -54,11 +56,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.ForgeEventFactory;
 
 public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHaveHunger<EntityTameableBetterAnimalsPlus> {
+    private static final TagKey<Item> MEAT = TagKey.create(Registries.ITEM, new ResourceLocation("minecraft", "meat"));
 
     public static final String HOSTILE_DAYTIME_KEY = "hostile_during_daytime";
     public static boolean client_hostile_override = false;
@@ -79,7 +83,7 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
         this.goalSelector.addGoal(3, new BreedGoal(this, 1D));
         this.goalSelector.addGoal(4, new LeapAtTargetGoal(this, 0.4F));
         this.goalSelector.addGoal(5, new MeleeAttackGoal(this, 1.0D, true));
-        this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.0D, 10.0F, 2.0F));
+        this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.0D, 10.0F, 2.0F, false));
         this.goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
@@ -129,18 +133,18 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
         ItemStack itemstack = player.getItemInHand(hand);
         if(this.isTame()) {
             if(!itemstack.isEmpty()) {
-                FoodProperties food = itemstack.get(DataComponents.FOOD);
-                if(food != null && itemstack.is(ItemTags.MEAT) && this.entityData.get(DATA_HEALTH_ID) < TAMED_HEALTH) {
+                FoodProperties food = itemstack.getFoodProperties(this);
+                if(food != null && itemstack.is(MEAT) && this.entityData.get(DATA_HEALTH_ID) < TAMED_HEALTH) {
                     if(!player.isCreative()) {
                         itemstack.shrink(1);
                     }
 
-                    this.heal(food.nutrition());
+                    this.heal(food.getNutrition());
                     return InteractionResult.SUCCESS;
                 }
             }
 
-            if (this.isOwnedBy(player) && !this.level().isClientSide && !this.isFood(itemstack) && (!itemstack.has(DataComponents.FOOD) || !itemstack.is(ItemTags.MEAT))) {
+            if (this.isOwnedBy(player) && !this.level().isClientSide && !this.isFood(itemstack) && (!itemstack.isEdible() || !itemstack.is(MEAT))) {
                 this.setOrderedToSit(!this.isInSittingPose());
                 this.jumping = false;
                 this.navigation.stop();
@@ -213,7 +217,7 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
         EntityCoyote coyote = getContainer().getEntityType().create(world);
 
         if(this.isTame()) {
-            coyote.setTame(true, true);
+            coyote.setTame(true);
             coyote.setOwnerUUID(this.getOwnerUUID());
         }
         return coyote;
@@ -254,9 +258,9 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(DATA_HEALTH_ID, 1.0F);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(DATA_HEALTH_ID, 1.0F);
     }
 
     @Override
@@ -312,8 +316,8 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
     }
 
     @Override
-    public void setTame(boolean tamed, boolean updateAttributes) {
-        super.setTame(tamed, updateAttributes);
+    public void setTame(boolean tamed) {
+        super.setTame(tamed);
         if(tamed) {
             this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(TAMED_HEALTH);
         } else {
@@ -340,8 +344,8 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
     }
 
     @Override
-    public boolean canBeLeashed() {
-        return this.isTame() && super.canBeLeashed();
+    public boolean canBeLeashed(Player player) {
+        return this.isTame() && super.canBeLeashed(player);
     }
 
 }

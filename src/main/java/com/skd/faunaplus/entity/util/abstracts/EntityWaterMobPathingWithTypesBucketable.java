@@ -20,9 +20,9 @@ public abstract class EntityWaterMobPathingWithTypesBucketable extends EntityWat
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        this.registerFromContainerKey(builder);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.registerFromContainerKey();
     }
 
     @Override

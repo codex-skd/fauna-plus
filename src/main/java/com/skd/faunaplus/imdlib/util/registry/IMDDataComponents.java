@@ -1,45 +1,53 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for Forge 1.21.1 in Fauna Plus.
+ * Adapted for Forge 1.20.1 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util.registry;
 
-import com.mojang.serialization.Codec;
-import com.skd.faunaplus.imdlib.IMDLib;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
 
 /**
- * Data component holders. Registration must be triggered during the mod constructor, before registry events fire.
+ * Data component holders. 1.20.1 has no data components: the bucket variant and the
+ * custom entity data are stored in plain ItemStack NBT instead. Shared tag keys are
+ * defined here so item and entity code agree on the layout.
  */
 public final class IMDDataComponents {
 
-    private static RegistryObject<DataComponentType<String>> BUCKET_VARIANT;
+    /** Stack tag key holding the variant id of a container item. */
+    public static final String BUCKET_VARIANT_TAG = "BucketVariant";
+    /** Stack tag key holding custom per-container entity data. */
+    public static final String CUSTOM_ENTITY_DATA_TAG = "CustomEntityData";
+    /** Stack tag key holding the full saved entity NBT of a container item. */
+    public static final String BUCKET_ENTITY_DATA_TAG = "BucketEntityData";
 
     private IMDDataComponents() {
     }
 
-    /** Creates and registers the data component holder. Call once from the mod constructor; never reads the value. */
+    /** Kept for API parity; nothing to register on 1.20.1. */
     public static synchronized void init() {
-        if (BUCKET_VARIANT == null) {
-            String modid = IMDLib.getRegistries().map(RegistrarManager::getModId).orElse("fauna_plus");
-            DeferredRegister<DataComponentType<?>> register = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, modid);
-            BUCKET_VARIANT = register.register("bucket_variant", () -> DataComponentType.<String>builder()
-                    .persistent(Codec.STRING)
-                    .networkSynchronized(ByteBufCodecs.STRING_UTF8)
-                    .build());
-            register.register(FMLJavaModLoadingContext.get().getModEventBus());
-        }
     }
 
-    /** Returns the component type; only valid once registries are bound (after the mod constructor). */
-    public static DataComponentType<String> bucketVariant() {
-        init();
-        return BUCKET_VARIANT.get();
+    /** Reads the variant id stored on the stack, or an empty string if absent. */
+    public static String getVariant(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        return tag != null ? tag.getString(BUCKET_VARIANT_TAG) : "";
+    }
+
+    /** Stores the variant id on the stack. */
+    public static void setVariant(ItemStack stack, String variant) {
+        stack.getOrCreateTag().putString(BUCKET_VARIANT_TAG, variant);
+    }
+
+    /** Reads the custom entity data tag of a container item stack (never null). */
+    public static CompoundTag getCustomData(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        return tag != null ? tag.getCompound(CUSTOM_ENTITY_DATA_TAG) : new CompoundTag();
+    }
+
+    /** Writes the custom entity data tag to a container item stack. */
+    public static void setCustomData(ItemStack stack, CompoundTag data) {
+        stack.getOrCreateTag().put(CUSTOM_ENTITY_DATA_TAG, data);
     }
 }

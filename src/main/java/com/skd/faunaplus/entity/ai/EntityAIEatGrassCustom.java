@@ -17,7 +17,7 @@ import java.util.function.Predicate;
 
 public class EntityAIEatGrassCustom extends Goal {
 
-    private static final Predicate<BlockState> IS_GRASS = BlockStatePredicate.forBlock(Blocks.SHORT_GRASS);
+    private static final Predicate<BlockState> IS_GRASS = BlockStatePredicate.forBlock(Blocks.GRASS);
     protected final Mob eater;
     protected final Level world;
     protected int eatingGrassTimer;

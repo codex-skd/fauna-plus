@@ -8,9 +8,9 @@ import com.skd.faunaplus.entity.EntityOctopus;
 import com.skd.faunaplus.entity.EntitySquirrel;
 import com.skd.faunaplus.init.ModAttachments;
 import com.skd.faunaplus.init.ModTriggers;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -32,7 +32,7 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = FaunaPlus.MODID)
 public class AdvancementEvents {
 
-    private static final ResourceLocation SQUIRREL_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel_kill_100");
+    private static final ResourceLocation SQUIRREL_ADVANCEMENT = new ResourceLocation(FaunaPlus.MODID, "squirrel_kill_100");
 
     private static boolean isBear(LivingEntity entity) {
         return entity instanceof EntityBear || entity instanceof EntityBearNeutral || entity instanceof PolarBear;
@@ -66,8 +66,8 @@ public class AdvancementEvents {
     }
 
     private static void countSquirrelKill(ServerPlayer player) {
-        AdvancementHolder holder = player.server.getAdvancements().get(SQUIRREL_ADVANCEMENT);
-        if (holder != null && player.getAdvancements().getOrStartProgress(holder).isDone()) {
+        Advancement advancement = player.server.getAdvancements().getAdvancement(SQUIRREL_ADVANCEMENT);
+        if (advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone()) {
             return;
         }
         int kills = ModAttachments.SQUIRREL_KILLS.get(player) + 1;
@@ -89,9 +89,9 @@ public class AdvancementEvents {
         if (!(be instanceof JukeboxBlockEntity jukebox)) {
             return;
         }
-        boolean added = jukebox.getTheItem().isEmpty();
-        ItemStack disc = added ? event.getItemStack() : jukebox.getTheItem();
-        if (disc.has(DataComponents.JUKEBOX_PLAYABLE)) {
+        boolean added = jukebox.getFirstItem().isEmpty();
+        ItemStack disc = added ? event.getItemStack() : jukebox.getFirstItem();
+        if (disc.is(ItemTags.MUSIC_DISCS)) {
             onDiscUse(added, player);
         }
     }

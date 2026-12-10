@@ -27,7 +27,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacementType;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.Item;
@@ -85,24 +85,24 @@ public class EntityRegistrarHandler {
         for (EntityTypeContainer<?> container : ENTITIES.values()) {
             if (container instanceof EntityTypeContainerContainable<?, ?>) {
                 EntityTypeContainerContainable<?, ?> c = (EntityTypeContainerContainable<?, ?>) container;
-                ResourceLocation containerKey = ResourceLocation.fromNamespaceAndPath(modid, c.getContainerItemName());
+                ResourceLocation containerKey = new ResourceLocation(modid, c.getContainerItemName());
                 if (!items.contains(containerKey)) {
                     items.register(containerKey, c::getContainerItem);
                 }
-                ResourceLocation emptyContainerKey = ResourceLocation.fromNamespaceAndPath(modid, c.getEmptyContainerItemName());
+                ResourceLocation emptyContainerKey = new ResourceLocation(modid, c.getEmptyContainerItemName());
                 if (!emptyContainerKey.getPath().isEmpty() && !items.contains(emptyContainerKey)) {
                     items.register(emptyContainerKey, c::getEmptyContainerItem);
                 }
             }
             if (container.hasEgg()) {
-                container.egg = items.register(ResourceLocation.fromNamespaceAndPath(container.getModId(), container.getEntityName().toLowerCase() + "_spawn_egg"), () -> new ModSpawnEggItem(container));
+                container.egg = items.register(new ResourceLocation(container.getModId(), container.getEntityName().toLowerCase() + "_spawn_egg"), () -> new ModSpawnEggItem(container));
             }
         }
         Registrar<BlockEntityType<?>> blockEntities = IMDLib.getRegistry(Registries.BLOCK_ENTITY_TYPE);
-        blockEntities.register(ResourceLocation.fromNamespaceAndPath(modid, "head"), HeadBlockEntity.HEAD_TYPE::get);
+        blockEntities.register(new ResourceLocation(modid, "head"), HeadBlockEntity.HEAD_TYPE::get);
         Registrar<EntityType<?>> entityTypes = IMDLib.getRegistry(Registries.ENTITY_TYPE);
         for (EntityTypeContainer<?> container : ENTITIES.values()) {
-            ResourceLocation rl = ResourceLocation.fromNamespaceAndPath(modid, container.getEntityName());
+            ResourceLocation rl = new ResourceLocation(modid, container.getEntityName());
             entityTypes.register(rl, container::getEntityType);
             container.registerPlacement();
         }
@@ -134,7 +134,7 @@ public class EntityRegistrarHandler {
     private void onRegisterSpawnPlacements(SpawnPlacementRegisterEvent event) {
         for (EntityTypeContainer<?> container : PENDING_PLACEMENTS) {
             EntityTypeContainer<? extends Mob> c = (EntityTypeContainer<? extends Mob>) container;
-            SpawnPlacementType placementType = c.getDefinition().getPlacementType();
+            SpawnPlacements.Type placementType = c.getDefinition().getPlacementType();
             Heightmap.Types heightmap = c.getDefinition().getPlacementHeightMapType();
             SpawnPlacements.SpawnPredicate<? extends Mob> predicate = c.getDefinition().getPlacementPredicate();
             event.register(c.getEntityType(), placementType, heightmap, (SpawnPlacements.SpawnPredicate) predicate, SpawnPlacementRegisterEvent.Operation.REPLACE);

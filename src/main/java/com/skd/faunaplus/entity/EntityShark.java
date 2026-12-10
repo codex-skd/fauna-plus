@@ -223,7 +223,7 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
     }
 
     @Override
-    protected EntityDimensions getDefaultDimensions(Pose pose) {
+    public EntityDimensions getDimensions(Pose pose) {
         String variantName = this.getVariantNameOrEmpty();
         switch(variantName) {
             case "whale":
@@ -236,7 +236,7 @@ public class EntityShark extends EntitySharkBase implements IPeacefulAware {
 
     @Override
     public boolean isPushable() {
-        return this.getDimensions(Pose.STANDING).width() < 3F;
+        return this.getDimensions(Pose.STANDING).width < 3F;
     }
 
     @Override

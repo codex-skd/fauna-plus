@@ -54,9 +54,9 @@ public class EntityCrab extends EntityCrabLikeBase {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(CRAB_RAVE, 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(CRAB_RAVE, 0);
     }
 
     public int getIsCrabRave() {
@@ -107,8 +107,8 @@ public class EntityCrab extends EntityCrabLikeBase {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
     @Override

@@ -43,9 +43,9 @@ public abstract class EntityTameableFlyingWithTypes extends EntityTameableWithTy
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(FLYING, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(FLYING, false);
     }
 
     @Override

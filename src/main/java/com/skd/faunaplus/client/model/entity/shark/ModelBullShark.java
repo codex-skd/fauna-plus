@@ -132,7 +132,7 @@ public class ModelBullShark extends ModelBAP<EntityShark> {
     }
 
     public static void animate(EntityShark entity, float ageInTicks, ModelPart body, ModelPart tail00, ModelPart tail01, ModelPart tail02, ModelPart lowerJaw) {
-        body.xRot = Mth.clampedLerp(entity.lastRotX, entity.rotX, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
+        body.xRot = Mth.clampedLerp(entity.lastRotX, entity.rotX, Minecraft.getInstance().getFrameTime());
         float motionFactor = Math.min((float) entity.getDeltaMovement().length() * 25F, 75);
         tail00.yRot = Mth.cos(ageInTicks * 0.25F) * 0.05F * motionFactor;
         tail01.yRot = Mth.cos(ageInTicks * 0.25F) * 0.05F * motionFactor;
@@ -148,8 +148,8 @@ public class ModelBullShark extends ModelBAP<EntityShark> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
+        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
     }
 
     @Override

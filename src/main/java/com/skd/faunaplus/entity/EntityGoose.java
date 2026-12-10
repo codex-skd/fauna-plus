@@ -11,7 +11,6 @@ import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModSounds;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -63,7 +62,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
@@ -91,7 +90,7 @@ public class EntityGoose extends EntityAnimalWithTypes {
         super(entityType, worldIn);
         this.setCanPickUpLoot(true);
         this.timeUntilNextEgg = this.random.nextInt(6000) + 6000;
-        this.setPathfindingMalus(PathType.WATER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
     }
 
     @Override
@@ -100,9 +99,8 @@ public class EntityGoose extends EntityAnimalWithTypes {
     }
 
     @Override
-    protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
-        net.minecraft.world.entity.EntityDimensions size = super.getDefaultDimensions(pose);
-        return size.withEyeHeight(size.height());
+    protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions dimensions) {
+        return dimensions.height;
     }
 
     @Override
@@ -144,9 +142,9 @@ public class EntityGoose extends EntityAnimalWithTypes {
             }
 
             @Override
-            protected void checkAndPerformAttack(LivingEntity p_190102_1_) {
+            protected void checkAndPerformAttack(LivingEntity p_190102_1_, double distToEnemySqr) {
                 if(attacksLeft > 0) {
-                    super.checkAndPerformAttack(p_190102_1_);
+                    super.checkAndPerformAttack(p_190102_1_, distToEnemySqr);
                 } else {
                     this.stop();
                 }
@@ -189,7 +187,7 @@ public class EntityGoose extends EntityAnimalWithTypes {
         if(!this.level().isClientSide) {
             if(this.isAlive() && this.isEffectiveAi()) {
                 ItemStack itemstack = this.getItemBySlot(EquipmentSlot.MAINHAND);
-                if(itemstack.has(DataComponents.FOOD) && this.getTarget() == null) {
+                if(itemstack.isEdible() && this.getTarget() == null) {
                     ++this.eatTicks;
                     if(this.eatTicks > 200) {
                         if(itemstack.getItem() == Items.BREAD) {
@@ -257,14 +255,14 @@ public class EntityGoose extends EntityAnimalWithTypes {
     }
 
     @Override
-    protected void dropAllDeathLoot(ServerLevel level, DamageSource damageSourceIn) {
+    protected void dropAllDeathLoot(DamageSource damageSourceIn) {
         ItemStack itemstack = this.getItemBySlot(EquipmentSlot.MAINHAND);
         if (!itemstack.isEmpty()) {
             this.spawnAtLocation(itemstack);
             this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         }
 
-        super.dropAllDeathLoot(level, damageSourceIn);
+        super.dropAllDeathLoot(damageSourceIn);
     }
 
     @Override
@@ -280,14 +278,14 @@ public class EntityGoose extends EntityAnimalWithTypes {
     @Override
     public boolean canHoldItem(ItemStack newStack) {
         ItemStack oldStack = this.getItemBySlot(EquipmentSlot.MAINHAND);
-        return !isPickupBlacklisted(newStack.getItem()) && (oldStack.isEmpty() || this.eatTicks == 0 && newStack.has(DataComponents.FOOD) && !oldStack.has(DataComponents.FOOD));
+        return !isPickupBlacklisted(newStack.getItem()) && (oldStack.isEmpty() || this.eatTicks == 0 && newStack.isEdible() && !oldStack.isEdible());
     }
 
     @SuppressWarnings("unchecked")
     public boolean isPickupBlacklisted(Item item) {
         for(String itemsId : (List<String>) getContainer().getCustomConfiguration().getAnyHolder(List.class, PICKUP_BLOCK_LIST_KEY).get()) {
             if (itemsId.startsWith("#")) {
-                if(item.builtInRegistryHolder().is(TagKey.create(Registries.ITEM, ResourceLocation.parse(itemsId.substring(1))))) {
+                if(item.builtInRegistryHolder().is(TagKey.create(Registries.ITEM, new ResourceLocation(itemsId.substring(1))))) {
                     return true;
                 }
             } else if(itemsId.equals(BuiltInRegistries.ITEM.getKey(item).toString())) {
@@ -301,7 +299,7 @@ public class EntityGoose extends EntityAnimalWithTypes {
         if (!stack.isEmpty() && !this.level().isClientSide) {
             ItemEntity itementity = new ItemEntity(this.level(), this.getX() + this.getLookAngle().x, this.getY() + 1.0D, this.getZ() + this.getLookAngle().z, stack);
             itementity.setPickUpDelay(40);
-            itementity.setThrower(this);
+            itementity.setThrower(this.getUUID());
             this.playSound(SoundEvents.FOX_SPIT, 1.0F, 1.0F);
             this.level().addFreshEntity(itementity);
         }
@@ -361,7 +359,7 @@ public class EntityGoose extends EntityAnimalWithTypes {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
         // getRandomType() should really pass in some more information...
         String[] types;
         switch (reason) {

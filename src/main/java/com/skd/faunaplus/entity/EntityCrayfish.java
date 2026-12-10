@@ -1,6 +1,7 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.nbt.CompoundTag;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.entity.util.abstracts.EntityAnimalWithTypes;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
@@ -21,13 +22,13 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 
 public class EntityCrayfish extends EntityAnimalWithTypes {
 
     public EntityCrayfish(EntityType<? extends EntityCrayfish> entityType, Level worldIn) {
         super(entityType, worldIn);
-        this.setPathfindingMalus(PathType.WATER, 10F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 10F);
     }
 
     @Override
@@ -43,8 +44,8 @@ public class EntityCrayfish extends EntityAnimalWithTypes {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
     @Override

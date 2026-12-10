@@ -1,0 +1,49 @@
+{
+  "display": {
+    "description": [
+      {
+        "text": "Tame a Feral Wolf\n",
+        "color": "gray"
+      },
+      {
+        "text": "I mean, it's in the name! How?!?",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "title": {
+      "text": "Taming the Untameable",
+      "bold": false,
+      "color": "green"
+    },
+    "icon": {
+      "item": "fauna_plus:feralwolfhead_timber"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tame_feralwolf": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fauna_plus:feralwolf"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tame_feralwolf"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}

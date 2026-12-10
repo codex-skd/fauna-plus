@@ -46,7 +46,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 
 import java.util.UUID;
 
@@ -57,9 +57,9 @@ public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<
 
     public EntityOctopus(EntityType<? extends EntityOctopus> entityType, Level world) {
         super(entityType, world);
-        this.setPathfindingMalus(PathType.WALKABLE, 1.5F);
-        this.setPathfindingMalus(PathType.WATER, 1.5F);
-        this.setPathfindingMalus(PathType.WATER_BORDER, 1F);
+        this.setPathfindingMalus(BlockPathTypes.WALKABLE, 1.5F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 1.5F);
+        this.setPathfindingMalus(BlockPathTypes.WATER_BORDER, 1F);
         this.moveControl = new HybridMoveController(this);
     }
 
@@ -86,7 +86,7 @@ public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<
         });
         this.targetSelector.addGoal(1, new OctopusAIAttackForFriend(this));
         this.targetSelector.addGoal(2, new PeacefulNearestAttackableTargetGoal<>(this, Player.class, 0, true, true, e -> (friend == null || ((Player) e).getGameProfile().getId() != friend) && e.distanceTo(EntityOctopus.this) < 4D && "blue_ringed".equals(EntityOctopus.this.getVariantNameOrEmpty())));
-        this.targetSelector.addGoal(3, new HungerNearestAttackableTargetGoal<>(this, WaterAnimal.class, 0, true, true, e -> !(e instanceof Enemy) && e.getDimensions(Pose.STANDING).width() < this.getDimensions(Pose.STANDING).width()));
+        this.targetSelector.addGoal(3, new HungerNearestAttackableTargetGoal<>(this, WaterAnimal.class, 0, true, true, e -> !(e instanceof Enemy) && e.getDimensions(Pose.STANDING).width < this.getDimensions(Pose.STANDING).width));
     }
 
     @Override
@@ -220,9 +220,9 @@ public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        this.registerTypeKey(builder);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.registerTypeKey();
     }
 
     @Override
@@ -245,9 +245,9 @@ public class EntityOctopus extends EntityBAPCephalopod implements IVariantTypes<
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
         this.setInitialHunger();
-        return this.initData(world, reason, super.finalizeSpawn(world, difficulty, reason, livingdata));
+        return this.initData(world, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag));
     }
 
     @Override

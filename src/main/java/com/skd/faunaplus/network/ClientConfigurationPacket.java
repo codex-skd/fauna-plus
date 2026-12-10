@@ -1,4 +1,4 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for Forge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.network;
 
 import com.skd.faunaplus.FaunaPlus;
@@ -7,20 +7,31 @@ import com.skd.faunaplus.entity.util.EntityTypeContainerBAPTameable;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
-public record ClientConfigurationPacket(boolean coyotesHostileDaytime, Map<String, String[]> tameItems) implements CustomPacketPayload {
+public class ClientConfigurationPacket {
 
-    public static final CustomPacketPayload.Type<ClientConfigurationPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "client_configuration"));
-    public static final StreamCodec<FriendlyByteBuf, ClientConfigurationPacket> STREAM_CODEC = StreamCodec.of(ClientConfigurationPacket::encode, ClientConfigurationPacket::decode);
+    private final boolean coyotesHostileDaytime;
+    private final Map<String, String[]> tameItems;
 
-    public static void encode(FriendlyByteBuf buf, ClientConfigurationPacket pkt) {
+    public ClientConfigurationPacket(boolean coyotesHostileDaytime, Map<String, String[]> tameItems) {
+        this.coyotesHostileDaytime = coyotesHostileDaytime;
+        this.tameItems = tameItems;
+    }
+
+    public boolean coyotesHostileDaytime() {
+        return this.coyotesHostileDaytime;
+    }
+
+    public Map<String, String[]> tameItems() {
+        return this.tameItems;
+    }
+
+    public static void encode(ClientConfigurationPacket pkt, FriendlyByteBuf buf) {
         buf.writeBoolean(ModEntities.COYOTE.getCustomConfiguration().getBoolean(EntityCoyote.HOSTILE_DAYTIME_KEY));
         buf.writeInt(pkt.tameItems.size());
         for (String key : pkt.tameItems.keySet()) {
@@ -67,11 +78,6 @@ public record ClientConfigurationPacket(boolean coyotesHostileDaytime, Map<Strin
                 cont2.setTameItems(items);
             }
         }
-    }
-
-    @Override
-    public CustomPacketPayload.Type<ClientConfigurationPacket> type() {
-        return TYPE;
     }
 
 }

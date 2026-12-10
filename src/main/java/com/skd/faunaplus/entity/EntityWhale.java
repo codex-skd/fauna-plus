@@ -104,7 +104,7 @@ public class EntityWhale extends EntityWaterMobPathingWithTypesAirBreathing impl
     }
 
     @Override
-    protected EntityDimensions getDefaultDimensions(Pose pose) {        String variantName = this.getVariantNameOrEmpty();
+    public EntityDimensions getDimensions(Pose pose) {        String variantName = this.getVariantNameOrEmpty();
         switch(variantName) {
             case "sperm":
             case "sperm_albino":
@@ -220,18 +220,18 @@ public class EntityWhale extends EntityWaterMobPathingWithTypesAirBreathing impl
         }
 
         @Override
-        protected void checkAndPerformAttack(LivingEntity p_190102_1_) {
+        protected void checkAndPerformAttack(LivingEntity p_190102_1_, double distToEnemySqr) {
             if(whale.attacksLeft > 0 || whale.isNarwhal()) {
-                super.checkAndPerformAttack(p_190102_1_);
+                super.checkAndPerformAttack(p_190102_1_, distToEnemySqr);
             } else {
                 this.stop();
             }
         }
 
         @Override
-        protected boolean canPerformAttack(LivingEntity entity) {
-            // 1.21.1 replacement for the original getAttackReachSqr override
-            return this.isTimeToAttack() && this.mob.distanceToSqr(entity) < this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
+        protected double getAttackReachSqr(LivingEntity attackTarget) {
+            // 1.20.1 replacement for canPerformAttack: reach check via getAttackReachSqr
+            return this.mob.getBbWidth() * this.mob.getBbWidth() + attackTarget.getBbWidth();
         }
 
         @Override

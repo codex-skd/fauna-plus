@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
 
 public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implements IContainable {
@@ -25,13 +25,13 @@ public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implement
 
     public EntityCrabLikeBase(EntityType<? extends EntityCrabLikeBase> type, Level worldIn) {
         super(type, worldIn);
-        this.setPathfindingMalus(PathType.WATER, 10F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 10F);
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        this.registerFromContainerKey(builder);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.registerFromContainerKey();
     }
 
     @Override
@@ -80,7 +80,7 @@ public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implement
     }
 
     @Override
-    protected int getBaseExperienceReward() {
+    public int getExperienceReward() {
         return 1 + this.level().random.nextInt(3);
     }
 
@@ -100,6 +100,6 @@ public abstract class EntityCrabLikeBase extends EntityAnimalWithTypes implement
     }
 
     public static <T extends EntityCrabLikeBase> boolean canCrabSpawn(EntityType<T> type, ServerLevelAccessor world, MobSpawnType reason, BlockPos pos, RandomSource rand) {
-        return (world.getBlockState(pos).isPathfindable(PathComputationType.WATER) || world.getBlockState(pos).isPathfindable(PathComputationType.LAND)) && !world.getBlockState(pos.below()).isPathfindable(PathComputationType.LAND) && !world.getBlockState(pos.below()).isPathfindable(PathComputationType.WATER);
+        return (world.getBlockState(pos).isPathfindable(world, pos, PathComputationType.WATER) || world.getBlockState(pos).isPathfindable(world, pos, PathComputationType.LAND)) && !world.getBlockState(pos.below()).isPathfindable(world, pos.below(), PathComputationType.LAND) && !world.getBlockState(pos.below()).isPathfindable(world, pos.below(), PathComputationType.WATER);
     }
 }

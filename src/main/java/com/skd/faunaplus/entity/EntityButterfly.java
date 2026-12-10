@@ -11,7 +11,6 @@ import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,7 +34,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -58,7 +56,7 @@ import java.util.function.Predicate;
 
 public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
 
-    public static final TagKey<Block> BUTTERFLY_GROWABLES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "butterfly_growables"));
+    public static final TagKey<Block> BUTTERFLY_GROWABLES = TagKey.create(Registries.BLOCK, new ResourceLocation(FaunaPlus.MODID, "butterfly_growables"));
     private static final EntityDataAccessor<Boolean> HAS_NECTAR = SynchedEntityData.defineId(EntityButterfly.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> LANDED = SynchedEntityData.defineId(EntityButterfly.class, EntityDataSerializers.INT);
     private static final TargetingConditions playerPredicate = TargetingConditions.forNonCombat().range(4.0D).ignoreLineOfSight();
@@ -71,10 +69,10 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(LANDED, 1);
-        builder.define(HAS_NECTAR, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(LANDED, 1);
+        this.getEntityData().define(HAS_NECTAR, false);
     }
 
     @Override
@@ -470,7 +468,7 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     @Override
-    public boolean canBeLeashed() {
+    public boolean canBeLeashed(Player player) {
         return false;
     }
 
@@ -492,10 +490,10 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
     @Override
     public void setContainerData(ItemStack bucket) {
         super.setContainerData(bucket);
-        CompoundTag tag = bucket.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        CompoundTag tag = bucket.getOrCreateTag();
         tag.putFloat("SizeTag", this.entityData.get(SIZE));
         tag.putBoolean("HasNectar", this.entityData.get(HAS_NECTAR));
-        bucket.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        bucket.setTag(tag);
     }
 
     @Override
@@ -508,8 +506,8 @@ public class EntityButterfly extends EntityAnimalWithTypesAndSizeContainable {
     }
 
     public static void bottleTooltip(EntityTypeContainerContainable<? extends Mob, ?> container, ItemStack stack, Level worldIn, List<Component> tooltip) {
-        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        if (!tag.isEmpty()) {
+        CompoundTag tag = stack.getTag();
+        if (tag != null && !tag.isEmpty()) {
             if (tag.contains("SizeTag", Tag.TAG_FLOAT)) {
                 tooltip.add(Component.translatable("tooltip.fauna_plus.size", tag.getFloat("SizeTag")).withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
             }

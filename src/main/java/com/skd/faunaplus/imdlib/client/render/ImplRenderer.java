@@ -51,24 +51,24 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<T>> extends BaseR
     }
 
     private static ResourceLocation tex(String modid, String location) {
-        return ResourceLocation.fromNamespaceAndPath(modid, "textures/entity/" + location + ".png");
+        return new ResourceLocation(modid, "textures/entity/" + location + ".png");
     }
 
     private static ModelLayerLocation mll(String modid, String location) {
-        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(modid, location), "main");
+        return new ModelLayerLocation(new ResourceLocation(modid, location), "main");
     }
 
     @Override
-    protected void setupRotations(T e, PoseStack s, float ageInTicks, float rotationYaw, float partialTicks, float extra) {
+    protected void setupRotations(T e, PoseStack s, float ageInTicks, float rotationYaw, float partialTicks) {
         if (applyRotations == null) {
-            super.setupRotations(e, s, ageInTicks, rotationYaw, partialTicks, extra);
+            super.setupRotations(e, s, ageInTicks, rotationYaw, partialTicks);
         } else {
             if (applyRotationsSuper == SuperCallApplyRotations.PRE) {
-                super.setupRotations(e, s, ageInTicks, rotationYaw, partialTicks, extra);
+                super.setupRotations(e, s, ageInTicks, rotationYaw, partialTicks);
             }
             applyRotations.applyRotations(e, s, ageInTicks, rotationYaw, partialTicks);
             if (applyRotationsSuper == SuperCallApplyRotations.POST) {
-                super.setupRotations(e, s, ageInTicks, rotationYaw, partialTicks, extra);
+                super.setupRotations(e, s, ageInTicks, rotationYaw, partialTicks);
             }
         }
     }

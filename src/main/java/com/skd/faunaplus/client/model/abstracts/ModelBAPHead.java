@@ -29,7 +29,7 @@ public abstract class ModelBAPHead<T extends Entity> extends ModelBAP<T> impleme
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
         matrixStackIn.pushPose();
         basePart().render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn);
         matrixStackIn.popPose();

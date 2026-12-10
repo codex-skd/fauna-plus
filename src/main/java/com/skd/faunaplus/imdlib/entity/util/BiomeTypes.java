@@ -82,13 +82,13 @@ public class BiomeTypes {
     public static void init() {
         HOT = get(Tags.Biomes.IS_HOT);
         COLD = get(Tags.Biomes.IS_COLD);
-        SPARSE = get(Tags.Biomes.IS_SPARSE_VEGETATION);
-        DENSE = get(Tags.Biomes.IS_DENSE_VEGETATION);
+        SPARSE = get(Tags.Biomes.IS_SPARSE);
+        DENSE = get(Tags.Biomes.IS_DENSE);
         WET = get(Tags.Biomes.IS_WET);
         DRY = get(Tags.Biomes.IS_DRY);
-        SAVANNA = get(Tags.Biomes.IS_SAVANNA);
-        CONIFEROUS = get(Tags.Biomes.IS_CONIFEROUS_TREE);
-        JUNGLE = get(Tags.Biomes.IS_JUNGLE);
+        SAVANNA = get(BiomeTags.IS_SAVANNA);
+        CONIFEROUS = get(Tags.Biomes.IS_CONIFEROUS);
+        JUNGLE = get(BiomeTags.IS_JUNGLE);
         SPOOKY = get(Tags.Biomes.IS_SPOOKY);
         DEAD = get(Tags.Biomes.IS_DEAD);
         LUSH = get(Tags.Biomes.IS_LUSH);
@@ -96,25 +96,27 @@ public class BiomeTypes {
         MAGICAL = get(Tags.Biomes.IS_MAGICAL);
         RARE = get(Tags.Biomes.IS_RARE);
         PLATEAU = get(Tags.Biomes.IS_PLATEAU);
-        MODIFIED = get(TagKey.create(Registries.BIOME, ResourceLocation.parse("fauna_plus:is_modified")));
-        OCEAN = get(Tags.Biomes.IS_OCEAN);
-        RIVER = get(Tags.Biomes.IS_RIVER);
-        WATER = get(Tags.Biomes.IS_AQUATIC);
-        BADLANDS = get(Tags.Biomes.IS_BADLANDS);
-        FOREST = get(Tags.Biomes.IS_FOREST);
+        MODIFIED = get(TagKey.create(Registries.BIOME, new ResourceLocation("fauna_plus:is_modified")));
+        // 1.20.1: Forge dropped some biome tag constants; the missing ones map onto the
+        // vanilla minecraft: tags (same names) or the nearest remaining forge: tag.
+        OCEAN = get(BiomeTags.IS_OCEAN);
+        RIVER = get(BiomeTags.IS_RIVER);
+        WATER = get(Tags.Biomes.IS_WATER);
+        BADLANDS = get(BiomeTags.IS_BADLANDS);
+        FOREST = get(BiomeTags.IS_FOREST);
         PLAINS = get(Tags.Biomes.IS_PLAINS);
-        HILL = get(Tags.Biomes.IS_HILL);
+        HILL = get(BiomeTags.IS_HILL);
         SWAMP = get(Tags.Biomes.IS_SWAMP);
         SANDY = get(Tags.Biomes.IS_SANDY);
         SNOWY = get(Tags.Biomes.IS_SNOWY);
         WASTELAND = get(Tags.Biomes.IS_WASTELAND);
-        BEACH = get(Tags.Biomes.IS_BEACH);
+        BEACH = get(BiomeTags.IS_BEACH);
         VOID = get(Tags.Biomes.IS_VOID);
         UNDERGROUND = get(Tags.Biomes.IS_UNDERGROUND);
-        PEAK = get(Tags.Biomes.IS_MOUNTAIN_PEAK);
-        SLOPE = get(Tags.Biomes.IS_MOUNTAIN_SLOPE);
+        PEAK = get(Tags.Biomes.IS_PEAK);
+        SLOPE = get(Tags.Biomes.IS_SLOPE);
         MOUNTAIN = get(Tags.Biomes.IS_MOUNTAIN);
-        OVERWORLD = get(Tags.Biomes.IS_OVERWORLD);
+        OVERWORLD = get(BiomeTags.IS_OVERWORLD);
         NETHER = get(BiomeTags.IS_NETHER);
         END = get(BiomeTags.IS_END);
     }

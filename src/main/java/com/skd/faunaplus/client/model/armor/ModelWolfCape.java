@@ -93,7 +93,7 @@ public class ModelWolfCape<T extends LivingEntity> extends HumanoidModel<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
         this.leftArm.visible = false;
         this.rightArm.visible = false;
         if (isPlayer) {
@@ -103,19 +103,19 @@ public class ModelWolfCape<T extends LivingEntity> extends HumanoidModel<T> {
             angle = Math.min(angle, 90F);
             matrixStackIn.mulPose(Axis.XP.rotationDegrees(angle));
             matrixStackIn.mulPose(Axis.ZP.rotationDegrees(f3_r / 2.0F));
-            super.renderToBuffer(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+            super.renderToBuffer(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
             matrixStackIn.popPose();
             this.wolfCapeArmL1.visible = true;
             this.wolfCapeArmR1.visible = true;
             this.wolfCapeMain.visible = false;
-            super.renderToBuffer(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+            super.renderToBuffer(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
             this.wolfCapeArmL1.visible = false;
             this.wolfCapeArmR1.visible = false;
             this.wolfCapeMain.visible = true;
         } else {
             this.wolfCapeArmL1.visible = true;
             this.wolfCapeArmR1.visible = true;
-            super.renderToBuffer(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+            super.renderToBuffer(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
         }
     }
 
@@ -124,7 +124,7 @@ public class ModelWolfCape<T extends LivingEntity> extends HumanoidModel<T> {
         this.isPlayer = entity instanceof Player;
         if (isPlayer) {
             Player player = (Player) entity;
-            float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+            float partialTicks = Minecraft.getInstance().getFrameTime();
             double d0 = player.xCloakO + (player.xCloak - player.xCloakO) * (double) partialTicks - (player.xo + (player.getX() - player.xo) * (double) partialTicks);
             double d1 = player.yCloakO + (player.yCloak - player.yCloakO) * (double) partialTicks - (player.yo + (player.getY() - player.yo) * (double) partialTicks);
             double d2 = player.zCloakO + (player.zCloak - player.zCloakO) * (double) partialTicks - (player.zo + (player.getZ() - player.zo) * (double) partialTicks);

@@ -1,6 +1,6 @@
 # Fauna Plus
 
-Forge 1.21.1 port of Better Animals Plus (Minecraft 1.21.1, Forge 52.1.21, Java 21).
+Forge 1.20.1 port of Better Animals Plus (Minecraft 1.20.1, Forge 47.4.23, Java 17).
 
 Status: **0.0.0-beta.1** — public beta. Includes 48 entities (mobs, projectiles and
 throwable bird eggs) with spawn eggs, food and material items, 30 decorative mob heads,
@@ -19,6 +19,7 @@ blocks (trillium, raw/cooked turkey), entity loot tables, crafting/smoking recip
 | 26.2 | Forge 65.1.4 or newer | 25 |
 | 26.1.2 | Forge 64.1.4 or newer | 25 |
 | 1.21.1 | Forge 52.1.21 or newer | 21 |
+| 1.20.1 | Forge 47.4.23 or newer | 17 |
 
 ## Credits and license
 

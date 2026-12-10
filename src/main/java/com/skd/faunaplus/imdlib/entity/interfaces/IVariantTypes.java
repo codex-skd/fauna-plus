@@ -6,22 +6,22 @@
 package com.skd.faunaplus.imdlib.entity.interfaces;
 
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
+import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.level.LevelAccessor;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
 public interface IVariantTypes<T extends Mob> extends IContainerEntity<T> {
 
-    default void registerTypeKey(SynchedEntityData.Builder builder) {
-        builder.define(getContainer().getVariantDataKey(), getContainer().getVariants().get(0).getName());
+    default void registerTypeKey() {
+        // 1.20.1 has no SynchedEntityData.Builder; define directly on the entity data.
+        this.getImplementation().getEntityData().define(getContainer().getVariantDataKey(), getContainer().getVariants().get(0).getName());
     }
 
     default String getVariantString() {

@@ -31,9 +31,9 @@ public abstract class EntityWaterMobPathingWithTypesAirBreathing extends EntityW
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(MOISTNESS, 2400);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(MOISTNESS, 2400);
     }
 
     @Override

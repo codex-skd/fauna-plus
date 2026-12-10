@@ -70,12 +70,12 @@ public class ModelLamprey<T extends LivingEntity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
         if (putOnSide) {
             matrixStackIn.mulPose(Axis.ZP.rotationDegrees(90F));
             matrixStackIn.translate(1.5F, -1.75F, 0F);
         }
-        this.body01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+        this.body01.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
     }
 
     @Override

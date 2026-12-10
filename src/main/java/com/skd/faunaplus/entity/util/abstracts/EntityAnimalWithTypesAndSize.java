@@ -26,13 +26,13 @@ public abstract class EntityAnimalWithTypesAndSize extends EntityAnimalWithTypes
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(SIZE, 1F);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(SIZE, 1F);
     }
 
     @Override
-    protected EntityDimensions getDefaultDimensions(Pose pose) {
+    public EntityDimensions getDimensions(Pose pose) {
         float size = this.entityData.get(SIZE);
         return EntityDimensions.scalable(size, size);
     }
@@ -45,7 +45,7 @@ public abstract class EntityAnimalWithTypesAndSize extends EntityAnimalWithTypes
     @Override
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
-        compound.putFloat("Size", this.getDimensions(Pose.STANDING).width());
+        compound.putFloat("Size", this.getDimensions(Pose.STANDING).width);
     }
 
     @Override
@@ -56,8 +56,8 @@ public abstract class EntityAnimalWithTypesAndSize extends EntityAnimalWithTypes
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        livingdata = super.finalizeSpawn(world, difficulty, reason, livingdata);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        livingdata = super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag);
         if (!this.isBaby()) {
             IVariant i = this.getRandomType();
             float rand = this.getRandomizedSize();

@@ -11,7 +11,6 @@ import com.skd.faunaplus.item.ItemCape;
 import com.skd.faunaplus.item.ItemHorseshoeCrabBlood;
 import com.skd.faunaplus.item.ItemThrowableCustomEgg;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
@@ -20,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -54,14 +54,14 @@ public class ModItems {
     public static final RegistryObject<Item> FRIED_EGG = ITEMS.register("fried_egg", () -> new ItemBetterFood(5, 1.5F, 16, true));
     public static final RegistryObject<Item> CALAMARI_RAW = ITEMS.register("calamari_raw", () -> new ItemBetterFood(2, 0.25F, 32, true));
     public static final RegistryObject<Item> CALAMARI_COOKED = ITEMS.register("calamari_cooked", () -> new ItemBetterFood(7, 0.65F, 32, true));
-    public static final RegistryObject<Item> HORSESHOE_CRAB_BLOOD = ITEMS.register("horseshoe_crab_blood", () -> new ItemHorseshoeCrabBlood(new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE)));
+    public static final RegistryObject<Item> HORSESHOE_CRAB_BLOOD = ITEMS.register("horseshoe_crab_blood", () -> new ItemHorseshoeCrabBlood(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> QUETZAL_FEATHER = ITEMS.register("quetzal_feather", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> PHEASANT_EGG = ITEMS.register("pheasant_egg", () -> new ItemThrowableCustomEgg<>(new Item.Properties(), () -> ModEntities.PROJECTILE_PHEASANT_EGG.get(), EntityPheasantEgg::new, EntityPheasantEgg::new));
     public static final RegistryObject<Item> TURKEY_EGG = ITEMS.register("turkey_egg", () -> new ItemThrowableCustomEgg<>(new Item.Properties(), () -> ModEntities.PROJECTILE_TURKEY_EGG.get(), EntityTurkeyEgg::new, EntityTurkeyEgg::new));
     public static final RegistryObject<Item> GOOSE_EGG = ITEMS.register("goose_egg", () -> new ItemThrowableCustomEgg<>(new Item.Properties(), () -> ModEntities.PROJECTILE_GOOSE_EGG.get(), EntityGooseEgg::new, EntityGooseEgg::new));
     public static final RegistryObject<Item> GOLDEN_GOOSE_EGG = ITEMS.register("golden_goose_egg", () -> new ItemThrowableCustomEgg<>(new Item.Properties(), () -> ModEntities.PROJECTILE_GOLDEN_GOOSE_EGG.get(), EntityGoldenGooseEgg::new, EntityGoldenGooseEgg::new) {
         @Override
-        public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
             tooltip.add(Component.translatable("tooltip.fauna_plus.golden_goose_egg").withStyle(ChatFormatting.YELLOW).withStyle(ChatFormatting.BOLD));
         }
     });
@@ -82,15 +82,15 @@ public class ModItems {
     public static final RegistryObject<Item> ADVANCEMENT_ICON_BADGER = ITEMS.register("advancement_icon_badger", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ADVANCEMENT_ICON_SUCCENING = ITEMS.register("advancement_icon_succening", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ADVANCEMENT_ICON_OCTOPUS = ITEMS.register("advancement_icon_octopus", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> WOLF_CAPE_CLASSIC = ITEMS.register("wolf_cape_classic", () -> new ItemCape(ModArmorMaterials.holder(ModArmorMaterials.WOLF_CAPE_CLASSIC), new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(5))));
-    public static final RegistryObject<Item> WOLF_CAPE_TIMBER = ITEMS.register("wolf_cape_timber", () -> new ItemCape(ModArmorMaterials.holder(ModArmorMaterials.WOLF_CAPE_TIMBER), new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(5))));
-    public static final RegistryObject<Item> WOLF_CAPE_BLACK = ITEMS.register("wolf_cape_black", () -> new ItemCape(ModArmorMaterials.holder(ModArmorMaterials.WOLF_CAPE_BLACK), new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(5))));
-    public static final RegistryObject<Item> WOLF_CAPE_ARCTIC = ITEMS.register("wolf_cape_arctic", () -> new ItemCape(ModArmorMaterials.holder(ModArmorMaterials.WOLF_CAPE_ARCTIC), new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(5))));
-    public static final RegistryObject<Item> WOLF_CAPE_BROWN = ITEMS.register("wolf_cape_brown", () -> new ItemCape(ModArmorMaterials.holder(ModArmorMaterials.WOLF_CAPE_BROWN), new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(5))));
-    public static final RegistryObject<Item> WOLF_CAPE_RED = ITEMS.register("wolf_cape_red", () -> new ItemCape(ModArmorMaterials.holder(ModArmorMaterials.WOLF_CAPE_RED), new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(5))));
-    public static final RegistryObject<Item> BEAR_CAPE_BROWN = ITEMS.register("bear_cape_brown", () -> new ItemCape(ModArmorMaterials.holder(ModArmorMaterials.BEAR_CAPE_BROWN), new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(5))));
-    public static final RegistryObject<Item> BEAR_CAPE_BLACK = ITEMS.register("bear_cape_black", () -> new ItemCape(ModArmorMaterials.holder(ModArmorMaterials.BEAR_CAPE_BLACK), new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(5))));
-    public static final RegistryObject<Item> BEAR_CAPE_KERMODE = ITEMS.register("bear_cape_kermode", () -> new ItemCape(ModArmorMaterials.holder(ModArmorMaterials.BEAR_CAPE_KERMODE), new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(5))));
+    public static final RegistryObject<Item> WOLF_CAPE_CLASSIC = ITEMS.register("wolf_cape_classic", () -> new ItemCape(ModArmorMaterials.WOLF_CAPE_CLASSIC, new Item.Properties().durability(80)));
+    public static final RegistryObject<Item> WOLF_CAPE_TIMBER = ITEMS.register("wolf_cape_timber", () -> new ItemCape(ModArmorMaterials.WOLF_CAPE_TIMBER, new Item.Properties().durability(80)));
+    public static final RegistryObject<Item> WOLF_CAPE_BLACK = ITEMS.register("wolf_cape_black", () -> new ItemCape(ModArmorMaterials.WOLF_CAPE_BLACK, new Item.Properties().durability(80)));
+    public static final RegistryObject<Item> WOLF_CAPE_ARCTIC = ITEMS.register("wolf_cape_arctic", () -> new ItemCape(ModArmorMaterials.WOLF_CAPE_ARCTIC, new Item.Properties().durability(80)));
+    public static final RegistryObject<Item> WOLF_CAPE_BROWN = ITEMS.register("wolf_cape_brown", () -> new ItemCape(ModArmorMaterials.WOLF_CAPE_BROWN, new Item.Properties().durability(80)));
+    public static final RegistryObject<Item> WOLF_CAPE_RED = ITEMS.register("wolf_cape_red", () -> new ItemCape(ModArmorMaterials.WOLF_CAPE_RED, new Item.Properties().durability(80)));
+    public static final RegistryObject<Item> BEAR_CAPE_BROWN = ITEMS.register("bear_cape_brown", () -> new ItemCape(ModArmorMaterials.BEAR_CAPE_BROWN, new Item.Properties().durability(80)));
+    public static final RegistryObject<Item> BEAR_CAPE_BLACK = ITEMS.register("bear_cape_black", () -> new ItemCape(ModArmorMaterials.BEAR_CAPE_BLACK, new Item.Properties().durability(80)));
+    public static final RegistryObject<Item> BEAR_CAPE_KERMODE = ITEMS.register("bear_cape_kermode", () -> new ItemCape(ModArmorMaterials.BEAR_CAPE_KERMODE, new Item.Properties().durability(80)));
     public static final RegistryObject<BlockItem> TRILLIUM = ITEMS.register("trillium", () -> new BlockItem(ModBlocks.TRILLIUM.get(), new Item.Properties()));
     public static final RegistryObject<BlockItem> TURKEY_RAW_BLOCK = ITEMS.register("turkey_raw", () -> new BlockItem(ModBlocks.TURKEY_RAW.get(), new Item.Properties()));
     public static final RegistryObject<BlockItem> TURKEY_COOKED_BLOCK = ITEMS.register("turkey_cooked", () -> new BlockItem(ModBlocks.TURKEY_COOKED.get(), new Item.Properties()));

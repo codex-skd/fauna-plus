@@ -18,7 +18,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacementType;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -54,7 +54,7 @@ public abstract class AbstractEntityBuilder<T extends Mob, C extends EntityTypeC
     protected EntityTypeContainer.CustomConfigurationLoad customClientConfigLoad;
     protected EntityTypeContainer.CustomConfigurationInit customClientConfigInit;
     protected Supplier<Set<ResourceKey<Biome>>> defaultBiomeSupplier;
-    protected SpawnPlacementType placementType;
+    protected SpawnPlacements.Type placementType;
     protected Heightmap.Types heightMapType;
     protected SpawnPlacements.SpawnPredicate<T> placementPredicate;
     protected int variantCount = 0;
@@ -178,7 +178,7 @@ public abstract class AbstractEntityBuilder<T extends Mob, C extends EntityTypeC
     }
 
     @Override
-    public B placement(SpawnPlacementType type, Heightmap.Types heightMap, SpawnPlacements.SpawnPredicate<T> predicate) {
+    public B placement(SpawnPlacements.Type type, Heightmap.Types heightMap, SpawnPlacements.SpawnPredicate<T> predicate) {
         if (!hasSpawns) {
             throw new RuntimeException("You must specify spawns before placement");
         }
@@ -190,17 +190,17 @@ public abstract class AbstractEntityBuilder<T extends Mob, C extends EntityTypeC
 
     @Override
     public B defaultPlacement(SpawnPlacements.SpawnPredicate<T> predicate) {
-        return placement(net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, predicate);
+        return placement(SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, predicate);
     }
 
     @Override
     public B waterPlacement() {
-        return placement(net.minecraft.world.entity.SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, EntityTypeContainer::waterSpawn);
+        return placement(SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, EntityTypeContainer::waterSpawn);
     }
 
     @Override
     public B waterPlacement(SpawnPlacements.SpawnPredicate<T> predicate) {
-        return placement(net.minecraft.world.entity.SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, predicate);
+        return placement(SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, predicate);
     }
 
     @Override

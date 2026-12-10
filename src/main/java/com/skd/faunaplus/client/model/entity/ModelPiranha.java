@@ -92,14 +92,14 @@ public class ModelPiranha<T extends Entity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack stack, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBuffer(PoseStack stack, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
         stack.pushPose();
         {
             if (!this.isInWater) {
                 stack.mulPose(Axis.ZP.rotationDegrees(90F));
                 stack.translate(2F, -1F, 0F);
             }
-            this.body.render(stack, bufferIn, packedLightIn, packedOverlayIn, color);
+            this.body.render(stack, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
         }
         stack.popPose();
     }

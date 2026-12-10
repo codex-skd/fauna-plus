@@ -138,18 +138,18 @@ public class ModelSaltwaterEel<T extends LivingEntity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack stack, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBuffer(PoseStack stack, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
         stack.pushPose();
         if (!inWater) {
             stack.translate(0F, 0.5F, 0F);
         }
-        this.body00.render(stack, bufferIn, packedLightIn, packedOverlayIn, color);
+        this.body00.render(stack, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
         stack.popPose();
     }
 
     @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+        float partialTicks = Minecraft.getInstance().getFrameTime();
         float ticks = ageInTicks / 5F + (float) entity.getDeltaMovement().length() * 0.05F;
         float factor = 1F;
         float offset = 0F;

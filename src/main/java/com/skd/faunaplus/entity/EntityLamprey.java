@@ -124,11 +124,15 @@ public class EntityLamprey extends EntityWaterMobPathingWithTypesBucketable impl
     }
 
 
-    // 1.21.1 replacement for getMyRidingOffset(): same seat height as the original on the latched target.
+    // 1.20.1 replacement for getVehicleAttachmentPoint(): same seat height as the original on the latched target.
     @Override
-    public net.minecraft.world.phys.Vec3 getVehicleAttachmentPoint(net.minecraft.world.entity.Entity vehicle) {
-        double offset = vehicle instanceof net.minecraft.world.entity.player.Player ? vehicle.getBbHeight() - 2.25F : vehicle.getBbHeight() * 0.5D - 1.25D;
-        return new net.minecraft.world.phys.Vec3(0.0D, vehicle.getBbHeight() * 0.25D - offset, 0.0D);
+    public double getMyRidingOffset() {
+        net.minecraft.world.entity.Entity vehicle = this.getVehicle();
+        if (vehicle != null) {
+            double offset = vehicle instanceof net.minecraft.world.entity.player.Player ? vehicle.getBbHeight() - 2.25F : vehicle.getBbHeight() * 0.5D - 1.25D;
+            return vehicle.getBbHeight() * 0.25D - offset;
+        }
+        return super.getMyRidingOffset();
     }
 
 }

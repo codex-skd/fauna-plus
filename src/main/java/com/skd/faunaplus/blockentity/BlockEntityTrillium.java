@@ -6,7 +6,6 @@ import com.skd.faunaplus.init.ModBlockEntities;
 import com.skd.faunaplus.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -18,9 +17,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class BlockEntityTrillium extends BlockEntity {
 
-    public static final ResourceLocation TEXTURE_BASE = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/flora/trillium_base.png");
-    public static final ResourceLocation TEXTURE_YELLOW = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/flora/trillium_yellow.png");
-    public static final ResourceLocation TEXTURE_PURPLE = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/flora/trillium_purple.png");
+    public static final ResourceLocation TEXTURE_BASE = new ResourceLocation(FaunaPlus.MODID, "textures/entity/flora/trillium_base.png");
+    public static final ResourceLocation TEXTURE_YELLOW = new ResourceLocation(FaunaPlus.MODID, "textures/entity/flora/trillium_yellow.png");
+    public static final ResourceLocation TEXTURE_PURPLE = new ResourceLocation(FaunaPlus.MODID, "textures/entity/flora/trillium_purple.png");
 
     private static final String keyType = "trilliumType";
     private static final String keyModel = "trilliumModel";
@@ -47,8 +46,8 @@ public class BlockEntityTrillium extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
+    public void load(CompoundTag compound) {
+        super.load(compound);
         if (compound.contains(keyType)) {
             this.typeNum = compound.getInt(keyType);
         } else {
@@ -62,8 +61,8 @@ public class BlockEntityTrillium extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compoundTag, HolderLookup.Provider registries) {
-        super.saveAdditional(compoundTag, registries);
+    protected void saveAdditional(CompoundTag compoundTag) {
+        super.saveAdditional(compoundTag);
         compoundTag.putInt(keyType, this.typeNum);
         compoundTag.putInt(keyModel, this.modelNum);
     }
@@ -101,9 +100,9 @@ public class BlockEntityTrillium extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag nbt = super.getUpdateTag(registries);
-        saveAdditional(nbt, registries);
+    public CompoundTag getUpdateTag() {
+        CompoundTag nbt = super.getUpdateTag();
+        saveAdditional(nbt);
         return nbt;
     }
 

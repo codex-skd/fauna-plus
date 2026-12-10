@@ -353,7 +353,7 @@ public class EntityTypeContainer<T extends Mob> {
                 Function<Supplier<List<? extends String>>, Set<ResourceKey<Biome>>> biomesLoader = configList -> {
                     HashSet<ResourceKey<Biome>> biomeKeys = new HashSet<>();
                     for (String biomeName : configList.get()) {
-                        ResourceLocation rl = ResourceLocation.parse(biomeName);
+                        ResourceLocation rl = new ResourceLocation(biomeName);
                         try {
                             Registry<Biome> reg = IMDLib.getStaticServerInstance().registryAccess().registryOrThrow(Registries.BIOME);
                             Biome biome = reg.get(rl);

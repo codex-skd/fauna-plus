@@ -1,6 +1,7 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 1.21.1 in Fauna Plus. */
 package com.skd.faunaplus.entity;
 
+import net.minecraft.nbt.CompoundTag;
 import com.google.common.collect.Sets;
 import com.skd.faunaplus.entity.util.EntityUtil;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
@@ -49,7 +50,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.Set;
 import java.util.function.Predicate;
@@ -91,7 +92,7 @@ public class EntityQuetzal extends Animal implements FlyingAnimal, IContainerEnt
         if (world instanceof Level && !((Level) world).isLoaded(blockpos)) {
             BlockState state = this.level().getBlockState(blockpos.below());
             Block block = state.getBlock();
-            return block instanceof LeavesBlock || block == Blocks.SHORT_GRASS || state.is(BlockTags.LOGS)
+            return block instanceof LeavesBlock || block == Blocks.GRASS || state.is(BlockTags.LOGS)
                     || block == Blocks.AIR && this.level().getMaxLocalRawBrightness(blockpos) > 8 && super.checkSpawnRules(world, reason);
         } else {
             return super.checkSpawnRules(world, reason);
@@ -108,9 +109,9 @@ public class EntityQuetzal extends Animal implements FlyingAnimal, IContainerEnt
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(LANDED, true);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(LANDED, true);
     }
 
     @Override
@@ -168,8 +169,8 @@ public class EntityQuetzal extends Animal implements FlyingAnimal, IContainerEnt
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
     @Nullable

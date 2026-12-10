@@ -12,7 +12,6 @@ import com.skd.faunaplus.init.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.Vec3i;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -24,6 +23,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
@@ -56,15 +56,19 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.animal.Salmon;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
 
 public class EntityBear extends Animal implements IHaveHunger<EntityBear>, IContainerEntity<EntityBear> {
+
+    /** 1.21.1 vanilla ItemTags.MEAT; 1.20.1 has no such tag constant, resolved by resource data. */
+    private static final TagKey<Item> MEAT = TagKey.create(Registries.ITEM, new ResourceLocation("minecraft", "meat"));
     private static final EntityDataAccessor<Boolean> IS_STANDING = SynchedEntityData.defineId(EntityBear.class, EntityDataSerializers.BOOLEAN);
     private float clientSideStandAnimation0;
     private float clientSideStandAnimation;
@@ -73,8 +77,8 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
 
     public EntityBear(EntityType<? extends EntityBear> entityType, Level worldIn) {
         super(entityType, worldIn);
-        this.setPathfindingMalus(PathType.DANGER_OTHER, 0.0F);
-        this.setPathfindingMalus(PathType.DAMAGE_OTHER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.DANGER_OTHER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.DAMAGE_OTHER, 0.0F);
     }
 
     @Override
@@ -159,7 +163,7 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return stack.is(ItemTags.FISHES) || (stack.has(DataComponents.FOOD) && stack.is(ItemTags.MEAT));
+        return stack.is(ItemTags.FISHES) || (stack.isEdible() && stack.is(MEAT));
     }
 
     public boolean isPeaceful() {
@@ -173,8 +177,8 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
     }
 
     @Override
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "entities/bear_brown"));
+    protected ResourceLocation getDefaultLootTable() {
+        return new ResourceLocation(FaunaPlus.MODID, "entities/bear_brown");
     }
 
     @Override
@@ -220,13 +224,13 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
     }
 
     @Override
-    protected EntityDimensions getDefaultDimensions(Pose poseIn) {
+    public EntityDimensions getDimensions(Pose poseIn) {
         if(this.clientSideStandAnimation > 0.0F) {
             float f = this.clientSideStandAnimation / 6.0F;
             float f1 = 1.0F + f;
-            return super.getDefaultDimensions(poseIn).scale(1.0F, f1);
+            return super.getDimensions(poseIn).scale(1.0F, f1);
         } else {
-            return super.getDefaultDimensions(poseIn);
+            return super.getDimensions(poseIn);
         }
     }
 
@@ -234,8 +238,8 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
     public boolean doHurtTarget(Entity entityIn) {
         DamageSource source = this.damageSources().mobAttack(this);
         boolean flag = entityIn.hurt(source, (float) ((int) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue()));
-        if (flag && this.level() instanceof ServerLevel serverLevel) {
-            EnchantmentHelper.doPostAttackEffects(serverLevel, entityIn, source);
+        if (flag) {
+            EnchantmentHelper.doPostDamageEffects(this, entityIn);
         }
         return flag;
     }
@@ -268,9 +272,9 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(IS_STANDING, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(IS_STANDING, false);
     }
 
     class AttackPlayerGoal extends NearestAttackableTargetGoal<Player> {
@@ -332,14 +336,14 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
         }
 
         @Override
-        protected void checkAndPerformAttack(LivingEntity enemy) {
-            double distToEnemySqr = this.mob.distanceToSqr(enemy);
+        protected void checkAndPerformAttack(LivingEntity enemy, double distToEnemySqr) {
+            double distSqr = this.mob.distanceToSqr(enemy);
             double d0 = 8.0F + enemy.getBbWidth();
-            if (distToEnemySqr <= d0 && this.isTimeToAttack()) {
+            if (distSqr <= d0 && this.isTimeToAttack()) {
                 this.resetAttackCooldown();
                 this.mob.doHurtTarget(enemy);
                 EntityBear.this.setStanding(false);
-            } else if (distToEnemySqr <= d0 * 2.0D) {
+            } else if (distSqr <= d0 * 2.0D) {
                 if (this.isTimeToAttack()) {
                     EntityBear.this.setStanding(false);
                     this.resetAttackCooldown();
@@ -411,7 +415,7 @@ public class EntityBear extends Animal implements IHaveHunger<EntityBear>, ICont
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, SpawnGroupData spawnDataIn, CompoundTag dataTag) {
         this.setInitialHunger();
         if(spawnDataIn instanceof GroupData) {
             this.setAge(-24000);

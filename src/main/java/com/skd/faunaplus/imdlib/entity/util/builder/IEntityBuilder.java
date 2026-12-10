@@ -13,7 +13,7 @@ import com.skd.faunaplus.imdlib.util.HeadType;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacementType;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -41,7 +41,7 @@ public interface IEntityBuilder<T extends Mob, C extends EntityTypeContainer<T>,
 
     B clientConfig(EntityTypeContainer.CustomConfigurationInit configurationInit, EntityTypeContainer.CustomConfigurationLoad configurationLoad);
 
-    B placement(SpawnPlacementType type, Heightmap.Types heightMap, SpawnPlacements.SpawnPredicate<T> predicate);
+    B placement(SpawnPlacements.Type type, Heightmap.Types heightMap, SpawnPlacements.SpawnPredicate<T> predicate);
 
     B defaultPlacement(SpawnPlacements.SpawnPredicate<T> predicate);
 

@@ -33,7 +33,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 
 public class EntityPheasant extends EntityAnimalWithTypes {
 
@@ -48,7 +48,7 @@ public class EntityPheasant extends EntityAnimalWithTypes {
     public EntityPheasant(EntityType<? extends EntityPheasant> entityType, Level worldIn) {
         super(entityType, worldIn);
         this.setPeckTime(this.getNewPeck());
-        this.setPathfindingMalus(PathType.WATER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
         this.timeUntilNextEgg = this.random.nextInt(6000) + 6000;
     }
 
@@ -130,9 +130,9 @@ public class EntityPheasant extends EntityAnimalWithTypes {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(EntityPheasant.PECK_TIME, 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(EntityPheasant.PECK_TIME, 0);
     }
 
     public int getPeckTime() {
@@ -145,8 +145,8 @@ public class EntityPheasant extends EntityAnimalWithTypes {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
     @Override

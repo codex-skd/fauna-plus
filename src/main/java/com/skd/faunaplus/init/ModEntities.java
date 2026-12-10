@@ -80,7 +80,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Spider;
@@ -109,22 +109,20 @@ public class ModEntities {
     public static final EntityTypeContainer<EntityTurkey> TURKEY = H.add(EntityTurkey.class, EntityTurkey::new, "turkey", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 6.5D)
             .add(Attributes.MOVEMENT_SPEED, 0.25D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 1D), b -> b
             .spawn(MobCategory.CREATURE, 11, 1, 3)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, level, reason, pos, random) -> true)
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, level, reason, pos, random) -> true)
             .egg(0x857445, 0x5099ba)
             .size(1F, 1F)
             .biomes(c -> c.withTypes(BiomeTypes.FOREST).withoutTypes(BiomeTypes.SNOWY).onlyOverworld())
             .variants(4));
 
     public static final EntityTypeContainer<EntitySongbird> SONGBIRD = H.add(EntitySongbird.class, EntitySongbird::new, "songbird", () -> Mob.createMobAttributes()
-            .add(Attributes.FLYING_SPEED)
             .add(Attributes.MAX_HEALTH, 6.0D)
             .add(Attributes.FLYING_SPEED, 0.4D)
             .add(Attributes.MOVEMENT_SPEED, 0.2D), b -> b
             .spawn(MobCategory.CREATURE, 11, 1, 4)
-            .placement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING, EntitySongbird::canSongbirdSpawn)
+            .placement(SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING, EntitySongbird::canSongbirdSpawn)
             .egg(0x46f4d2, 0x7df442)
             .size(0.5F, 0.5F)
             .biomesOverworld(BiomeTypes.FOREST, BiomeTypes.PLAINS)
@@ -133,7 +131,7 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntityButterfly, ItemModEntityContainer<EntityButterfly>> BUTTERFLY = H.addContainable(EntityButterfly.class, EntityButterfly::new, "butterfly", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 2.0D), b -> b
             .spawn(MobCategory.AMBIENT, 10, 1, 3)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, (t, w, r, p, rng) -> p.getY() > w.getSeaLevel() && w.getBlockState(p).isAir() && (w.getBlockState(p.below()).is(BlockTags.LEAVES) || w.getBlockState(p.below()).getBlock() == Blocks.GRASS_BLOCK))
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, (t, w, r, p, rng) -> p.getY() > w.getSeaLevel() && w.getBlockState(p).isAir() && (w.getBlockState(p.below()).is(BlockTags.LEAVES) || w.getBlockState(p.below()).getBlock() == Blocks.GRASS_BLOCK))
             .egg(0x161d27, 0xb42d10)
             .size(0.35F, 0.35F)
             .despawn()
@@ -151,7 +149,7 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntityDragonfly, ItemModEntityContainer<EntityDragonfly>> DRAGONFLY = H.addContainable(EntityDragonfly.class, EntityDragonfly::new, "dragonfly", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 2.0D), b -> b
             .spawn(MobCategory.AMBIENT, 10, 1, 3)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, (t, w, r, p, rng) -> p.getY() > w.getSeaLevel() && w.getBlockState(p).isAir() && (w.getBlockState(p.below()).is(BlockTags.LEAVES) || w.getBlockState(p.below()).getBlock() == Blocks.GRASS_BLOCK))
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, (t, w, r, p, rng) -> p.getY() > w.getSeaLevel() && w.getBlockState(p).isAir() && (w.getBlockState(p.below()).is(BlockTags.LEAVES) || w.getBlockState(p.below()).getBlock() == Blocks.GRASS_BLOCK))
             .egg(0x40a605, 0x522601)
             .size(0.35F, 0.35F)
             .despawn()
@@ -165,23 +163,21 @@ public class ModEntities {
             .containers("bottled_%s", ItemModEntityContainer.get(FaunaPlus.TAB_SUPPLIER), "", c -> Items.GLASS_BOTTLE, EntityDragonfly::bottleTooltip));
 
     public static final EntityTypeContainer<EntityQuetzal> QUETZAL = H.add(EntityQuetzal.class, EntityQuetzal::new, "quetzal", () -> Mob.createMobAttributes()
-            .add(Attributes.FLYING_SPEED)
             .add(Attributes.MAX_HEALTH, 6.0D)
             .add(Attributes.FLYING_SPEED, 0.4D)
             .add(Attributes.MOVEMENT_SPEED, 0.2D), b -> b
             .spawn(MobCategory.AMBIENT, 11, 1, 4)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityQuetzal::canQuetzalSpawn)
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityQuetzal::canQuetzalSpawn)
             .egg(0x00A55F, 0x940E0E)
             .size(0.5F, 0.5F)
             .biomesOverworld(BiomeTypes.JUNGLE));
 
     public static final EntityTypeContainer<EntityHoatzin> HOATZIN = H.add(EntityHoatzin.class, EntityHoatzin::new, "hoatzin", () -> Mob.createMobAttributes()
-            .add(Attributes.FLYING_SPEED)
             .add(Attributes.MAX_HEALTH, 6.0D)
             .add(Attributes.FLYING_SPEED, 0.4D)
             .add(Attributes.MOVEMENT_SPEED, 0.2D), b -> b
             .spawn(MobCategory.AMBIENT, 11, 1, 4)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityHoatzin::canHoatzinSpawn)
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityHoatzin::canHoatzinSpawn)
             .egg(0x7A3518, 0xE1B886)
             .size(0.5F, 0.5F)
             .biomesOverworld(BiomeTypes.JUNGLE));
@@ -189,10 +185,9 @@ public class ModEntities {
     public static final EntityTypeContainer<EntityGoose> GOOSE = H.add(EntityGoose.class, EntityGoose::new, "goose", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 8D)
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
             .spawn(MobCategory.CREATURE, 15, 2, 5)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityGoose::canGooseSpawn)
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityGoose::canGooseSpawn)
             .egg(0xd3cfcf, 0x5e5752)
             .size(1F, 1F)
             .biomes(c -> c
@@ -206,7 +201,7 @@ public class ModEntities {
             .add(Attributes.MAX_HEALTH, 4.5D)
             .add(Attributes.MOVEMENT_SPEED, 0.5D), b -> b
             .spawn(MobCategory.CREATURE, 8, 1, 3)
-            .placement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING, EntitySquirrel::canSquirrelSpawn)
+            .placement(SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING, EntitySquirrel::canSquirrelSpawn)
             .egg(0x89806f, 0xb2a489)
             .size(0.5F, 0.5F)
             .biomesOverworld(BiomeTypes.FOREST)
@@ -224,27 +219,27 @@ public class ModEntities {
             .variants("american", "european", "honey"));
 
     public static final RegistrySupplier<EntityType<EntityBadgerDirt>> PROJECTILE_BADGER_DIRT =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "badgerdirt"),
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(new ResourceLocation(FaunaPlus.MODID, "badgerdirt"),
                     () -> EntityType.Builder.<EntityBadgerDirt>of(EntityBadgerDirt::new, MobCategory.MISC).sized(1.2F, 1.2F).clientTrackingRange(4).updateInterval(10).build("badgerdirt"));
 
     public static final RegistrySupplier<EntityType<EntityTarantulaHair>> PROJECTILE_TARANTULA_HAIR =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "tarantulahair"),
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(new ResourceLocation(FaunaPlus.MODID, "tarantulahair"),
                     () -> EntityType.Builder.<EntityTarantulaHair>of(EntityTarantulaHair::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(10).build("tarantulahair"));
 
     public static final RegistrySupplier<EntityType<EntityPheasantEgg>> PROJECTILE_PHEASANT_EGG =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant_egg"),
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(new ResourceLocation(FaunaPlus.MODID, "pheasant_egg"),
                     () -> EntityType.Builder.<EntityPheasantEgg>of(EntityPheasantEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("pheasant_egg"));
 
     public static final RegistrySupplier<EntityType<EntityTurkeyEgg>> PROJECTILE_TURKEY_EGG =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "turkey_egg"),
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(new ResourceLocation(FaunaPlus.MODID, "turkey_egg"),
                     () -> EntityType.Builder.<EntityTurkeyEgg>of(EntityTurkeyEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("turkey_egg"));
 
     public static final RegistrySupplier<EntityType<EntityGooseEgg>> PROJECTILE_GOOSE_EGG =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "goose_egg"),
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(new ResourceLocation(FaunaPlus.MODID, "goose_egg"),
                     () -> EntityType.Builder.<EntityGooseEgg>of(EntityGooseEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("goose_egg"));
 
     public static final RegistrySupplier<EntityType<EntityGoldenGooseEgg>> PROJECTILE_GOLDEN_GOOSE_EGG =
-            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "golden_goose_egg"),
+            IMDLib.getRegistry(Registries.ENTITY_TYPE).register(new ResourceLocation(FaunaPlus.MODID, "golden_goose_egg"),
                     () -> EntityType.Builder.<EntityGoldenGooseEgg>of(EntityGoldenGooseEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build("golden_goose_egg"));
 
     public static final EntityTypeContainer<EntityBearNeutral> BLACK_BEAR = H.add(EntityBearNeutral.class, EntityBearNeutral::new, "blackbear", () -> Mob.createMobAttributes()
@@ -265,9 +260,7 @@ public class ModEntities {
             .add(Attributes.MAX_HEALTH, 30.0D)
             .add(Attributes.FOLLOW_RANGE, 20.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 6.0D)
-            .add(Attributes.ATTACK_SPEED)
             .add(Attributes.ATTACK_SPEED, 1D), b -> b
             .spawn(MobCategory.CREATURE, 7, 1, 1)
             .defaultPlacement(Mob::checkMobSpawnRules)
@@ -279,7 +272,6 @@ public class ModEntities {
     public static final EntityTypeContainerBAPTameable<EntityFeralWolf> FERAL_WOLF = H.addTame(EntityFeralWolf.class, EntityFeralWolf::new, "feralwolf", () -> Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
             .add(Attributes.MAX_HEALTH, 10.0D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 5.0D), b -> b
             .spawn(MobCategory.CREATURE, 7, 1, 6)
             .defaultPlacement(Mob::checkMobSpawnRules)
@@ -293,7 +285,6 @@ public class ModEntities {
     public static final EntityTypeContainerBAPTameable<EntityCoyote> COYOTE = H.addTame(EntityCoyote.class, EntityCoyote::new, "coyote", () -> Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
             .add(Attributes.MAX_HEALTH, 10.0D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 5.0D), b -> b
             .spawn(MobCategory.CREATURE, 5, 1, 6)
             .defaultPlacement(Mob::checkMobSpawnRules)
@@ -305,9 +296,6 @@ public class ModEntities {
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).allowFloor().singleton("1", "coyote_hostile").setModel(() -> ModelCoyoteHead::new, "coyote_head").done());
 
     public static final EntityTypeContainerBAPTameable<EntityLammergeier> LAMMERGEIER = H.addTame(EntityLammergeier.class, EntityLammergeier::new, "lammergeier", () -> Mob.createMobAttributes()
-            .add(Attributes.ATTACK_SPEED)
-            .add(Attributes.ATTACK_DAMAGE)
-            .add(Attributes.FLYING_SPEED)
             .add(Attributes.MAX_HEALTH, 6.0D)
             .add(Attributes.FOLLOW_RANGE, 100.0D)
             .add(Attributes.ATTACK_DAMAGE, 2.0D)
@@ -315,7 +303,7 @@ public class ModEntities {
             .add(Attributes.FLYING_SPEED, 1.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.4D), b -> b
             .spawn(MobCategory.CREATURE, 7, 1, 2)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, Mob::checkMobSpawnRules)
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, Mob::checkMobSpawnRules)
             .egg(0xd8d8d8, 0xd82b11)
             .size(0.75F, 0.5F)
             .tameItems("minecraft:bone")
@@ -325,7 +313,6 @@ public class ModEntities {
     public static final EntityTypeContainer<EntityBoar> BOAR = H.add(EntityBoar.class, EntityBoar::new, "boar", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 12.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.38D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 3.5D), b -> b
             .spawn(MobCategory.CREATURE, 9, 1, 4)
             .defaultPlacement(Mob::checkMobSpawnRules)
@@ -345,10 +332,9 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntityCrab, ItemModFishBucket<EntityCrab>> CRAB = H.addContainableB(EntityCrab.class, EntityCrab::new, "crab", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 6.5D)
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
             .spawn(MobCategory.AMBIENT, 10, 1, 3)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.OCEAN_FLOOR, EntityCrabLikeBase::canCrabSpawn)
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.OCEAN_FLOOR, EntityCrabLikeBase::canCrabSpawn)
             .egg(0xe21d16, 0x2d0504)
             .size(1F, 0.65F)
             .biomesOverworld(BiomeTypes.BEACH, BiomeTypes.SWAMP)
@@ -358,10 +344,9 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntityHorseshoeCrab, ItemModFishBucket<EntityHorseshoeCrab>> HORSESHOE_CRAB = H.addContainableB(EntityHorseshoeCrab.class, EntityHorseshoeCrab::new, "horseshoecrab", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 6.5D)
             .add(Attributes.MOVEMENT_SPEED, 0.3D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
             .spawn(MobCategory.AMBIENT, 8, 1, 3)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.OCEAN_FLOOR, EntityCrabLikeBase::canCrabSpawn)
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.OCEAN_FLOOR, EntityCrabLikeBase::canCrabSpawn)
             .egg(0xba1111, 0x520807)
             .size(1F, 0.65F)
             .biomesOverworld(BiomeTypes.BEACH)
@@ -371,7 +356,6 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntityArapaima, ItemModFishBucket<EntityArapaima>> ARAPAIMA = H.addContainableB(EntityArapaima.class, EntityArapaima::new, "arapaima", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 10D)
             .add(Attributes.MOVEMENT_SPEED, 2D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 2D), b -> b
             .spawn(MobCategory.WATER_AMBIENT, 3, 1, 2)
             .waterPlacement()
@@ -384,7 +368,6 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntityBarracuda, ItemModFishBucket<EntityBarracuda>> BARRACUDA = H.addContainableB(EntityBarracuda.class, EntityBarracuda::new, "barracuda", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 10D)
             .add(Attributes.MOVEMENT_SPEED, 2D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 2D), b -> b
             .spawn(MobCategory.WATER_AMBIENT, 3, 1, 1)
             .waterPlacement()
@@ -397,7 +380,6 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntityPiranha, ItemModFishBucket<EntityPiranha>> PIRANHA = H.addContainableB(EntityPiranha.class, EntityPiranha::new, "piranha", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 5.0D)
             .add(Attributes.MOVEMENT_SPEED, 1D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 4D), b -> b
             .spawn(MobCategory.WATER_AMBIENT, 7, 1, 5)
             .waterPlacement()
@@ -421,7 +403,6 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntityLamprey, ItemModFishBucket<EntityLamprey>> LAMPREY = H.addContainableB(EntityLamprey.class, EntityLamprey::new, "lamprey", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 3.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.8D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 0.5D), b -> b
             .spawn(MobCategory.WATER_AMBIENT, 7, 1, 3)
             .waterPlacement()
@@ -435,7 +416,6 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntityFreshwaterEel, ItemModFishBucket<EntityFreshwaterEel>> EEL_FRESHWATER = H.addContainableB(EntityFreshwaterEel.class, EntityFreshwaterEel::new, "eel_freshwater", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 5.0D)
             .add(Attributes.MOVEMENT_SPEED, 2D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 2.5D), b -> b
             .spawn(MobCategory.WATER_AMBIENT, 7, 1, 3)
             .waterPlacement()
@@ -449,7 +429,6 @@ public class ModEntities {
     public static final EntityTypeContainerContainable<EntitySaltwaterEel, ItemModFishBucket<EntitySaltwaterEel>> EEL_SALTWATER = H.addContainableB(EntitySaltwaterEel.class, EntitySaltwaterEel::new, "eel_saltwater", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 5.0D)
             .add(Attributes.MOVEMENT_SPEED, 2D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 2.5D), b -> b
             .spawn(MobCategory.WATER_AMBIENT, 4, 1, 3)
             .waterPlacement()
@@ -489,7 +468,6 @@ public class ModEntities {
 
     public static final EntityTypeContainer<EntityBobbitWorm> BOBBIT_WORM = H.add(EntityBobbitWorm.class, EntityBobbitWorm::new, "bobbit_worm", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 15D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 4D)
             .add(Attributes.KNOCKBACK_RESISTANCE, 10D), b -> b
             .spawn(MobCategory.WATER_AMBIENT, 2, 1, 1)
@@ -504,7 +482,7 @@ public class ModEntities {
             .add(Attributes.MAX_HEALTH, 3.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.5D), b -> b
             .spawn(MobCategory.AMBIENT, 11, 1, 4)
-            .placement(SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityCrayfish::canCrayfishSpawn)
+            .placement(SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING, EntityCrayfish::canCrayfishSpawn)
             .egg(0x54481E, 0xBBA893)
             .size(0.5F, 0.5F)
             .biomesOverworld(BiomeTypes.SWAMP, BiomeTypes.RIVER)
@@ -522,9 +500,7 @@ public class ModEntities {
     public static final EntityTypeContainer<EntityCrocodile> CROCODILE = H.add(EntityCrocodile.class, EntityCrocodile::new, "crocodile", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 25.0D)
             .add(Attributes.MOVEMENT_SPEED, 1.2D)
-            .add(Attributes.ATTACK_DAMAGE)
-            .add(Attributes.ATTACK_DAMAGE, 3D)
-            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
             .spawn(MobCategory.WATER_CREATURE, 3, 1, 3)
             .waterPlacement()
             .egg(0x4d4732, 0x404a42)
@@ -535,9 +511,7 @@ public class ModEntities {
     public static final EntityTypeContainer<EntityAlligator> ALLIGATOR = H.add(EntityAlligator.class, EntityAlligator::new, "alligator", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 25.0D)
             .add(Attributes.MOVEMENT_SPEED, 1.2D)
-            .add(Attributes.ATTACK_DAMAGE)
-            .add(Attributes.ATTACK_DAMAGE, 3D)
-            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
             .spawn(MobCategory.WATER_CREATURE, 3, 1, 3)
             .waterPlacement()
             .egg(0x113d0c, 0x362f21)
@@ -548,7 +522,6 @@ public class ModEntities {
     public static final EntityTypeContainer<EntityShark> SHARK = H.add(EntityShark.class, EntityShark::new, "shark", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30D)
             .add(Attributes.MOVEMENT_SPEED, 1.5D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 6D), b -> b
             .spawn(MobCategory.WATER_CREATURE, 4, 1, 3)
             .waterPlacement()
@@ -561,7 +534,6 @@ public class ModEntities {
             .add(Attributes.MAX_HEALTH, 50D)
             .add(Attributes.MOVEMENT_SPEED, 2D)
             .add(Attributes.KNOCKBACK_RESISTANCE, 1D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 8D), b -> b
             .spawn(MobCategory.WATER_CREATURE, 2, 1, 3)
             .waterPlacement()
@@ -573,8 +545,7 @@ public class ModEntities {
     public static final EntityTypeContainer<EntityOctopus> OCTOPUS = H.add(EntityOctopus.class, EntityOctopus::new, "octopus", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 18D)
             .add(Attributes.MOVEMENT_SPEED, 1D)
-            .add(Attributes.STEP_HEIGHT, 1.0D)
-            .add(Attributes.ATTACK_DAMAGE)
+
             .add(Attributes.ATTACK_DAMAGE, 3D), b -> b
             .spawn(MobCategory.WATER_CREATURE, 5, 1, 3)
             .waterPlacement()
@@ -587,7 +558,6 @@ public class ModEntities {
     public static final EntityTypeContainer<EntityGiantSquid> SQUID_GIANT = H.add(EntityGiantSquid.class, EntityGiantSquid::new, "squid_giant", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30D)
             .add(Attributes.MOVEMENT_SPEED, 1D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 5D), b -> b
             .spawn(MobCategory.WATER_CREATURE, 1, 1, 1)
             .waterPlacement(EntityBAPSquid::placement)
@@ -598,7 +568,6 @@ public class ModEntities {
     public static final EntityTypeContainer<EntityColossalSquid> SQUID_COLOSSAL = H.add(EntityColossalSquid.class, EntityColossalSquid::new, "squid_colossal", () -> Mob.createMobAttributes()
             .add(Attributes.MAX_HEALTH, 30D)
             .add(Attributes.MOVEMENT_SPEED, 1D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 5D), b -> b
             .spawn(MobCategory.WATER_CREATURE, 1, 1, 1)
             .waterPlacement(EntityBAPSquid::placement)
@@ -629,10 +598,8 @@ public class ModEntities {
             .head().itemGroup(FaunaPlus.TAB_SUPPLIER).mapToNames().setModel(() -> ModelDeerHead::new, "deer_head").done());
 
     public static final EntityTypeContainer<EntityReindeer> REINDEER = H.add(EntityReindeer.class, EntityReindeer::new, "reindeer", () -> Mob.createMobAttributes()
-            .add(Attributes.JUMP_STRENGTH)
             .add(Attributes.MAX_HEALTH, 53.0D)
-            .add(Attributes.MOVEMENT_SPEED, 0.225D)
-            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .add(Attributes.MOVEMENT_SPEED, 0.225D), b -> b
             .spawn(MobCategory.CREATURE, 10, 1, 4)
             .defaultPlacement(Mob::checkMobSpawnRules)
             .egg(0x8e510b, 0x017700)
@@ -654,8 +621,7 @@ public class ModEntities {
             .add(Attributes.MAX_HEALTH, 52.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.6D)
             .add(Attributes.ATTACK_DAMAGE, 4.5D)
-            .add(Attributes.KNOCKBACK_RESISTANCE, 0.7D)
-            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .add(Attributes.KNOCKBACK_RESISTANCE, 0.7D), b -> b
             .spawn(MobCategory.CREATURE, 8, 1, 1)
             .defaultPlacement(Mob::checkMobSpawnRules)
             .egg(0x46351c, 0x97866e)
@@ -670,10 +636,8 @@ public class ModEntities {
             .add(Attributes.MAX_HEALTH, 30.0D)
             .add(Attributes.ARMOR, 5D)
             .add(Attributes.MOVEMENT_SPEED, 0.25D)
-            .add(Attributes.ATTACK_DAMAGE)
             .add(Attributes.ATTACK_DAMAGE, 4D)
-            .add(Attributes.KNOCKBACK_RESISTANCE, 1D)
-            .add(Attributes.STEP_HEIGHT, 1.0D), b -> b
+            .add(Attributes.KNOCKBACK_RESISTANCE, 1D), b -> b
             .spawn(MobCategory.CREATURE, 4, 1, 5)
             .defaultPlacement(EntityWalrus::canSpawn)
             .egg(0x854c03, 0x42300f)

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "tag": "fauna_plus:eggs_common"
+  },
+  "result": "fauna_plus:fried_egg",
+  "experience": 0.3,
+  "cookingtime": 200
+}

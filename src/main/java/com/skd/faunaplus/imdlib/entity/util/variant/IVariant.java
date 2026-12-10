@@ -7,7 +7,7 @@ package com.skd.faunaplus.imdlib.entity.util.variant;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 public interface IVariant {
 

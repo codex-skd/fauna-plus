@@ -9,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,10 +27,10 @@ public class ArmorClientExtensions {
         // through Item#initializeClient (see ItemCape) instead, so behaviour is kept identical.
     }
 
-    public static IClientItemExtensions extensionsFor(Holder<ArmorMaterial> material) {
-        if (material.value() == ModArmorMaterials.BEAR_CAPE_BROWN.get()
-                || material.value() == ModArmorMaterials.BEAR_CAPE_BLACK.get()
-                || material.value() == ModArmorMaterials.BEAR_CAPE_KERMODE.get()) {
+    public static IClientItemExtensions extensionsFor(ArmorMaterial material) {
+        if (material == ModArmorMaterials.BEAR_CAPE_BROWN
+                || material == ModArmorMaterials.BEAR_CAPE_BLACK
+                || material == ModArmorMaterials.BEAR_CAPE_KERMODE) {
             return bearExtensions();
         }
         return wolfExtensions();
@@ -92,7 +91,7 @@ public class ArmorClientExtensions {
     }
 
     private static ModelPart bakeLayer(String name) {
-        return Minecraft.getInstance().getEntityModels().bakeLayer(new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, name), "main"));
+        return Minecraft.getInstance().getEntityModels().bakeLayer(new ModelLayerLocation(new ResourceLocation(FaunaPlus.MODID, name), "main"));
     }
 
 }

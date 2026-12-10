@@ -92,16 +92,16 @@ public class ModelNautilus<T extends LivingEntity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-        shell.render(poseStack, buffer, packedLight, packedOverlay, color);
-        lTentacle01a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        lTentacle02a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        lTentacle04a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        lTentacle03a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        rTentacle01a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        rTentacle02a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        rTentacle04a.render(poseStack, buffer, packedLight, packedOverlay, color);
-        rTentacle03a.render(poseStack, buffer, packedLight, packedOverlay, color);
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
+        shell.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        lTentacle01a.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        lTentacle02a.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        lTentacle04a.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        lTentacle03a.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        rTentacle01a.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        rTentacle02a.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        rTentacle04a.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        rTentacle03a.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 
     @Override

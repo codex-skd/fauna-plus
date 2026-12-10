@@ -25,7 +25,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.function.BiFunction;
@@ -40,7 +40,7 @@ public class ItemModFishBucket<T extends Mob & IContainable> extends BucketItem 
     }
 
     public ItemModFishBucket(EntityTypeContainerContainable<T, ItemModFishBucket<T>> typeContainer, Supplier<? extends Fluid> fluid, ITooltipFunction tooltip, CreativeTabRegistry.TabSupplier group) {
-        super(fluid.get(), new Item.Properties().stacksTo(1));
+        super(fluid, new Item.Properties().stacksTo(1));
         this.typeContainer = typeContainer;
         this.tooltip = tooltip;
         CreativeTabRegistry.registerItem(group, this);
@@ -51,7 +51,7 @@ public class ItemModFishBucket<T extends Mob & IContainable> extends BucketItem 
     }
 
     public ItemModFishBucket(EntityTypeContainerContainable<T, ItemModFishBucket<T>> typeContainer, Supplier<? extends Fluid> fluid, ITooltipFunction tooltip, CreativeModeTab group) {
-        super(fluid.get(), new Item.Properties().stacksTo(1));
+        super(fluid, new Item.Properties().stacksTo(1));
         this.typeContainer = typeContainer;
         this.tooltip = tooltip;
         CreativeTabRegistry.registerItem(group, this);
@@ -78,8 +78,8 @@ public class ItemModFishBucket<T extends Mob & IContainable> extends BucketItem 
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> list, TooltipFlag tooltipFlag) {
-        this.tooltip.addInformation(this.typeContainer, stack, context.level(), list);
+    public void appendHoverText(ItemStack stack, Level level, List<Component> list, TooltipFlag tooltipFlag) {
+        this.tooltip.addInformation(this.typeContainer, stack, level, list);
     }
 
     @Override

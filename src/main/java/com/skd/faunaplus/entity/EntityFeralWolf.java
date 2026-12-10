@@ -15,7 +15,6 @@ import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
 import com.skd.faunaplus.init.ModEntities;
 import com.skd.faunaplus.init.ModItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -78,8 +77,9 @@ import net.minecraftforge.event.ForgeEventFactory;
 import java.util.Set;
 
 public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements IHaveHunger<EntityTameableBetterAnimalsPlus> {
+    private static final TagKey<Item> MEAT = TagKey.create(Registries.ITEM, new ResourceLocation("minecraft", "meat"));
 
-    public static final TagKey<Item> FERAL_WOLF_TAME_ARMOR = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "feral_wolf_tame_armor"));
+    public static final TagKey<Item> FERAL_WOLF_TAME_ARMOR = TagKey.create(Registries.ITEM, new ResourceLocation(FaunaPlus.MODID, "feral_wolf_tame_armor"));
     public static final double TAMED_HEALTH = 30D;
     public static final double UNTAMED_HEALTH = 10D;
     protected static final EntityDataAccessor<Float> DATA_HEALTH_ID = SynchedEntityData.defineId(EntityFeralWolf.class, EntityDataSerializers.FLOAT);
@@ -100,7 +100,7 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
         this.goalSelector.addGoal(3, new BreedGoal(this, 1D));
         this.goalSelector.addGoal(4, new LeapAtTargetGoal(this, 0.4F));
         this.goalSelector.addGoal(5, new MeleeAttackGoal(this, 1.0D, true));
-        this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.0D, 10.0F, 2.0F));
+        this.goalSelector.addGoal(6, new FollowOwnerGoal(this, 1.0D, 10.0F, 2.0F, false));
         this.goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
@@ -143,9 +143,9 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
     }
 
     @Override
-    protected ResourceKey<LootTable> getDefaultLootTable() {
+    protected ResourceLocation getDefaultLootTable() {
         String variant = this.getVariantNameOrEmpty().replaceFirst("^feralwolf_", "");
-        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "entities/feralwolf_" + (variant.isEmpty() ? "brown" : variant)));
+        return new ResourceLocation(FaunaPlus.MODID, "entities/feralwolf_" + (variant.isEmpty() ? "brown" : variant));
     }
 
     @Override
@@ -155,9 +155,9 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(DATA_HEALTH_ID, 1.0F);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(DATA_HEALTH_ID, 1.0F);
     }
 
     @Override
@@ -224,8 +224,8 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
     }
 
     @Override
-    public void setTame(boolean tamed, boolean updateAttributes) {
-        super.setTame(tamed, updateAttributes);
+    public void setTame(boolean tamed) {
+        super.setTame(tamed);
 
         if(tamed) {
             this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(TAMED_HEALTH);
@@ -239,17 +239,17 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
         ItemStack itemstack = player.getItemInHand(hand);
         if(this.isTame()) {
             if(!itemstack.isEmpty()) {
-                FoodProperties food = itemstack.get(DataComponents.FOOD);
-                if(food != null && itemstack.is(ItemTags.MEAT) && this.entityData.get(EntityFeralWolf.DATA_HEALTH_ID) < TAMED_HEALTH) {
+                FoodProperties food = itemstack.getFoodProperties(this);
+                if(food != null && itemstack.is(MEAT) && this.entityData.get(EntityFeralWolf.DATA_HEALTH_ID) < TAMED_HEALTH) {
                     if(!player.isCreative()) {
                         itemstack.shrink(1);
                     }
-                    this.heal(food.nutrition());
+                    this.heal(food.getNutrition());
                     return InteractionResult.SUCCESS;
                 }
             }
 
-            if(this.isOwnedBy(player) && !this.level().isClientSide && !this.isFood(itemstack) && (!itemstack.has(DataComponents.FOOD) || !itemstack.is(ItemTags.MEAT))) {
+            if(this.isOwnedBy(player) && !this.level().isClientSide && !this.isFood(itemstack) && (!itemstack.isEdible() || !itemstack.is(MEAT))) {
                 this.setOrderedToSit(!this.isInSittingPose());
                 this.jumping = false;
                 this.navigation.stop();
@@ -333,15 +333,15 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
     }
 
     @Override
-    public boolean canBeLeashed() {
-        return this.isTame() && super.canBeLeashed();
+    public boolean canBeLeashed(Player player) {
+        return this.isTame() && super.canBeLeashed(player);
     }
 
     @Override
     protected EntityFeralWolf getBaseChild() {
         EntityFeralWolf wolf = getContainer().getEntityType().create(level());
         if(this.isTame()) {
-            wolf.setTame(true, true);
+            wolf.setTame(true);
             wolf.setOwnerUUID(this.getOwnerUUID());
         }
         return wolf;
@@ -367,9 +367,9 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
         this.setInitialHunger();
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
     public static class WolfVariant extends EntityVariant {
@@ -378,8 +378,8 @@ public class EntityFeralWolf extends EntityTameableWithSelectiveTypes implements
 
         public WolfVariant(String nameTexture) {
             super(FaunaPlus.MODID, nameTexture, "feralwolf_" + nameTexture);
-            this.neutralTexture = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/feralwolf_" + nameTexture + "_neutral.png");
-            this.lootTable = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "entities/feralwolf_" + nameTexture);
+            this.neutralTexture = new ResourceLocation(FaunaPlus.MODID, "textures/entity/feralwolf_" + nameTexture + "_neutral.png");
+            this.lootTable = new ResourceLocation(FaunaPlus.MODID, "entities/feralwolf_" + nameTexture);
         }
 
         @Override

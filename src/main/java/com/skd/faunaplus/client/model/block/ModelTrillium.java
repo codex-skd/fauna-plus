@@ -102,13 +102,13 @@ public class ModelTrillium<T extends Entity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
+    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
         poseStack.mulPose(Axis.YP.rotationDegrees(rotation)); // Yaw
-        stem01.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem02.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem03.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem04.render(poseStack, buffer, packedLight, packedOverlay, color);
-        stem05.render(poseStack, buffer, packedLight, packedOverlay, color);
+        stem01.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        stem02.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        stem03.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        stem04.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+        stem05.render(poseStack, buffer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 
 }

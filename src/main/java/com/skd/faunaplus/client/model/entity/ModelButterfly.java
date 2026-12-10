@@ -70,11 +70,11 @@ public class ModelButterfly<T extends Entity> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
         if (this.isOffset) {
             matrixStackIn.translate(-this.xOff, 0D, this.zOff);
         }
-        this.thorax.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+        this.thorax.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
     }
 
     @Override
@@ -105,8 +105,8 @@ public class ModelButterfly<T extends Entity> extends ModelBAP<T> {
                     BlockPos pos = BlockPos.containing(x, entity.getY(), z);
                     BlockPos offset = pos.relative(Direction.from3DDataValue(entity.getLandedInteger()));
                     BlockPos diff = pos.subtract(offset);
-                    this.xOff = ((double) diff.getX()) / (13D * entity.getDimensions(Pose.STANDING).width());
-                    this.zOff = ((double) diff.getZ()) / (13D * entity.getDimensions(Pose.STANDING).width());
+                    this.xOff = ((double) diff.getX()) / (13D * entity.getDimensions(Pose.STANDING).width);
+                    this.zOff = ((double) diff.getZ()) / (13D * entity.getDimensions(Pose.STANDING).width);
                 } else {
                     this.thorax.xRot = 0;
                     this.thorax.yRot = 0;

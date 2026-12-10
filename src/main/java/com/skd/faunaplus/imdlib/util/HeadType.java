@@ -32,7 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -106,7 +106,7 @@ public class HeadType {
     }
 
     protected void setupVariant(RegistrarManager registries, IVariant variant, CreativeModeTab group, CreativeTabRegistry.TabSupplier group_Supplied, String id) {
-        ResourceLocation rl = ResourceLocation.fromNamespaceAndPath(this.getMod(), this.getName() + "_" + id);
+        ResourceLocation rl = new ResourceLocation(this.getMod(), this.getName() + "_" + id);
         RegistrySupplier<GenericSkullBlock> block = registries.get(Registries.BLOCK).register(rl, () -> new GenericSkullBlock(this, id));
         RegistrySupplier<ItemBlockHeadType> item;
         if (group != null) {

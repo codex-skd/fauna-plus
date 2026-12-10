@@ -84,7 +84,7 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
         this.setInitialHunger();
         if(livingdata instanceof IVariantTypes.AgeableTypeData) {
             this.setAge(-24000);
@@ -212,8 +212,8 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
     }
 
     @Override
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "kermode".equals(this.getVariantNameOrEmpty()) ? "entities/bear_kermode" : "entities/bear_black"));
+    protected ResourceLocation getDefaultLootTable() {
+        return new ResourceLocation(FaunaPlus.MODID, "kermode".equals(this.getVariantNameOrEmpty()) ? "entities/bear_kermode" : "entities/bear_black");
     }
 
     @Override
@@ -237,7 +237,7 @@ public class EntityBearNeutral extends EntityAnimalEatsGrassWithTypes implements
 
         public BlackBearVariant(String nameTexture) {
             super(FaunaPlus.MODID, nameTexture, "blackbear_" + nameTexture);
-            this.babyTexture = ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "textures/entity/blackbear_" + nameTexture + "_baby.png");
+            this.babyTexture = new ResourceLocation(FaunaPlus.MODID, "textures/entity/blackbear_" + nameTexture + "_baby.png");
         }
 
         @Override

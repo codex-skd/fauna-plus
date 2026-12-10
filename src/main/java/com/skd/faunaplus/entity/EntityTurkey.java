@@ -38,7 +38,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 
 public class EntityTurkey extends EntityAnimalWithTypes {
 
@@ -56,7 +56,7 @@ public class EntityTurkey extends EntityAnimalWithTypes {
     public EntityTurkey(EntityType<? extends EntityTurkey> entityType, Level worldIn) {
         super(entityType, worldIn);
         this.setPeckTime(this.getNewPeck());
-        this.setPathfindingMalus(PathType.WATER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
         this.timeUntilNextEgg = this.random.nextInt(6000) + 6000;
     }
 
@@ -82,9 +82,9 @@ public class EntityTurkey extends EntityAnimalWithTypes {
             }
 
             @Override
-            protected void checkAndPerformAttack(LivingEntity p_190102_1_) {
+            protected void checkAndPerformAttack(LivingEntity p_190102_1_, double distToEnemySqr) {
                 if(attacksLeft > 0) {
-                    super.checkAndPerformAttack(p_190102_1_);
+                    super.checkAndPerformAttack(p_190102_1_, distToEnemySqr);
                 } else {
                     this.stop();
                 }
@@ -212,10 +212,10 @@ public class EntityTurkey extends EntityAnimalWithTypes {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(EntityTurkey.PECK_TIME, 0);
-        builder.define(EntityTurkey.ATTACKING, Boolean.FALSE);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(EntityTurkey.PECK_TIME, 0);
+        this.getEntityData().define(EntityTurkey.ATTACKING, Boolean.FALSE);
     }
 
     public int getPeckTime() {
@@ -233,8 +233,8 @@ public class EntityTurkey extends EntityAnimalWithTypes {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
     @Override

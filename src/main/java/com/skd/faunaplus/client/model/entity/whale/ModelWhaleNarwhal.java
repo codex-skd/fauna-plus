@@ -99,11 +99,11 @@ public class ModelWhaleNarwhal<T extends EntityWhale> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
+    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
         if (!inWater) {
             matrixStackIn.translate(0F, 0.25F, 0F);
         }
-        this.torso.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+        this.torso.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
     }
 
     @Override
@@ -115,7 +115,7 @@ public class ModelWhaleNarwhal<T extends EntityWhale> extends ModelBAP<T> {
                 this.torso.xRot = pitch == 0 ? 0 : (float) ((pitch / Math.abs(pitch)) * Math.min(Math.abs(pitch), Math.toRadians(45F)));
                 this.torso.yRot = rad(netHeadYaw);
             } else {
-                this.torso.yRot = -rad(ModMathHelper.interpolateRotation(entity.yBodyRot, entity.yBodyRotO, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)));
+                this.torso.yRot = -rad(ModMathHelper.interpolateRotation(entity.yBodyRot, entity.yBodyRotO, Minecraft.getInstance().getFrameTime()));
                 this.torso.xRot = 0F;
             }
             {

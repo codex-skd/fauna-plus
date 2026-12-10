@@ -36,7 +36,7 @@ import java.util.function.Predicate;
 
 public class EntityPiranha extends EntityWaterMobPathingBucketable implements IHaveHunger<EntityWaterMobPathing> {
 
-    public final DamageSource PIRANHA_DAMAGE = new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "piranha"))), this);
+    public final DamageSource PIRANHA_DAMAGE = new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(FaunaPlus.MODID, "piranha"))), this);
     private int hunger;
 
     public EntityPiranha(EntityType<? extends EntityPiranha> entityType, Level worldIn) {
@@ -71,9 +71,9 @@ public class EntityPiranha extends EntityWaterMobPathingBucketable implements IH
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
         this.setInitialHunger();
-        return super.finalizeSpawn(world, difficulty, reason, livingdata);
+        return super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag);
     }
 
     @Override
@@ -105,7 +105,7 @@ public class EntityPiranha extends EntityWaterMobPathingBucketable implements IH
                 SkeletonHorse skele = EntityType.SKELETON_HORSE.create(entityIn.level());
                 if (skele != null) {
                     skele.absMoveTo(entityIn.getX(), entityIn.getY(), entityIn.getZ(), entityIn.getYRot(), entityIn.getXRot());
-                    skele.finalizeSpawn((ServerLevelAccessor) entityIn.level(), entityIn.level().getCurrentDifficultyAt(entityIn.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
+                    skele.finalizeSpawn((ServerLevelAccessor) entityIn.level(), entityIn.level().getCurrentDifficultyAt(entityIn.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
                     skele.invulnerableTime = 60;
                     skele.setPersistenceRequired();
                     skele.setTamed(true);

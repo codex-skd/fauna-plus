@@ -25,7 +25,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.function.BiFunction;
@@ -86,9 +86,9 @@ public class ItemModEntityContainer<T extends Mob & IContainable> extends Item i
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> list, TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, Level level, List<Component> list, TooltipFlag tooltipFlag) {
         if (list != null) {
-            this.tooltip.addInformation(this.typeContainer, stack, context.level(), list);
+            this.tooltip.addInformation(this.typeContainer, stack, level, list);
         }
     }
 

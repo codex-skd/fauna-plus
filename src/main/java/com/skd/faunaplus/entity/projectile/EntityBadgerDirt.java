@@ -81,6 +81,6 @@ public class EntityBadgerDirt extends ThrowableProjectile {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData() {}
 
 }

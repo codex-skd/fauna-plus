@@ -169,8 +169,8 @@ public class ModelLammergeier<T extends EntityLammergeier> extends ModelBAP<T> {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, int color) {
-        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, color);
+    public void renderToBuffer(PoseStack matrixStackIn, VertexConsumer bufferIn, int packedLightIn, int packedOverlayIn, float red, float green, float blue, float alpha) {
+        this.body.render(matrixStackIn, bufferIn, packedLightIn, packedOverlayIn, red, green, blue, alpha);
     }
 
     @Override
@@ -183,7 +183,7 @@ public class ModelLammergeier<T extends EntityLammergeier> extends ModelBAP<T> {
                     this.rWing01.zRot = Mth.cos(225 * 0.3F) * (float) Math.PI * 0.25F;
                 }
             }
-            float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+            float partialTick = Minecraft.getInstance().getFrameTime();
             this.body.xRot = Mth.lerp(partialTick, lammergeier.lastRotX, lammergeier.rotX);
             this.lWing01.zRot = -this.rWing01.zRot;
             this.rWing02.zRot = this.rWing01.zRot * 0.5F;

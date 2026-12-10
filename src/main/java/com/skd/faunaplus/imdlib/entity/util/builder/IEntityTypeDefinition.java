@@ -11,12 +11,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacementType;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.Set;
 import java.util.function.Supplier;
@@ -77,7 +77,7 @@ public interface IEntityTypeDefinition<T extends Mob> {
 
     Supplier<Set<ResourceKey<Biome>>> getDefaultSpawnBiomes();
 
-    SpawnPlacementType getPlacementType();
+    SpawnPlacements.Type getPlacementType();
 
     Heightmap.Types getPlacementHeightMapType();
 

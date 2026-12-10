@@ -99,10 +99,10 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        this.registerTypeKey(builder);
-        builder.define(STATUS, (byte) 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.registerTypeKey();
+        this.getEntityData().define(STATUS, (byte) 0);
     }
 
     // Implementation
@@ -206,14 +206,6 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
 
     public void setReindeerJumping(boolean jumping) {
         this.reindeerJumping = jumping;
-    }
-
-    @Override
-    public void leashTooFarBehaviour() {
-        super.leashTooFarBehaviour();
-        if (this.isEatingHaystack()) {
-            this.setEatingHaystack(false);
-        }
     }
 
     public boolean isEatingHaystack() {
@@ -838,9 +830,8 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
             float f = Mth.cos(this.yBodyRot * 0.017453292F);
             float f1 = 0.7F * this.prevRearingAmount;
             float f2 = 0.15F * this.prevRearingAmount;
-            Vec3 attachment = this.getPassengerAttachmentPoint(passenger, this.getDimensions(this.getPose()), 1.0F);
             moveFunction.accept(passenger, this.getX() + f1 * f3,
-                    this.getY() + attachment.y + f2, this.getZ() - f1 * f);
+                    this.getY() + this.getPassengersRidingOffset() + f2, this.getZ() - f1 * f);
 
             if (passenger instanceof LivingEntity) {
                 ((LivingEntity) passenger).yBodyRot = this.yBodyRot;
@@ -866,11 +857,11 @@ public class EntityReindeer extends Animal implements PlayerRideableJumping, IVa
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(this.getModifiedMaxHealth());
         this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(this.getModifiedMovementSpeed());
         this.getAttribute(Attributes.JUMP_STRENGTH).setBaseValue(this.getModifiedJumpStrength());
-        return this.initAgeableData(world, reason, super.finalizeSpawn(world, difficulty, reason, livingdata));
+        return this.initAgeableData(world, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag));
     }
 
     @Override

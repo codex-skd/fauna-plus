@@ -9,7 +9,6 @@ import com.skd.faunaplus.entity.util.abstracts.EntityWaterMobPathingBucketable;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
 import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
 import com.skd.faunaplus.init.ModEntities;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -70,8 +69,8 @@ public class EntityBarracuda extends EntityWaterMobPathingBucketable implements 
         if (e instanceof Player) {
             for (ItemStack stack : e.getArmorSlots()) {
                 if (stack.getItem() instanceof ArmorItem armor) {
-                    Holder<ArmorMaterial> mat = armor.getMaterial();
-                    if (mat.is(ArmorMaterials.CHAIN) || mat.is(ArmorMaterials.DIAMOND) || mat.is(ArmorMaterials.GOLD) || mat.is(ArmorMaterials.IRON)) {
+                    ArmorMaterial mat = armor.getMaterial();
+                    if (mat == ArmorMaterials.CHAIN || mat == ArmorMaterials.DIAMOND || mat == ArmorMaterials.GOLD || mat == ArmorMaterials.IRON) {
                         return true;
                     }
                 }
@@ -101,9 +100,9 @@ public class EntityBarracuda extends EntityWaterMobPathingBucketable implements 
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
         this.setInitialHunger();
-        return super.finalizeSpawn(world, difficulty, reason, livingdata);
+        return super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag);
     }
 
     @Override

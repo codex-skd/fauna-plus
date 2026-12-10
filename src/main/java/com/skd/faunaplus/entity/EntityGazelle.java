@@ -45,7 +45,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.Collections;
 import java.util.EnumSet;
@@ -140,8 +140,8 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata) {
-        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata), 0.25F);
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData livingdata, CompoundTag dataTag) {
+        return EntityUtil.childChance(this, reason, super.finalizeSpawn(world, difficulty, reason, livingdata, dataTag), 0.25F);
     }
 
     @Override
@@ -367,7 +367,7 @@ public class EntityGazelle extends EntityAnimalEatsGrassWithTypes {
 
         private boolean isClearTransition(Mob mob, EntityDimensions entityDimensions, Vec3 vec3, Vec3 vec32) {
             Vec3 vec33 = vec32.subtract(vec3);
-            double d = Math.min(entityDimensions.width(), entityDimensions.height());
+            double d = Math.min(entityDimensions.width, entityDimensions.height);
             int i = Mth.ceil(vec33.length() / d);
             Vec3 vec34 = vec33.normalize();
             Vec3 vec35 = vec3;

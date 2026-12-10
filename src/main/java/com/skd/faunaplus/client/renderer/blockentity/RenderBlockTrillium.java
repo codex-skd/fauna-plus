@@ -16,15 +16,14 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 public class RenderBlockTrillium implements BlockEntityRenderer<BlockEntityTrillium> {
 
-    public static final ModelLayerLocation TRILLIUM_SINGLE = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_single"), "main");
-    public static final ModelLayerLocation TRILLIUM_DOUBLE = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_double"), "main");
-    public static final ModelLayerLocation TRILLIUM_TRIPLE = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_triple"), "main");
+    public static final ModelLayerLocation TRILLIUM_SINGLE = new ModelLayerLocation(new ResourceLocation(FaunaPlus.MODID, "trillium_single"), "main");
+    public static final ModelLayerLocation TRILLIUM_DOUBLE = new ModelLayerLocation(new ResourceLocation(FaunaPlus.MODID, "trillium_double"), "main");
+    public static final ModelLayerLocation TRILLIUM_TRIPLE = new ModelLayerLocation(new ResourceLocation(FaunaPlus.MODID, "trillium_triple"), "main");
 
     public ModelTrillium<Entity> singleT;
     public ModelTrilliumMulti<Entity> doubleT;
@@ -53,19 +52,18 @@ public class RenderBlockTrillium implements BlockEntityRenderer<BlockEntityTrill
             matrixStackIn.pushPose();
             {
                 int grassColor = BiomeColors.getAverageGrassColor(blockEntity.getLevel(), blockEntity.getBlockPos());
-                int r = Mth.clamp(((grassColor >> 16) & 0xFF) - 20, 0, 255);
-                int g = Mth.clamp(((grassColor >> 8) & 0xFF) - 20, 0, 255);
-                int b = Mth.clamp((grassColor & 0xFF) - 20, 0, 255);
-                int color = FastColor.ARGB32.color(255, r, g, b);
+                float r = Mth.clamp(((grassColor >> 16) & 0xFF) - 20, 0, 255) / 255F;
+                float g = Mth.clamp(((grassColor >> 8) & 0xFF) - 20, 0, 255) / 255F;
+                float b = Mth.clamp((grassColor & 0xFF) - 20, 0, 255) / 255F;
                 mainModel.setupAnim(null, 0F, 0F, 0F, rotate, 0F);
-                mainModel.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutout(BlockEntityTrillium.TEXTURE_BASE)), combinedLightIn, combinedOverlayIn, color);
+                mainModel.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutout(BlockEntityTrillium.TEXTURE_BASE)), combinedLightIn, combinedOverlayIn, r, g, b, 1.0F);
             }
             matrixStackIn.popPose();
 
             matrixStackIn.pushPose();
             {
                 mainModel.setupAnim(null, 0F, 0F, 0F, rotate, 0F);
-                mainModel.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutout(blockEntity.getTexture())), combinedLightIn, combinedOverlayIn, -1);
+                mainModel.renderToBuffer(matrixStackIn, bufferIn.getBuffer(RenderType.entityCutout(blockEntity.getTexture())), combinedLightIn, combinedOverlayIn, 1.0F, 1.0F, 1.0F, 1.0F);
             }
             matrixStackIn.popPose();
         }

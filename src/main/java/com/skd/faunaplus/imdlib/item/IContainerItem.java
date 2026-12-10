@@ -14,19 +14,18 @@ import com.skd.faunaplus.imdlib.util.registry.IMDDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.Optional;
@@ -44,17 +43,16 @@ public interface IContainerItem<T extends Mob & IContainable> {
     };
 
     static String getVariantIfPresent(ItemStack stack) {
-        String variant = stack.get(IMDDataComponents.bucketVariant());
-        return variant == null ? "" : variant;
+        return IMDDataComponents.getVariant(stack);
     }
 
     static void setVariant(ItemStack stack, String variant) {
-        stack.set(IMDDataComponents.bucketVariant(), variant);
+        IMDDataComponents.setVariant(stack, variant);
     }
 
     @SuppressWarnings("unchecked")
     default <A extends Item & IContainerItem<T>> void addPropertyOverrides(A item) {
-        ItemProperties.register(item, ResourceLocation.fromNamespaceAndPath(item.getContainer().getModId(), "variant"), (stack, world, entity, i) -> {
+        ItemProperties.register(item, new ResourceLocation(item.getContainer().getModId(), "variant"), (stack, world, entity, i) -> {
             String variant = IContainerItem.getVariantIfPresent(stack);
             if (!variant.isEmpty()) {
                 Optional<IVariant> variantO = item.getContainer().getVariantForName(variant);
@@ -71,18 +69,28 @@ public interface IContainerItem<T extends Mob & IContainable> {
     }
 
     default void placeEntity(ServerLevel worldIn, ItemStack stack, BlockPos pos) {
-        this.getEntityType().spawn(worldIn, EntityType.appendDefaultStackConfig(entity -> {
-            entity.setFromContainer(true);
-            entity.readFromContainer(stack);
+        // 1.20.1 has no appendDefaultStackConfig: the variant/custom data is applied manually after the
+        // entity spawns, mirroring the vanilla MobBucketItem flow (spawn, then loadFromBucketTag).
+        Entity spawned = this.getEntityType().spawn(worldIn, stack, null, pos, MobSpawnType.BUCKET, true, false);
+        if (spawned != null) {
+            spawned.setCustomName(stack.getHoverName());
+            if (spawned instanceof IContainable containerEntity) {
+                containerEntity.setFromContainer(true);
+                containerEntity.readFromContainer(stack);
+            }
             String variant = getVariantIfPresent(stack);
-            if (!variant.isEmpty() && entity instanceof IVariantTypes<?>) {
-                ((IVariantTypes<?>) entity).setType(variant);
+            if (!variant.isEmpty() && spawned instanceof IVariantTypes<?>) {
+                ((IVariantTypes<?>) spawned).setType(variant);
             }
-            CompoundTag customTag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-            if (!customTag.isEmpty()) {
-                entity.readFromContainerTag(customTag);
+            CompoundTag customTag = IMDDataComponents.getCustomData(stack);
+            if (!customTag.isEmpty() && spawned instanceof IContainable) {
+                ((IContainable) spawned).readFromContainerTag(customTag);
             }
-        }, worldIn, stack, null), pos, MobSpawnType.BUCKET, true, false);
+            CompoundTag entityTag = stack.hasTag() ? stack.getTag().getCompound(IMDDataComponents.BUCKET_ENTITY_DATA_TAG) : new CompoundTag();
+            if (!entityTag.isEmpty()) {
+                spawned.load(entityTag);
+            }
+        }
     }
 
     @FunctionalInterface

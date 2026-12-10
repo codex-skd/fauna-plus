@@ -75,9 +75,9 @@ public class EntityTarantula extends Spider implements RangedAttackMob, ISelecti
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData entityLivingData) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData entityLivingData, CompoundTag dataTag) {
         this.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0F);
-        return this.initAgeableData(world, reason, super.finalizeSpawn(world, difficulty, reason, entityLivingData));
+        return this.initAgeableData(world, reason, super.finalizeSpawn(world, difficulty, reason, entityLivingData, dataTag));
     }
 
     @Override
@@ -96,9 +96,9 @@ public class EntityTarantula extends Spider implements RangedAttackMob, ISelecti
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        this.registerTypeKey(builder);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.registerTypeKey();
     }
 
     @Override

@@ -58,7 +58,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
 
 public class EntityWalrus extends Animal implements IContainerEntity<EntityWalrus> {
@@ -67,12 +67,12 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
     private static final EntityDataAccessor<BlockPos> TRAVEL_POS = SynchedEntityData.defineId(EntityWalrus.class, EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<Boolean> GOING_HOME = SynchedEntityData.defineId(EntityWalrus.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> TRAVELLING = SynchedEntityData.defineId(EntityWalrus.class, EntityDataSerializers.BOOLEAN);
-    public final DamageSource WALRUS_DAMAGE = new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(FaunaPlus.MODID, "walrus"))), this);
+    public final DamageSource WALRUS_DAMAGE = new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(FaunaPlus.MODID, "walrus"))), this);
     public boolean advancementGiven = false;
 
     public EntityWalrus(EntityType<? extends EntityWalrus> entityType, Level worldIn) {
         super(entityType, worldIn);
-        this.setPathfindingMalus(PathType.WATER, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
         this.moveControl = new MoveHelperController(this);
     }
 
@@ -152,12 +152,12 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(HOME_POS, BlockPos.ZERO);
-        builder.define(TRAVEL_POS, BlockPos.ZERO);
-        builder.define(GOING_HOME, false);
-        builder.define(TRAVELLING, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.getEntityData().define(HOME_POS, BlockPos.ZERO);
+        this.getEntityData().define(TRAVEL_POS, BlockPos.ZERO);
+        this.getEntityData().define(GOING_HOME, false);
+        this.getEntityData().define(TRAVELLING, false);
     }
 
     @Override
@@ -187,10 +187,10 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor worldIn, DifficultyInstance difficultyIn, MobSpawnType reason, SpawnGroupData spawnDataIn, CompoundTag dataTag) {
         this.setHome(this.blockPosition());
         this.setTravelPos(BlockPos.ZERO);
-        return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
+        return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn, dataTag);
     }
 
     public static boolean canSpawn(EntityType<EntityWalrus> walrus, LevelAccessor world, MobSpawnType reason, BlockPos pos, RandomSource rand) {
@@ -205,9 +205,9 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
         this.goalSelector.addGoal(3, new TravelGoal(this, 1.0D));
         this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.0D, false) {
             @Override
-            protected boolean canPerformAttack(LivingEntity entity) {
-                // 1.21.1 replacement for the original getAttackReachSqr override
-                return this.isTimeToAttack() && this.mob.distanceToSqr(entity) < this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
+            protected double getAttackReachSqr(LivingEntity attackTarget) {
+                // 1.20.1 replacement for canPerformAttack: reach check via getAttackReachSqr
+                return this.mob.getBbWidth() * this.mob.getBbWidth() + attackTarget.getBbWidth();
             }
         });
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
@@ -279,7 +279,7 @@ public class EntityWalrus extends Animal implements IContainerEntity<EntityWalru
     }
 
     @Override
-    public boolean canBeLeashed() {
+    public boolean canBeLeashed(Player player) {
         return false;
     }
 

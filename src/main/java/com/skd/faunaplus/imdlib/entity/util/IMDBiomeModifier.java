@@ -5,7 +5,7 @@
  */
 package com.skd.faunaplus.imdlib.entity.util;
 
-import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.Codec;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.EntityRegistrarHandler;
 import com.skd.faunaplus.imdlib.entity.EntityTypeContainer;
@@ -25,7 +25,8 @@ import java.util.Optional;
 public final class IMDBiomeModifier implements BiomeModifier {
 
     public static final IMDBiomeModifier INSTANCE = new IMDBiomeModifier();
-    public static final MapCodec<IMDBiomeModifier> CODEC = MapCodec.unit(INSTANCE);
+    // 1.20.1 Forge biome modifier serializers use Codec, not MapCodec.
+    public static final Codec<IMDBiomeModifier> CODEC = Codec.unit(INSTANCE);
 
     private static boolean serializerRegistered = false;
 
@@ -37,7 +38,7 @@ public final class IMDBiomeModifier implements BiomeModifier {
             return;
         }
         String modid = IMDLib.getRegistries().map(RegistrarManager::getModId).orElse("fauna_plus");
-        DeferredRegister<MapCodec<? extends BiomeModifier>> register = DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, modid);
+        DeferredRegister<Codec<? extends BiomeModifier>> register = DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, modid);
         register.register("spawns", () -> CODEC);
         register.register(eventBus);
         serializerRegistered = true;
@@ -77,7 +78,7 @@ public final class IMDBiomeModifier implements BiomeModifier {
     }
 
     @Override
-    public MapCodec<? extends BiomeModifier> codec() {
+    public Codec<? extends BiomeModifier> codec() {
         return CODEC;
     }
 }

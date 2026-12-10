@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "fauna_plus:crayfish_raw"
+  },
+  "result": "fauna_plus:crayfish_cooked",
+  "experience": 0,
+  "cookingtime": 200
+}
