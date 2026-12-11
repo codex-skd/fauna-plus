@@ -1,29 +1,59 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for Fabric 26.3 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util.config;
 
 import com.skd.faunaplus.imdlib.IMDLib;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.fml.ModLoadingContext;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.neoforge.common.ModConfigSpec;
-import org.apache.commons.lang3.tuple.Pair;
-import org.apache.logging.log4j.LogManager;
 
+import java.io.IOException;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
+/**
+ * Fabric replacement for the NeoForge {@code ModConfigSpec}-based builder. Self-contained:
+ * values live in a JSON file under {@code config/fauna_plus/} ({@code server.json},
+ * {@code client.json} or {@code common.json}). The file is created with the defined defaults
+ * on first use and read back on every load. Server configs are additionally re-read (and their
+ * load callback fired) when a server starts, mirroring the per-world reload of the NeoForge
+ * SYNCED config.
+ *
+ * <p>Default values are stored as suppliers and only materialized when the config file is
+ * written, since some defaults (entity spawn biome lists) need the loaded biome registry.
+ */
 public class ConfigBuilderForge extends ConfigBuilder {
 
-    private ModConfigSpec.Builder builder;
-    private ModConfigSpec spec;
-    private CommonConfigAPI.ConfigType type;
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+
+    private enum ValueKind {
+        BOOLEAN, INT, LONG, DOUBLE, STRING, STRING_LIST
+    }
+
+    private record Entry(ValueKind kind, Supplier<?> defaultSupplier) {
+    }
+
+    private final CommonConfigAPI.ConfigType type;
+    private final Path file;
+    /** Flat "section.section.key" -> current value; entries not present fall back to their default supplier. */
+    private final Map<String, Object> values = new LinkedHashMap<>();
+    private final Map<String, Entry> entries = new LinkedHashMap<>();
 
     public ConfigBuilderForge(CommonConfigAPI.ConfigType type, Consumer<ConfigBuilder> init, Runnable onLoad) {
         this(type, init, onLoad, true);
@@ -32,112 +62,227 @@ public class ConfigBuilderForge extends ConfigBuilder {
     public ConfigBuilderForge(CommonConfigAPI.ConfigType type, Consumer<ConfigBuilder> init, Runnable onLoad, boolean includeComment) {
         super(type, init, onLoad);
         this.type = type;
-        final Pair<ConfigBuilder, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(b -> {
-            this.builder = b;
-            if (includeComment) {
-                b.comment("This is a " + type.name().toLowerCase() + " configuration file. Configurations with further options are located in: .minecraft/saves/(your world)/serverconfig/. Placing a server configuration in .minecraft/defaultconfigs/ will copy it to newly created worlds automatically.");
-            }
-            init.accept(this);
-            return this;
-        });
-        this.spec = specPair.getRight();
-        ModLoadingContext.get().getActiveContainer().registerConfig(configType(type), spec);
-        ModLoadingContext.get().getActiveContainer().getEventBus().addListener(ModConfigEvent.Loading.class, this::onLoadForge);
+        this.file = fileFor(type);
+        init.accept(this);
+        // Server configs are (re)loaded when a server starts, matching the NeoForge SYNCED config;
+        // until then the defined defaults are read lazily.
+        if (type == CommonConfigAPI.ConfigType.SERVER) {
+            ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+                this.load(true);
+                this.onLoad(server);
+            });
+            this.load(false);
+        } else {
+            this.load(true);
+        }
     }
 
     public ConfigBuilderForge(Consumer<ConfigBuilder> init, Consumer<MinecraftServer> onLoad) {
         super(init, onLoad);
         this.type = CommonConfigAPI.ConfigType.SERVER;
-        final Pair<ConfigBuilder, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(b -> {
-            this.builder = b;
-            init.accept(this);
-            return this;
+        this.file = fileFor(CommonConfigAPI.ConfigType.SERVER);
+        init.accept(this);
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+            this.load(true);
+            this.onLoad(server);
         });
-        this.spec = specPair.getRight();
-        ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.SYNCED, spec);
-        ModLoadingContext.get().getActiveContainer().getEventBus().addListener(ModConfigEvent.Loading.class, this::onLoadForge);
+        this.load(false);
     }
 
-    private static ModConfig.Type configType(CommonConfigAPI.ConfigType type) {
-        // NOTE(port): SERVER configs are now SYNCED; COMMON configs are now LOCAL in 26.3.
-        return type == CommonConfigAPI.ConfigType.CLIENT ? ModConfig.Type.CLIENT
-                : (type == CommonConfigAPI.ConfigType.COMMON ? ModConfig.Type.LOCAL : ModConfig.Type.SYNCED);
+    private static Path fileFor(CommonConfigAPI.ConfigType type) {
+        return FabricLoader.getInstance().getConfigDir()
+                .resolve("fauna_plus")
+                .resolve(type.name().toLowerCase() + ".json");
     }
 
-    private void onLoadForge(ModConfigEvent.Loading event) {
-        LogManager.getLogger().debug("Loading {}", event.getConfig().getFileName());
-        if (event.getConfig().getSpec() == spec) {
-            this.onLoad(type == CommonConfigAPI.ConfigType.SERVER ? IMDLib.getStaticServerInstance() : null);
+    private synchronized void load(boolean writeDefaults) {
+        try {
+            if (Files.exists(file)) {
+                Map<String, Object> flat = readFlat(file);
+                for (Map.Entry<String, Entry> entry : entries.entrySet()) {
+                    Object loaded = flat.get(entry.getKey());
+                    if (loaded != null) {
+                        values.put(entry.getKey(), coerce(loaded, entry.getValue().kind()));
+                    }
+                }
+            } else if (writeDefaults) {
+                values.clear();
+                save();
+            }
+        } catch (RuntimeException e) {
+            org.apache.logging.log4j.LogManager.getLogger().warn("Failed to read Fauna Plus {} config, using defaults", type.name().toLowerCase(), e);
         }
+    }
+
+    private synchronized void save() {
+        try {
+            // Materialize any default that has not been resolved yet (e.g. biome lists needing the loaded registry).
+            for (Map.Entry<String, Entry> entry : entries.entrySet()) {
+                values.computeIfAbsent(entry.getKey(), key -> entry.getValue().defaultSupplier().get());
+            }
+            Files.createDirectories(file.getParent());
+            Map<String, Object> nested = new LinkedHashMap<>();
+            for (Map.Entry<String, Object> entry : values.entrySet()) {
+                Map<String, Object> target = nested;
+                String[] parts = entry.getKey().split("\\.");
+                for (int i = 0; i < parts.length - 1; i++) {
+                    target = (Map<String, Object>) target.computeIfAbsent(parts[i], k -> new LinkedHashMap<String, Object>());
+                }
+                target.put(parts[parts.length - 1], entry.getValue());
+            }
+            Files.writeString(file, GSON.toJson(nested), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            org.apache.logging.log4j.LogManager.getLogger().warn("Failed to write Fauna Plus {} config", type.name().toLowerCase(), e);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> readFlat(Path file) {
+        String json;
+        try {
+            json = Files.readString(file, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        Map<String, Object> nested = GSON.fromJson(json, new TypeToken<LinkedHashMap<String, Object>>() {}.getType());
+        Map<String, Object> flat = new LinkedHashMap<>();
+        if (nested != null) {
+            flatten("", nested, flat);
+        }
+        return flat;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void flatten(String prefix, Map<String, Object> source, Map<String, Object> flat) {
+        for (Map.Entry<String, Object> entry : source.entrySet()) {
+            String path = prefix.isEmpty() ? entry.getKey() : prefix + "." + entry.getKey();
+            if (entry.getValue() instanceof Map<?, ?> map) {
+                flatten(path, (Map<String, Object>) map, flat);
+            } else {
+                flat.put(path, entry.getValue());
+            }
+        }
+    }
+
+    /** Converts a raw JSON value into the value kind registered for its key. */
+    private static Object coerce(Object raw, ValueKind kind) {
+        switch (kind) {
+            case BOOLEAN:
+                return raw instanceof Boolean bool ? bool : false;
+            case INT:
+                return raw instanceof Number number ? number.intValue() : 0;
+            case LONG:
+                return raw instanceof Number number ? number.longValue() : 0L;
+            case DOUBLE:
+                return raw instanceof Number number ? number.doubleValue() : 0D;
+            case STRING:
+                return raw instanceof String string ? string : "";
+            case STRING_LIST:
+                if (raw instanceof List<?> list) {
+                    return list.stream().map(String::valueOf).collect(Collectors.toList());
+                }
+                return new ArrayList<String>();
+            default:
+                return raw;
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private <T> Supplier<T> register(String path, ValueKind kind, Supplier<?> defaultSupplier) {
+        entries.put(path, new Entry(kind, defaultSupplier));
+        return () -> {
+            Object value = values.get(path);
+            return (T) (value != null ? value : defaultSupplier.get());
+        };
     }
 
     @Override
     public <T> Supplier<T> define(String path, T defaultValue) {
-        return builder.worldRestart().define(path, defaultValue)::get;
+        ValueKind kind = defaultValue instanceof Boolean ? ValueKind.BOOLEAN
+                : defaultValue instanceof Integer ? ValueKind.INT
+                : defaultValue instanceof Long ? ValueKind.LONG
+                : defaultValue instanceof Double ? ValueKind.DOUBLE
+                : ValueKind.STRING;
+        Object def = defaultValue;
+        return register(path, kind, () -> def);
     }
 
     @Override
     public Supplier<Double> defineInRange(String path, double defaultValue, double min, double max) {
-        return builder.worldRestart().defineInRange(path, defaultValue, min, max)::get;
+        Object def = defaultValue;
+        return register(path, ValueKind.DOUBLE, () -> def);
     }
 
     @Override
     public Supplier<Integer> defineInRange(String path, int defaultValue, int min, int max) {
-        return builder.worldRestart().defineInRange(path, defaultValue, min, max)::get;
+        Object def = defaultValue;
+        return register(path, ValueKind.INT, () -> def);
     }
 
     @Override
     public Supplier<Long> defineInRange(String path, long defaultValue, long min, long max) {
-        return builder.worldRestart().defineInRange(path, defaultValue, min, max)::get;
+        Object def = defaultValue;
+        return register(path, ValueKind.LONG, () -> def);
     }
 
     @Override
     public <T> Supplier<List<? extends T>> defineList(String path, List<? extends T> defaultValue, T baseTypeValue, Predicate<Object> elementValidator) {
-        return builder.worldRestart().defineList(path, defaultValue, elementValidator)::get;
+        List<? extends T> def = defaultValue;
+        return registerList(path, () -> def);
     }
 
     @Override
     public <T> Supplier<List<? extends T>> defineList(String path, Supplier<List<? extends T>> defaultSupplier, T baseTypeValue, Predicate<Object> elementValidator) {
-        return builder.worldRestart().defineList(path, defaultSupplier, elementValidator)::get;
+        return registerList(path, defaultSupplier);
     }
 
     @Override
     public <T> Supplier<T> define(String path, String comment, T defaultValue) {
-        return builder.comment(comment).worldRestart().define(path, defaultValue)::get;
+        return define(path, defaultValue);
     }
 
     @Override
     public Supplier<Double> defineInRange(String path, String comment, double defaultValue, double min, double max) {
-        return builder.comment(comment).worldRestart().defineInRange(path, defaultValue, min, max)::get;
+        return defineInRange(path, defaultValue, min, max);
     }
 
     @Override
     public Supplier<Integer> defineInRange(String path, String comment, int defaultValue, int min, int max) {
-        return builder.comment(comment).worldRestart().defineInRange(path, defaultValue, min, max)::get;
+        return defineInRange(path, defaultValue, min, max);
     }
 
     @Override
     public Supplier<Long> defineInRange(String path, String comment, long defaultValue, long min, long max) {
-        return builder.comment(comment).worldRestart().defineInRange(path, defaultValue, min, max)::get;
+        return defineInRange(path, defaultValue, min, max);
     }
 
     @Override
     public <T> Supplier<List<? extends T>> defineList(String path, String comment, List<? extends T> defaultValue, T baseTypeValue, Predicate<Object> elementValidator) {
-        return builder.comment(comment).worldRestart().defineList(path, defaultValue, elementValidator)::get;
+        return defineList(path, defaultValue, baseTypeValue, elementValidator);
     }
 
     @Override
     public <T> Supplier<List<? extends T>> defineList(String path, String comment, Supplier<List<? extends T>> defaultSupplier, T baseTypeValue, Predicate<Object> elementValidator) {
-        return builder.comment(comment).worldRestart().defineList(path, defaultSupplier, elementValidator)::get;
+        return defineList(path, defaultSupplier, baseTypeValue, elementValidator);
+    }
+
+    @SuppressWarnings("unchecked")
+    private <T> Supplier<List<? extends T>> registerList(String path, Supplier<List<? extends T>> defaultSupplier) {
+        entries.put(path, new Entry(ValueKind.STRING_LIST, defaultSupplier));
+        return () -> (List<? extends T>) (List<?>) values.computeIfAbsent(path, key -> copyOf(defaultSupplier.get()));
+    }
+
+
+    private static <E> List<E> copyOf(List<? extends E> source) {
+        return new ArrayList<E>(source);
     }
 
     @Override
     public void push(String path) {
-        builder.push(path);
+        // Section markers only affect the NeoForge file layout; keys are flattened with dots here.
     }
 
     @Override
     public void pop() {
-        builder.pop();
     }
 }

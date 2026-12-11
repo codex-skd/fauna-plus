@@ -1,16 +1,14 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 26.1.2 in Fauna Plus.
+ * Adapted for Fabric 26.3 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.util.registry;
 
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -18,39 +16,37 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
- * Registration helper. Must be used during the mod constructor, before registry events fire.
+ * Registration helper. On Fabric there is no DeferredRegister: entries are registered eagerly
+ * through {@link Registry#register} as soon as {@link #register(Identifier, Supplier)} is called.
  */
 public class Registrar<T> {
 
     private final String modid;
     private final ResourceKey<? extends Registry<T>> registryKey;
-    private final IEventBus eventBus;
-    private final Map<String, DeferredRegister<T>> deferredRegisters = new LinkedHashMap<>();
     private final Map<Identifier, RegistrySupplier<?>> entries = new LinkedHashMap<>();
 
-    public Registrar(String modid, ResourceKey<? extends Registry<T>> registryKey, IEventBus eventBus) {
+    public Registrar(String modid, ResourceKey<? extends Registry<T>> registryKey) {
         this.modid = modid;
         this.registryKey = registryKey;
-        this.eventBus = eventBus;
     }
 
     public String getModId() {
         return modid;
     }
 
-    private DeferredRegister<T> registerFor(String namespace) {
-        return deferredRegisters.computeIfAbsent(namespace, ns -> {
-            DeferredRegister<T> register = DeferredRegister.create(registryKey, ns);
-            if (eventBus != null) {
-                register.register(eventBus);
-            }
-            return register;
-        });
+    @SuppressWarnings("unchecked")
+    private Registry<T> registry() {
+        Registry<?> registry = BuiltInRegistries.REGISTRY.getValue(registryKey.identifier());
+        if (registry == null) {
+            throw new IllegalStateException("Unknown registry " + registryKey.identifier());
+        }
+        return (Registry<T>) registry;
     }
 
     public <I extends T> RegistrySupplier<I> register(Identifier id, Supplier<? extends I> supplier) {
-        DeferredHolder<T, ? extends I> holder = registerFor(id.getNamespace()).register(id.getPath(), supplier);
-        RegistrySupplier<I> entry = new RegistrySupplier<>(holder::get, id);
+        I value = supplier.get();
+        Registry.register(registry(), id, value);
+        RegistrySupplier<I> entry = new RegistrySupplier<>(() -> value, id);
         entries.put(id, entry);
         return entry;
     }

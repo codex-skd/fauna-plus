@@ -1,6 +1,7 @@
 {
   "pack": {
-    "pack_format": 48,
-    "description": "Steeped"
+    "description": "Fauna Plus resources",
+    "min_format": [97, 0],
+    "max_format": [97, 1]
   }
 }

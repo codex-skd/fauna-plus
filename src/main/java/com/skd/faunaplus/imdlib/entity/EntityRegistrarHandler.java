@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 26.1.2 in Fauna Plus.
+ * Adapted for Fabric 26.3 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity;
 
@@ -17,8 +17,10 @@ import com.skd.faunaplus.imdlib.item.ItemModFishBucket;
 import com.skd.faunaplus.imdlib.item.ModSpawnEggItem;
 import com.skd.faunaplus.imdlib.util.HeadType;
 import com.skd.faunaplus.imdlib.util.config.CommonConfigAPI;
-import com.skd.faunaplus.imdlib.util.registry.CreativeTabRegistry;
 import com.skd.faunaplus.imdlib.util.registry.Registrar;
+import com.skd.faunaplus.imdlib.mixin.SpawnPlacementsAccessorMixin;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -34,11 +36,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.fml.ModLoadingContext;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 import com.google.common.base.Suppliers;
 
@@ -70,20 +67,30 @@ public class EntityRegistrarHandler {
     }
 
     public void init() {
-        var eventBus = ModLoadingContext.get().getActiveContainer().getEventBus();
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ServerStartingEvent.class, event -> IMDLib.setStaticServerInstance(event.getServer()));
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> IMDLib.setStaticServerInstance(null));
-        eventBus.addListener(EntityAttributeCreationEvent.class, this::onEntityAttributes);
-        eventBus.addListener(RegisterSpawnPlacementsEvent.class, this::onRegisterSpawnPlacements);
-        CreativeTabRegistry.register(eventBus);
-        IMDBiomeModifier.register(eventBus);
+        // Server instance is captured through Fabric lifecycle events instead of ServerLifecycleHooks.
+        ServerLifecycleEvents.SERVER_STARTING.register(IMDLib::setStaticServerInstance);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> IMDLib.setStaticServerInstance(null));
 
         BiomeTypes.init();
+        // When the biome (data pack) registry loads - before biome modifications are applied and
+        // before the server config reload - load every entity configuration so spawn biome lists
+        // from the config are used by the biome modification selectors.
+        net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback.EVENT.register(view ->
+                view.getOptional(Registries.BIOME).ifPresent(reg -> {
+                    for (EntityTypeContainer<?> container : ENTITIES.values()) {
+                        if (container.getConfiguration() != null) {
+                            container.getConfiguration().load();
+                        }
+                    }
+                }));
+        Registrar<Item> items = IMDLib.getRegistry(Registries.ITEM);
+        Registrar<BlockEntityType<?>> blockEntities = IMDLib.getRegistry(Registries.BLOCK_ENTITY_TYPE);
+        Registrar<EntityType<?>> entityTypes = IMDLib.getRegistry(Registries.ENTITY_TYPE);
+
         for (HeadType type : HeadType.values()) {
             type.register(IMDLib.getRegistries().get());
         }
 
-        Registrar<Item> items = IMDLib.getRegistry(Registries.ITEM);
         for (EntityTypeContainer<?> container : ENTITIES.values()) {
             if (container instanceof EntityTypeContainerContainable<?, ?>) {
                 EntityTypeContainerContainable<?, ?> c = (EntityTypeContainerContainable<?, ?>) container;
@@ -100,14 +107,7 @@ public class EntityRegistrarHandler {
                 container.egg = items.register(Identifier.fromNamespaceAndPath(container.getModId(), container.getEntityName().toLowerCase() + "_spawn_egg"), () -> new ModSpawnEggItem(container));
             }
         }
-        Registrar<BlockEntityType<?>> blockEntities = IMDLib.getRegistry(Registries.BLOCK_ENTITY_TYPE);
         blockEntities.register(Identifier.fromNamespaceAndPath(modid, "head"), HeadBlockEntity.HEAD_TYPE::get);
-        Registrar<EntityType<?>> entityTypes = IMDLib.getRegistry(Registries.ENTITY_TYPE);
-        for (EntityTypeContainer<?> container : ENTITIES.values()) {
-            Identifier rl = Identifier.fromNamespaceAndPath(modid, container.getEntityName());
-            entityTypes.register(rl, container::getEntityType);
-            container.registerPlacement();
-        }
 
         CommonConfigAPI.createServerConfig(builder -> {
             builder.push("entities");
@@ -116,6 +116,7 @@ public class EntityRegistrarHandler {
         }, server -> {
             ENTITIES.values().forEach(c -> c.getConfiguration().load());
             ENTITIES.forEach((name, container) -> container.registerPlacement());
+            registerPlacements();
         });
 
         CommonConfigAPI.createConfig(CommonConfigAPI.ConfigType.CLIENT, builder -> {
@@ -123,26 +124,45 @@ public class EntityRegistrarHandler {
             ENTITIES.values().forEach(c -> c.clientCustomConfigurationInit(builder));
             builder.pop();
         }, () -> ENTITIES.values().forEach(EntityTypeContainer::clientCustomConfigurationLoad));
-    }
 
-    @SuppressWarnings("unchecked")
-    private void onEntityAttributes(EntityAttributeCreationEvent event) {
         for (EntityTypeContainer<?> container : ENTITIES.values()) {
-            // 26.1.2: TemptGoal reads Attributes.TEMPT_RANGE, which Mob.createMobAttributes() does not define (Animal does).
+            Identifier rl = Identifier.fromNamespaceAndPath(modid, container.getEntityName());
+            entityTypes.register(rl, container::getEntityType);
+            container.registerPlacement();
+        }
+
+        // Entity attributes: FabricDefaultAttributeRegistry replaces EntityAttributeCreationEvent.
+        // 26.1.2: TemptGoal reads Attributes.TEMPT_RANGE, which Mob.createMobAttributes() does not define (Animal does).
+        for (EntityTypeContainer<?> container : ENTITIES.values()) {
             AttributeSupplier.Builder attributes = container.getAttributeBuilder().get();
             attributes.add(Attributes.TEMPT_RANGE, 10.0D);
-            event.put((EntityType<? extends LivingEntity>) container.getEntityType(), attributes.build());
+            FabricDefaultAttributeRegistry.register(container.getEntityType(), attributes.build());
         }
+
+        // Spawn placements: 26.3 made SpawnPlacements.register private; an accessor mixin is used.
+        registerPlacements();
+
+        // Biome spawns: the NeoForge IMDBiomeModifier data-driven modifier becomes a
+        // Fabric BiomeModifications entry per container.
+        IMDBiomeModifier.register();
     }
 
+    private static final java.util.Set<String> PLACED_TYPES = new java.util.HashSet<>();
+
+    /** Registers every pending spawn placement into the vanilla spawn placement map. */
     @SuppressWarnings("unchecked")
-    private void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+    private static void registerPlacements() {
         for (EntityTypeContainer<?> container : PENDING_PLACEMENTS) {
+            // Vanilla throws on duplicate registrations, so each type is registered only once
+            // (this method also runs on every server start for the config reload).
+            if (!PLACED_TYPES.add(container.getEntityName())) {
+                continue;
+            }
             EntityTypeContainer<? extends Mob> c = (EntityTypeContainer<? extends Mob>) container;
             SpawnPlacementType placementType = c.getDefinition().getPlacementType();
             Heightmap.Types heightmap = c.getDefinition().getPlacementHeightMapType();
             SpawnPlacements.SpawnPredicate<? extends Mob> predicate = c.getDefinition().getPlacementPredicate();
-            event.register(c.getEntityType(), placementType, heightmap, (SpawnPlacements.SpawnPredicate) predicate, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            SpawnPlacementsAccessorMixin.invokeRegister((EntityType<? extends Mob>) c.getEntityType(), placementType, heightmap, (SpawnPlacements.SpawnPredicate) predicate);
         }
     }
 

@@ -45,7 +45,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.event.EventHooks;
+
 
 import java.util.EnumSet;
 
@@ -211,7 +211,7 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
             }
 
             if(!this.level().isClientSide()) {
-                if(!EventHooks.onAnimalTame(this, player)) {
+                {
                     this.tame(player);
                     this.navigation.stop();
                     this.setTarget(null);
@@ -219,8 +219,6 @@ public class EntityLammergeier extends EntityTameableFlyingWithTypes implements 
                     this.setOrderedToSit(true);
                     this.setHealth(20.0F);
                     this.level().broadcastEntityEvent(this, (byte) 7);
-                } else {
-                    this.level().broadcastEntityEvent(this, (byte) 6);
                 }
             }
 

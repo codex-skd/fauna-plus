@@ -1,25 +1,28 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for Fabric 26.3 in Fauna Plus. */
 package com.skd.faunaplus.init;
 
 import com.skd.faunaplus.FaunaPlus;
+import com.skd.faunaplus.imdlib.IMDLib;
+import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModSounds {
 
-    public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, FaunaPlus.MODID);
+    public static final RegistrySupplier<SoundEvent> GOOSE_AMBIENT = register("entity.goose.ambient");
+    public static final RegistrySupplier<SoundEvent> GOOSE_HURT = register("entity.goose.hurt");
+    public static final RegistrySupplier<SoundEvent> GOOSE_DEATH = register("entity.goose.death");
+    public static final RegistrySupplier<SoundEvent> WALRUS_TUNE = register("walrus.tune");
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOOSE_AMBIENT = SOUND_EVENTS.register("entity.goose.ambient", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "entity.goose.ambient")));
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOOSE_HURT = SOUND_EVENTS.register("entity.goose.hurt", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "entity.goose.hurt")));
-    public static final DeferredHolder<SoundEvent, SoundEvent> GOOSE_DEATH = SOUND_EVENTS.register("entity.goose.death", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "entity.goose.death")));
-    public static final DeferredHolder<SoundEvent, SoundEvent> WALRUS_TUNE = SOUND_EVENTS.register("walrus.tune", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "walrus.tune")));
+    private static RegistrySupplier<SoundEvent> register(String path) {
+        return IMDLib.getRegistry(Registries.SOUND_EVENT).register(
+                Identifier.fromNamespaceAndPath(FaunaPlus.MODID, path),
+                () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, path)));
+    }
 
-    public static void init(IEventBus bus) {
-        SOUND_EVENTS.register(bus);
+    public static void init() {
+        // Ensures the class is loaded (and its sounds registered) at mod init time.
     }
 
 }

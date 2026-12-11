@@ -6,7 +6,6 @@
 package com.skd.faunaplus.imdlib.entity;
 
 import com.google.common.collect.Sets;
-import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import com.skd.faunaplus.imdlib.entity.util.builder.IEntityBuilder;
 import com.skd.faunaplus.imdlib.entity.util.variant.EntityVariant;
@@ -93,7 +92,8 @@ public abstract class AbstractEntityBuilder<T extends Mob, C extends EntityTypeC
             Set<ResourceKey<Biome>> set = new HashSet<>();
             Registry<Biome> reg;
             try {
-                reg = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
+                // NOTE(port): the biome registry is captured from the data pack registry load.
+                reg = BiomeTypes.REG.get();
             } catch (RuntimeException e) {
                 return set;
             }

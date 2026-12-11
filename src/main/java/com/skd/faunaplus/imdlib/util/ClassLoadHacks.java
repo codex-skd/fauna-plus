@@ -5,8 +5,8 @@
  */
 package com.skd.faunaplus.imdlib.util;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.loading.FMLEnvironment;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
 import org.apache.logging.log4j.LogManager;
 
 import java.util.function.Supplier;
@@ -14,9 +14,10 @@ import java.util.function.Supplier;
 public final class ClassLoadHacks {
 
     public static void runOnDist(Supplier<Runnable> clientTarget, Supplier<Runnable> serverTarget) {
-        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+        EnvType env = FabricLoader.getInstance().getEnvironmentType();
+        if (env == EnvType.CLIENT) {
             clientTarget.get().run();
-        } else if (FMLEnvironment.getDist() == Dist.DEDICATED_SERVER) {
+        } else if (env == EnvType.SERVER) {
             serverTarget.get().run();
         } else {
             throw new IllegalArgumentException("UNSIDED?");

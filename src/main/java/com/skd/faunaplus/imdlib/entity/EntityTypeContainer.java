@@ -6,8 +6,8 @@
 package com.skd.faunaplus.imdlib.entity;
 
 import com.google.common.collect.ImmutableList;
-import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.interfaces.ISelectiveVariantTypes;
+import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import com.skd.faunaplus.imdlib.entity.util.builder.IEntityTypeDefinition;
 import com.skd.faunaplus.imdlib.entity.util.variant.EntityVariantList;
 import com.skd.faunaplus.imdlib.entity.util.variant.IVariant;
@@ -369,7 +369,8 @@ public class EntityTypeContainer<T extends Mob> {
                     for (String biomeName : configList.get()) {
                         Identifier rl = Identifier.parse(biomeName);
                         try {
-                            Registry<Biome> reg = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
+                            // NOTE(port): the biome registry is captured from the data pack registry load.
+                            Registry<Biome> reg = BiomeTypes.REG.get();
                             if (!reg.containsKey(rl)) {
                                 LogManager.getLogger().error("Invalid biome \"" + biomeName + "\" for entity " + getEntityName() + ". No biome exists with that name. Skipping.");
                             } else {

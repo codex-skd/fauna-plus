@@ -1,7 +1,7 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 1.21.1 in Fauna Plus.
+ * Adapted for Fabric 26.3 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib;
 
@@ -12,7 +12,6 @@ import com.skd.faunaplus.imdlib.util.registry.RegistrarManager;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.util.Optional;
 
@@ -43,11 +42,7 @@ public class IMDLib {
 
     public static MinecraftServer getStaticServerInstance() {
         if (SERVER == null) {
-            MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-            if (server != null) {
-                SERVER = server;
-                return SERVER;
-            }
+            // On Fabric the server instance is captured through ServerLifecycleEvents in FaunaPlus.
             throw new RuntimeException("Server not initialized yet! Call IMDLib.setStaticServerInstance(server) or use IMDLib.entityHandler(modid)");
         }
         return SERVER;

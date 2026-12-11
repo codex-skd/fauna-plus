@@ -2,23 +2,23 @@ package com.skd.faunaplus.init;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.advancement.CustomTrigger;
+import com.skd.faunaplus.imdlib.IMDLib;
+import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
 import net.minecraft.advancements.triggers.CriterionTrigger;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModTriggers {
 
-    public static final DeferredRegister<CriterionTrigger<?>> TRIGGERS = DeferredRegister.create(BuiltInRegistries.TRIGGER_TYPES, FaunaPlus.MODID);
+    public static final RegistrySupplier<CustomTrigger> CUSTOM =
+            IMDLib.getRegistry(Registries.TRIGGER_TYPE).register(
+                    Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "custom"), CustomTrigger::new);
 
-    public static final DeferredHolder<CriterionTrigger<?>, CustomTrigger> CUSTOM = TRIGGERS.register("custom", CustomTrigger::new);
-
-    public static void init(IEventBus bus) {
-        TRIGGERS.register(bus);
+    public static void init() {
+        // Ensures the class is loaded (and its triggers registered) at mod init time.
     }
 
     public static void fire(Entity entity, String id) {

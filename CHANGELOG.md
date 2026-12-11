@@ -1,11 +1,20 @@
 # Changelog
 
+## 0.0.0-beta.1
+
+- Initial Fabric release of this line: port of Fauna Plus to Minecraft 26.3 on Fabric (Loader 0.19.5, Fabric API 0.161.0+26.3, Java 25),
+  from the NeoForge 26.3 code base (48 entities, items, blocks, loot, recipes, advancements, 12 languages).
+- Registration, spawn placements (accessor mixin), biome spawns/features (Fabric biome API), network (Fabric API payloads),
+  attachments, armor renderers and a JSON config (`config/fauna_plus/*.json`) rebuilt on the Fabric API.
+- Known gaps: `c:is_coniferous_tree`, `c:is_mountain_peak` and `c:is_mountain_slope` biome tags do not exist on Fabric, so
+  those spawn/variant conditions match nothing; taming is no longer cancelable by other mods.
+
 ## 0.0.0-beta.2
 
 - Fixed a server crash ("Ticking entity", `NullPointerException` in `EntityShark.aiStep`) when a shark was hurt
   while carrying a victim and its target had just been cleared. The shark now releases whatever it carries.
 
-## 0.0.0-beta.1
+## 0.0.0-beta.1 (NeoForge line, historical)
 
 - Initial scaffold.
 - This branch is the port to Minecraft 26.3 (NeoForge 26.3.0.115, Java 25): client rendering rebuilt on the

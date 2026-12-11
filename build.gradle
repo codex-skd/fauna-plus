@@ -1,140 +1,67 @@
 plugins {
-    id 'java-library'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.147'
-    id 'idea'
 }
 
-tasks.named('wrapper', Wrapper).configure {
-    distributionType = Wrapper.DistributionType.BIN
-}
-
-version = mod_version
-group = mod_group_id
-
-sourceSets.main.resources {
-    srcDir('src/generated/resources')
-    exclude("**/*.bbmodel")
-    exclude(".cache")
-    exclude("**/.cache/**")
-    exclude("templates/**")
-}
-
-// T0 skeleton: only the empty main class compiles; later tasks widen this include as each package is ported to 26.1.2.
-sourceSets.main.java {
-    include 'com/skd/faunaplus/FaunaPlus.java'
-    include 'com/skd/faunaplus/imdlib/**'
-    include 'com/skd/faunaplus/client/**'
-    // T1b-1: init (without ModEntities), blocks, block entities, items, advancement triggers
-    include 'com/skd/faunaplus/init/**'
-    include 'com/skd/faunaplus/entity/**'
-    include 'com/skd/faunaplus/network/**'
-    include 'com/skd/faunaplus/event/**'
-    include 'com/skd/faunaplus/util/**'
-    include 'com/skd/faunaplus/block/**'
-    include 'com/skd/faunaplus/blockentity/**'
-    include 'com/skd/faunaplus/item/**'
-    include 'com/skd/faunaplus/advancement/**'
-}
-
-repositories {
-    flatDir {
-        dir('libs')
-    }
-}
+version = project.mod_version
+group = project.mod_group_id
 
 base {
-    archivesName = "${mod_id}-${minecraft_version}-neoforge-${neo_version}"
+    archivesName = "${mod_id}-${minecraft_version}-fabric-${loader_version}"
 }
 
-// Mojang ships Java 25 to end users in 26.1.2, so mods target Java 25.
-java.toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
-
-java {
-    withSourcesJar()
-}
-
-neoForge {
-    version = project.neo_version
-    accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
-
-    runs {
-        client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        data {
-            serverData()
-            programArguments.addAll '--mod', project.mod_id, '--all',
-                    '--output', file('src/generated/resources').getAbsolutePath(),
-                    '--existing', file('src/main/resources').getAbsolutePath()
-        }
-
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
-    }
+loom {
+    accessWidenerPath = file("src/main/resources/fauna_plus.accesswidener")
 
     mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
+        "fauna_plus" {
+            sourceSet sourceSets.main
         }
     }
 }
 
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
+sourceSets.main.resources {
+    // Generated tag JSONs are shipped as static resources (datagen is not ported).
+    srcDir 'src/generated/resources'
+
+    // Exclude common development only resources from finalized outputs.
+    exclude '.cache'
+    exclude '**/.cache/**'
+    exclude 'templates/**'
+    // NeoForge/Forge metadata and data are obsolete on Fabric: kept in the tree, never shipped.
+    exclude 'META-INF/mods.toml'
+    exclude 'META-INF/neoforge.mods.toml'
+    exclude 'META-INF/accesstransformer.cfg'
+    exclude 'data/fauna_plus/neoforge/**'
+    exclude 'data/fauna_plus/forge/**'
 }
 
 dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
 }
 
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-    var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            loader_version_range   : loader_version_range,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
-            mod_authors            : mod_authors,
-            mod_description        : mod_description,
-            issue_tracker          : issue_tracker,
-    ]
-    inputs.properties replaceProperties
-    expand replaceProperties
-    from "src/main/resources/templates"
-    into "build/generated/sources/modMetadata"
-}
-sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
+processResources {
+    inputs.property "version", project.version
 
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
-        }
-    }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/repo"
-        }
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    options.compilerArgs << '-Xmaxerrs' << '2000'
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
 tasks.withType(Jar).configureEach {
@@ -151,9 +78,16 @@ tasks.withType(Jar).configureEach {
     }
 }
 
-idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            from components.java
+        }
+    }
+
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
     }
 }

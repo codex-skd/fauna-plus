@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 public class BAPRenderState extends LivingEntityRenderState {
 
     public Entity entity;
+    public float partialTick;
     public ItemStack mainHandItem = ItemStack.EMPTY;
     public final ItemStackRenderState mainHandItemState = new ItemStackRenderState();
 

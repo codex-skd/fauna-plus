@@ -1,20 +1,24 @@
 # Fauna Plus
 
-NeoForge 26.3 port of Better Animals Plus (Minecraft 26.3, NeoForge 26.3.0.115, Java 25).
+Fabric 26.3 port of Better Animals Plus (Minecraft 26.3, Fabric Loader 0.19.5 and Fabric API, Java 25).
 
-Status: **0.0.0-beta.2** — first public beta. Includes 48 entities (mobs, projectiles and
+Status: **0.0.0-beta.1** — public beta. Includes 48 entities (mobs, projectiles and
 throwable bird eggs) with spawn eggs, food and material items, 30 decorative mob heads,
 blocks (trillium, raw/cooked turkey), entity loot tables, crafting/smoking recipes,
 24 advancements and the goose/walrus sounds from the original mod.
 
 ## Supported versions
 
-| Minecraft | NeoForge | Java |
+| Minecraft | Loader | Java |
 |---|---|---|
-| 26.3 | 26.3.0.115 or newer | 25 |
-| 26.2 | 26.2.0.57 or newer | 25 |
-| 26.1.2 | 26.1.2.78 or newer | 25 |
-| 1.21.1 | 21.1.259 or newer | 21 |
+| 26.3 | NeoForge 26.3.0.115 or newer | 25 |
+| 26.2 | NeoForge 26.2.0.57 or newer | 25 |
+| 26.1.2 | NeoForge 26.1.2.78 or newer | 25 |
+| 26.3 | Forge 66.1.9 or newer | 25 |
+| 26.2 | Forge 65.1.4 or newer | 25 |
+| 26.1.2 | Forge 64.1.4 or newer | 25 |
+| 26.3 | Fabric Loader 0.19.5 or newer (Fabric API required) | 25 |
+| 1.21.1 | NeoForge 21.1.259 or newer | 21 |
 
 ## Credits and license
 
@@ -23,7 +27,7 @@ by **Cybercat5555** (design, models, textures), **its_meow** (code) and **Wolver
 The original code and assets are licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-Changes from the original: ported from Minecraft 1.19.3 (Architectury, Forge/Fabric) to NeoForge 26.3,
+Changes from the original: ported from Minecraft 1.19.3 (Architectury, Forge/Fabric) to Forge 26.3,
 renamed to Fauna Plus (mod id `fauna_plus`) and adapted to current Minecraft APIs.
 
 Fauna Plus is distributed under the same license, **CC BY-NC-SA 4.0** (see [LICENSE](LICENSE)): non-commercial use only,

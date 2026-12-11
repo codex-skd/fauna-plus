@@ -1,23 +1,22 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for Fabric 26.3 in Fauna Plus. */
 package com.skd.faunaplus.init;
 
 import com.mojang.serialization.Codec;
 import com.skd.faunaplus.FaunaPlus;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.resources.Identifier;
 
 public class ModAttachments {
 
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, FaunaPlus.MODID);
-
     /** Squirrels killed by a player, cycles 1..100 for the squirrel_kill_100 advancement. */
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> SQUIRREL_KILLS = ATTACHMENTS.register("squirrel_kills",
-            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("squirrel_kills")).copyOnDeath().build());
+    public static final AttachmentType<Integer> SQUIRREL_KILLS = AttachmentRegistry.<Integer>builder()
+            .initializer(() -> 0)
+            .persistent(Codec.INT)
+            .copyOnDeath()
+            .buildAndRegister(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel_kills"));
 
-    public static void init(IEventBus bus) {
-        ATTACHMENTS.register(bus);
+    public static void init() {
+        // Ensures the class is loaded (and its attachments registered) at mod init time.
     }
 }

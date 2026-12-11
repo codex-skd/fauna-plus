@@ -68,6 +68,7 @@ public class ImplRenderer<T extends Mob, A extends EntityModel<BAPRenderState>> 
     @Override
     public void extractRenderState(T entity, BAPRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
+        state.partialTick = partialTicks;
         state.extractFrom(entity, this.itemModelResolver);
         if (handleRotation != null) {
             state.ageInTicks = handleRotation.handleRotation(entity, partialTicks);

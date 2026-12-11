@@ -96,27 +96,30 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Pose;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 
-public class FaunaPlusClient {
+public class FaunaPlusClient implements ClientModInitializer {
 
     private static final RenderFactory R = new RenderFactory(FaunaPlus.MODID);
 
-    public static void init(IEventBus modBus) {
-        modBus.addListener(FaunaPlusClient::registerRenderers);
-        modBus.addListener(FaunaPlusClient::registerBlockEntityRenderers);
-        modBus.addListener(FaunaPlusClient::registerLayerDefinitions);
-        modBus.addListener(FaunaPlusClient::clientSetup);
-        ArmorClientExtensions.init(modBus);
+    @Override
+    public void onInitializeClient() {
+        init();
     }
 
-    public static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ModEntities.FLYING_FISH.getContainerItem().addPropertyOverrides(ModEntities.FLYING_FISH.getContainerItem()));
+    public static void init() {
+        registerRenderers();
+        registerBlockEntityRenderers();
+        com.skd.faunaplus.imdlib.client.IMDLibClient.registerRenderers();
+        registerLayerDefinitions();
+        ArmorClientExtensions.init();
+        ModEntities.FLYING_FISH.getContainerItem().addPropertyOverrides(ModEntities.FLYING_FISH.getContainerItem());
     }
 
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    public static void registerRenderers() {
         R.addRender(ModEntities.PHEASANT::getEntityType, 0.5F, r -> r.tBabyVariant("pheasant_baby").mSingle(ModelPheasant::new, "pheasant").childScale(0.5F).handleRotation((e, p) -> {
             float f = e.oFlap + (e.wingRotation - e.oFlap) * p;
             float f1 = e.oFlapSpeed + (e.destPos - e.oFlapSpeed) * p;
@@ -286,91 +289,91 @@ public class FaunaPlusClient {
         R.addRender(ModEntities.WALRUS::getEntityType, 1.5F, r -> r.tSingle("walrus").mSingle(ModelWalrus::new, "walrus"));
     }
 
-    public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlockEntities.TRILLIUM_TYPE.get(), RenderBlockTrillium::new);
+    public static void registerBlockEntityRenderers() {
+        BlockEntityRendererRegistry.register(ModBlockEntities.TRILLIUM_TYPE.get(), RenderBlockTrillium::new);
     }
 
-    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "coyote"), "main"), ModelCoyote::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "lammergeier"), "main"), ModelLammergeier::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "feral_wolf"), "main"), ModelFeralWolf::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant"), "main"), ModelPheasant::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "turkey"), "main"), ModelTurkey::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "goose"), "main"), ModelGoose::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel"), "main"), ModelSquirrel::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "badger"), "main"), ModelBadger::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "deer"), "main"), ModelDeer::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "reindeer"), "main"), ModelReindeer::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "moose"), "main"), ModelMoose::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "black_bear"), "main"), ModelBlackBear::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "boar"), "main"), ModelBoar::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_single"), "main"), ModelTrillium::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_double"), "main"), ModelTrilliumMulti::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_triple"), "main"), ModelTrilliumMulti2::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "boar_head"), "main"), ModelBoarHead::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "black_bear_head"), "main"), ModelBlackBearHead::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "brown_bear_head"), "main"), ModelBrownBearHead::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "coyote_head"), "main"), ModelCoyoteHead::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "deer_head"), "main"), ModelDeerHead::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "feral_wolf_head"), "main"), ModelFeralWolfHead::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "moose_head"), "main"), ModelMooseHead::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "reindeer_head"), "main"), ModelReindeerHead::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "blackbuck_gazelle_head"), "main"), ModelGazelleHead::createBlackbuckLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "chinkara_gazelle_head"), "main"), ModelGazelleHead::createChinkaraLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "erlanger_gazelle_head"), "main"), ModelGazelleHead::createErlangerLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "springbok_gazelle_head"), "main"), ModelGazelleHead::createSpringbokLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "brown_bear"), "main"), ModelBrownBear::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "blackbuck_gazelle"), "main"), ModelGazelle::createBlackbuck);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "chinkara_gazelle"), "main"), ModelGazelle::createChinkara);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "erlanger_gazelle"), "main"), ModelGazelle::createErlanger);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "springbok_gazelle"), "main"), ModelGazelle::createSpringbok);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "songbird"), "main"), ModelSongbird::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "wolf_cape"), "main"), ModelWolfCape::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bear_cape"), "main"), ModelBearCape::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "songbird_small"), "main"), ModelSongbirdSmall::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "butterfly"), "main"), ModelButterfly::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "dragonfly"), "main"), ModelDragonfly::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "quetzal"), "main"), ModelQuetzal::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "hoatzin"), "main"), ModelHoatzin::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bobbit_worm"), "main"), ModelBobbitWorm::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "crab"), "main"), ModelCrab::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "horseshoe_crab"), "main"), ModelHorseshoeCrab::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "crayfish"), "main"), ModelCrayfish::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "arapaima"), "main"), ModelArapaima::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "barracuda"), "main"), ModelBarracuda::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "piranha"), "main"), ModelPiranha::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "nautilus"), "main"), ModelNautilus::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "flying_fish"), "main"), ModelFlyingFish::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "freshwater_eel"), "main"), ModelFreshwaterEel::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "jellyfish"), "main"), ModelJellyfish::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "lamprey"), "main"), ModelLamprey::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "saltwater_eel"), "main"), ModelSaltwaterEel::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "tarantula"), "main"), ModelTarantula::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "crocodile"), "main"), ModelCrocodile::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "alligator"), "main"), ModelAlligator::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "basking_shark"), "main"), ModelBaskingShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "blue_shark"), "main"), ModelBlueShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bull_shark"), "main"), ModelBullShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "goblin_shark"), "main"), ModelGoblinShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "great_white_shark"), "main"), ModelGreatWhiteShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "greenland_shark"), "main"), ModelGreenlandShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "hammerhead_shark"), "main"), ModelHammerheadShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "mako_shark"), "main"), ModelMakoShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "tiger_shark"), "main"), ModelTigerShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "whale_shark"), "main"), ModelWhaleShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "white_tip_shark"), "main"), ModelWhiteTipShark::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "beluga_whale"), "main"), ModelWhaleBeluga::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "cuviers_whale"), "main"), ModelWhaleCuviers::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "false_killer_whale"), "main"), ModelWhaleFalseKiller::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "narwhal_whale"), "main"), ModelWhaleNarwhal::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bottlenose_whale"), "main"), ModelWhaleNorthernBottlenose::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "pilot_whale"), "main"), ModelWhalePilot::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "sperm_whale"), "main"), ModelWhaleSperm::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "blue_whale"), "main"), ModelWhaleBlue::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "right_whale"), "main"), ModelWhaleRight::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "octopus"), "main"), ModelOctopus::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "giant_squid"), "main"), ModelGiantSquid::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "colossal_squid"), "main"), ModelColossalSquid::createBodyLayer);
-        event.registerLayerDefinition(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "walrus"), "main"), ModelWalrus::createBodyLayer);
+    public static void registerLayerDefinitions() {
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "coyote"), "main"), ModelCoyote::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "lammergeier"), "main"), ModelLammergeier::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "feral_wolf"), "main"), ModelFeralWolf::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "pheasant"), "main"), ModelPheasant::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "turkey"), "main"), ModelTurkey::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "goose"), "main"), ModelGoose::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "squirrel"), "main"), ModelSquirrel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "badger"), "main"), ModelBadger::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "deer"), "main"), ModelDeer::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "reindeer"), "main"), ModelReindeer::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "moose"), "main"), ModelMoose::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "black_bear"), "main"), ModelBlackBear::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "boar"), "main"), ModelBoar::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_single"), "main"), ModelTrillium::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_double"), "main"), ModelTrilliumMulti::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "trillium_triple"), "main"), ModelTrilliumMulti2::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "boar_head"), "main"), ModelBoarHead::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "black_bear_head"), "main"), ModelBlackBearHead::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "brown_bear_head"), "main"), ModelBrownBearHead::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "coyote_head"), "main"), ModelCoyoteHead::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "deer_head"), "main"), ModelDeerHead::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "feral_wolf_head"), "main"), ModelFeralWolfHead::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "moose_head"), "main"), ModelMooseHead::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "reindeer_head"), "main"), ModelReindeerHead::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "blackbuck_gazelle_head"), "main"), ModelGazelleHead::createBlackbuckLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "chinkara_gazelle_head"), "main"), ModelGazelleHead::createChinkaraLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "erlanger_gazelle_head"), "main"), ModelGazelleHead::createErlangerLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "springbok_gazelle_head"), "main"), ModelGazelleHead::createSpringbokLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "brown_bear"), "main"), ModelBrownBear::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "blackbuck_gazelle"), "main"), ModelGazelle::createBlackbuck);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "chinkara_gazelle"), "main"), ModelGazelle::createChinkara);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "erlanger_gazelle"), "main"), ModelGazelle::createErlanger);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "springbok_gazelle"), "main"), ModelGazelle::createSpringbok);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "songbird"), "main"), ModelSongbird::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "wolf_cape"), "main"), ModelWolfCape::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bear_cape"), "main"), ModelBearCape::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "songbird_small"), "main"), ModelSongbirdSmall::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "butterfly"), "main"), ModelButterfly::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "dragonfly"), "main"), ModelDragonfly::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "quetzal"), "main"), ModelQuetzal::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "hoatzin"), "main"), ModelHoatzin::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bobbit_worm"), "main"), ModelBobbitWorm::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "crab"), "main"), ModelCrab::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "horseshoe_crab"), "main"), ModelHorseshoeCrab::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "crayfish"), "main"), ModelCrayfish::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "arapaima"), "main"), ModelArapaima::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "barracuda"), "main"), ModelBarracuda::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "piranha"), "main"), ModelPiranha::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "nautilus"), "main"), ModelNautilus::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "flying_fish"), "main"), ModelFlyingFish::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "freshwater_eel"), "main"), ModelFreshwaterEel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "jellyfish"), "main"), ModelJellyfish::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "lamprey"), "main"), ModelLamprey::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "saltwater_eel"), "main"), ModelSaltwaterEel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "tarantula"), "main"), ModelTarantula::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "crocodile"), "main"), ModelCrocodile::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "alligator"), "main"), ModelAlligator::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "basking_shark"), "main"), ModelBaskingShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "blue_shark"), "main"), ModelBlueShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bull_shark"), "main"), ModelBullShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "goblin_shark"), "main"), ModelGoblinShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "great_white_shark"), "main"), ModelGreatWhiteShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "greenland_shark"), "main"), ModelGreenlandShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "hammerhead_shark"), "main"), ModelHammerheadShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "mako_shark"), "main"), ModelMakoShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "tiger_shark"), "main"), ModelTigerShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "whale_shark"), "main"), ModelWhaleShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "white_tip_shark"), "main"), ModelWhiteTipShark::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "beluga_whale"), "main"), ModelWhaleBeluga::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "cuviers_whale"), "main"), ModelWhaleCuviers::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "false_killer_whale"), "main"), ModelWhaleFalseKiller::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "narwhal_whale"), "main"), ModelWhaleNarwhal::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "bottlenose_whale"), "main"), ModelWhaleNorthernBottlenose::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "pilot_whale"), "main"), ModelWhalePilot::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "sperm_whale"), "main"), ModelWhaleSperm::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "blue_whale"), "main"), ModelWhaleBlue::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "right_whale"), "main"), ModelWhaleRight::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "octopus"), "main"), ModelOctopus::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "giant_squid"), "main"), ModelGiantSquid::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "colossal_squid"), "main"), ModelColossalSquid::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(new ModelLayerLocation(Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "walrus"), "main"), ModelWalrus::createBodyLayer);
     }
 }

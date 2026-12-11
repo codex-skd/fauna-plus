@@ -1,13 +1,14 @@
 /*
  * Ported from IMDLib (c) 2021 itsmeow, MIT License.
  * https://github.com/itsmeow/IMDLib
- * Adapted for NeoForge 26.1.2 in Fauna Plus.
+ * Adapted for Fabric 26.3 in Fauna Plus.
  */
 package com.skd.faunaplus.imdlib.entity.util;
 
-import com.google.common.base.Suppliers;
 import com.google.common.collect.Lists;
 import com.skd.faunaplus.imdlib.IMDLib;
+import com.skd.faunaplus.imdlib.util.SafePlatform;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -15,7 +16,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
-import net.neoforged.neoforge.common.Tags;
 import org.apache.logging.log4j.LogManager;
 
 import java.util.HashMap;
@@ -74,50 +74,85 @@ public class BiomeTypes {
     public static Type NETHER;
     public static Type END;
 
-    public static final Supplier<Registry<Biome>> REG = Suppliers.memoize(() -> IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME));
+    // NOTE(port): the biome registry is a dynamic (data pack) registry in 26.x; it is captured from
+    // Fabric's DynamicRegistrySetupCallback when the biome registry layer loads, with the server /
+    // client registry access as fallbacks for later lookups.
+    private static volatile Registry<Biome> CAPTURED;
+
+    public static final Supplier<Registry<Biome>> REG = BiomeTypes::resolve;
 
     static {
         init();
     }
 
     public static void init() {
-        HOT = get(Tags.Biomes.IS_HOT);
-        COLD = get(Tags.Biomes.IS_COLD);
-        SPARSE = get(Tags.Biomes.IS_SPARSE_VEGETATION);
-        DENSE = get(Tags.Biomes.IS_DENSE_VEGETATION);
-        WET = get(Tags.Biomes.IS_WET);
-        DRY = get(Tags.Biomes.IS_DRY);
-        SAVANNA = get(Tags.Biomes.IS_SAVANNA);
-        CONIFEROUS = get(Tags.Biomes.IS_CONIFEROUS_TREE);
-        JUNGLE = get(Tags.Biomes.IS_JUNGLE);
-        SPOOKY = get(Tags.Biomes.IS_SPOOKY);
-        DEAD = get(Tags.Biomes.IS_DEAD);
-        LUSH = get(Tags.Biomes.IS_LUSH);
-        MUSHROOM = get(Tags.Biomes.IS_MUSHROOM);
-        MAGICAL = get(Tags.Biomes.IS_MAGICAL);
-        RARE = get(Tags.Biomes.IS_RARE);
-        PLATEAU = get(Tags.Biomes.IS_PLATEAU);
+        // NOTE(port): the NeoForge common biome tags (neoforge:is_*) are replaced with the Fabric
+        // convention namespace (c:is_*); tag data must come from Fabric API or a compat data pack.
+        HOT = get(biomeTag("is_hot"));
+        COLD = get(biomeTag("is_cold"));
+        SPARSE = get(biomeTag("is_sparse_vegetation"));
+        DENSE = get(biomeTag("is_dense_vegetation"));
+        WET = get(biomeTag("is_wet"));
+        DRY = get(biomeTag("is_dry"));
+        SAVANNA = get(biomeTag("is_savanna"));
+        CONIFEROUS = get(biomeTag("is_coniferous_tree"));
+        JUNGLE = get(biomeTag("is_jungle"));
+        SPOOKY = get(biomeTag("is_spooky"));
+        DEAD = get(biomeTag("is_dead"));
+        LUSH = get(biomeTag("is_lush"));
+        MUSHROOM = get(biomeTag("is_mushroom"));
+        MAGICAL = get(biomeTag("is_magical"));
+        RARE = get(biomeTag("is_rare"));
+        PLATEAU = get(biomeTag("is_plateau"));
         MODIFIED = get(TagKey.create(Registries.BIOME, Identifier.parse("fauna_plus:is_modified")));
-        OCEAN = get(Tags.Biomes.IS_OCEAN);
-        RIVER = get(Tags.Biomes.IS_RIVER);
-        WATER = get(Tags.Biomes.IS_AQUATIC);
-        BADLANDS = get(Tags.Biomes.IS_BADLANDS);
-        FOREST = get(Tags.Biomes.IS_FOREST);
-        PLAINS = get(Tags.Biomes.IS_PLAINS);
-        HILL = get(Tags.Biomes.IS_HILL);
-        SWAMP = get(Tags.Biomes.IS_SWAMP);
-        SANDY = get(Tags.Biomes.IS_SANDY);
-        SNOWY = get(Tags.Biomes.IS_SNOWY);
-        WASTELAND = get(Tags.Biomes.IS_WASTELAND);
-        BEACH = get(Tags.Biomes.IS_BEACH);
-        VOID = get(Tags.Biomes.IS_VOID);
-        UNDERGROUND = get(Tags.Biomes.IS_UNDERGROUND);
-        PEAK = get(Tags.Biomes.IS_MOUNTAIN_PEAK);
-        SLOPE = get(Tags.Biomes.IS_MOUNTAIN_SLOPE);
-        MOUNTAIN = get(Tags.Biomes.IS_MOUNTAIN);
-        OVERWORLD = get(Tags.Biomes.IS_OVERWORLD);
+        OCEAN = get(biomeTag("is_ocean"));
+        RIVER = get(biomeTag("is_river"));
+        WATER = get(biomeTag("is_aquatic"));
+        BADLANDS = get(biomeTag("is_badlands"));
+        FOREST = get(biomeTag("is_forest"));
+        PLAINS = get(biomeTag("is_plains"));
+        HILL = get(biomeTag("is_hill"));
+        SWAMP = get(biomeTag("is_swamp"));
+        SANDY = get(biomeTag("is_sandy"));
+        SNOWY = get(biomeTag("is_snowy"));
+        WASTELAND = get(biomeTag("is_wasteland"));
+        BEACH = get(biomeTag("is_beach"));
+        VOID = get(biomeTag("is_void"));
+        UNDERGROUND = get(biomeTag("is_underground"));
+        PEAK = get(biomeTag("is_mountain_peak"));
+        SLOPE = get(biomeTag("is_mountain_slope"));
+        MOUNTAIN = get(biomeTag("is_mountain"));
+        OVERWORLD = get(biomeTag("is_overworld"));
         NETHER = get(BiomeTags.IS_NETHER);
         END = get(BiomeTags.IS_END);
+
+        DynamicRegistrySetupCallback.EVENT.register(view -> view.getOptional(Registries.BIOME).ifPresent(reg -> CAPTURED = reg));
+    }
+
+    private static Registry<Biome> resolve() {
+        Registry<Biome> captured = CAPTURED;
+        if (captured != null) {
+            return captured;
+        }
+        try {
+            return IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
+        } catch (RuntimeException ignored) {
+        }
+        if (SafePlatform.isClientEnv()) {
+            try {
+                net.minecraft.client.multiplayer.ClientLevel level = net.minecraft.client.Minecraft.getInstance().level;
+                if (level != null) {
+                    return level.registryAccess().lookupOrThrow(Registries.BIOME);
+                }
+            } catch (RuntimeException ignored) {
+            }
+        }
+        throw new RuntimeException("Biome registry not available yet (no data pack registries loaded)");
+    }
+
+    /** Creates a {@code c:} (Fabric convention namespace) biome tag key. */
+    private static TagKey<Biome> biomeTag(String path) {
+        return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", path));
     }
 
     private static BiomeTypes.Type get(TagKey<Biome> tagKey) {
@@ -132,7 +167,7 @@ public class BiomeTypes {
     public static Set<ResourceKey<Biome>> getBiomes(Type type) {
         Registry<Biome> reg;
         try {
-            reg = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
+            reg = REG.get();
         } catch (RuntimeException e) {
             LogManager.getLogger().warn("Failed to access biome registry", e);
             return new HashSet<>();

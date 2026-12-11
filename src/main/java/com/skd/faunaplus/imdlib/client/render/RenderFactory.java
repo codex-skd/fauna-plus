@@ -6,10 +6,10 @@
 package com.skd.faunaplus.imdlib.client.render;
 
 import com.skd.faunaplus.client.renderer.state.BAPRenderState;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.world.entity.Entity;
@@ -23,7 +23,8 @@ import java.util.function.Supplier;
 public record RenderFactory(String modid) {
 
     public static <T extends Entity> void addRender(Supplier<EntityType<? extends T>> type, EntityRendererProvider<T> renderer) {
-        EntityRenderers.register(type.get(), renderer);
+        // NOTE(port): Fabric EntityRendererRegistry replaces the direct vanilla EntityRenderers call.
+        EntityRendererRegistry.register(type.get(), renderer);
     }
 
     public static <T extends Entity & ItemSupplier> EntityRendererProvider<T> sprite() {
@@ -44,6 +45,6 @@ public record RenderFactory(String modid) {
     }
 
     public <T extends Mob, M extends EntityModel<BAPRenderState>> void addRender(Supplier<EntityType<? extends T>> type, float shadowSize, Function<ImplRenderer.Builder<T, M>, ImplRenderer.Builder<T, M>> render) {
-        EntityRenderers.register(type.get(), render.apply(this.r(shadowSize)).done());
+        EntityRendererRegistry.register(type.get(), render.apply(this.r(shadowSize)).done());
     }
 }

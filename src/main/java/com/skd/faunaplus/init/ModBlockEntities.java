@@ -1,22 +1,23 @@
-/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
+/* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for Fabric 26.3 in Fauna Plus. */
 package com.skd.faunaplus.init;
 
 import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.blockentity.BlockEntityTrillium;
+import com.skd.faunaplus.imdlib.IMDLib;
+import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModBlockEntities {
 
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, FaunaPlus.MODID);
+    public static final RegistrySupplier<BlockEntityType<BlockEntityTrillium>> TRILLIUM_TYPE =
+            IMDLib.getRegistry(Registries.BLOCK_ENTITY_TYPE).register(
+                    Identifier.fromNamespaceAndPath(FaunaPlus.MODID, "trillium"),
+                    () -> new BlockEntityType<>(BlockEntityTrillium::new, java.util.Set.of(ModBlocks.TRILLIUM.get())));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityTrillium>> TRILLIUM_TYPE = BLOCK_ENTITIES.register("trillium", () -> new BlockEntityType<>(BlockEntityTrillium::new, ModBlocks.TRILLIUM.get()));
-
-    public static void init(IEventBus bus) {
-        BLOCK_ENTITIES.register(bus);
+    public static void init() {
+        // Ensures the class is loaded (and its block entity types registered) at mod init time.
     }
 
 }

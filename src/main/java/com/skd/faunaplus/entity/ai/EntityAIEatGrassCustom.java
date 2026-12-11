@@ -73,14 +73,14 @@ public class EntityAIEatGrassCustom extends Goal {
         if(this.eatingGrassTimer == 4) {
             BlockPos blockpos = this.getPosition.apply(eater);
             if(IS_GRASS.test(this.world.getBlockState(blockpos))) {
-                if(net.neoforged.neoforge.event.EventHooks.canEntityGrief(getServerLevel(this.world), this.eater)) {
+                if(com.skd.faunaplus.entity.util.EntityUtil.canEntityGrief(getServerLevel(this.world), this.eater)) {
                     this.world.destroyBlock(blockpos, false);
                 }
                 this.eater.ate();
             } else {
                 BlockPos blockpos1 = blockpos.below();
                 if(this.world.getBlockState(blockpos1).getBlock() == Blocks.GRASS_BLOCK) {
-                    if(net.neoforged.neoforge.event.EventHooks.canEntityGrief(getServerLevel(this.world), this.eater)) {
+                    if(com.skd.faunaplus.entity.util.EntityUtil.canEntityGrief(getServerLevel(this.world), this.eater)) {
                         this.world.levelEvent(2001, blockpos1, Block.getId(Blocks.GRASS_BLOCK.defaultBlockState()));
                         this.world.setBlock(blockpos1, Blocks.DIRT.defaultBlockState(), 2);
                     }

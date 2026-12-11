@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "fauna_plus",
+  "version": "${version}",
+  "name": "Fauna Plus",
+  "description": "Better Animals Plus port for Fabric 26.3: new animals for the overworld.",
+  "authors": [
+    "Stalking Dragons",
+    "Cybercat5555 (original design, models, textures)",
+    "its_meow (original code)",
+    "Wolverbyte (original design, models, textures)"
+  ],
+  "contact": {
+    "issues": "https://gitlab.com/stalking-dragons/minecraft/fauna-plus/-/issues",
+    "sources": "https://gitlab.com/stalking-dragons/minecraft/fauna-plus"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "icon": "icon.png",
+  "environment": "*",
+  "accessWidener": "fauna_plus.accesswidener",
+  "mixins": [
+    "fauna_plus.mixins.json"
+  ],
+  "entrypoints": {
+    "main": [
+      "com.skd.faunaplus.FaunaPlus"
+    ],
+    "client": [
+      "com.skd.faunaplus.client.FaunaPlusClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  },
+  "custom": {
+    "credits": "Port of Better Animals Plus (CC BY-NC-SA 4.0) by Cybercat5555, its_meow and Wolverbyte; includes a port of IMDLib by itsmeow (MIT)."
+  }
+}

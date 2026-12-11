@@ -1,9 +1,12 @@
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        maven { url "https://maven.neoforged.net/releases" }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
         mavenCentral()
+        gradlePluginPortal()
     }
 }
 
-rootProject.name = "fauna_plus"
+rootProject.name = 'fauna-plus'

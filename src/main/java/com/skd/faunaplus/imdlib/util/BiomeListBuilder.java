@@ -5,7 +5,6 @@
  */
 package com.skd.faunaplus.imdlib.util;
 
-import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -75,7 +74,8 @@ public class BiomeListBuilder {
         if (required.size() > 0 || blacklist.size() > 0) {
             Registry<Biome> registry;
             try {
-                registry = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
+                // NOTE(port): the biome registry is captured from the data pack registry load.
+                registry = BiomeTypes.REG.get();
             } catch (RuntimeException e) {
                 LogManager.getLogger().warn("Failed to access biome registry", e);
                 return new ResourceKey[0];

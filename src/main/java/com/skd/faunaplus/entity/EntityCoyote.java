@@ -60,7 +60,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.event.EventHooks;
+
 
 public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHaveHunger<EntityTameableBetterAnimalsPlus> {
 
@@ -162,15 +162,13 @@ public class EntityCoyote extends EntityTameableBetterAnimalsPlus implements IHa
                     itemstack.shrink(1);
                 }
                 if(!this.level().isClientSide()) {
-                    if(this.random.nextInt(100) <= 14 && !EventHooks.onAnimalTame(this, player)) {
+                    if(this.random.nextInt(100) <= 14) {
                         this.tame(player);
                         this.navigation.stop();
                         this.setTarget(null);
                         this.setOrderedToSit(true);
                         this.setHealth((float) TAMED_HEALTH);
                         this.level().broadcastEntityEvent(this, (byte) 7);
-                    } else {
-                        this.level().broadcastEntityEvent(this, (byte) 6);
                     }
                 }
 

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.skd.faunaplus.imdlib.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "mixins": [
+    "SpawnPlacementsAccessorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

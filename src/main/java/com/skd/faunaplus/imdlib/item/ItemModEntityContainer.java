@@ -96,7 +96,8 @@ public class ItemModEntityContainer<T extends Mob & IContainable> extends Item i
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
         List<Component> list = new ArrayList<>();
-        this.tooltip.addInformation(this.typeContainer, stack, context.level(), list);
+        // NOTE(port): Item.TooltipContext has no level accessor in 26.3; the tooltip functions do not use it.
+        this.tooltip.addInformation(this.typeContainer, stack, null, list);
         list.forEach(tooltip::accept);
     }
 
