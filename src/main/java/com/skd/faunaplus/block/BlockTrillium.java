@@ -1,6 +1,7 @@
 /* Ported from Better Animals Plus (c) itsmeow, CC BY-NC-SA 4.0. Adapted for NeoForge 26.1.2 in Fauna Plus. */
 package com.skd.faunaplus.block;
 
+import com.mojang.serialization.MapCodec;
 import com.skd.faunaplus.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,9 +29,17 @@ public class BlockTrillium extends BushBlock implements EntityBlock {
 
     private static final VoxelShape SHAPE = Shapes.box(0.15F, 0.0F, 0.15F, 0.85F, 0.9F, 0.85F);
 
+    public static final MapCodec<BlockTrillium> CODEC = simpleCodec(BlockTrillium::new);
+
     public BlockTrillium(Properties properties) {
-        super(properties.mapColor(MapColor.PLANT).instabreak().sound(SoundType.GRASS).noCollision().pushReaction(PushReaction.POPPED));
+        super(properties.mapColor(MapColor.PLANT).instabreak().sound(SoundType.GRASS).noCollision().pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public MapCodec<BushBlock> codec() {
+        return (MapCodec<BushBlock>) (MapCodec<?>) CODEC;
     }
 
     @Override

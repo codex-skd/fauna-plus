@@ -33,9 +33,9 @@ public class RenderUtil {
     public static void partTranslateRotate(PoseStack stack, ModelPart... parts) {
         for (ModelPart part : parts) {
             RenderUtil.pointTranslate(stack, part);
-            stack.rotate(Axis.XP, part.xRot);
-            stack.rotate(Axis.YP, part.yRot);
-            stack.rotate(Axis.ZP, part.zRot);
+            stack.mulPose(Axis.XP.rotation(part.xRot));
+            stack.mulPose(Axis.YP.rotation(part.yRot));
+            stack.mulPose(Axis.ZP.rotation(part.zRot));
         }
     }
 
@@ -43,9 +43,9 @@ public class RenderUtil {
         for (ModelPart part : parts) {
             RenderUtil.offsetTranslate(stack, part);
             RenderUtil.pointTranslate(stack, part);
-            stack.rotate(Axis.XP, part.xRot);
-            stack.rotate(Axis.YP, part.yRot);
-            stack.rotate(Axis.ZP, part.zRot);
+            stack.mulPose(Axis.XP.rotation(part.xRot));
+            stack.mulPose(Axis.YP.rotation(part.yRot));
+            stack.mulPose(Axis.ZP.rotation(part.zRot));
         }
     }
 

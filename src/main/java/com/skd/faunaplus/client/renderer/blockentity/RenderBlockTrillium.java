@@ -78,10 +78,10 @@ public class RenderBlockTrillium implements BlockEntityRenderer<BlockEntityTrill
         matrixStackIn.pushPose();
         {
             matrixStackIn.translate(0.5F, 1.5F, 0.5F);
-            matrixStackIn.rotateDegrees(Axis.ZP, 180F);
+            matrixStackIn.mulPose(Axis.ZP.rotationDegrees(180F));
 
-            submitNodeCollector.submitModel(mainModel, state.modelState, matrixStackIn, RenderTypes.entityCutout(BlockEntityTrillium.TEXTURE_BASE), state.lightCoords, OverlayTexture.NO_OVERLAY, state.grassColor, null, 0);
-            submitNodeCollector.submitModel(mainModel, state.modelState, matrixStackIn, RenderTypes.entityCutout(state.texture), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0);
+            submitNodeCollector.submitModel(mainModel, state.modelState, matrixStackIn, RenderTypes.entityCutout(BlockEntityTrillium.TEXTURE_BASE), state.lightCoords, OverlayTexture.NO_OVERLAY, state.grassColor, null, 0, null);
+            submitNodeCollector.submitModel(mainModel, state.modelState, matrixStackIn, RenderTypes.entityCutout(state.texture), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
         }
         matrixStackIn.popPose();
     }

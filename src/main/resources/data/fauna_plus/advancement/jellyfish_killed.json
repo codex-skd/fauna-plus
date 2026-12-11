@@ -28,13 +28,15 @@
     "jellyfish_kill": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
-        "entity": {
-          "type": "minecraft:entity_properties",
-          "entity": "this",
-          "predicate": {
-            "minecraft:entity_type": "fauna_plus:jellyfish"
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fauna_plus:jellyfish"
+            }
           }
-        }
+        ]
       }
     }
   },

@@ -35,6 +35,7 @@ public class FaunaPlus implements ModInitializer {
     @Override
     public void onInitialize() {
         IMDLib.setRegistry(MODID);
+        ModItems.initFuelValues();
         ModEntities.init();
         ModNetwork.init();
         ModBlocks.init();

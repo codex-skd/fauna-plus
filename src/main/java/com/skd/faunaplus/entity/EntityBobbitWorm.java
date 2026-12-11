@@ -26,7 +26,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
-import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.player.Player;
@@ -63,7 +63,7 @@ public class EntityBobbitWorm extends EntityAnimalWithTypes {
         this.goalSelector.addGoal(0, new LookAtPlayerGoal(this, LivingEntity.class, 10.0F));
         Set<Class<? extends LivingEntity>> blackList = new HashSet<>();
         blackList.add(Skeleton.class);
-        blackList.add(Enderman.class);
+        blackList.add(EnderMan.class);
         blackList.add(EntityJellyfish.class);
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 0, true, true, (e, level) -> e.getBbWidth() < 3 && !(e instanceof Enemy) && !(e instanceof EntityBobbitWorm) && !(level.getDifficulty() == Difficulty.PEACEFUL && e instanceof Player) && !blackList.contains(e.getClass())));
     }

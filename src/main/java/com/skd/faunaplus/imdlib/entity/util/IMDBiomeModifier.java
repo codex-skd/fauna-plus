@@ -95,11 +95,11 @@ public final class IMDBiomeModifier {
         try {
             EntityTypeContainer<?>.EntityConfiguration config = container.getConfiguration();
             var spawns = ctx.getMobSpawnSettings();
-            // NOTE(port): SpawnerData carries an IntProvider count in 26.x; weight is passed
+            // NOTE(port): SpawnerData carries a min/max group size in 26.x; weight is passed
             // separately to addSpawn, reading the live config values.
             spawns.addSpawn(container.getDefinition().getSpawnClassification(),
                     new MobSpawnSettings.SpawnerData((EntityType<? extends Mob>) container.getEntityType(),
-                            new UniformInt(config.spawnMinGroup.get(), config.spawnMaxGroup.get())),
+                            config.spawnMinGroup.get(), config.spawnMaxGroup.get()),
                     config.spawnWeight.get());
             if (config.useSpawnCosts.get() && config.spawnCostPer.get() != 0 && config.spawnMaxCost.get() != 0
                     && container.getSpawnCostBiomes().contains(sel.getBiomeKey())) {

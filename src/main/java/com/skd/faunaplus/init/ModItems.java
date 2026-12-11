@@ -14,7 +14,6 @@ import com.skd.faunaplus.item.ItemHorseshoeCrabBlood;
 import com.skd.faunaplus.item.ItemThrowableCustomEgg;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -24,9 +23,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.item.component.CookingFuel;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
-import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
 
 import java.util.function.Consumer;
 
@@ -39,8 +35,7 @@ public class ModItems {
     public static final RegistrySupplier<Item> VENISON_RAW = ITEMS.registerItem("venisonraw", p -> new ItemBetterFood(p, 4, 0F, 32, true));
     public static final RegistrySupplier<Item> VENISON_COOKED = ITEMS.registerItem("venisoncooked", p -> new ItemBetterFood(p, 8, 1.2F, 32, true));
     public static final RegistrySupplier<Item> ANTLER = ITEMS.registerItem("antler", Item::new);
-    public static final RegistrySupplier<Item> BLUBBER = ITEMS.registerItem("blubber", p -> new ItemBetterFood(
-        p.component(DataComponents.COOKING_FUEL, new CookingFuel(new ResolvableInt.Constant(800), new ResolvableFloat.Constant(1.0F))), 1, 2.0F, 32, false));
+    public static final RegistrySupplier<Item> BLUBBER = ITEMS.registerItem("blubber", p -> new ItemBetterFood(p, 1, 2.0F, 32, false));
     public static final RegistrySupplier<Item> PHEASANT_RAW = ITEMS.registerItem("pheasantraw", p -> new ItemBetterFood(p, 3, 0F, 32, true));
     public static final RegistrySupplier<Item> PHEASANT_COOKED = ITEMS.registerItem("pheasantcooked", p -> new ItemBetterFood(p, 7, 1.2F, 32, true));
     public static final RegistrySupplier<Item> CRAB_MEAT_RAW = ITEMS.registerItem("crab_meat_raw", p -> new ItemBetterFood(p, 2, 1F, 16, true));
@@ -118,4 +113,9 @@ public class ModItems {
         // Ensures the class is loaded (and its items registered) at mod init time.
     }
 
+
+    /** Registers the blubber fuel value (800 ticks); 26.2 has no cooking-fuel item component. */
+    public static void initFuelValues() {
+        net.fabricmc.fabric.api.registry.FuelValueEvents.BUILD.register((builder, context) -> builder.add(BLUBBER.get(), 800));
+    }
 }

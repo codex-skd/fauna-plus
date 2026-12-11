@@ -112,7 +112,7 @@ public class EntityFlyingFish extends EntityWaterMobPathingWithTypesBucketable {
 
         private boolean canJumpTo(BlockPos pos, int dx, int dz, int scale) {
             BlockPos blockpos = pos.offset(dx * scale, 0, dz * scale);
-            return this.fish.level().getFluidState(blockpos).is(FluidTags.WATER) && !this.fish.level().getBlockState(blockpos).isSolid();
+            return this.fish.level().getFluidState(blockpos).is(FluidTags.WATER) && !this.fish.level().getBlockState(blockpos).blocksMotion();
         }
 
         private boolean isAirAbove(BlockPos pos, int dx, int dz, int scale) {

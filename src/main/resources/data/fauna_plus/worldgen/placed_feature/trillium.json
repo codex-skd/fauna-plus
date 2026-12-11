@@ -17,21 +17,16 @@
       "count": 64
     },
     {
-      "type": "minecraft:offset",
-      "x": {
+      "type": "minecraft:random_offset",
+      "xz_spread": {
         "type": "minecraft:uniform",
         "min_inclusive": -7,
         "max_inclusive": 7
       },
-      "y": {
+      "y_spread": {
         "type": "minecraft:uniform",
         "min_inclusive": -3,
         "max_inclusive": 3
-      },
-      "z": {
-        "type": "minecraft:uniform",
-        "min_inclusive": -7,
-        "max_inclusive": 7
       }
     },
     {

@@ -114,7 +114,7 @@ public class EntityPiranha extends EntityWaterMobPathingBucketable implements IH
                 if (skele != null) {
                     skele.snapTo(entityIn.getX(), entityIn.getY(), entityIn.getZ(), entityIn.getYRot(), entityIn.getXRot());
                     skele.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(entityIn.blockPosition()), EntitySpawnReason.MOB_SUMMONED, null);
-                    skele.setInvulnerableTime(60);
+                    skele.invulnerableTime = 60;
                     skele.setPersistenceRequired();
                     skele.setTamed(true);
                     skele.setAge(0);

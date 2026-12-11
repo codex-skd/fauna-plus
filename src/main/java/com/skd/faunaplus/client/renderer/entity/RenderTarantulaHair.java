@@ -41,9 +41,9 @@ public class RenderTarantulaHair extends EntityRenderer<EntityTarantulaHair, Ren
     @Override
     public void submit(TarantulaHairRenderState state, PoseStack matrixStackIn, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         matrixStackIn.pushPose();
-        matrixStackIn.rotateDegrees(Axis.YP, state.yRot - 90.0F);
-        matrixStackIn.rotateDegrees(Axis.ZP, state.xRot);
-        matrixStackIn.rotateDegrees(Axis.XP, 45.0F);
+        matrixStackIn.mulPose(Axis.YP.rotationDegrees(state.yRot - 90.0F));
+        matrixStackIn.mulPose(Axis.ZP.rotationDegrees(state.xRot));
+        matrixStackIn.mulPose(Axis.XP.rotationDegrees(45.0F));
         matrixStackIn.scale(0.05625F, 0.05625F, 0.05625F);
         matrixStackIn.translate(-4.0D, 0.0D, 0.0D);
         int packedLightIn = state.lightCoords;
@@ -58,7 +58,7 @@ public class RenderTarantulaHair extends EntityRenderer<EntityTarantulaHair, Ren
             this.vert(pose, buffer, -7, -2, -2, 0.0F, 0.3125F, 1, 0, 0, packedLightIn);
         });
         for (int j = 0; j < 4; ++j) {
-            matrixStackIn.rotateDegrees(Axis.XP, 90.0F);
+            matrixStackIn.mulPose(Axis.XP.rotationDegrees(90.0F));
             submitNodeCollector.submitCustomGeometry(matrixStackIn, RENDER_TYPE, (pose, buffer) -> {
                 this.vert(pose, buffer, -8, -2, 0, 0.0F, 0.0F, 0, 1, 0, packedLightIn);
                 this.vert(pose, buffer, 8, -2, 0, 0.5F, 0.0F, 0, 1, 0, packedLightIn);

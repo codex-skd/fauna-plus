@@ -28,13 +28,15 @@
     "boar_kill": {
       "trigger": "minecraft:entity_killed_player",
       "conditions": {
-        "entity": {
-          "type": "minecraft:entity_properties",
-          "entity": "this",
-          "predicate": {
-            "minecraft:entity_type": "fauna_plus:boar"
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:entity_type": "fauna_plus:boar"
+            }
           }
-        }
+        ]
       }
     }
   },

@@ -25,7 +25,7 @@ public class LayerEyes<T extends Mob, A extends EntityModel<BAPRenderState>> ext
     @Override
     public void submit(PoseStack matrixStackIn, SubmitNodeCollector submitNodeCollector, int packedLightIn, BAPRenderState state, float yRot, float xRot) {
         if (!state.isInvisible && !state.isBaby) {
-            submitNodeCollector.submitModel(this.getParentModel(), state, matrixStackIn, GLOW_STATE, 15728640, OverlayTexture.NO_OVERLAY, 0, null, 0);
+            submitNodeCollector.submitModel(this.getParentModel(), state, matrixStackIn, GLOW_STATE, 15728640, OverlayTexture.NO_OVERLAY, 0, null);
         }
     }
 }
