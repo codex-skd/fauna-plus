@@ -179,7 +179,7 @@ public class EntityWhale extends EntityWaterMobPathingWithTypesAirBreathing impl
             }
             Vec3 pos = this.position();
             Vec3 targetPos = entityIn.position();
-            ((LivingEntity) entityIn).knockback(isNarwhal() ? 0.8F : 2F, pos.x - targetPos.x, pos.z - targetPos.z, this.damageSources().mobAttack(this), 0.0F);
+            ((LivingEntity) entityIn).knockback(isNarwhal() ? 0.8F : 2F, pos.x - targetPos.x, pos.z - targetPos.z);
         }
         return flag;
     }

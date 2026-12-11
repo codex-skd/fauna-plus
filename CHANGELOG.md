@@ -2,8 +2,8 @@
 
 ## 0.0.0-beta.1
 
-- Initial Fabric release of this line: port of Fauna Plus to Minecraft 26.2 on Fabric (Loader 0.19.5, Fabric API 0.161.0+26.2, Java 25),
-  from the Fabric 26.3 code base and the NeoForge 26.2 differences (48 entities, items, blocks, loot, recipes, advancements, 12 languages).
+- Initial Fabric release of this line: port of Fauna Plus to Minecraft 26.1.2 on Fabric (Loader 0.19.5, Fabric API 0.155.3+26.1.2, Java 25),
+  from the Fabric 26.2 code base and the NeoForge 26.1.2 differences (48 entities, items, blocks, loot, recipes, advancements, 12 languages).
 - Registration, spawn placements (accessor mixin), biome spawns/features (Fabric biome API), network (Fabric API payloads),
   attachments, armor renderers and a JSON config (`config/fauna_plus/*.json`) rebuilt on the Fabric API.
 - Known gaps: `c:is_coniferous_tree`, `c:is_mountain_peak` and `c:is_mountain_slope` biome tags do not exist on Fabric, so

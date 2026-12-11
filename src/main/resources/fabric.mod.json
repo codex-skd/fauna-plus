@@ -3,7 +3,7 @@
   "id": "fauna_plus",
   "version": "${version}",
   "name": "Fauna Plus",
-  "description": "Better Animals Plus port for Fabric 26.2: new animals for the overworld.",
+  "description": "Better Animals Plus port for Fabric 26.1.2: new animals for the overworld.",
   "authors": [
     "Stalking Dragons",
     "Cybercat5555 (original design, models, textures)",
@@ -32,7 +32,7 @@
   "depends": {
     "fabricloader": ">=0.19.5",
     "fabric-api": "*",
-    "minecraft": "~26.2",
+    "minecraft": "~26.1.2",
     "java": ">=25"
   },
   "custom": {

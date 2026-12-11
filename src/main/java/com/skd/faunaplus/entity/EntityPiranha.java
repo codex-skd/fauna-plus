@@ -25,7 +25,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -101,7 +100,7 @@ public class EntityPiranha extends EntityWaterMobPathingBucketable implements IH
         if (super.doHurtTarget(level, entityIn)) {
             if (entityIn instanceof Player player) {
                 if (!player.isAlive()) {
-                    Skeleton skele = EntityTypes.SKELETON.create(player.level(), EntitySpawnReason.MOB_SUMMONED);
+                    Skeleton skele = EntityType.SKELETON.create(player.level(), EntitySpawnReason.MOB_SUMMONED);
                     if (skele != null) {
                         skele.setCustomName(player.getName());
                         skele.setCustomNameVisible(true);
@@ -110,7 +109,7 @@ public class EntityPiranha extends EntityWaterMobPathingBucketable implements IH
                     }
                 }
             } else if (entityIn instanceof Horse && !entityIn.isAlive() && entityIn.level() instanceof ServerLevel serverLevel) {
-                SkeletonHorse skele = EntityTypes.SKELETON_HORSE.create(entityIn.level(), EntitySpawnReason.MOB_SUMMONED);
+                SkeletonHorse skele = EntityType.SKELETON_HORSE.create(entityIn.level(), EntitySpawnReason.MOB_SUMMONED);
                 if (skele != null) {
                     skele.snapTo(entityIn.getX(), entityIn.getY(), entityIn.getZ(), entityIn.getYRot(), entityIn.getXRot());
                     skele.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(entityIn.blockPosition()), EntitySpawnReason.MOB_SUMMONED, null);

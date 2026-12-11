@@ -5,10 +5,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public abstract class EntityTameableFlying extends EntityTameableBetterAnimalsPlus {
+public abstract class EntityTameableFlying extends EntityTameableBetterAnimalsPlus implements FlyingAnimal {
 
     public EntityTameableFlying(EntityType<? extends EntityTameableFlying> type, Level worldIn) {
         super(type, worldIn);

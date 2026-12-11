@@ -30,7 +30,7 @@
       "conditions": {
         "damage": {
           "source_entity": {
-            "minecraft:entity_type": "fauna_plus:lamprey"
+            "type": "fauna_plus:lamprey"
           }
         }
       }

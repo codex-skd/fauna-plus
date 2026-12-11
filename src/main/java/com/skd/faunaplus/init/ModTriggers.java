@@ -4,7 +4,7 @@ import com.skd.faunaplus.FaunaPlus;
 import com.skd.faunaplus.advancement.CustomTrigger;
 import com.skd.faunaplus.imdlib.IMDLib;
 import com.skd.faunaplus.imdlib.util.registry.RegistrySupplier;
-import net.minecraft.advancements.triggers.CriterionTrigger;
+import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;

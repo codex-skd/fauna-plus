@@ -30,7 +30,7 @@
       "conditions": {
         "damage": {
           "source_entity": {
-            "minecraft:entity_type": "fauna_plus:lamprey"
+            "type": "fauna_plus:lamprey"
           }
         }
       }
@@ -40,7 +40,7 @@
       "conditions": {
         "damage": {
           "source_entity": {
-            "minecraft:entity_type": "whisperwoods:zotzpyre"
+            "type": "whisperwoods:zotzpyre"
           }
         }
       }
@@ -50,7 +50,7 @@
       "conditions": {
         "damage": {
           "source_entity": {
-            "minecraft:entity_type": "fauna_plus:bobbit_worm"
+            "type": "fauna_plus:bobbit_worm"
           }
         }
       }

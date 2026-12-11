@@ -105,7 +105,7 @@ public class EntityMoose extends EntityAnimalEatsGrassWithTypes {
     public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
         Vec3 pos = this.position();
         Vec3 targetPos = entityIn.position();
-        ((LivingEntity) entityIn).knockback(1F, pos.x - targetPos.x, pos.z - targetPos.z, this.damageSources().mobAttack(this), 0.0F);
+        ((LivingEntity) entityIn).knockback(1F, pos.x - targetPos.x, pos.z - targetPos.z);
         float f = (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue();
         return entityIn.hurtServer(level, this.damageSources().mobAttack(this), f);
     }

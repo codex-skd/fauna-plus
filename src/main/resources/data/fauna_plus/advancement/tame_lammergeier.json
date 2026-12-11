@@ -33,7 +33,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "fauna_plus:lammergeier"
+              "type": "fauna_plus:lammergeier"
             }
           }
         ]

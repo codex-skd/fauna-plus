@@ -1,2 +1,6 @@
 accessWidener v2 official
 accessible field net/minecraft/client/model/geom/ModelPart cubes Ljava/util/List;
+
+# The vanilla BlockEntityType constructor is private in 26.1.2; needed to build the block entity types eagerly.
+accessible class net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
+accessible method net/minecraft/world/level/block/entity/BlockEntityType <init> (Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V

@@ -9,14 +9,14 @@
 | Mod ID | fauna_plus |
 | Clase principal | com.skd.faunaplus.FaunaPlus |
 | Display name | Fauna Plus |
-| Version Minecraft | 26.2 |
+| Version Minecraft | 26.1.2 |
 | Version Fabric Loader | 0.19.5 |
-| Rama de trabajo | minecraft/26.2/fabric-0.19.5/production |
+| Rama de trabajo | minecraft/26.1.2/fabric-0.19.5/production |
 | Repositorio GitLab | https://gitlab.com/stalking-dragons/minecraft/fauna-plus.git |
 | Paquete base | com.skd.faunaplus |
 | Licencia | CC BY-NC-SA 4.0 |
 
-Port de Better Animals Plus (1.19) a Fabric 26.2. Mod independiente, no comercial.
+Port de Better Animals Plus (1.19) a Fabric 26.1.2. Mod independiente, no comercial.
 
 ## Buenas practicas
 
@@ -24,7 +24,7 @@ Port de Better Animals Plus (1.19) a Fabric 26.2. Mod independiente, no comercia
 - Sin tags git.
 - Actualizar grafo tras push.
 
-## Particularidades del port a 26.2
+## Particularidades del port a 26.1.2
 
 - Render: API de render states. `BAPRenderState` (extiende `LivingEntityRenderState`) guarda la entidad; `ModelBAP<T>` conserva el `setupAnim(T, ...)` antiguo y lo invoca desde `setupAnim(BAPRenderState)`. Todos los modelos llaman `super(root)`.
 - Atributos: `Attributes.TEMPT_RANGE` se anade a todas las entidades en `EntityRegistrarHandler.onEntityAttributes` (lo exige `TemptGoal`).
@@ -32,5 +32,5 @@ Port de Better Animals Plus (1.19) a Fabric 26.2. Mod independiente, no comercia
 - Capas de capa (oso/lobo): aproximacion de una pasada (TODO).
 - Pruebas: datapack local `fauna_test` (fuera del repo, en `run/saves/.../datapacks`) que invoca las 42 entidades con `PersistenceRequired`.
 - Grafo: `.mcsrc/` y `.mcsrc_nf/` (fuentes decompiladas) fuera del grafo via `.graphifyignore`; usar `graphify update .`.
-- CurseForge: `GAME_VERSIONS=9638,9639,7499,16498` (Client, Server, Fabric, 26.2) verificado por API. La descripcion no se puede escribir por API (pegar `project_description.md` en la web); es neutra y comun a todas las lineas.
+- CurseForge: `GAME_VERSIONS=9638,9639,7499,16082` (Client, Server, Fabric, 26.1.2) verificado por API. La descripcion no se puede escribir por API (pegar `project_description.md` en la web); es neutra y comun a todas las lineas.
 - Subida: `SPECTRA_ANNOUNCE=0` si no se quiere anuncio en Discord.

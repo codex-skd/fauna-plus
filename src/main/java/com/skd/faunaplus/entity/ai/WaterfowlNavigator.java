@@ -24,9 +24,8 @@ public class WaterfowlNavigator extends GroundPathNavigation {
         return new PathFinder(this.nodeEvaluator, maxVisitedNodes);
     }
 
-    // NOTE(port): 26.2 replaced PathNavigation#hasValidPathType(PathType) with the public canCutCorner(PathType).
     @Override
-    public boolean canCutCorner(PathType pathType) {
+    protected boolean hasValidPathType(PathType pathType) {
         return pathType != PathType.LAVA && pathType != PathType.OPEN;
     }
 

@@ -1,6 +1,6 @@
 # Fauna Plus
 
-Fabric 26.2 port of Better Animals Plus (Minecraft 26.2, Fabric Loader 0.19.5 and Fabric API, Java 25).
+Fabric 26.1.2 port of Better Animals Plus (Minecraft 26.1.2, Fabric Loader 0.19.5 and Fabric API, Java 25).
 
 Status: **0.0.0-beta.1** — public beta. Includes 48 entities (mobs, projectiles and
 throwable bird eggs) with spawn eggs, food and material items, 30 decorative mob heads,
@@ -19,6 +19,7 @@ blocks (trillium, raw/cooked turkey), entity loot tables, crafting/smoking recip
 | 26.1.2 | Forge 64.1.4 or newer | 25 |
 | 26.3 | Fabric Loader 0.19.5 or newer (Fabric API required) | 25 |
 | 26.2 | Fabric Loader 0.19.5 or newer (Fabric API required) | 25 |
+| 26.1.2 | Fabric Loader 0.19.5 or newer (Fabric API required) | 25 |
 | 1.21.1 | NeoForge 21.1.259 or newer | 21 |
 
 ## Credits and license

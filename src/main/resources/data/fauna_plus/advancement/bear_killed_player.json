@@ -45,7 +45,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "fauna_plus:brownbear"
+              "type": "fauna_plus:brownbear"
             }
           }
         ]
@@ -59,7 +59,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "fauna_plus:blackbear"
+              "type": "fauna_plus:blackbear"
             }
           }
         ]
@@ -73,7 +73,7 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "minecraft:entity_type": "minecraft:polar_bear"
+              "type": "minecraft:polar_bear"
             }
           }
         ]

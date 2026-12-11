@@ -23,7 +23,6 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -183,14 +182,14 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
     public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
         Vec3 pos = this.position();
         Vec3 targetPos = entityIn.position();
-        ((LivingEntity) entityIn).knockback(0.8F, pos.x - targetPos.x, pos.z - targetPos.z, this.damageSources().mobAttack(this), 0.0F);
+        ((LivingEntity) entityIn).knockback(0.8F, pos.x - targetPos.x, pos.z - targetPos.z);
         return super.doHurtTarget(level, entityIn);
     }
 
     @Override
     public void thunderHit(ServerLevel p_241841_1_, LightningBolt p_241841_2_) {
         if (!this.level().isClientSide() && !this.dead) {
-            ZombifiedPiglin entitypigzombie = EntityTypes.ZOMBIFIED_PIGLIN.create(this.level(), EntitySpawnReason.CONVERSION);
+            ZombifiedPiglin entitypigzombie = EntityType.ZOMBIFIED_PIGLIN.create(this.level(), EntitySpawnReason.CONVERSION);
             entitypigzombie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.GOLDEN_SWORD));
             entitypigzombie.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
             entitypigzombie.setNoAi(this.isNoAi());
@@ -213,7 +212,7 @@ public class EntityBoar extends EntityAnimalWithSelectiveTypes implements Enemy 
                 boar.setType(this.getVariant().get());
                 return boar;
             } else if(ageable instanceof Pig) {
-                Pig pig = new Pig(EntityTypes.PIG, this.level());
+                Pig pig = new Pig(EntityType.PIG, this.level());
                 EntityBoar boar = getContainer().getEntityType().create(world, EntitySpawnReason.BREEDING);
                 boar.setType(this.getVariant().get());
                 return this.random.nextBoolean() ? pig : boar;
