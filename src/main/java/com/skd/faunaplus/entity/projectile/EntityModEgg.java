@@ -33,8 +33,12 @@ public abstract class EntityModEgg extends ThrowableItemProjectile {
     @Override
     public void handleEntityEvent(byte id) {
         if(id == 3) {
+            ItemStack stack = this.getItem();
+            if (stack.isEmpty()) {
+                stack = new ItemStack(this.getDefaultItem());
+            }
             for(int i = 0; i < 8; ++i) {
-                this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(this.getItem())), this.getX(), this.getY(), this.getZ(), ((double) this.random.nextFloat() - 0.5D) * 0.08D, ((double) this.random.nextFloat() - 0.5D) * 0.08D, ((double) this.random.nextFloat() - 0.5D) * 0.08D);
+                this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(stack)), this.getX(), this.getY(), this.getZ(), ((double) this.random.nextFloat() - 0.5D) * 0.08D, ((double) this.random.nextFloat() - 0.5D) * 0.08D, ((double) this.random.nextFloat() - 0.5D) * 0.08D);
             }
         } else {
             super.handleEntityEvent(id);
