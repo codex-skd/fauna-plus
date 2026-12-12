@@ -34,3 +34,4 @@ Port de Better Animals Plus (1.19) a Forge 26.2. Mod independiente, no comercial
 - Grafo: `.mcsrc/` y `.mcsrc_nf/` (fuentes decompiladas) fuera del grafo via `.graphifyignore`; usar `graphify update .`.
 - CurseForge: `GAME_VERSIONS=9638,9639,7498,16498` (Client, Server, Forge, 26.2) verificado por API. La descripcion no se puede escribir por API (pegar `project_description.md` en la web); es neutra y comun a todas las lineas.
 - Subida: `SPECTRA_ANNOUNCE=0` si no se quiere anuncio en Discord.
+- Huevos lanzables (`EntityModEgg`): en 26.x `getItem()` puede llegar vacio al cliente al romperse el huevo (evento 3); `ItemStackTemplate.fromNonEmptyStack` lanza `IllegalStateException` y expulsa al jugador ("Error de protocolo de red"). Se usa `getDefaultItem()` como respaldo (corregido en NeoForge 26.1.2 beta.4, 26.2 beta.4, 26.3 beta.3, Forge 26.1.2 beta.3 / 26.2 y 26.3 beta.2, Fabric beta.2).
