@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.0-beta.2
+
+- Fixed a server crash ("Ticking entity", `NullPointerException` in `EntityShark.aiStep`) when a shark was hurt
+  while carrying a victim and its target had just been cleared. The shark now releases whatever it carries.
+- Fixed a client crash ("Network protocol error" disconnect, `IllegalStateException: Stack must be non-empty` in `EntityModEgg.handleEntityEvent`) when a thrown goose, golden goose, pheasant or turkey egg broke: the particle item now falls back to the egg's default item when the synced stack is empty.
+
 ## 0.0.0-beta.1
 
 - Initial Fabric release of this line: port of Fauna Plus to Minecraft 26.1.2 on Fabric (Loader 0.19.5, Fabric API 0.155.3+26.1.2, Java 25),
