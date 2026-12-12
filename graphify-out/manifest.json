@@ -435,13 +435,13 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1796771549.2329104,
-    "ast_hash": "47316de091e3cce004c9b6514fa66534",
+    "mtime": 1797035542.3163314,
+    "ast_hash": "40db1381cc930210c8350e18be536c15",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796771548.802658,
-    "ast_hash": "c4c68837d49a3fcc62e43e0581ea7f5a",
+    "mtime": 1796822660.0554545,
+    "ast_hash": "4b45d0249544d289abc7c4bc579c9d55",
     "semantic_hash": ""
   },
   "docs/ANALISIS_BETTER_ANIMALS_PLUS.md": {
@@ -2505,8 +2505,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/projectile/EntityModEgg.java": {
-    "mtime": 1796692894.4809184,
-    "ast_hash": "479ffdb57272ca77fcc5ff96e5d25c38",
+    "mtime": 1797035032.9913769,
+    "ast_hash": "83d08f8f3f87def7dbe91cd481b56194",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/projectile/EntityPheasantEgg.java": {
@@ -3260,8 +3260,8 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/bad_fox.json": {
-    "mtime": 1796692895.4864662,
-    "ast_hash": "513c97fe4657ac756a6220931a69fb5a",
+    "mtime": 1796894259.3734834,
+    "ast_hash": "2bf11c68faedc8fe938b2fcce692f5ab",
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/badger_attack.json": {
@@ -3270,8 +3270,8 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/bear_killed_player.json": {
-    "mtime": 1796692895.4880164,
-    "ast_hash": "d4c0cb94fed3bef6b4ec5f55eac304e8",
+    "mtime": 1796894259.3989923,
+    "ast_hash": "7bfb3704cfbb44a6454c65032e930f5f",
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/bear_punch.json": {
@@ -3290,8 +3290,8 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/boar_killed_player.json": {
-    "mtime": 1796692895.4900255,
-    "ast_hash": "b26c9a57a666a3cd14d28e98611e0157",
+    "mtime": 1796894259.4226353,
+    "ast_hash": "94e14386e706b19acd5cf86741a18b0e",
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/collect_bug.json": {
@@ -3305,18 +3305,18 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/jellyfish_killed.json": {
-    "mtime": 1796692895.4910655,
-    "ast_hash": "16a164ca8024d086f2b97475a9a39d26",
+    "mtime": 1796894259.4486816,
+    "ast_hash": "da26ae1c05ba65b0c64a52494f306208",
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/jellyfish_sting.json": {
-    "mtime": 1796692895.4915729,
-    "ast_hash": "84343ad9350ce98298b78905991355ea",
+    "mtime": 1796894259.4723618,
+    "ast_hash": "ff90c7d0210353530b2d3d8211c44024",
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/lamprey_succ.json": {
-    "mtime": 1796692895.492072,
-    "ast_hash": "e8645bc7f8352f9665d19c14c8e12fc7",
+    "mtime": 1796894259.4977458,
+    "ast_hash": "4c6ba9774d1ee3ce4672a062ebfe8592",
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/octopus_save_player.json": {
@@ -3345,18 +3345,18 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/tame_feral_wolf.json": {
-    "mtime": 1796692895.5041556,
-    "ast_hash": "bc9a1958798c7b030666b8d36c5c752d",
+    "mtime": 1796894259.5273697,
+    "ast_hash": "67674702f1381c7c3af42fa03819fefc",
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/tame_lammergeier.json": {
-    "mtime": 1796692895.5076973,
-    "ast_hash": "3a61d764ab99c470462d92f0d98932aa",
+    "mtime": 1796894259.5514047,
+    "ast_hash": "8ef87ba0fb409b2acef36ca2c5112a76",
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/ultimate_succening.json": {
-    "mtime": 1796692895.509708,
-    "ast_hash": "1e825249f85b97e1db6c7e6055e5bd10",
+    "mtime": 1796894259.6006906,
+    "ast_hash": "0ff87034c85bab766cafd69b6e09cee1",
     "semantic_hash": ""
   },
   "src/main/resources/data/fauna_plus/advancement/walrus_easter_egg.json": {
@@ -3980,8 +3980,8 @@
     "semantic_hash": ""
   },
   "docs/curseforge/project_description.md": {
-    "mtime": 1796731608.4057074,
-    "ast_hash": "9b9f3f2bdfb993516fd2cd6520cf856a",
+    "mtime": 1796822660.0456045,
+    "ast_hash": "8a02905d6816d0f835e5fd90f2628939",
     "semantic_hash": ""
   },
   "docs/curseforge/versions/0.0.0-beta.1.md": {
@@ -5635,8 +5635,18 @@
     "semantic_hash": ""
   },
   "docs/WORKFLOW_FAUNA_PLUS_26-2.md": {
-    "mtime": 1796731587.335171,
-    "ast_hash": "aa7069e0d8514320db78e71d415ebea1",
+    "mtime": 1797035883.1034236,
+    "ast_hash": "5c0c12034be21b2d9ccdc0267236600e",
+    "semantic_hash": ""
+  },
+  "docs/curseforge/versions/0.0.0-beta.3.md": {
+    "mtime": 1796897203.6908693,
+    "ast_hash": "99fd635ca982bb99d5c22767527744f4",
+    "semantic_hash": ""
+  },
+  "docs/curseforge/versions/0.0.0-beta.4.md": {
+    "mtime": 1797035542.3163314,
+    "ast_hash": "45e6f9559eaa219a199d9686dda2396c",
     "semantic_hash": ""
   }
 }
