@@ -435,13 +435,13 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1796771608.0956383,
-    "ast_hash": "f9add285ca68a1d898fdf2933849116a",
+    "mtime": 1797035542.3173382,
+    "ast_hash": "3455e2ccc9690915ecb308bbbe682da6",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796771607.8726585,
-    "ast_hash": "76999b35771593025040f225891f330f",
+    "mtime": 1796822660.0456045,
+    "ast_hash": "62ba75bc247e4a2925f2bdd164aba9d6",
     "semantic_hash": ""
   },
   "docs/ANALISIS_BETTER_ANIMALS_PLUS.md": {
@@ -2505,8 +2505,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/projectile/EntityModEgg.java": {
-    "mtime": 1796734057.6368506,
-    "ast_hash": "479ffdb57272ca77fcc5ff96e5d25c38",
+    "mtime": 1797035032.9923692,
+    "ast_hash": "83d08f8f3f87def7dbe91cd481b56194",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/projectile/EntityPheasantEgg.java": {
@@ -3975,8 +3975,8 @@
     "semantic_hash": ""
   },
   "docs/curseforge/project_description.md": {
-    "mtime": 1796769504.615601,
-    "ast_hash": "77567494241b0d60435edff62a18040a",
+    "mtime": 1796822660.045034,
+    "ast_hash": "8a02905d6816d0f835e5fd90f2628939",
     "semantic_hash": ""
   },
   "docs/curseforge/versions/0.0.0-beta.1.md": {
@@ -5635,8 +5635,13 @@
     "semantic_hash": ""
   },
   "docs/WORKFLOW_FAUNA_PLUS_26-3.md": {
-    "mtime": 1796769492.6966906,
-    "ast_hash": "63e25eaa6e7b66d352e9c2c75e5268f6",
+    "mtime": 1797035883.104424,
+    "ast_hash": "898ff11afdc7043ff71319df2ef6e5be",
+    "semantic_hash": ""
+  },
+  "docs/curseforge/versions/0.0.0-beta.3.md": {
+    "mtime": 1797035542.3173382,
+    "ast_hash": "728f96ef880cdb166e31539ae19ea226",
     "semantic_hash": ""
   }
 }
