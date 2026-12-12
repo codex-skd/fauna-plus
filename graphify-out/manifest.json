@@ -435,13 +435,13 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1796771166.8274877,
-    "ast_hash": "96a4f642733c27f2274b2d82f82ae2ce",
+    "mtime": 1797035542.314824,
+    "ast_hash": "1d62fbbc96d1d59fb9edee85d956b6bf",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796771166.5938368,
-    "ast_hash": "1b364d096ca093785bca47ad2bc771bb",
+    "mtime": 1796822660.0626507,
+    "ast_hash": "2fe7b43731ad3cc5f7265325a5f78521",
     "semantic_hash": ""
   },
   "docs/ANALISIS_BETTER_ANIMALS_PLUS.md": {
@@ -2505,8 +2505,8 @@
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/projectile/EntityModEgg.java": {
-    "mtime": 1796426408.832361,
-    "ast_hash": "7bba4e48c253f297a99c82be04003f73",
+    "mtime": 1797035032.9908693,
+    "ast_hash": "83cb6d0de0ab0d3e42b383692e1f4aa4",
     "semantic_hash": ""
   },
   "src/main/java/com/skd/faunaplus/entity/projectile/EntityPheasantEgg.java": {
@@ -3980,8 +3980,8 @@
     "semantic_hash": ""
   },
   "docs/curseforge/project_description.md": {
-    "mtime": 1796644469.3474214,
-    "ast_hash": "418be2890a29f967f651d103c1136f01",
+    "mtime": 1796822660.0554545,
+    "ast_hash": "8a02905d6816d0f835e5fd90f2628939",
     "semantic_hash": ""
   },
   "docs/curseforge/versions/0.0.0-beta.1.md": {
@@ -5325,8 +5325,8 @@
     "semantic_hash": ""
   },
   "docs/WORKFLOW_FAUNA_PLUS_26-1-2.md": {
-    "mtime": 1796644469.3494363,
-    "ast_hash": "bf983a703e9761106399c0021bdd46ce",
+    "mtime": 1797035883.1034236,
+    "ast_hash": "3f58f438a37b3ada3ce3e0d44632cb3d",
     "semantic_hash": ""
   },
   "src/main/resources/assets/fauna_plus/textures/entity/equipment/humanoid/bear_cape_black.png": {
@@ -5647,6 +5647,11 @@
   "docs/curseforge/versions/0.0.0-beta.3.md": {
     "mtime": 1796771166.8733537,
     "ast_hash": "1f5c280d5824f87a496b3df9b1ab154a",
+    "semantic_hash": ""
+  },
+  "docs/curseforge/versions/0.0.0-beta.4.md": {
+    "mtime": 1797035542.314824,
+    "ast_hash": "45e6f9559eaa219a199d9686dda2396c",
     "semantic_hash": ""
   }
 }
