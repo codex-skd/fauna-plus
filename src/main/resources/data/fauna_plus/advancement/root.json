@@ -1,13 +1,13 @@
 {
   "display": {
     "title": {
-      "text": "Better Animals Plus",
+      "translate": "advancement.fauna_plus.root.title",
       "color": "gold",
       "bold": true,
       "italic": false
     },
     "description": {
-      "text": "Start the game with Better Animals Plus installed",
+      "translate": "advancement.fauna_plus.root.description",
       "color": "yellow",
       "bold": false,
       "italic": true

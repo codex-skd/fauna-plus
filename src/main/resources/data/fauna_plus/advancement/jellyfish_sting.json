@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Unfriendly Cube",
+      "translate": "advancement.fauna_plus.jellyfish_sting.title",
       "color": "green",
       "bold": false
     },
     "description": [
       {
-        "text": "Get stung by a jellyfish\n",
+        "translate": "advancement.fauna_plus.jellyfish_sting.description.1",
         "color": "gray"
       },
       {
-        "text": "You should've listened to mom, don't touch the jellyfish! Also, no, PLEASE don't pee on the sting!",
+        "translate": "advancement.fauna_plus.jellyfish_sting.description.2",
         "italic": true,
         "color": "white"
       }

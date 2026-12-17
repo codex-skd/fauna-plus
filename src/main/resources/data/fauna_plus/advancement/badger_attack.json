@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Get Badgered",
+      "translate": "advancement.fauna_plus.badger_attack.title",
       "color": "green",
       "bold": false
     },
     "description": [
       {
-        "text": "Get dirt thrown at you by a Badger\n",
+        "translate": "advancement.fauna_plus.badger_attack.description.1",
         "color": "gray"
       },
       {
-        "text": "Honey badger don't care!",
+        "translate": "advancement.fauna_plus.badger_attack.description.2",
         "italic": true,
         "color": "white"
       }

@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Chronic Abuser",
+      "translate": "advancement.fauna_plus.squirrel_kill_100.title",
       "color": "dark_blue",
       "bold": true
     },
     "description": [
       {
-        "text": "Kill 100 squirrels\n",
+        "translate": "advancement.fauna_plus.squirrel_kill_100.description.1",
         "color": "gray"
       },
       {
-        "text": "I know this is an advancement, but you really don't have to get all of the advancements. Please stop.",
+        "translate": "advancement.fauna_plus.squirrel_kill_100.description.2",
         "italic": true,
         "color": "white"
       }

@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Death to Danger Cube",
+      "translate": "advancement.fauna_plus.jellyfish_killed.title",
       "color": "green",
       "bold": false
     },
     "description": [
       {
-        "text": "Take revenge on that awful jellyfish!\n",
+        "translate": "advancement.fauna_plus.jellyfish_killed.description.1",
         "color": "gray"
       },
       {
-        "text": "Despite your mother's warnings, your dumb persistence has paid off",
+        "translate": "advancement.fauna_plus.jellyfish_killed.description.2",
         "italic": true,
         "color": "white"
       }

@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Bug Collector",
+      "translate": "advancement.fauna_plus.collect_bug.title",
       "color": "green",
       "bold": false
     },
     "description": [
       {
-        "text": "Collect a bottled butterfly and a bottled dragonfly\n",
+        "translate": "advancement.fauna_plus.collect_bug.description.1",
         "color": "gray"
       },
       {
-        "text": "Gotta catch 'em all!",
+        "translate": "advancement.fauna_plus.collect_bug.description.2",
         "italic": true,
         "color": "white"
       }

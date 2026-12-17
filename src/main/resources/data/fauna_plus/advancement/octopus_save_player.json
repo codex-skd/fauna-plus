@@ -2,17 +2,17 @@
   "display": {
     "description": [
       {
-        "text": "Befriend an Octopus by giving it fish and have it save you from an attacker\n",
+        "translate": "advancement.fauna_plus.octopus_save_player.description.1",
         "color": "gray"
       },
       {
-        "text": "I'd like to be... under the sea...",
+        "translate": "advancement.fauna_plus.octopus_save_player.description.2",
         "color": "white",
         "italic": true
       }
     ],
     "title": {
-      "text": "Octopus's Garden",
+      "translate": "advancement.fauna_plus.octopus_save_player.title",
       "bold": false,
       "color": "green"
     },

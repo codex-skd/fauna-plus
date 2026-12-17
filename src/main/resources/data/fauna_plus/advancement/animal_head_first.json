@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Taxidermist",
+      "translate": "advancement.fauna_plus.animal_head_first.title",
       "color": "green",
       "bold": false
     },
     "description": [
       {
-        "text": "Get your first animal head\n",
+        "translate": "advancement.fauna_plus.animal_head_first.description.1",
         "color": "gray"
       },
       {
-        "text": "That's... kind of creepy.",
+        "translate": "advancement.fauna_plus.animal_head_first.description.2",
         "italic": true,
         "color": "white"
       }

@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Big Game Hunter",
+      "translate": "advancement.fauna_plus.animal_head_variants.title",
       "color": "green",
       "bold": false
     },
     "description": [
       {
-        "text": "Collect at least one variant of each animal head\n",
+        "translate": "advancement.fauna_plus.animal_head_variants.description.1",
         "color": "gray"
       },
       {
-        "text": "You could put these in your log cabin!",
+        "translate": "advancement.fauna_plus.animal_head_variants.description.2",
         "italic": true,
         "color": "white"
       }

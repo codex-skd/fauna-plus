@@ -2,21 +2,21 @@
   "display": {
     "description": [
       {
-        "text": "Kill a fox\n",
+        "translate": "advancement.fauna_plus.bad_fox.description.1",
         "color": "gray"
       },
       {
-        "text": "We once had the most beautiful foxes, you know. This video will teach you the ways.\n",
+        "translate": "advancement.fauna_plus.bad_fox.description.2",
         "color": "white",
         "italic": true
       },
       {
-        "text": "https://www.youtube.com/watch?v=mcBE2z_8Zus",
+        "translate": "advancement.fauna_plus.bad_fox.description.3",
         "color": "dark_gray"
       }
     ],
     "title": {
-      "text": "Doing Your Duty",
+      "translate": "advancement.fauna_plus.bad_fox.title",
       "bold": false,
       "color": "green"
     },

@@ -2,17 +2,17 @@
   "display": {
     "description": [
       {
-        "text": "Ride a reindeer\n",
+        "translate": "advancement.fauna_plus.ride_reindeer.description.1",
         "color": "gray"
       },
       {
-        "text": "That's a pretty odd horse...\n",
+        "translate": "advancement.fauna_plus.ride_reindeer.description.2",
         "color": "white",
         "italic": true
       }
     ],
     "title": {
-      "text": "Strange Steed",
+      "translate": "advancement.fauna_plus.ride_reindeer.title",
       "bold": false,
       "color": "green"
     },

@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "I am the Walrus",
+      "translate": "advancement.fauna_plus.walrus_easter_egg.title",
       "color": "gold",
       "bold": true
     },
     "description": [
       {
-        "text": "Feed the walrus a fried egg\n",
+        "translate": "advancement.fauna_plus.walrus_easter_egg.description.1",
         "color": "gray"
       },
       {
-        "text": "Sittin on a corn flake...",
+        "translate": "advancement.fauna_plus.walrus_easter_egg.description.2",
         "color": "yellow"
       }
     ],

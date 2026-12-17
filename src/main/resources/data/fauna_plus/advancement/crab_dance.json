@@ -1,197 +1,197 @@
 {
   "display": {
     "title": {
-      "text": "Crab Rave",
+      "translate": "advancement.fauna_plus.crab_dance.title",
       "color": "red",
       "bold": true
     },
     "description": [
       {
-        "text": "Play music for the crabs\n",
+        "translate": "advancement.fauna_plus.crab_dance.description.1",
         "color": "gray"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.2",
         "italic": true,
         "color": "red"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.3",
         "italic": true,
         "color": "green"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.4",
         "italic": true,
         "color": "blue"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.5",
         "italic": true,
         "color": "dark_green"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.6",
         "italic": true,
         "color": "gold"
       },
       {
-        "text": " D",
+        "translate": "advancement.fauna_plus.crab_dance.description.7",
         "italic": true,
         "color": "light_purple"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.8",
         "italic": true,
         "color": "dark_red"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.9",
         "italic": true,
         "color": "dark_purple"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.10",
         "italic": true,
         "color": "gold"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.11",
         "italic": true,
         "color": "red"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.12",
         "italic": true,
         "color": "dark_aqua"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.13",
         "italic": true,
         "color": "dark_blue"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.14",
         "italic": true,
         "color": "yellow"
       },
       {
-        "text": " D",
+        "translate": "advancement.fauna_plus.crab_dance.description.15",
         "italic": true,
         "color": "red"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.16",
         "italic": true,
         "color": "dark_aqua"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.17",
         "italic": true,
         "color": "gold"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.18",
         "italic": true,
         "color": "green"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.19",
         "italic": true,
         "color": "yellow"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.20",
         "italic": true,
         "color": "blue"
       },
       {
-        "text": " D",
+        "translate": "advancement.fauna_plus.crab_dance.description.21",
         "italic": true,
         "color": "red"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.22",
         "italic": true,
         "color": "dark_purple"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.23",
         "italic": true,
         "color": "green"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.24",
         "italic": true,
         "color": "blue"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.25",
         "italic": true,
         "color": "dark_purple"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.26",
         "italic": true,
         "color": "dark_aqua"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.27",
         "italic": true,
         "color": "yellow"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.28",
         "italic": true,
         "color": "light_purple"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.29",
         "italic": true,
         "color": "green"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.30",
         "italic": true,
         "color": "dark_aqua"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.31",
         "italic": true,
         "color": "gold"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.32",
         "italic": true,
         "color": "blue"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.33",
         "italic": true,
         "color": "dark_blue"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.34",
         "italic": true,
         "color": "dark_green"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.35",
         "italic": true,
         "color": "yellow"
       },
       {
-        "text": "D",
+        "translate": "advancement.fauna_plus.crab_dance.description.36",
         "italic": true,
         "color": "aqua"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.37",
         "italic": true,
         "color": "gold"
       },
       {
-        "text": "O",
+        "translate": "advancement.fauna_plus.crab_dance.description.38",
         "italic": true,
         "color": "red"
       }

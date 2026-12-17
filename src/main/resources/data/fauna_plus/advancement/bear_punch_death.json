@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "A Very Bearable Death",
+      "translate": "advancement.fauna_plus.bear_punch_death.title",
       "color": "gold",
       "bold": true
     },
     "description": [
       {
-        "text": "Punch a bear... to death!\n",
+        "translate": "advancement.fauna_plus.bear_punch_death.description.1",
         "color": "gray"
       },
       {
-        "text": "It's about drive, it's about power.",
+        "translate": "advancement.fauna_plus.bear_punch_death.description.2",
         "italic": true,
         "color": "white"
       }

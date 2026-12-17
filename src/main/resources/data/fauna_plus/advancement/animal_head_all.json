@@ -2,13 +2,13 @@
   "display": {
     "title": [
       {
-        "text": "Really",
+        "translate": "advancement.fauna_plus.animal_head_all.title.1",
         "color": "dark_red",
         "bold": true,
         "underline": true
       },
       {
-        "text": " Big Game Hunter",
+        "translate": "advancement.fauna_plus.animal_head_all.title.2",
         "color": "gold",
         "bold": true,
         "underline": false
@@ -16,11 +16,11 @@
     ],
     "description": [
       {
-        "text": "Collect each variant of each animal head\n",
+        "translate": "advancement.fauna_plus.animal_head_all.description.1",
         "color": "gray"
       },
       {
-        "text": "... are you okay? You have like 30 animal heads on your wall..",
+        "translate": "advancement.fauna_plus.animal_head_all.description.2",
         "italic": true,
         "color": "white"
       }

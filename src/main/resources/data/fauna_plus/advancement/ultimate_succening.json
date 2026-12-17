@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "The Ultimate Succening",
+      "translate": "advancement.fauna_plus.ultimate_succening.title",
       "color": "dark_red",
       "bold": true
     },
     "description": [
       {
-        "text": "Get succed by a Lamprey, a bobbit worm, and a zotzpyre\n",
+        "translate": "advancement.fauna_plus.ultimate_succening.description.1",
         "color": "gray"
       },
       {
-        "text": "I don't think I have any blood left to succ...",
+        "translate": "advancement.fauna_plus.ultimate_succening.description.2",
         "italic": true,
         "color": "white"
       }

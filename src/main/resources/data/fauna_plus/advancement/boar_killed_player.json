@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Porkchopped",
+      "translate": "advancement.fauna_plus.boar_killed_player.title",
       "color": "green",
       "bold": false
     },
     "description": [
       {
-        "text": "Get impaled by a wild boar\n",
+        "translate": "advancement.fauna_plus.boar_killed_player.description.1",
         "color": "gray"
       },
       {
-        "text": "Bacon has had its revenge.",
+        "translate": "advancement.fauna_plus.boar_killed_player.description.2",
         "italic": true,
         "color": "white"
       }

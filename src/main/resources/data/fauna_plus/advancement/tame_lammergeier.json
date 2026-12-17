@@ -2,17 +2,17 @@
   "display": {
     "description": [
       {
-        "text": "Tame a Lammergeier\n",
+        "translate": "advancement.fauna_plus.tame_lammergeier.description.1",
         "color": "gray"
       },
       {
-        "text": "And anyone who stands in your way!",
+        "translate": "advancement.fauna_plus.tame_lammergeier.description.2",
         "color": "white",
         "italic": true
       }
     ],
     "title": {
-      "text": "One Who Breaks Bones",
+      "translate": "advancement.fauna_plus.tame_lammergeier.title",
       "bold": false,
       "color": "green"
     },

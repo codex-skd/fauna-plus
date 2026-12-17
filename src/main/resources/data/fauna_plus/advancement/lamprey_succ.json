@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Unpleasant Sucking",
+      "translate": "advancement.fauna_plus.lamprey_succ.title",
       "color": "green",
       "bold": false
     },
     "description": [
       {
-        "text": "Get too close to a lamprey\n",
+        "translate": "advancement.fauna_plus.lamprey_succ.description.1",
         "color": "gray"
       },
       {
-        "text": "Oh my god! What is that!?!?",
+        "translate": "advancement.fauna_plus.lamprey_succ.description.2",
         "italic": true,
         "color": "white"
       }

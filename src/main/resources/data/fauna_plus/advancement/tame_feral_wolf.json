@@ -2,17 +2,17 @@
   "display": {
     "description": [
       {
-        "text": "Tame a Feral Wolf\n",
+        "translate": "advancement.fauna_plus.tame_feral_wolf.description.1",
         "color": "gray"
       },
       {
-        "text": "I mean, it's in the name! How?!?",
+        "translate": "advancement.fauna_plus.tame_feral_wolf.description.2",
         "italic": true,
         "color": "white"
       }
     ],
     "title": {
-      "text": "Taming the Untameable",
+      "translate": "advancement.fauna_plus.tame_feral_wolf.title",
       "bold": false,
       "color": "green"
     },

@@ -2,28 +2,28 @@
   "display": {
     "title": [
       {
-        "text": "Un",
+        "translate": "advancement.fauna_plus.bear_punch.title.1",
         "color": "green",
         "bold": false
       },
       {
-        "text": "bear",
+        "translate": "advancement.fauna_plus.bear_punch.title.2",
         "color": "green",
         "bold": true
       },
       {
-        "text": "able Death Soon",
+        "translate": "advancement.fauna_plus.bear_punch.title.3",
         "color": "green",
         "bold": false
       }
     ],
     "description": [
       {
-        "text": "Punch a bear\n",
+        "translate": "advancement.fauna_plus.bear_punch.description.1",
         "color": "gray"
       },
       {
-        "text": "What have you done?",
+        "translate": "advancement.fauna_plus.bear_punch.description.2",
         "italic": true,
         "color": "white"
       }

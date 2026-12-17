@@ -1,17 +1,17 @@
 {
   "display": {
     "title": {
-      "text": "Jaws",
+      "translate": "advancement.fauna_plus.shark_target_player.title",
       "color": "green",
       "bold": true
     },
     "description": [
       {
-        "text": "Get targeted by a shark\n",
+        "translate": "advancement.fauna_plus.shark_target_player.description.1",
         "color": "gray"
       },
       {
-        "text": "Da-dun.... Da-dun...",
+        "translate": "advancement.fauna_plus.shark_target_player.description.2",
         "color": "dark_red",
         "italic": true,
         "bold": true

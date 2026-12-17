@@ -2,28 +2,28 @@
   "display": {
     "title": [
       {
-        "text": "Un",
+        "translate": "advancement.fauna_plus.bear_killed_player.title.1",
         "color": "green",
         "bold": false
       },
       {
-        "text": "bear",
+        "translate": "advancement.fauna_plus.bear_killed_player.title.2",
         "color": "green",
         "bold": true
       },
       {
-        "text": "able Death Now",
+        "translate": "advancement.fauna_plus.bear_killed_player.title.3",
         "color": "green",
         "bold": false
       }
     ],
     "description": [
       {
-        "text": "Get killed by a bear\n",
+        "translate": "advancement.fauna_plus.bear_killed_player.description.1",
         "color": "gray"
       },
       {
-        "text": "Not so macho, but I'm sure you're working on it!",
+        "translate": "advancement.fauna_plus.bear_killed_player.description.2",
         "italic": true,
         "color": "white"
       }
