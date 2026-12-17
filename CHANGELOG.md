@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.0-beta.5
+
+- Fixed the 12 "Failed to access biome registry" warnings (with full stack traces) logged on every launch: biome lookups no longer log while the world registries are not available yet, and an empty `spawn_biomes` config now falls back to each animal's default biomes, resolved when the server starts.
+- All advancement titles and descriptions are now translatable and available in the 12 default languages (113 new strings; the English text is unchanged).
+- Reviewed and corrected existing translations in all 12 languages (see `docs/lang_review_26_1_2.md`).
+
 ## 0.0.0-beta.4
 
 - Fixed a client crash ("Network protocol error" disconnect, `IllegalStateException: Stack must be non-empty` in `EntityModEgg.handleEntityEvent`) when a thrown goose, golden goose, pheasant or turkey egg broke: the particle item now falls back to the egg's default item when the synced stack is empty.
