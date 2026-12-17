@@ -1,16 +1,16 @@
-# Graph Report - 26.3  (2026-12-12)
+# Graph Report - 26.3  (2026-12-17)
 
 ## Corpus Check
-- 781 files · ~205,090 words
+- 780 files · ~205,051 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4456 nodes · 8309 edges · 751 communities (174 shown, 577 thin omitted)
+- 4455 nodes · 8309 edges · 750 communities (172 shown, 578 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 210 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a2e0061a`
+- Built from commit: `ef3c642b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -784,15 +784,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (751 total, 577 thin omitted)
+## Communities (750 total, 578 thin omitted)
 
 ### Community 0 - "Builder"
 Cohesion: 0.29
 Nodes (4): MobRenderer, BaseRenderer, Context, RenderLayer
-
-### Community 1 - "IMDLib.java"
-Cohesion: 0.07
-Nodes (4): DislikeTargetGoal, EntityGoose, FindItemsGoal, TargetGoal
 
 ### Community 2 - "IVariant"
 Cohesion: 0.09
@@ -883,8 +879,8 @@ Cohesion: 0.23
 Nodes (11): ItemBlockSkull, Block, BlockPlaceContext, BlockState, CreativeModeTab, Nullable, Override, PlacementType (+3 more)
 
 ### Community 29 - "IContainerItem.java"
-Cohesion: 0.14
-Nodes (12): DataComponentType, IContainerItem, BlockPos, Component, EntityType, ItemStack, Level, Mob (+4 more)
+Cohesion: 0.19
+Nodes (9): IContainerItem, BlockPos, Component, EntityType, ItemStack, Level, Mob, ServerLevel (+1 more)
 
 ### Community 31 - "EntityVariantList"
 Cohesion: 0.08
@@ -931,8 +927,8 @@ Cohesion: 0.12
 Nodes (13): EntityBAPCephalopod, DamageSource, EntityDimensions, EntityType, Level, LivingEntity, Override, Pose (+5 more)
 
 ### Community 47 - "ModelPheasant.java"
-Cohesion: 0.13
-Nodes (8): GroupData, PanicGoal, PathType, SpawnGroupData, EntityUtil, AgeableMob, EntitySpawnReason, SpawnGroupData
+Cohesion: 0.15
+Nodes (7): GroupData, PathType, SpawnGroupData, EntityUtil, AgeableMob, EntitySpawnReason, SpawnGroupData
 
 ### Community 48 - "ModelSquirrel.java"
 Cohesion: 0.17
@@ -1020,7 +1016,7 @@ Nodes (37): Block, Mirror, Rotation, ScheduledTickAccess, SimpleWaterloggedBlock
 
 ### Community 72 - ".getAttributeBuilder"
 Cohesion: 0.14
-Nodes (3): AIHurtByTarget, EntityHorseshoeCrab, RandomStrollGoal
+Nodes (8): BlockItem, EntityHorseshoeCrab, BusGroup, DeferredRegister, Item, RegistryObject, ResourceKey, ModItems
 
 ### Community 74 - "EntityGazelle"
 Cohesion: 0.15
@@ -1039,8 +1035,8 @@ Cohesion: 0.27
 Nodes (6): GroundPathNavigation, Level, Mob, Override, PathFinder, WaterfowlNavigator
 
 ### Community 78 - "BiomeListBuilder"
-Cohesion: 0.20
-Nodes (6): JumpGoal, EntityFlyingFish, EntityDataAccessor, EntityType, Level, SoundEvent
+Cohesion: 0.10
+Nodes (6): AIHurtByTarget, DislikeTargetGoal, FindItemsGoal, PanicGoal, RandomStrollGoal, TargetGoal
 
 ### Community 79 - "FollowParentGoalButNotStupid"
 Cohesion: 0.14
@@ -1179,8 +1175,8 @@ Cohesion: 0.20
 Nodes (9): HeadIDMapping, CUSTOM, NAMES, NUMBERS, SINGLETON, BlockPos, BlockState, Identifier (+1 more)
 
 ### Community 118 - "ModelHorseshoeCrab"
-Cohesion: 0.33
-Nodes (7): BlockItem, BusGroup, DeferredRegister, Item, RegistryObject, ResourceKey, ModItems
+Cohesion: 0.48
+Nodes (3): DataComponentType, IMDDataComponents, RegistryObject
 
 ### Community 119 - "AgeableTypeData"
 Cohesion: 0.24
@@ -1299,8 +1295,8 @@ Cohesion: 0.20
 Nodes (6): EntityAnimalEatsGrassWithTypes, Animal, EntityType, Level, Override, ServerLevel
 
 ### Community 171 - "ImplRenderer.java"
-Cohesion: 0.21
-Nodes (4): FlyingFishFlyGoal, BlockPos, Override, SurfaceOnAttackGoal
+Cohesion: 0.12
+Nodes (10): JumpGoal, EntityFlyingFish, FlyingFishFlyGoal, BlockPos, EntityDataAccessor, EntityType, Level, Override (+2 more)
 
 ### Community 172 - "IVariant"
 Cohesion: 0.43
@@ -1445,21 +1441,21 @@ Nodes (5): BlockEntityType, BusGroup, DeferredRegister, RegistryObject, ModBlock
 ## Knowledge Gaps
 - **43 isolated node(s):** `SINGLE`, `MAPPER`, `MAPPER_CONDITION`, `CONDITION`, `PRE` (+38 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **577 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **578 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `EntityTypeContainer` connect `EntityTypeContainer` to `IMDLib.java`, `IVariant`, `RenderLayer`, `EntityDeer.java`, `EntityPheasant`, `EntityWaterMobPathingBucketable`, `AbstractEntityBuilder`, `IEntityTypeDefinition`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `IEntityBuilder`, `EntityWaterMobPathing`, `EntityRegistrarHandler.java`, `EntityBearNeutral.java`, `ModelPiranha`, `ItemModFishBucket.java`, `ItemModEntityContainer.java`, `CustomConfigurationHolder`, `ConfigBuilder`, `IContainerItem.java`, `TabSupplier`, `ModelBlackBear.java`, `BiomeListBuilder`, `Plan de ruta - Port Fauna Plus (NeoForge 1.21.1)`, `AbstractEntityBuilderContainable`, `ModelDeer.java`, `ModelPheasant.java`, `HeadType.java`, `AttackPlayerGoal`, `ConfigType`, `EntityTypeContainer.java`, `HANDOFF Fauna Plus (NeoForge 1.21.1) — 2026-11-26`, `CustomConfigurationInit`, `.registerPlacement`, `ModelWhalePilot.java`, `IMDDataComponents`, `Analisis - Better Animals Plus -> Fauna Plus (NeoForge 1.21.1)`, `GenericSkullBlock.java`, `EntityAnimalWithSelectiveTypes`, `SuperCallApplyRotations`, `.getAttributeBuilder`, `ModEntities.java`, `EntityGazelle`, `HurtByTargetGoal`, `BiomeListBuilder`, `IMDLibClient.java`, `.getAmbientSound`, `HurtByTargetGoal`, `CustomConfigurationInit`, `.onPickupSuccess`, `IMDDataComponents`, `EntityTameableWithSelectiveTypes`, `AIMeleeAttack`, `ModEntities.java`, `ModelLammergeier`, `.init`, `EntityTameableFlying`, `ModNetwork.java`, `.playStepSound`, `IHaveHunger`, `IContainerEntity`, `Builder`, `ModelCrayfish`, `EntityUtil.java`, `.createNavigation`, `EntityAIEatGrassCustom`, `Builder`?**
+- **Why does `EntityTypeContainer` connect `EntityTypeContainer` to `IMDLib.java`, `IVariant`, `RenderLayer`, `EntityDeer.java`, `EntityPheasant`, `EntityWaterMobPathingBucketable`, `AbstractEntityBuilder`, `IEntityTypeDefinition`, `HeadType`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `IEntityBuilder`, `EntityWaterMobPathing`, `EntityRegistrarHandler.java`, `EntityBearNeutral.java`, `ModelPiranha`, `ItemModFishBucket.java`, `ItemModEntityContainer.java`, `CustomConfigurationHolder`, `ConfigBuilder`, `IContainerItem.java`, `TabSupplier`, `ModelBlackBear.java`, `BiomeListBuilder`, `Plan de ruta - Port Fauna Plus (NeoForge 1.21.1)`, `AbstractEntityBuilderContainable`, `ImplRenderer.java`, `ModelDeer.java`, `ModelPheasant.java`, `HeadType.java`, `AttackPlayerGoal`, `ConfigType`, `EntityTypeContainer.java`, `HANDOFF Fauna Plus (NeoForge 1.21.1) — 2026-11-26`, `CustomConfigurationInit`, `.registerPlacement`, `ModelWhalePilot.java`, `IMDDataComponents`, `Analisis - Better Animals Plus -> Fauna Plus (NeoForge 1.21.1)`, `GenericSkullBlock.java`, `EntityAnimalWithSelectiveTypes`, `SuperCallApplyRotations`, `.getAttributeBuilder`, `ModEntities.java`, `EntityGazelle`, `HurtByTargetGoal`, `BiomeListBuilder`, `IMDLibClient.java`, `.getAmbientSound`, `HurtByTargetGoal`, `CustomConfigurationInit`, `.onPickupSuccess`, `IMDDataComponents`, `EntityTameableWithSelectiveTypes`, `AIMeleeAttack`, `ModEntities.java`, `ModelLammergeier`, `.init`, `EntityTameableFlying`, `ModNetwork.java`, `.playStepSound`, `IHaveHunger`, `IContainerEntity`, `Builder`, `ModelCrayfish`, `EntityUtil.java`, `.createNavigation`, `EntityAIEatGrassCustom`, `Builder`?**
   _High betweenness centrality (0.130) - this node is a cross-community bridge._
 - **Why does `ModelBAP` connect `ModelBAP` to `EntityCrocodile.java`, `LayerEyesCondition.java`, `EntityAlligator.java`, `SuperCallApplyRotations`, `EntitySquirrel.java`, `EntityWaterMobPathingWithTypes`, `EntityCrab.java`, `.HeadType`, `EntityAnimalWithTypes`, `ModelBarracuda`, `ModelNautilus`, `IMDDataComponents`, `LammerMoveHelper`, `ModelGreatWhiteShark`, `ConfigBuilder`, `ModelGreenlandShark`, `ModelHammerheadShark`, `ModelMakoShark`, `ModelTigerShark`, `ModelWhaleShark.java`, `ModelWhiteTipShark`, `EntityUtil.java`, `EntityWaterMobPathingWithTypes`, `ModMathHelper.java`, `ModelWhaleCuviers.java`, `ModelWhaleFalseKiller.java`, `AttackPlayerGoal`, `ModelWhaleNarwhal.java`, `ConfigType`, `EntityTypeContainer.java`, `ModelWhaleNorthernBottlenose.java`, `RenderLayer`, `EntityVariant`, `HeadType.java`, `FaunaPlusClient.java`, `HANDOFF Fauna Plus (NeoForge 1.21.1) — 2026-11-26`, `ModelWhaleSperm.java`, `AIRandomFly`, `.getBreedOffspring`, `.doHurtTarget`, `.registerGoals`, `ModelReindeer`, `.playStepSound`, `ModelLammergeier`, `.playStepSound`, `EntityCrab`, `IMDBiomeModifier.java`?**
   _High betweenness centrality (0.107) - this node is a cross-community bridge._
-- **Why does `ModEntities` connect `CustomConfigurationInit` to `IMDLib.java`, `IVariant`, `EntityBadger.java`, `AnimalSkullBlock`, `EntityPheasant`, `AbstractEntityBuilder`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `EntityBearNeutral.java`, `EntityTypeContainer`, `ItemModFishBucket.java`, `.getAmbientSound`, `EntityTypeContainerContainable`, `ConfigBuilder`, `ModelBear`, `ModelBlackBear.java`, `BiomeListBuilder`, `Plan de ruta - Port Fauna Plus (NeoForge 1.21.1)`, `ModelDeer.java`, `HeadType.java`, `AttackPlayerGoal`, `ConfigType`, `EntityTypeContainer.java`, `HANDOFF Fauna Plus (NeoForge 1.21.1) — 2026-11-26`, `.registerPlacement`, `GenericSkullBlock.java`, `Flujo de trabajo — Fauna Plus (NeoForge)`, `EntityAnimalWithSelectiveTypes`, `SuperCallApplyRotations`, `.getAttributeBuilder`, `EntityGazelle`, `BlockPos`, `BiomeListBuilder`, `.getAmbientSound`, `EntityGooseEgg.java`, `EntityPheasantEgg.java`, `.onPickupSuccess`, `EntityTurkeyEgg.java`, `IMDDataComponents`, `EntityTameableWithSelectiveTypes`, `EntityTameableBetterAnimalsPlus`, `ModelLammergeier`, `EntityTameableFlying`, `EntityLammergeier.java`, `.playStepSound`, `IHaveHunger`, `Builder`, `EntityUtil.java`, `.createNavigation`?**
+- **Why does `ModEntities` connect `CustomConfigurationInit` to `IMDLib.java`, `IVariant`, `EntityBadger.java`, `AnimalSkullBlock`, `EntityPheasant`, `AbstractEntityBuilder`, `EntityAIEatGrassCustom`, `EntityBearNeutral`, `EntityBearNeutral.java`, `EntityTypeContainer`, `ItemModFishBucket.java`, `.getAmbientSound`, `EntityTypeContainerContainable`, `ConfigBuilder`, `ModelBear`, `ModelBlackBear.java`, `BiomeListBuilder`, `Plan de ruta - Port Fauna Plus (NeoForge 1.21.1)`, `ImplRenderer.java`, `ModelDeer.java`, `HeadType.java`, `AttackPlayerGoal`, `ConfigType`, `EntityTypeContainer.java`, `HANDOFF Fauna Plus (NeoForge 1.21.1) — 2026-11-26`, `.registerPlacement`, `GenericSkullBlock.java`, `Flujo de trabajo — Fauna Plus (NeoForge)`, `EntityAnimalWithSelectiveTypes`, `SuperCallApplyRotations`, `.getAttributeBuilder`, `EntityGazelle`, `BlockPos`, `.getAmbientSound`, `EntityGooseEgg.java`, `EntityPheasantEgg.java`, `.onPickupSuccess`, `EntityTurkeyEgg.java`, `IMDDataComponents`, `EntityTameableWithSelectiveTypes`, `EntityTameableBetterAnimalsPlus`, `ModelLammergeier`, `EntityTameableFlying`, `EntityLammergeier.java`, `.playStepSound`, `IHaveHunger`, `Builder`, `EntityUtil.java`, `.createNavigation`?**
   _High betweenness centrality (0.091) - this node is a cross-community bridge._
 - **What connects `SINGLE`, `MAPPER`, `MAPPER_CONDITION` to the rest of the system?**
   _43 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `IMDLib.java` be split into smaller, more focused modules?**
-  _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09259259259259259 - nodes in this community are weakly interconnected._
 - **Should `IVariant` be split into smaller, more focused modules?**
   _Cohesion score 0.09393939393939393 - nodes in this community are weakly interconnected._
 - **Should `EntityBadger.java` be split into smaller, more focused modules?**
