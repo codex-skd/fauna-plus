@@ -91,12 +91,12 @@ public abstract class AbstractEntityBuilder<T extends Mob, C extends EntityTypeC
     protected static Supplier<Set<ResourceKey<Biome>>> toBiomes(BiomeTypes.Type[] biomeTypes, boolean overworldOnly) {
         return () -> {
             Set<ResourceKey<Biome>> set = new HashSet<>();
-            Registry<Biome> reg;
-            try {
-                reg = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
-            } catch (RuntimeException e) {
+            // Resolve lazily: during mod loading there is no server yet, so return an empty set.
+            net.minecraft.server.MinecraftServer server = IMDLib.getStaticServerInstanceOrNull();
+            if (server == null) {
                 return set;
             }
+            Registry<Biome> reg = server.registryAccess().lookupOrThrow(Registries.BIOME);
             for (ResourceKey<Biome> biomeResourceKey : reg.registryKeySet()) {
                 for (BiomeTypes.Type predicate : biomeTypes) {
                     if (predicate.hasType(biomeResourceKey) && (!overworldOnly || BiomeTypes.OVERWORLD.hasType(biomeResourceKey))) {

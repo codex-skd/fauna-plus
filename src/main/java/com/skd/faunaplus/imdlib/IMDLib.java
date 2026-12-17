@@ -42,13 +42,22 @@ public class IMDLib {
     }
 
     public static MinecraftServer getStaticServerInstance() {
+        MinecraftServer server = getStaticServerInstanceOrNull();
+        if (server == null) {
+            throw new RuntimeException("Server not initialized yet! Call IMDLib.setStaticServerInstance(server) or use IMDLib.entityHandler(modid)");
+        }
+        return server;
+    }
+
+    /**
+     * Returns the current server, or null when no server exists yet (for example during mod loading).
+     */
+    public static MinecraftServer getStaticServerInstanceOrNull() {
         if (SERVER == null) {
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
             if (server != null) {
                 SERVER = server;
-                return SERVER;
             }
-            throw new RuntimeException("Server not initialized yet! Call IMDLib.setStaticServerInstance(server) or use IMDLib.entityHandler(modid)");
         }
         return SERVER;
     }

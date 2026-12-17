@@ -12,6 +12,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
@@ -130,13 +131,13 @@ public class BiomeTypes {
     }
 
     public static Set<ResourceKey<Biome>> getBiomes(Type type) {
-        Registry<Biome> reg;
-        try {
-            reg = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
-        } catch (RuntimeException e) {
-            LogManager.getLogger().warn("Failed to access biome registry", e);
+        MinecraftServer server = IMDLib.getStaticServerInstanceOrNull();
+        if (server == null) {
+            // NeoForge validates config defaults during mod loading, before the dynamic biome registry exists.
+            LogManager.getLogger().debug("Server not available yet; cannot resolve biomes for type {}", type);
             return new HashSet<>();
         }
+        Registry<Biome> reg = server.registryAccess().lookupOrThrow(Registries.BIOME);
         return reg.stream().map(reg::getResourceKey).filter(Optional::isPresent).map(Optional::get).filter(type::hasType).collect(Collectors.toSet());
     }
 

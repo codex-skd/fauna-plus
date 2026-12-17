@@ -379,7 +379,17 @@ public class EntityTypeContainer<T extends Mob> {
                     }
                     return biomeKeys;
                 };
-                EntityTypeContainer.this.setSpawnBiomesSupplier(() -> biomesLoader.apply(biomesList));
+                EntityTypeContainer.this.setSpawnBiomesSupplier(() -> {
+                    List<? extends String> configured = biomesList.get();
+                    if (configured == null || configured.isEmpty()) {
+                        // The config default for spawn_biomes is computed during mod loading, when the
+                        // dynamic biome registry is unavailable (yielding an empty list); resolve the
+                        // definition's default biomes lazily now that the server exists.
+                        Set<ResourceKey<Biome>> defaults = definition.getDefaultSpawnBiomes() != null ? definition.getDefaultSpawnBiomes().get() : null;
+                        return defaults != null ? new HashSet<>(defaults) : new HashSet<>();
+                    }
+                    return biomesLoader.apply(biomesList);
+                });
                 if (useSpawnCosts.get()) {
                     EntityTypeContainer.this.setSpawnCostBiomesSupplier(spawnCostBiomes.get().size() == 0 ? spawnBiomesSupplier : () -> biomesLoader.apply(spawnCostBiomes));
                 }

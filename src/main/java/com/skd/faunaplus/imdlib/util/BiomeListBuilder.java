@@ -10,6 +10,7 @@ import com.skd.faunaplus.imdlib.entity.util.BiomeTypes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.biome.Biome;
 import org.apache.logging.log4j.LogManager;
 
@@ -73,13 +74,13 @@ public class BiomeListBuilder {
             set.addAll(BiomeTypes.getBiomes(extraT));
         }
         if (required.size() > 0 || blacklist.size() > 0) {
-            Registry<Biome> registry;
-            try {
-                registry = IMDLib.getStaticServerInstance().registryAccess().lookupOrThrow(Registries.BIOME);
-            } catch (RuntimeException e) {
-                LogManager.getLogger().warn("Failed to access biome registry", e);
+            MinecraftServer server = IMDLib.getStaticServerInstanceOrNull();
+            if (server == null) {
+                // NeoForge validates config defaults during mod loading, before the dynamic biome registry exists.
+                LogManager.getLogger().debug("Server not available yet; skipping biome type filtering");
                 return new ResourceKey[0];
             }
+            Registry<Biome> registry = server.registryAccess().lookupOrThrow(Registries.BIOME);
             for (Biome biome : registry) {
                 Optional<ResourceKey<Biome>> biomeKeyOpt = registry.getResourceKey(biome);
                 biomeKeyOpt.ifPresent(biomeKey -> {
