@@ -5619,11 +5619,6 @@
     "ast_hash": "4b554d5871d71dafccd12d1c14ea3c21",
     "semantic_hash": ""
   },
-  "docs/curseforge/versions/0.0.0-beta.3.md": {
-    "mtime": 1796864223.2510345,
-    "ast_hash": "ce4777da04e463dba4a3b4115bdd60bb",
-    "semantic_hash": ""
-  },
   "src/main/resources/data/fauna_plus/forge/biome_modifier/spawns.json": {
     "mtime": 1796864234.6828382,
     "ast_hash": "606f85afd2c8fd62438ef4e80f0b4143",
