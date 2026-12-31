@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "facing=north": { "model": "minecraft:block/fern" },
+        "facing=east": { "model": "minecraft:block/fern" },
+        "facing=south": { "model": "minecraft:block/fern" },
+        "facing=west": { "model": "minecraft:block/fern" }
+    }
+}

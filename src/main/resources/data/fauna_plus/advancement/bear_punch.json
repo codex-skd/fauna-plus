@@ -1,0 +1,53 @@
+{
+  "display": {
+    "title": [
+      {
+        "text": "Un",
+        "color": "green",
+        "bold": false
+      },
+      {
+        "text": "bear",
+        "color": "green",
+        "bold": true
+      },
+      {
+        "text": "able Death Soon",
+        "color": "green",
+        "bold": false
+      }
+    ],
+    "description": [
+      {
+        "text": "Punch a bear\n",
+        "color": "gray"
+      },
+      {
+        "text": "What have you done?",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "icon": {
+      "id": "fauna_plus:brownbearhead_1"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "punch_bear": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "punch_bear"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "punch_bear"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}
