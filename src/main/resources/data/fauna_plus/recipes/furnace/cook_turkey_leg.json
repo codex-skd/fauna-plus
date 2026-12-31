@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "fauna_plus:turkey_leg_raw"
+  },
+  "result": "fauna_plus:turkey_leg_cooked",
+  "experience": 0,
+  "cookingtime": 200
+}

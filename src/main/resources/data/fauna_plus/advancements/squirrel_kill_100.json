@@ -1,0 +1,41 @@
+{
+  "display": {
+    "title": {
+      "text": "Chronic Abuser",
+      "color": "dark_blue",
+      "bold": true
+    },
+    "description": [
+      {
+        "text": "Kill 100 squirrels\n",
+        "color": "gray"
+      },
+      {
+        "text": "I know this is an advancement, but you really don't have to get all of the advancements. Please stop.",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "icon": {
+      "item": "fauna_plus:advancement_icon_squirrel"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "squirrel_kill_100": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "squirrel_kill_100"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "squirrel_kill_100"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}
