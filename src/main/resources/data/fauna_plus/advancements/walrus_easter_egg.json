@@ -1,0 +1,40 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.fauna_plus.walrus_easter_egg.title",
+      "color": "gold",
+      "bold": true
+    },
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.walrus_easter_egg.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.walrus_easter_egg.description.2",
+        "color": "yellow"
+      }
+    ],
+    "icon": {
+      "item": "fauna_plus:fried_egg"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "walrus_easter_egg": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "walrus_easter_egg"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "walrus_easter_egg"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}

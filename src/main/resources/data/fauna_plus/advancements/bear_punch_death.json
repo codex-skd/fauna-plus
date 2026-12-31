@@ -1,0 +1,41 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.fauna_plus.bear_punch_death.title",
+      "color": "gold",
+      "bold": true
+    },
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.bear_punch_death.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.bear_punch_death.description.2",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "icon": {
+      "item": "fauna_plus:blackbearhead_black"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "punch_bear_death": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "punch_bear_death"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "punch_bear_death"
+    ]
+  ],
+  "parent": "fauna_plus:bear_punch"
+}

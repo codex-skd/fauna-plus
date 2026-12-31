@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    {
+      "id": "#forge:is_peak",
+      "required": false
+    },
+    {
+      "id": "#c:mountain_peak",
+      "required": false
+    }
+  ]
+}

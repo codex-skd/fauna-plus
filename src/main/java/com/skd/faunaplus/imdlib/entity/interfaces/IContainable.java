@@ -1,0 +1,100 @@
+/*
+ * Ported from IMDLib (c) 2021 itsmeow, MIT License.
+ * https://github.com/itsmeow/IMDLib
+ * Adapted for Fabric 1.20.1 in Fauna Plus.
+ */
+package com.skd.faunaplus.imdlib.entity.interfaces;
+
+import com.skd.faunaplus.imdlib.entity.util.EntityTypeContainerContainable;
+import com.skd.faunaplus.imdlib.item.IContainerItem;
+import com.skd.faunaplus.imdlib.util.registry.IMDDataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+public interface IContainable {
+
+    Mob getImplementation();
+
+    EntityTypeContainerContainable<?, ?> getContainableContainer();
+
+    default void setContainerData(ItemStack container) {
+        Mob entity = this.getImplementation();
+        if (entity.hasCustomName()) {
+            container.setHoverName(entity.getCustomName());
+        }
+        CompoundTag customTag = new CompoundTag();
+        this.writeFromContainerToEntity(customTag);
+        if (this instanceof IVariantTypes<?> variantEntity) {
+            String variant = variantEntity.getVariantNameOrEmpty();
+            if (!variant.isEmpty()) {
+                customTag.putString("VariantId", variant);
+                IContainerItem.setVariant(container, variant);
+            }
+        }
+        IMDDataComponents.setCustomData(container, customTag);
+        CompoundTag entityTag = new CompoundTag();
+        if (entity.saveAsPassenger(entityTag)) {
+            container.getOrCreateTag().put(IMDDataComponents.BUCKET_ENTITY_DATA_TAG, entityTag);
+        }
+    }
+
+    default void writeFromContainerToEntity(CompoundTag compound) {
+        compound.putBoolean("FromBucket", this.isFromContainer());
+    }
+
+    default void readFromContainerToEntity(CompoundTag compound) {
+        this.setFromContainer(compound.getBoolean("FromBucket"));
+    }
+
+    default ItemStack getContainerItem() {
+        return new ItemStack(getContainableContainer().getContainerItem());
+    }
+
+    default Item getEmptyContainerItem() {
+        return getContainableContainer().getEmptyContainerItem();
+    }
+
+    default void registerFromContainerKey() {
+        // 1.20.1 has no SynchedEntityData.Builder; define directly on the entity data.
+        this.getImplementation().getEntityData().define(getContainableContainer().getFromContainerDataKey(), false);
+    }
+
+    default boolean isFromContainer() {
+        return this.getImplementation().getEntityData().get(getContainableContainer().getFromContainerDataKey());
+    }
+
+    default void setFromContainer(boolean fromContainer) {
+        this.getImplementation().getEntityData().set(getContainableContainer().getFromContainerDataKey(), fromContainer);
+    }
+
+    default void readFromContainer(ItemStack stack) {
+    }
+
+    default void readFromContainerTag(CompoundTag tag) {
+    }
+
+    default boolean processContainerInteract(Player player, InteractionHand hand) {
+        ItemStack itemstack = player.getItemInHand(hand);
+        if (itemstack.getItem() == getEmptyContainerItem() && this.getImplementation().isAlive()) {
+            itemstack.shrink(1);
+            ItemStack itemstack1 = this.getContainerItem();
+            this.setContainerData(itemstack1);
+            this.onPickupSuccess(player, hand, itemstack1);
+            if (itemstack.isEmpty()) {
+                player.setItemInHand(hand, itemstack1);
+            } else if (!player.getInventory().add(itemstack1)) {
+                player.drop(itemstack1, false);
+            }
+            this.getImplementation().discard();
+            return true;
+        }
+        return false;
+    }
+
+    default void onPickupSuccess(Player player, InteractionHand hand, ItemStack stack) {
+    }
+}

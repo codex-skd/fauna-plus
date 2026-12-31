@@ -1,0 +1,79 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.fauna_plus.ultimate_succening.title",
+      "color": "dark_red",
+      "bold": true
+    },
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.ultimate_succening.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.ultimate_succening.description.2",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "icon": {
+      "item": "fauna_plus:advancement_icon_succening"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lamprey_succ": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "type": "fauna_plus:lamprey"
+          }
+        }
+      }
+    },
+    "zotz_succ": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "type": "whisperwoods:zotzpyre"
+          }
+        }
+      }
+    },
+    "bobbit_succ": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "type": "fauna_plus:bobbit_worm"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lamprey_succ"
+    ],
+    [
+      "zotz_succ"
+    ],
+    [
+      "bobbit_succ"
+    ]
+  ],
+  "parent": "fauna_plus:lamprey_succ",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "whisperwoods"
+      ]
+    }
+  ]
+}

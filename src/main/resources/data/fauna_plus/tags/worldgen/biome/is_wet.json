@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bamboo_jungle",
+    "minecraft:beach",
+    "minecraft:jungle",
+    "minecraft:lush_caves",
+    "minecraft:mangrove_swamp",
+    "minecraft:sparse_jungle",
+    "minecraft:swamp",
+    {
+      "id": "#forge:is_wet",
+      "required": false
+    }
+  ]
+}

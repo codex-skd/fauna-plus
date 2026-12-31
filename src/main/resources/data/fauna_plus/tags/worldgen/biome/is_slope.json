@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:grove",
+    "minecraft:meadow",
+    "minecraft:savanna_plateau",
+    "minecraft:snowy_slopes",
+    "minecraft:wooded_badlands",
+    {
+      "id": "#forge:is_slope",
+      "required": false
+    },
+    {
+      "id": "#c:mountain_slope",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "display": {
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.octopus_save_player.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.octopus_save_player.description.2",
+        "color": "white",
+        "italic": true
+      }
+    ],
+    "title": {
+      "translate": "advancement.fauna_plus.octopus_save_player.title",
+      "bold": false,
+      "color": "green"
+    },
+    "icon": {
+      "item": "fauna_plus:advancement_icon_octopus"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "octopus_save_player": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "octopus_save_player"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "octopus_save_player"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}

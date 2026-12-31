@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dripstone_caves",
+    "minecraft:eroded_badlands",
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:snowy_slopes",
+    "minecraft:windswept_forest",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_savanna",
+    "minecraft:wooded_badlands",
+    {
+      "id": "#forge:is_sparse",
+      "required": false
+    }
+  ]
+}

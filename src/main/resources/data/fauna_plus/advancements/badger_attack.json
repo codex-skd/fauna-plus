@@ -1,0 +1,41 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.fauna_plus.badger_attack.title",
+      "color": "green",
+      "bold": false
+    },
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.badger_attack.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.badger_attack.description.2",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "icon": {
+      "item": "fauna_plus:advancement_icon_badger"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "badger_attack": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "badgerdirt_impact"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "badger_attack"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}

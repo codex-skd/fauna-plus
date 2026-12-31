@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:meadow",
+    "minecraft:savanna_plateau",
+    "minecraft:wooded_badlands",
+    {
+      "id": "#forge:is_plateau",
+      "required": false
+    }
+  ]
+}

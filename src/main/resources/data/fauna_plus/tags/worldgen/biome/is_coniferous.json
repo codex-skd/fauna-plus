@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:grove",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:snowy_taiga",
+    "minecraft:taiga",
+    {
+      "id": "#forge:is_coniferous",
+      "required": false
+    }
+  ]
+}

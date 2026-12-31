@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": {
+    "item": "fauna_plus:turkey_leg_raw"
+  },
+  "result": "fauna_plus:turkey_leg_cooked",
+  "experience": 0.3,
+  "cookingtime": 100
+}

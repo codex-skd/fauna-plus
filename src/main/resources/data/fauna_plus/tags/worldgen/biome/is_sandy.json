@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:badlands",
+    "minecraft:beach",
+    "minecraft:desert",
+    "minecraft:wooded_badlands",
+    {
+      "id": "#forge:is_sandy",
+      "required": false
+    },
+    {
+      "id": "#c:desert",
+      "required": false
+    }
+  ]
+}

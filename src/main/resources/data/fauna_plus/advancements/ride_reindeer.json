@@ -1,0 +1,41 @@
+{
+  "display": {
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.ride_reindeer.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.ride_reindeer.description.2",
+        "color": "white",
+        "italic": true
+      }
+    ],
+    "title": {
+      "translate": "advancement.fauna_plus.ride_reindeer.title",
+      "bold": false,
+      "color": "green"
+    },
+    "icon": {
+      "item": "fauna_plus:reindeerhead_4"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ride_reindeer": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "ride_reindeer"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ride_reindeer"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}

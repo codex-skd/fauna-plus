@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:frozen_peaks",
+    "minecraft:grove",
+    "minecraft:jagged_peaks",
+    "minecraft:meadow",
+    "minecraft:savanna_plateau",
+    "minecraft:snowy_slopes",
+    "minecraft:stony_peaks",
+    "minecraft:wooded_badlands",
+    {
+      "id": "#forge:is_mountain",
+      "required": false
+    }
+  ]
+}
