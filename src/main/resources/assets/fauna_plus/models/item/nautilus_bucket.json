@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "fauna_plus:item/lower_bucket",
+        "layer1": "fauna_plus:item/bucket_content/nautilus"
+    }
+}

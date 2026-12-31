@@ -1,0 +1,91 @@
+{
+  "display": {
+    "title": [
+      {
+        "translate": "advancement.fauna_plus.bear_killed_player.title.1",
+        "color": "green",
+        "bold": false
+      },
+      {
+        "translate": "advancement.fauna_plus.bear_killed_player.title.2",
+        "color": "green",
+        "bold": true
+      },
+      {
+        "translate": "advancement.fauna_plus.bear_killed_player.title.3",
+        "color": "green",
+        "bold": false
+      }
+    ],
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.bear_killed_player.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.bear_killed_player.description.2",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "icon": {
+      "id": "fauna_plus:blackbearhead_kermode"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bear_kill1": {
+      "trigger": "minecraft:entity_killed_player",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fauna_plus:brownbear"
+            }
+          }
+        ]
+      }
+    },
+    "bear_kill2": {
+      "trigger": "minecraft:entity_killed_player",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fauna_plus:blackbear"
+            }
+          }
+        ]
+      }
+    },
+    "bear_kill3": {
+      "trigger": "minecraft:entity_killed_player",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "minecraft:polar_bear"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bear_kill1",
+      "bear_kill2",
+      "bear_kill3"
+    ]
+  ],
+  "parent": "fauna_plus:bear_punch"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "fauna_plus:turkey_raw",
+  "result": {
+    "id": "fauna_plus:turkey_cooked"
+  },
+  "experience": 0.3
+}
