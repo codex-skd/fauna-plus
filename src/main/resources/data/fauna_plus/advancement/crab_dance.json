@@ -1,0 +1,221 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.fauna_plus.crab_dance.title",
+      "color": "red",
+      "bold": true
+    },
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.2",
+        "italic": true,
+        "color": "red"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.3",
+        "italic": true,
+        "color": "green"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.4",
+        "italic": true,
+        "color": "blue"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.5",
+        "italic": true,
+        "color": "dark_green"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.6",
+        "italic": true,
+        "color": "gold"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.7",
+        "italic": true,
+        "color": "light_purple"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.8",
+        "italic": true,
+        "color": "dark_red"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.9",
+        "italic": true,
+        "color": "dark_purple"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.10",
+        "italic": true,
+        "color": "gold"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.11",
+        "italic": true,
+        "color": "red"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.12",
+        "italic": true,
+        "color": "dark_aqua"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.13",
+        "italic": true,
+        "color": "dark_blue"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.14",
+        "italic": true,
+        "color": "yellow"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.15",
+        "italic": true,
+        "color": "red"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.16",
+        "italic": true,
+        "color": "dark_aqua"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.17",
+        "italic": true,
+        "color": "gold"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.18",
+        "italic": true,
+        "color": "green"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.19",
+        "italic": true,
+        "color": "yellow"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.20",
+        "italic": true,
+        "color": "blue"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.21",
+        "italic": true,
+        "color": "red"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.22",
+        "italic": true,
+        "color": "dark_purple"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.23",
+        "italic": true,
+        "color": "green"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.24",
+        "italic": true,
+        "color": "blue"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.25",
+        "italic": true,
+        "color": "dark_purple"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.26",
+        "italic": true,
+        "color": "dark_aqua"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.27",
+        "italic": true,
+        "color": "yellow"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.28",
+        "italic": true,
+        "color": "light_purple"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.29",
+        "italic": true,
+        "color": "green"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.30",
+        "italic": true,
+        "color": "dark_aqua"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.31",
+        "italic": true,
+        "color": "gold"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.32",
+        "italic": true,
+        "color": "blue"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.33",
+        "italic": true,
+        "color": "dark_blue"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.34",
+        "italic": true,
+        "color": "dark_green"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.35",
+        "italic": true,
+        "color": "yellow"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.36",
+        "italic": true,
+        "color": "aqua"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.37",
+        "italic": true,
+        "color": "gold"
+      },
+      {
+        "translate": "advancement.fauna_plus.crab_dance.description.38",
+        "italic": true,
+        "color": "red"
+      }
+    ],
+    "icon": {
+      "id": "minecraft:music_disc_cat"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "crab_dance": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "crab_dance"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "crab_dance"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}

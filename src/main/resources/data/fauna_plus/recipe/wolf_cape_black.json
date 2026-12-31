@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "c c",
+    "ccc",
+    " c "
+  ],
+  "key": {
+    "c": {
+      "item": "fauna_plus:wolf_pelt_black"
+    }
+  },
+  "result": {
+    "id": "fauna_plus:wolf_cape_black",
+    "count": 1
+  }
+}

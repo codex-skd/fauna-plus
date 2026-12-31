@@ -1,0 +1,45 @@
+{
+  "display": {
+    "title": {
+      "translate": "advancement.fauna_plus.lamprey_succ.title",
+      "color": "green",
+      "bold": false
+    },
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.lamprey_succ.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.lamprey_succ.description.2",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "icon": {
+      "id": "fauna_plus:advancement_icon_lamprey"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lamprey_succ": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "type": "fauna_plus:lamprey"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lamprey_succ"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}

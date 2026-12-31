@@ -1,0 +1,53 @@
+{
+  "display": {
+    "title": [
+      {
+        "translate": "advancement.fauna_plus.bear_punch.title.1",
+        "color": "green",
+        "bold": false
+      },
+      {
+        "translate": "advancement.fauna_plus.bear_punch.title.2",
+        "color": "green",
+        "bold": true
+      },
+      {
+        "translate": "advancement.fauna_plus.bear_punch.title.3",
+        "color": "green",
+        "bold": false
+      }
+    ],
+    "description": [
+      {
+        "translate": "advancement.fauna_plus.bear_punch.description.1",
+        "color": "gray"
+      },
+      {
+        "translate": "advancement.fauna_plus.bear_punch.description.2",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "icon": {
+      "id": "fauna_plus:brownbearhead_1"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "punch_bear": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "punch_bear"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "punch_bear"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}
