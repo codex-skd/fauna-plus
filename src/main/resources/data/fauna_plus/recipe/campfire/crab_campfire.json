@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "fauna_plus:crab_meat_raw",
+  "result": {
+    "id": "fauna_plus:crab_meat_cooked"
+  },
+  "experience": 0.0,
+  "cookingtime": 600
+}

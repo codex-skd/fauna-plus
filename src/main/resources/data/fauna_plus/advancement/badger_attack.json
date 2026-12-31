@@ -1,0 +1,41 @@
+{
+  "display": {
+    "title": {
+      "text": "Get Badgered",
+      "color": "green",
+      "bold": false
+    },
+    "description": [
+      {
+        "text": "Get dirt thrown at you by a Badger\n",
+        "color": "gray"
+      },
+      {
+        "text": "Honey badger don't care!",
+        "italic": true,
+        "color": "white"
+      }
+    ],
+    "icon": {
+      "id": "fauna_plus:advancement_icon_badger"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "badger_attack": {
+      "trigger": "fauna_plus:custom",
+      "conditions": {
+        "id": "badgerdirt_impact"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "badger_attack"
+    ]
+  ],
+  "parent": "fauna_plus:root"
+}
