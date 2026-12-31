@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "fauna_plus:eel_meat_raw",
+  "result": {
+    "id": "fauna_plus:eel_meat_cooked"
+  },
+  "experience": 0.3,
+  "cookingtime": 600
+}

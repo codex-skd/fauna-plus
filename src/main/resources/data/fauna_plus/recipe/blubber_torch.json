@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "b",
+    "s"
+  ],
+  "key": {
+    "s": "minecraft:stick",
+    "b": "fauna_plus:blubber"
+  },
+  "result": {
+    "id": "minecraft:torch",
+    "count": 4
+  }
+}
