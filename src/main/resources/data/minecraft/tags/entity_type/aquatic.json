@@ -1,0 +1,23 @@
+{
+    "replace": false,
+    "values": [
+        "fauna_plus:bobbit_worm",
+        "fauna_plus:crocodile",
+        "fauna_plus:alligator",
+        "fauna_plus:arapaima",
+        "fauna_plus:barracuda",
+        "fauna_plus:piranha",
+        "fauna_plus:nautilus",
+        "fauna_plus:lamprey",
+        "fauna_plus:eel_freshwater",
+        "fauna_plus:eel_saltwater",
+        "fauna_plus:flying_fish",
+        "fauna_plus:jellyfish",
+        "fauna_plus:shark",
+        "fauna_plus:whale",
+        "fauna_plus:octopus",
+        "fauna_plus:squid_giant",
+        "fauna_plus:squid_colossal",
+        "fauna_plus:walrus"
+    ]
+}

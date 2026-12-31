@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#fauna_plus:pelts",
+    "#fauna_plus:pelts"
+  ],
+  "result": {
+    "id": "minecraft:leather",
+    "count": 2
+  }
+}
