@@ -1,0 +1,25 @@
+{
+  "entity.goose.ambient": {
+    "sounds": [
+      { "name": "fauna_plus:goose_ambient1" },
+      { "name": "fauna_plus:goose_ambient2" },
+      { "name": "fauna_plus:goose_ambient3" }
+    ]
+  },
+  "entity.goose.hurt": {
+    "sounds": [
+      { "name": "fauna_plus:goose_hurt1" },
+      { "name": "fauna_plus:goose_hurt2" }
+    ]
+  },
+  "entity.goose.death": {
+    "sounds": [
+      { "name": "fauna_plus:goose_death" }
+    ]
+  },
+  "walrus.tune": {
+    "sounds": [
+      { "name": "fauna_plus:walrus_tune" }
+    ]
+  }
+}
